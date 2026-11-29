@@ -179,12 +179,12 @@ h3 { font-size: var(--fs-lg); }
 .region-map .edge { stroke: var(--slate); stroke-width: 0.5; }
 .region-map .stub line { stroke: var(--arcane); stroke-width: 0.5; stroke-dasharray: 1.2 1.2; }
 .region-map .stub text { fill: var(--arcane); font-family: var(--font-ui); font-size: 2.8px; letter-spacing: 0.04em; }
-.region-map .node { cursor: pointer; }
+.region-map .node { cursor: pointer; pointer-events: bounding-box; } /* the whole node — dot and label — is one tap target */
 .region-map .node .hit { fill: transparent; }
 .region-map .node .dot { fill: var(--ink); stroke: var(--text-faint); stroke-width: 0.5; transition: fill var(--dur-menu) var(--ease); }
 .region-map .node.visited .dot { stroke: var(--parchment); }
 .region-map .node.current .dot { fill: var(--brass); stroke: var(--brass); }
-.region-map .node text { fill: var(--text-muted); font-family: var(--font-ui); font-size: 3px; pointer-events: none; }
+.region-map .node text { fill: var(--text-muted); font-family: var(--font-ui); font-size: 3px; }
 .region-map .node.current text { fill: var(--brass); }
 .region-map .node:hover .dot, .region-map .node:focus-visible .dot { fill: var(--plum); stroke: var(--brass); }
 .region-map .node:focus-visible { outline: none; }
@@ -213,3 +213,9 @@ h3 { font-size: var(--fs-lg); }
 .stepper .btn { min-width: 40px; }
 .toggle { min-width: 64px; }
 .activities .row .btn { flex: 0 1 auto; }
+
+/* ── Weather ───────────────────────────────────────── */
+.weather { margin: 0; font-family: var(--font-ui); font-size: var(--fs-xs); letter-spacing: 0.06em; color: var(--text-muted); }
+.weather.magical { color: var(--arcane); }
+.weather-prose { color: var(--text-muted); font-style: italic; font-size: var(--fs-sm); }
+.hint .slowed { color: var(--brass); }

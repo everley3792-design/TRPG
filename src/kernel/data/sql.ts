@@ -160,3 +160,40 @@ export class SqlJsDb implements SqlDb {
     if (this.closed) throw new GameError('INVARIANT', 'Database connection is closed');
   }
 }
+
+const WRITE_KEYWORD = /\b(INSERT|UPDATE|DELETE|REPLACE|UPSERT|CREATE|DROP|ALTER|ATTACH|DETACH|VACUUM|REINDEX|ANALYZE|SAVEPOINT|RELEASE|ROLLBACK|BEGIN|COMMIT)\b/i;
+const READ_START = /^\s*(SELECT|WITH|EXPLAIN|PRAGMA\s+\w+\s*(;|$))/i;
+const verdicts = new Map<string, boolean>();
+
+/** True if `sql` can only read: starts as a read and contains no write keyword outside string literals. */
+export function isReadOnlySql(sql: string): boolean {
+  let v = verdicts.get(sql);
+  if (v === undefined) {
+    const code = sql.replace(/'(?:[^']|'')*'/g, "''").replace(/--.*$/gm, '');
+    v = READ_START.test(code) && !WRITE_KEYWORD.test(code);
+    verdicts.set(sql, v);
+  }
+  return v;
+}
+
+/**
+ * Read-only view of a connection, handed to queries. Writes are impossible by
+ * construction: mutating methods throw, and reads must be statements that
+ * cannot modify the database. (Replaces toggling `PRAGMA query_only`, which
+ * cost ~70% of a simulation tick.)
+ */
+export function readOnlyDb(db: SqlDb): SqlDb {
+  const refuse = (what: string): never => { throw new GameError('INVARIANT', `Queries are read-only: ${what} is not allowed`); };
+  const check = (sql: string) => { if (!isReadOnlySql(sql)) refuse(`"${sql.trim().slice(0, 60)}"`); };
+  return {
+    run: (sql) => refuse(`run("${sql.trim().slice(0, 60)}")`),
+    all: (sql, params) => { check(sql); return db.all(sql, params); },
+    get: (sql, params) => { check(sql); return db.get(sql, params); },
+    execScript: () => refuse('execScript'),
+    changes: () => db.changes(),
+    transaction: () => refuse('transaction'),
+    get inTransaction() { return db.inTransaction; },
+    export: () => refuse('export'),
+    close: () => refuse('close'),
+  };
+}

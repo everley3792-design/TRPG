@@ -8,8 +8,7 @@
 2. ~~Phase 1.1 — Locations~~ — done in 0.2.0.
 3. ~~Phase 1.2 — needs~~ — done in 0.3.0 (rules, needs, activities). The
    player identity row moves to Phase 2 character creation.
-4. **Phase 1.3 — Weather.** Seeded daily weather per region on
-   `time.day_started`.
+4. ~~Phase 1.3 — Weather~~ — done in 0.4.0.
 5. **Phase 1.4 — NPC schedules (Level 1–4 simulation).** Definitions,
    instances, schedule resolution per simulation level, long-run invariants.
 6. ~~Replace the Foundation Harness with the location view~~ — done in 0.2.0.

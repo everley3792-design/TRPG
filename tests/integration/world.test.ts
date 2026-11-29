@@ -68,7 +68,7 @@ describe('world: positions and travel', () => {
   it('travels to an adjacent location: time passes, position and knowledge update, events fire', async () => {
     const { session } = await newSession();
     const out = travel(session, CONCOURSE);
-    expect(ok(out)).toEqual({ from: GATE, to: CONCOURSE, minutes: 6, path: [CONCOURSE] });
+    expect(ok(out)).toEqual({ from: GATE, to: CONCOURSE, minutes: 6, baseMinutes: 6, path: [CONCOURSE] });
     expect(minute(session)).toBe(366);
     expect(here(session)).toMatchObject({ location: { id: CONCOURSE }, sinceMinute: 366, visitCount: 1 });
     if (out.ok) expect(out.events.map((e) => e.type)).toEqual(['time.advanced', 'world.entity_moved', 'world.location_first_visit', 'world.travel_completed']);

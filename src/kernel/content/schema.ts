@@ -90,6 +90,8 @@ export const regionSchema = z.strictObject({
   id: z.string().regex(DEF_ID),
   name_key: z.string().regex(STRING_KEY),
   description_key: z.string().regex(STRING_KEY),
+  /** Climate profile; regions without one (underground, interiors) have no weather. */
+  climate: z.string().regex(DEF_ID).optional(),
   /** Position on the world map (0–100 on each axis). */
   map: mapPoint,
 });
@@ -195,6 +197,54 @@ export const activitySchema = z.strictObject({
 });
 export type ActivityDef = z.infer<typeof activitySchema>;
 
+export const weatherSchema = z.strictObject({
+  id: z.string().regex(DEF_ID),
+  name_key: z.string().regex(STRING_KEY),
+  /** One sentence shown to someone standing outdoors in it. */
+  description_key: z.string().regex(STRING_KEY),
+  precipitation: z.enum(['none', 'rain', 'snow']),
+  /** Added to the temperature while this weather holds (°C). */
+  temp_modifier: z.number().min(-30).max(30).default(0),
+  /** Only possible when the base temperature is within these bounds (°C). */
+  min_temp: z.number().optional(),
+  max_temp: z.number().optional(),
+  /** Walking time multiplier on legs that touch an outdoor location. */
+  travel_multiplier: z.number().min(1).max(5).default(1),
+  /** Per-hour need changes for anyone standing outdoors in it. */
+  exposure_rates: z.record(z.string().regex(DEF_ID), z.number().min(-100).max(100)).default({}),
+  /** Arcane in origin (residue of the Fracture); reserved for the magic system. */
+  magical: z.boolean().default(false),
+});
+export type WeatherDef = z.infer<typeof weatherSchema>;
+
+export const climateSchema = z.strictObject({
+  id: z.string().regex(DEF_ID),
+  name_key: z.string().regex(STRING_KEY),
+  /** Probability that a weather period keeps the previous period's weather. */
+  persistence: z.number().min(0).max(0.95),
+  /** Keyed by calendar season id. */
+  seasons: z.record(z.string().regex(DEF_ID), z.strictObject({
+    temp_mean: z.number().min(-60).max(60),
+    /** Day-to-day variation: each day's offset falls within ±temp_range. */
+    temp_range: z.number().min(0).max(30),
+    /** Half the difference between the afternoon peak and the pre-dawn low. */
+    diurnal: z.number().min(0).max(25),
+    weather: z.record(z.string().regex(DEF_ID), z.number().min(0)),
+  })),
+});
+export type ClimateDef = z.infer<typeof climateSchema>;
+
+/** Temperature bands: physiological effect of air temperature on anyone not indoors. */
+export const temperatureBandSchema = z.strictObject({
+  id: z.string().regex(DEF_ID),
+  name_key: z.string().regex(STRING_KEY),
+  /** Inclusive lower bound, exclusive upper bound (°C); omit for open-ended. */
+  from: z.number().optional(),
+  to: z.number().optional(),
+  exposure_rates: z.record(z.string().regex(DEF_ID), z.number().min(-100).max(100)).default({}),
+});
+export type TemperatureBandDef = z.infer<typeof temperatureBandSchema>;
+
 /**
  * Registry of definition types. Adding a type = adding a schema here plus a
  * reference extractor; the loader, validator and mod pipeline pick it up.
@@ -210,6 +260,9 @@ export const CONTENT_TYPES = {
   rule_preset: rulePresetSchema,
   need: needSchema,
   activity: activitySchema,
+  weather: weatherSchema,
+  climate: climateSchema,
+  temperature_band: temperatureBandSchema,
 } as const;
 
 export type ContentType = keyof typeof CONTENT_TYPES;
@@ -224,6 +277,9 @@ export type ContentDefMap = {
   rule_preset: RulePresetDef;
   need: NeedDef;
   activity: ActivityDef;
+  weather: WeatherDef;
+  climate: ClimateDef;
+  temperature_band: TemperatureBandDef;
 };
 
 /** References each definition makes to other definitions, checked after all packs load. */
@@ -235,7 +291,7 @@ export const REFERENCES: { [K in ContentType]: (def: ContentDefMap[K]) => { type
     { type: 'calendar', id: d.calendar, field: 'calendar' },
     { type: 'location', id: d.start_location, field: 'start_location' },
   ],
-  region: () => [],
+  region: (d) => (d.climate ? [{ type: 'climate' as const, id: d.climate, field: 'climate' }] : []),
   location: (d) => [
     { type: 'region', id: d.region, field: 'region' },
     ...(d.parent ? [{ type: 'location' as const, id: d.parent, field: 'parent' }] : []),
@@ -249,6 +305,9 @@ export const REFERENCES: { [K in ContentType]: (def: ContentDefMap[K]) => { type
     ...(d.until_full ? [{ type: 'need' as const, id: d.until_full.need, field: 'until_full.need' }] : []),
     ...(d.refuse_if_above ? [{ type: 'need' as const, id: d.refuse_if_above.need, field: 'refuse_if_above.need' }] : []),
   ],
+  weather: (d) => Object.keys(d.exposure_rates).map((id) => ({ type: 'need' as const, id, field: `exposure_rates.${id}` })),
+  climate: (d) => Object.entries(d.seasons).flatMap(([season, s]) => Object.keys(s.weather).map((id) => ({ type: 'weather' as const, id, field: `seasons.${season}.weather.${id}` }))),
+  temperature_band: (d) => Object.keys(d.exposure_rates).map((id) => ({ type: 'need' as const, id, field: `exposure_rates.${id}` })),
 };
 
 /** A content file: one type, many definitions. */

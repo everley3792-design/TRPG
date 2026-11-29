@@ -19,7 +19,8 @@
       "values": {
         "rule.needs.decay_rate": 0.5,
         "rule.needs.hydration": false,
-        "rule.needs.hygiene": false
+        "rule.needs.hygiene": false,
+        "rule.weather.exposure": false
       }
     },
     {

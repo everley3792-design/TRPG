@@ -8,7 +8,8 @@
       "map": {
         "x": 48,
         "y": 40
-      }
+      },
+      "climate": "climate.veyra_highlands"
     },
     {
       "id": "region.lowmere",
@@ -17,7 +18,8 @@
       "map": {
         "x": 52,
         "y": 47
-      }
+      },
+      "climate": "climate.veyra_highlands"
     }
   ]
 }

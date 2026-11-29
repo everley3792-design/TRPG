@@ -1,6 +1,6 @@
 # Data Schema
 
-Save schema version: **3** (`src/kernel/data/migrations/`).
+Save schema version: **4** (`src/kernel/data/migrations/`).
 Migrations are append-only; never edit a shipped migration.
 
 ## Dynamic state (inside every save)
@@ -21,6 +21,7 @@ Migrations are append-only; never edit a shipped migration.
 | `world_rules(rule_id PK, value JSON, changed_at)` | rules | *(schema 3)* Every declared rule, written at world creation (and for rules added later, on load with their default) |
 | `entity_needs(entity_id, need_id, value REAL 0–100, state ok/low/critical, updated_at)` | needs | *(schema 3)* 100 = satisfied. `updated_at` always equals world time (eager update) |
 | `entity_activity(entity_id PK, activity_id, started_at)` | activities | *(schema 3)* Only exists inside an action; a committed row is an invariant violation |
+| `region_weather(region_id PK, weather_id, since_minute, day_index, day_offset REAL)` | weather | *(schema 4)* Current weather of each region with a climate; temperature is computed, not stored |
 
 Retention: `GameRuntime.prune()` runs before each save and keeps the latest
 5,000 actions and 10,000 non-deduplicated events. Dedupe-keyed events are
@@ -33,12 +34,15 @@ never pruned.
 | `calendar` | `minutes_per_hour`, `hours_per_day`, `weekdays[]`, `seasons[{id, days}]`, `epoch_year`, `era_key` | Core: 24 h, 7-day week, 4 × 30-day seasons = 120-day year |
 | `flag` | `id` (SCREAMING_SNAKE), `owner` (module id), `type` ∈ boolean/integer/enum/string, `default`, constraints, optional enum `transitions` | Undeclared flags cannot be written |
 | `world_preset` | `calendar`, `start_location`, `start_minute` | References checked at load |
-| `region` | `name_key`, `description_key`, `map{x,y}` (world map, 0–100) | |
+| `region` | `name_key`, `description_key`, `map{x,y}` (world map, 0–100), optional `climate` | No climate = no weather |
 | `location` | `region`, optional `parent`, `name_key`, `description_key`, `kind` (district/building/room/outdoor/landmark/wilderness), `environment` (indoor/outdoor/covered), `map{x,y}` (region map, 0–100), `known_by_default`, `connections[{to, minutes, mode='walk', bidirectional=true}]`, `tags[]` | Whole-registry checks: no parent cycles, parent in same region, no self-loops, each edge declared once, known places reachable from a start (warning) |
 | `rule` | `name_key`, `description_key`, `category`, `new_game_only`, `type` boolean / number (`min`, `max`, `step`) / enum (`values`), `default` | Defaults checked against the type |
 | `rule_preset` | `name_key`, `description_key`, `recommended`, `order`, `values{ruleId: value}` | Values checked against each rule |
 | `need` | `name_key`, `enabled_by_rule` (boolean rule), `initial`, `decay_per_hour`, `low`, `critical`, `order` | `critical < low` |
 | `activity` | `name_key`, `done_key`, `player_selectable`, `location_tags[]`, `hours[{from,to}]`, `durations[]`, `any_duration`, `until_full{need, max_minutes, label_key}`, `refuse_if_above{need, value, reason_key}`, `need_rates{needId: per hour}`, `hours_key` | Travel in mode M uses `activity.travel.M` if defined |
+| `weather` | `name_key`, `description_key`, `precipitation` (none/rain/snow), `temp_modifier`, `min_temp`/`max_temp` (on base temperature), `travel_multiplier` (≥1), `exposure_rates{need: per hour}` (outdoors), `magical` | |
+| `climate` | `persistence` (0–0.95), `seasons{seasonId: {temp_mean, temp_range, diurnal, weather{weatherId: weight}}}` | Every calendar season covered; some weather possible at every reachable temperature |
+| `temperature_band` | `name_key`, `from` (inclusive) / `to` (exclusive) °C, `exposure_rates` (outdoors and under cover) | Bands must not overlap |
 | `strings` | `locale`, `strings{key: text}` | Tables for one locale merge in load order |
 
 ID conventions: pack ids `^[a-z][a-z0-9_-]{1,63}$`; definition ids dotted

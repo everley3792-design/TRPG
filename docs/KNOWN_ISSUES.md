@@ -13,4 +13,6 @@
 | K10 | The map shows only the current region | Other regions are reachable via exits but not browsable | Region switcher (TODO #10) |
 | K11 | The Refectory is the only food source, at fixed hours | A player with an irregular schedule has no way to eat outside meal times | Tavern and market food with money and inventory (Phases 2 and 6) |
 | K12 | Critical needs only warn | No health loss, check penalties or collapse yet | Health and D20 modifiers in Phase 2 |
+| K13 | Aether glimmer has no mechanical effect yet | Flavour only until the magic system exists | Phase 2+ |
+| K14 | Species temperature tolerance is not modelled (one human-like band table) | All characters feel cold and heat alike | Species system, Phase 2 |
 | K8 | `debug` APK only; no release signing configuration | Not distributable to stores | Release keystore handling when distribution is planned |

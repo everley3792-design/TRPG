@@ -45,7 +45,8 @@ Version ranges: `1.2.3`, `>=`, `>`, `<=`, `<`, `^`, `~`, `*`, space = AND,
 ```
 
 Types available now: `calendar`, `flag`, `world_preset`, `strings`, `region`,
-`location`, `rule`, `rule_preset`, `need`, `activity`. Their
+`location`, `rule`, `rule_preset`, `need`, `activity`, `weather`, `climate`,
+`temperature_band`. Their
 fields are defined in `src/kernel/content/schema.ts` and documented in
 [DATA_SCHEMA.md](DATA_SCHEMA.md).
 
@@ -95,6 +96,15 @@ with `world.discover`.
 `done_key` strings receive `{duration}` (localised) and `{minutes}`. Activities
 appear only where a location carries one of their tags. A journey in travel
 mode M applies the activity `activity.travel.M` if it exists.
+
+## Example: a new climate for your region
+
+Give your region `"climate": "climate.my_pack.coast"` and define the climate
+with an entry for **every** season of the loaded calendars. The validator
+refuses a climate whose season has no possible weather at some temperature it
+can reach (e.g. only rain in a season that can drop below freezing). Weather
+and climates of core can be replaced with `permissions.override`, which is
+exactly how the test suite pins calm weather (`tests/helpers.ts`).
 
 ## Validate
 

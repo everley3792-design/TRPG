@@ -1,0 +1,71 @@
+{
+  "type": "weather",
+  "definitions": [
+    {
+      "id": "weather.clear",
+      "name_key": "weather.clear.name",
+      "description_key": "weather.clear.desc",
+      "precipitation": "none",
+      "temp_modifier": 1
+    },
+    {
+      "id": "weather.overcast",
+      "name_key": "weather.overcast.name",
+      "description_key": "weather.overcast.desc",
+      "precipitation": "none",
+      "temp_modifier": -1
+    },
+    {
+      "id": "weather.lake_fog",
+      "name_key": "weather.lake_fog.name",
+      "description_key": "weather.lake_fog.desc",
+      "precipitation": "none",
+      "temp_modifier": -1,
+      "max_temp": 18,
+      "travel_multiplier": 1.25
+    },
+    {
+      "id": "weather.rain",
+      "name_key": "weather.rain.name",
+      "description_key": "weather.rain.desc",
+      "precipitation": "rain",
+      "temp_modifier": -2,
+      "min_temp": 1,
+      "travel_multiplier": 1.3,
+      "exposure_rates": {
+        "need.energy": -2
+      }
+    },
+    {
+      "id": "weather.storm",
+      "name_key": "weather.storm.name",
+      "description_key": "weather.storm.desc",
+      "precipitation": "rain",
+      "temp_modifier": -3,
+      "min_temp": 3,
+      "travel_multiplier": 1.8,
+      "exposure_rates": {
+        "need.energy": -6
+      }
+    },
+    {
+      "id": "weather.snow",
+      "name_key": "weather.snow.name",
+      "description_key": "weather.snow.desc",
+      "precipitation": "snow",
+      "temp_modifier": -1,
+      "max_temp": 2,
+      "travel_multiplier": 1.5,
+      "exposure_rates": {
+        "need.energy": -3
+      }
+    },
+    {
+      "id": "weather.aether_glimmer",
+      "name_key": "weather.aether_glimmer.name",
+      "description_key": "weather.aether_glimmer.desc",
+      "precipitation": "none",
+      "magical": true
+    }
+  ]
+}

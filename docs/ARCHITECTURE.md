@@ -1,7 +1,8 @@
 # Architecture
 
 Status: **Phase 1 in progress** — Phase 0 foundation complete; Phase 1.1
-(locations and travel) and 1.2 (rules, needs, activities) complete. This document describes what is implemented.
+(locations and travel), 1.2 (rules, needs, activities) and 1.3 (weather)
+complete. This document describes what is implemented.
 Planned structure is marked *(planned)*.
 
 ## 1. Phase 0 audit (2026-11-29)
@@ -27,6 +28,7 @@ chosen fresh (ADR-0001).
 | World flags module | Implemented (Phase 1 groundwork) |
 | World module: regions, locations, travel graph, positions, knowledge (Phase 1.1) | Implemented |
 | Rules, needs, activities modules (Phase 1.2) | Implemented |
+| Weather module: climates, temperature, exposure, travel slowdown (Phase 1.3) | Implemented |
 | UI shell (title, location view with region map, saves, diagnostics) | Implemented |
 | Android packaging (Capacitor 8, SDK 36, min SDK 24) | APK builds; **not yet installed on a device** |
 | CI (GitHub Actions: verify + APK artifact) | Written; first run happens on push |
@@ -46,7 +48,7 @@ chosen fresh (ADR-0001).
 │   GameSession = SqlDb + GameRuntime + modules             │
 │     GameRuntime: command bus · query bus · event bus      │
 │     modules/: session · clock · flags · world · rules ·   │
-│     needs · activities · (future modules)                 │
+│     needs · activities · weather · (future modules)       │
 │   ContentRegistry (static definitions, immutable)         │
 │   SaveService → ByteStorage (proxied to the UI thread)    │
 └───────────────────────────────────────────────────────────┘
@@ -75,6 +77,7 @@ Rules (enforced by `tests/architecture/boundaries.test.ts`):
 | World rule values (locked in at creation) | `rules` | `world_rules` |
 | Need values and states per entity | `needs` | `entity_needs` |
 | What each entity is doing right now | `activities` | `entity_activity` |
+| Each region's current weather and daily temperature offset | `weather` | `region_weather` |
 | RNG stream state, id counters, action log, event log | kernel runtime | `rng_streams`, `id_counters`, `action_log`, `event_log` |
 | Schema version | migrator | `schema_migrations` |
 | Static definitions (calendar, flags, strings, presets…) | content packs | not in the save — loaded from packs every launch |
@@ -118,6 +121,19 @@ returns, the nested command's events and all reactions have been delivered.
 Travel relies on this — each leg's `clock.advance` runs every time-driven
 system while the traveller is still at the previous stop.
 
+**Settling** (ADR-0007 amendment): `ctx.settle()` delivers a command's own
+pending events immediately. `world.travel` settles on arrival at every stop, so
+reactions to an arrival happen before the next leg is priced and walked.
+
+**Queries are read-only by construction**: they receive a connection view
+whose mutating methods throw and whose reads must be statements classified as
+read-only (`isReadOnlySql`, cached per SQL string). This replaced toggling
+`PRAGMA query_only` around every query, which had grown to ~70% of a
+simulation tick (PERFORMANCE.md).
+
+**Activity clock steps** are one hour (sleep-until-rested: 15 minutes), so
+weather and exposure are re-evaluated at least hourly during long activities.
+
 **Post-load upgrades**: after migrations, the `kernel.after_load` action calls
 each module's `onLoad(ctx)` for upgrades that need content.
 
@@ -126,7 +142,7 @@ each module's `onLoad(ctx)` for upgrades that need content.
 | Order | Module | Work |
 |---|---|---|
 | 10 | needs | apply idle decay + current activity's rates; emit threshold changes |
-| *20* | *weather (planned)* | |
+| 20 | weather | roll new weather at each period boundary crossed (4 per day); roll daily temperature offsets |
 | *30* | *NPC schedules (planned)* | |
 
 **Simulation pipeline (Part 3.3).** Phase 0 provides its spine:

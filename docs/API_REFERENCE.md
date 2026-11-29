@@ -14,6 +14,7 @@
 | `needs.adjust` | needs | `{ entity, need, delta, reason }` — modules only | `{ value }` | `needs.state_changed` if a threshold is crossed |
 | `activities.perform` | activities | `{ activity, minutes }` or `{ activity, untilFull: true }` — player; must be available here and now | `{ minutes, stoppedEarly, done_key }` | `time.*`, `needs.state_changed`, `activities.completed` |
 | `activities.set` / `activities.clear` | activities | `{ entity, activity }` / `{ entity }` — modules only (travel uses these) | `{ previous }` / null | — |
+| `weather.set` | weather | `{ region, weather }` — modules/system only | `{ changed }` | `weather.changed { region, from, to, at }` |
 | `flags.set` | flags | `{ flag, value }` — caller must be the flag's declared owner or `system` | `{ changed }` | `world.flag_changed { flag, from, to }` |
 
 ## Queries
@@ -27,7 +28,7 @@
 | `session.info` | `{ worldSeed, presetId, rules, createdAt, createdWithVersion, playtimeSeconds }` |
 | `session.content_lock` | packs this world has used |
 | `world.location_of { entity }` | `{ locationId, sinceMinute }` or null |
-| `world.here { entity? }` | `HereView`: location, region, parent, sinceMinute, visitCount, known exits with minutes, other occupants |
+| `world.here { entity? }` | `HereView`: location, region, parent, sinceMinute, visitCount, known exits with `minutes` (weather-adjusted) and `baseMinutes`, other occupants |
 | `world.map { region?, entity? }` | `MapView`: known nodes (visited/current), edges inside the region, links to other regions |
 | `world.route { to, entity? }` | `{ ok: true, from, hops, minutes }` or `{ ok: false, reason }` |
 | `world.occupants { location }` | entity ids at a location |
@@ -35,6 +36,10 @@
 | `rules.get { rule }` / `rules.all` | value / `{ def, value, locked }[]` |
 | `rules.presets` | rule presets, recommended first |
 | `needs.of { entity? }` | `{ id, name_key, value, state, enabled, ratePerHour }[]` |
+| `weather.region { region }` | `{ region, weather, temperature, band, sinceMinute }` or null (no climate) |
+| `weather.here { entity? }` | the same plus the location's `environment` |
+| `weather.exposure { entity }` | per-hour need changes from weather and temperature at the entity's location (empty indoors or when the rule is off) |
+| `weather.leg_multiplier { from, to }` | walking-time multiplier for a leg |
 | `activities.current { entity }` | `{ activityId, startedAt }` or null |
 | `activities.available { entity? }` | activities possible at this location: `{ id, name_key, durations, anyDuration, untilFull, available, reason }` — impossible-here activities are omitted, not-now ones carry a reason |
 
@@ -59,7 +64,9 @@ export const weatherModule: GameModule = {
 `CommandContext`: `db`, `content`, `query`, `worldMinute()`, `actionId`,
 `actor`, `source`, `log`, `rng(stream)`, `nextId(prefix)`, `emit(spec)`,
 `dispatch(type, payload)` — synchronous: the nested command's events and their
-reactions are delivered before it returns.
+reactions are delivered before it returns. `settle()` delivers the
+command's own pending events immediately. Queries receive a read-only
+connection (`ctx.db` in a query cannot write).
 
 Optional module hook `onLoad(ctx)` runs inside `kernel.after_load` for
 content-aware save upgrades.

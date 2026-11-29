@@ -32,6 +32,7 @@ describe('save fixtures from past releases', () => {
     expect(needs.length).toBeGreaterThan(0);
     const rules = await engine.query<{ def: { id: string } }[]>('rules.all');
     expect(rules.length).toBeGreaterThan(0);
+    expect(await engine.query('weather.region', { region: 'region.aetherion' })).not.toBeNull();
     const here = await engine.query<HereView>('world.here');
     ok(await engine.dispatch('world.travel', { to: here.exits[0]!.to }));
     ok(await engine.dispatch('clock.advance', { minutes: 60, reason: 'fixture check' }));

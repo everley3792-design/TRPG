@@ -4,7 +4,7 @@
  * derived from it through a CalendarDef, so the calendar can be changed by
  * content or mods without touching any module that stores time.
  */
-import type { CalendarDef } from '../../content/schema';
+import type { CalendarDef } from '../content/schema';
 
 export interface WorldDate {
   minuteOfEpoch: number;

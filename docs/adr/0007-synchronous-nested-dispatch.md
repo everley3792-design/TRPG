@@ -28,3 +28,13 @@ must observe the world as it is at each step.
 module's subscriber can run while its own command is mid-execution (via a
 nested dispatch); subscribers must not assume their module's command is
 finished. Each load adds one `action_log` row.
+
+## Amendment (0.4.0) — `ctx.settle()`
+
+Events a command emits *itself* (not via a nested command) were delivered at
+the next drain point — the next nested `ctx.dispatch()` or the end of the
+action. A weather test exposed the consequence: a reaction to arriving at
+stop N ran only after leg N+1's cost had been fixed. `ctx.settle()` delivers
+all pending events (and their reactions) immediately; composite commands call
+it at consistent states. `world.travel` settles on arrival at every stop, which
+is also the hook future encounters will use to interrupt a journey.

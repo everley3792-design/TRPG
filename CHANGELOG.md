@@ -3,6 +3,34 @@
 All notable changes. Versions follow semantic versioning; the save schema
 version is tracked separately (docs/DATA_SCHEMA.md).
 
+## [0.4.0] — 2026-11-29
+
+### Added
+- `weather` module (save schema 4) with content types `weather`, `climate`,
+  `temperature_band`; regions gain an optional `climate`. Weather per region
+  in four daily periods with persistence; temperature from season, daily
+  offset, time of day and weather; exposure outdoors (rule
+  `rule.weather.exposure`, off in Story); walking slowed on outdoor legs.
+- Core content: Veyra Highlands climate, seven weathers incl. the rare
+  aether glimmer, five temperature bands, bilingual descriptions.
+- Weather line, outdoor description and "slowed by the weather" in the UI.
+- `ctx.settle()` (ADR-0007 amendment); travel settles on arrival at each stop.
+- Registry checks: climates cover every season and always have a possible
+  weather; temperature bands do not overlap.
+- 0.4.0 save fixture; older saves get weather on load.
+
+### Changed
+- Queries receive a read-only connection view instead of `PRAGMA query_only`
+  toggling; needs read rules once per tick. Tick cost 0.86 → 0.41 ms.
+- Activities advance the clock in one-hour steps (was one day).
+- Pure calendar maths moved to `src/kernel/core/calendar.ts`.
+
+### Fixed
+- Map labels were not tappable; with edge-anchored labels only the dot
+  responded. The whole node is now one tap target.
+- A reaction to arriving at a stop ran only after the next leg had been
+  priced (found by a weather test; fixed with `ctx.settle()`).
+
 ## [0.3.0] — 2026-11-29
 
 ### Added

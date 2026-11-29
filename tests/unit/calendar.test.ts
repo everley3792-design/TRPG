@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fromParts, metrics, minutesUntil, toWorldDate } from '../../src/kernel/modules/clock/calendar';
+import { fromParts, metrics, minutesUntil, toWorldDate } from '../../src/kernel/core/calendar';
 import { loadContent } from '../helpers';
 
 const cal = loadContent().require('calendar', 'calendar.elyndra_mended_sky');

@@ -17,7 +17,7 @@ import type { CalendarDef } from '../../content/schema';
 import { GameError } from '../../core/errors';
 import type { SqlDb } from '../../data/sql';
 import type { GameModule } from '../../runtime';
-import { metrics, toWorldDate, type WorldDate } from './calendar';
+import { metrics, toWorldDate, type WorldDate } from '../../core/calendar';
 
 /** Upper bound for a single advance; longer skips must be broken up so each day is simulated. */
 export const MAX_ADVANCE_MINUTES = 60 * 24 * 30;

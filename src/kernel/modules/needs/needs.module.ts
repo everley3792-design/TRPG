@@ -4,9 +4,10 @@
  *
  * Model: 100 = fully satisfied. On every `time.advanced` (pipeline order 10,
  * before anything that might react to a need) each need moves by
- *   rate/hour = −decay_per_hour × decayRate + activityRate
- * where activityRate comes from the entity's current activity (negative
- * activity rates are also scaled by the decay-rate rule; restoration is not).
+ *   rate/hour = −decay_per_hour × decayRate + activityRate + exposureRate
+ * where activityRate comes from the entity's current activity and
+ * exposureRate from weather and temperature (negative rates are scaled by the
+ * decay-rate rule; restoration is not).
  * Needs switched off by world rules are frozen, not reset.
  *
  * Commands  needs.adjust { entity, need, delta, reason }    (modules only)
@@ -34,9 +35,19 @@ function rule<T>(ctx: QueryContext, id: string, fallback: T): T {
   return ctx.hasQuery('rules.get') && ctx.content.get('rule', id) ? ctx.query<T>('rules.get', { rule: id }) : fallback;
 }
 
-function enabled(ctx: QueryContext, def: NeedDef): boolean {
-  if (!rule(ctx, MASTER_RULE, true)) return false;
-  return def.enabled_by_rule ? rule(ctx, def.enabled_by_rule, true) : true;
+/** Rule values needs depend on, read once per evaluation rather than once per need. */
+interface NeedRules { master: boolean; mult: number; toggles: Map<string, boolean> }
+
+function readRules(ctx: QueryContext): NeedRules {
+  const toggles = new Map<string, boolean>();
+  for (const def of ctx.content.list('need')) {
+    if (def.enabled_by_rule && !toggles.has(def.enabled_by_rule)) toggles.set(def.enabled_by_rule, rule(ctx, def.enabled_by_rule, true));
+  }
+  return { master: rule(ctx, MASTER_RULE, true), mult: rule(ctx, RATE_RULE, 1), toggles };
+}
+
+function enabled(rules: NeedRules, def: NeedDef): boolean {
+  return rules.master && (def.enabled_by_rule ? rules.toggles.get(def.enabled_by_rule) ?? true : true);
 }
 
 function activityOf(ctx: QueryContext, entity: string): ActivityDef | undefined {
@@ -45,10 +56,15 @@ function activityOf(ctx: QueryContext, entity: string): ActivityDef | undefined 
   return cur ? ctx.content.get('activity', cur.activityId) : undefined;
 }
 
-export function ratePerHour(ctx: QueryContext, def: NeedDef, activity: ActivityDef | undefined): number {
-  const mult = rule(ctx, RATE_RULE, 1);
-  const act = activity?.need_rates[def.id] ?? 0;
-  return -def.decay_per_hour * mult + (act < 0 ? act * mult : act);
+/** Per-hour need changes from the environment (weather module, if installed). */
+function exposureOf(ctx: QueryContext, entity: string): Record<string, number> {
+  return ctx.hasQuery('weather.exposure') ? ctx.query<Record<string, number>>('weather.exposure', { entity }) : {};
+}
+
+export function ratePerHour(rules: NeedRules, def: NeedDef, activity: ActivityDef | undefined, exposure: Record<string, number> = {}): number {
+  const mult = rules.mult;
+  const scale = (r: number) => (r < 0 ? r * mult : r);
+  return -def.decay_per_hour * mult + scale(activity?.need_rates[def.id] ?? 0) + scale(exposure[def.id] ?? 0);
 }
 
 function rowsOf(ctx: QueryContext, entity: string) {
@@ -78,13 +94,15 @@ export const needsModule: GameModule = {
     api.query('needs.of', (ctx, args?: { entity?: string }): NeedState[] => {
       const entity = args?.entity ?? PLAYER;
       const activity = activityOf(ctx, entity);
+      const exposure = exposureOf(ctx, entity);
+      const rules = readRules(ctx);
       return rowsOf(ctx, entity)
         .map((r) => ({ r, def: api.content.get('need', r.need_id) }))
         .filter((x): x is { r: typeof x.r; def: NeedDef } => !!x.def)
         .sort((a, b) => a.def.order - b.def.order)
         .map(({ r, def }) => {
-          const on = enabled(ctx, def);
-          return { id: def.id, name_key: def.name_key, value: r.value, state: r.state, enabled: on, ratePerHour: on ? ratePerHour(ctx, def, activity) : 0 };
+          const on = enabled(rules, def);
+          return { id: def.id, name_key: def.name_key, value: r.value, state: r.state, enabled: on, ratePerHour: on ? ratePerHour(rules, def, activity, exposure) : 0 };
         });
     });
 
@@ -92,12 +110,14 @@ export const needsModule: GameModule = {
       const { from, to } = ev.payload as { from: number; to: number };
       const minutes = to - from;
       const entities = ctx.db.all<{ entity_id: string }>('SELECT DISTINCT entity_id FROM entity_needs ORDER BY entity_id').map((r) => r.entity_id);
+      const rules = readRules(ctx);
       for (const entity of entities) {
         const activity = activityOf(ctx, entity);
+        const exposure = exposureOf(ctx, entity);
         for (const row of rowsOf(ctx, entity)) {
           const def = ctx.content.get('need', row.need_id);
           if (!def) continue; // need from a removed pack: frozen
-          const delta = enabled(ctx, def) ? (ratePerHour(ctx, def, activity) * minutes) / 60 : 0;
+          const delta = enabled(rules, def) ? (ratePerHour(rules, def, activity, exposure) * minutes) / 60 : 0;
           setValue(ctx, entity, def, row, row.value + delta);
         }
       }

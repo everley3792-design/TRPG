@@ -8,7 +8,7 @@ import { checkRuleValue } from './rules';
 
 type Check = (r: ContentRegistry) => ContentIssue[];
 
-const at = (r: ContentRegistry, type: 'location' | 'rule' | 'rule_preset' | 'need', id: string, severity: ContentIssue['severity'], message: string): ContentIssue => {
+const at = (r: ContentRegistry, type: 'location' | 'rule' | 'rule_preset' | 'need' | 'climate' | 'temperature_band', id: string, severity: ContentIssue['severity'], message: string): ContentIssue => {
   const e = r.entry(type, id);
   return { severity, pack: e?.pack ?? '?', path: e?.path ?? '?', message };
 };
@@ -96,4 +96,34 @@ const ruleValues: Check = (r) => {
   return out;
 };
 
-export const REGISTRY_CHECKS: readonly Check[] = [parentCycles, travelEdges, reachability, ruleValues];
+/**
+ * Climates must name real calendar seasons, cover every season of every
+ * calendar, and leave each season at least one weather possible at every
+ * temperature it can reach. Temperature bands must not overlap.
+ */
+const climates: Check = (r) => {
+  const out: ContentIssue[] = [];
+  const seasons = new Set(r.list('calendar').flatMap((c) => c.seasons.map((s) => s.id)));
+  for (const c of r.list('climate')) {
+    for (const id of Object.keys(c.seasons)) if (!seasons.has(id)) out.push(at(r, 'climate', c.id, 'error', `season "${id}" is not a season of any loaded calendar`));
+    for (const id of seasons) if (!c.seasons[id]) out.push(at(r, 'climate', c.id, 'error', `no entry for season "${id}"`));
+    for (const [sid, s] of Object.entries(c.seasons)) {
+      const lo = s.temp_mean - s.temp_range - s.diurnal, hi = s.temp_mean + s.temp_range + s.diurnal;
+      for (let t = Math.floor(lo); t <= Math.ceil(hi); t++) {
+        const any = Object.entries(s.weather).some(([wid, w]) => {
+          const def = r.get('weather', wid);
+          return w > 0 && def && (def.min_temp === undefined || t >= def.min_temp) && (def.max_temp === undefined || t <= def.max_temp);
+        });
+        if (!any) { out.push(at(r, 'climate', c.id, 'error', `season "${sid}" has no possible weather at ${t} °C`)); break; }
+      }
+    }
+  }
+  const bands = [...r.list('temperature_band')].sort((a, b) => (a.from ?? -Infinity) - (b.from ?? -Infinity));
+  for (let i = 1; i < bands.length; i++) {
+    const prev = bands[i - 1]!, cur = bands[i]!;
+    if ((prev.to ?? Infinity) > (cur.from ?? -Infinity)) out.push(at(r, 'temperature_band', cur.id, 'error', `overlaps temperature band "${prev.id}"`));
+  }
+  return out;
+};
+
+export const REGISTRY_CHECKS: readonly Check[] = [parentCycles, travelEdges, reachability, ruleValues, climates];

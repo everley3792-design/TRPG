@@ -8,7 +8,7 @@ import type { GameModule, NewGameSetup } from '../src/kernel/runtime';
 import { MemoryStorage } from '../src/kernel/save/storage';
 import { GameSession } from '../src/kernel/session';
 
-export const GAME_VERSION = '0.3.0';
+export const GAME_VERSION = '0.4.0';
 let sqlPromise: Promise<SqlJsStatic> | null = null;
 export const getSQL = () => (sqlPromise ??= initSqlJs());
 
@@ -33,6 +33,20 @@ export const testPack: RawPack = {
   ],
 };
 
+/**
+ * Overrides the core climate (via the mod override permission) with permanent
+ * clear, mild weather, so tests of travel and needs arithmetic are not perturbed
+ * by weather. Weather tests opt out with `calm: false`.
+ */
+const calmSeason = { temp_mean: 15, temp_range: 0, diurnal: 0, weather: { 'weather.clear': 1 } };
+export const calmPack: RawPack = {
+  origin: 'test:calm',
+  manifest: { mod_id: 'calm_weather', name: 'Calm', version: '1.0.0', author: 'tests', game_version: '*', load_order: 100,
+    dependencies: [{ mod_id: 'core', version: '*' }], permissions: { override: ['climate.veyra_highlands'] } },
+  files: [{ path: 'climate.json', data: { type: 'climate', definitions: [{ id: 'climate.veyra_highlands', name_key: 'climate.veyra_highlands.name', persistence: 0,
+    seasons: { 'season.kindling': calmSeason, 'season.highsun': calmSeason, 'season.emberfall': calmSeason, 'season.stillfrost': calmSeason } }] } }],
+};
+
 export function loadContent(extra: RawPack[] = []): ContentRegistry {
   const c = ContentRegistry.load([...bundledPacks(), ...extra], GAME_VERSION);
   const errors = c.issues.filter((i) => i.severity === 'error');
@@ -42,9 +56,9 @@ export function loadContent(extra: RawPack[] = []): ContentRegistry {
 
 export function quietLogs(): LogHub { return new LogHub(2000, 'debug'); }
 
-export async function newSession(opts: { extraModules?: GameModule[]; extraPacks?: RawPack[]; seed?: string } = {}) {
+export async function newSession(opts: { extraModules?: GameModule[]; extraPacks?: RawPack[]; seed?: string; calm?: boolean } = {}) {
   const SQL = await getSQL();
-  const content = loadContent(opts.extraPacks ?? [testPack]);
+  const content = loadContent([...(opts.extraPacks ?? [testPack]), ...(opts.calm === false ? [] : [calmPack])]);
   const logs = quietLogs();
   const now = () => new Date('2026-01-01T00:00:00Z');
   const modules = [...coreModules({ gameVersion: GAME_VERSION, now }), ...(opts.extraModules ?? [])];

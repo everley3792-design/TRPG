@@ -62,6 +62,29 @@ that test (Rest reached critical every night) and was retuned.
 Critical needs currently have no mechanical consequence beyond the warning:
 health, check penalties and collapse arrive with Phase 2 (KNOWN_ISSUES K12).
 
+## Weather (Phase 1.3)
+
+Both regions share the **Veyra Highlands** climate but are simulated
+independently — the lake town can be fogged in while the headland is clear.
+Four weather periods per day; weather persists with probability 0.6.
+
+| Season | Mean °C | Day-to-day ± | Day/night ± | Typical |
+|---|---|---|---|---|
+| Kindling | 11 | 4 | 5 | clear / overcast, spring rain, lake fog |
+| Highsun | 21 | 4 | 6 | mostly clear, summer storms |
+| Emberfall | 10 | 4 | 4 | overcast, fog, rain |
+| Stillfrost | −1 | 5 | 3 | snow, overcast; rain only above freezing |
+
+Travel: lake fog ×1.25, rain ×1.3, snow ×1.5, storm ×1.8 on legs touching an
+outdoor place. Exposure outdoors: rain −2, snow −3, storm −6 Energy per hour.
+Temperature bands (outdoors and under cover): freezing (< 0 °C) −5 Energy,
+cold (0–8) −2 Energy, mild (8–22), warm (22–28) −1.5 Hydration, hot (≥ 28)
+−4 Hydration −1.5 Energy. Story preset switches exposure off.
+
+**Aether glimmer** is rare (weight 1 in every season): drifting motes of
+light, the sky "remembering the Fracture". It currently has no mechanical
+effect; it is reserved for the magic system (Phase 2+) and the main story.
+
 ## Realised systems
 
 | System | State |
@@ -71,5 +94,6 @@ health, check penalties and collapse arrive with Phase 2 (KNOWN_ISSUES K12).
 | Rules & presets | Implemented: Balanced Adventure (recommended), Story, Survival; needs master switch, pace (0.25×–2×), per-need switches |
 | Needs | Implemented: Nourishment, Hydration, Rest, Energy, Hygiene |
 | Activities | Implemented: wait, sleep (incl. until rested), sit and rest, refectory meals (06–09, 11–14, 17–20), drink, wash; walking while travelling |
+| Weather | Implemented: Veyra Highlands climate for both regions; clear, overcast, lake fog, rain, storm, snow, aether glimmer; daily and seasonal temperature; exposure outdoors; travel slowdown |
 | Locations & travel | Implemented: 2 regions, 15 locations, walking travel along the cheapest known route, hidden places, visit history, region map |
 | Everything else in Parts 4–18 | Planned — see ROADMAP.md |

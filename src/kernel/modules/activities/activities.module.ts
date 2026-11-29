@@ -24,7 +24,9 @@ import type { GameModule, QueryContext } from '../../runtime';
 
 const PLAYER = 'player';
 const STEP_MINUTES = 15; // granularity of "until full" checks
-const CHUNK_MINUTES = 24 * 60;
+/** Clock step while an activity runs: weather and exposure are re-evaluated every hour. */
+const CHUNK_MINUTES = 60;
+const MAX_MINUTES = 24 * 60;
 export const FULL_ENOUGH = 98;
 
 export interface AvailableActivity {
@@ -107,7 +109,7 @@ export const activitiesModule: GameModule = {
     api.command({
       type: 'activities.perform',
       owner: 'activities',
-      schema: z.strictObject({ activity: z.string(), minutes: z.number().int().min(1).max(CHUNK_MINUTES).optional(), untilFull: z.boolean().optional() }),
+      schema: z.strictObject({ activity: z.string(), minutes: z.number().int().min(1).max(MAX_MINUTES).optional(), untilFull: z.boolean().optional() }),
       validate(ctx, p) {
         const def = api.content.get('activity', p.activity);
         if (!def || !def.player_selectable) return `Unknown activity "${p.activity}"`;

@@ -2,7 +2,7 @@
 
 Run everything: `npm run check` (typecheck + tests + content validation).
 
-## Current suite — 123 tests, all passing (2026-11-29, v0.3.0)
+## Current suite — 143 tests, all passing (2026-11-29, v0.4.0)
 
 | File | Layer | Covers |
 |---|---|---|
@@ -14,12 +14,20 @@ Run everything: `npm run check` (typecheck + tests + content validation).
 | `tests/integration/runtime.test.ts` | integration | synchronous nested dispatch, rollback discarding nested warnings, atomic commands, full rollback incl. nested + RNG, validation, subscriber isolation, nested failure, dedupe, cascade limit, read-only queries, action log, determinism, re-entrancy guard, install-time checks, flag ownership/types/transitions/events |
 | `tests/integration/save.test.ts` | integration + DB | round-trip, backup recovery, failed write, interrupted rotation, corrupt/empty slots, non-DB payload, autosave rotation, export/import, missing content warning, request serialisation, migrations (upgrade, failure, newer refused, contiguity), pragma persistence after export |
 | `tests/integration/world.test.ts` | integration + simulation | start position, adjacent and multi-leg travel, position correct during each leg's time, cross-region, refusals, hidden places & discovery, long journeys chunked by day, atomic rollback mid-journey, region map, save/load, **real 0.1.0 save upgrade**, entities at removed locations, 400-journey random walk conserving time and visits |
-| `tests/integration/life.test.ts` | integration + simulation | rule lock-in, presets, overrides, invalid choices, new-game-only rules; need decay, pace rule, frozen needs, thresholds, clamping, module-only adjustment; activity availability by place and hour with reasons, rates applied during activities, walking cost, sleep until rested, duration validation; **30-day routine with no critical need** |
+| `tests/integration/life.test.ts` | integration + simulation | rule lock-in, presets, overrides, invalid choices, new-game-only rules; need decay, pace rule, frozen needs, thresholds, clamping, module-only adjustment; activity availability by place and hour with reasons, rates applied during activities, walking cost, sleep until rested, duration validation; **30-day routine with no critical need, in calm weather and in the real climate** |
+| `tests/integration/weather.test.ts` | integration + simulation | determinism per seed; a full simulated year: seasonal and diurnal temperature, snow only in Stillfrost, no rain in hard frost, persistence keeps change rate in 10–45%; exposure outdoors / under cover / indoors / rule off; leg slowdown outdoor vs indoor; weather turning mid-journey slows the remaining legs; regions without climate; player cannot set weather |
+| `tests/unit/sql-readonly.test.ts` | unit | read-only SQL classifier (WITH…DELETE, string literals, stacked statements, RETURNING, pragmas) |
 | `tests/integration/fixtures.test.ts` | compatibility | every save in `tests/fixtures/saves/` loads, verifies, plays and re-saves |
 | `tests/simulation/clock-long-run.test.ts` | simulation | one simulated year with irregular steps (each boundary once), step limit, 2,000-action perf budget, pruning keeps dedupe guards |
 | `tests/architecture/boundaries.test.ts` | architecture | table ownership, schema coverage, module import rules, kernel/UI separation, no nondeterminism in modules |
 
 ## Manual / scripted checks
+
+0.4.0: production build in headless Chromium (en, zh-TW): weather line and
+outdoor description at the Lantern Gate; "Outside: …" indoors; temperature
+follows the day (4.7 → 12.9 → 6.5 °C); exits show "slowed by the weather"
+when Lowmere is fogged in while the headland is clear. **Every map label
+tapped opens its route** (found broken, fixed). Zero console errors.
 
 0.3.0: production build in headless Chromium (en and zh-TW): choose
 Balanced Adventure → walk to the Refectory → eat (narration, 06:41) → Wren

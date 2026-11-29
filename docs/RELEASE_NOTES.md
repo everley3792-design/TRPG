@@ -1,5 +1,16 @@
 # Release Notes
 
+## 0.4.0 — Weather (2026-11-29, internal)
+
+* Elyndra has weather: clear skies, overcast, lake fog, rain, summer storms,
+  winter snow — and, rarely, the aether glimmer. The lake town and the
+  headland each have their own.
+* Temperature follows the season and the time of day.
+* Bad weather slows you down outdoors, and standing out in the cold, heat or a
+  storm wears on you (switch this off under World Rules → Weather affects you).
+* You can now tap a place's name on the map, not just its dot.
+* Saves from 0.1.0–0.3.0 load and continue.
+
 ## 0.3.0 — A body to look after (2026-11-29, internal)
 
 * Choose how Elyndra treats you when a world begins: Balanced Adventure,

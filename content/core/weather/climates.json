@@ -1,0 +1,65 @@
+{
+  "type": "climate",
+  "definitions": [
+    {
+      "id": "climate.veyra_highlands",
+      "name_key": "climate.veyra_highlands.name",
+      "persistence": 0.6,
+      "seasons": {
+        "season.kindling": {
+          "temp_mean": 11,
+          "temp_range": 4,
+          "diurnal": 5,
+          "weather": {
+            "weather.clear": 30,
+            "weather.overcast": 30,
+            "weather.lake_fog": 15,
+            "weather.rain": 22,
+            "weather.storm": 2,
+            "weather.aether_glimmer": 1
+          }
+        },
+        "season.highsun": {
+          "temp_mean": 21,
+          "temp_range": 4,
+          "diurnal": 6,
+          "weather": {
+            "weather.clear": 50,
+            "weather.overcast": 22,
+            "weather.lake_fog": 5,
+            "weather.rain": 15,
+            "weather.storm": 7,
+            "weather.aether_glimmer": 1
+          }
+        },
+        "season.emberfall": {
+          "temp_mean": 10,
+          "temp_range": 4,
+          "diurnal": 4,
+          "weather": {
+            "weather.clear": 25,
+            "weather.overcast": 30,
+            "weather.lake_fog": 22,
+            "weather.rain": 20,
+            "weather.storm": 2,
+            "weather.aether_glimmer": 1
+          }
+        },
+        "season.stillfrost": {
+          "temp_mean": -1,
+          "temp_range": 5,
+          "diurnal": 3,
+          "weather": {
+            "weather.clear": 25,
+            "weather.overcast": 30,
+            "weather.lake_fog": 10,
+            "weather.rain": 5,
+            "weather.snow": 28,
+            "weather.storm": 1,
+            "weather.aether_glimmer": 1
+          }
+        }
+      }
+    }
+  ]
+}

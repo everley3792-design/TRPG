@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import type { CalendarDef, RegionDef } from '../../kernel/content/schema';
 import type { SessionSnapshot } from '../../kernel/engine';
-import { minutesUntil } from '../../kernel/modules/clock/calendar';
+import { minutesUntil } from '../../kernel/core/calendar';
 import type { AvailableActivity } from '../../kernel/modules/activities/activities.module';
 import type { ClockNow } from '../../kernel/modules/clock/clock.module';
 import type { NeedState } from '../../kernel/modules/needs/needs.module';
+import type { WeatherHere } from '../../kernel/modules/weather/weather.module';
 import type { HereView, MapView } from '../../kernel/modules/world/world.module';
 import { Confirm } from '../components';
 import { formatDate, formatDuration, formatMinutes, formatTime } from '../format';
@@ -26,6 +27,7 @@ export function LocationScreen(props: { initial: SessionSnapshot; onExit: () => 
   const [map, setMap] = useState<MapView | null>(null);
   const [needs, setNeeds] = useState<NeedState[]>([]);
   const [activities, setActivities] = useState<AvailableActivity[]>([]);
+  const [weather, setWeather] = useState<WeatherHere | null>(null);
   const [regions, setRegions] = useState<RegionDef[]>([]);
   const [narration, setNarration] = useState<string | null>(null);
   const [pending, setPending] = useState<Pending | null>(null);
@@ -34,14 +36,15 @@ export function LocationScreen(props: { initial: SessionSnapshot; onExit: () => 
   const [playtime, setPlaytime] = useState(props.initial.playtimeSeconds);
 
   const refresh = async () => {
-    const [c, h, m, n, a] = await Promise.all([
+    const [c, h, m, n, a, w] = await Promise.all([
       kernel.api.query<ClockNow>('clock.now'),
       kernel.api.query<HereView>('world.here'),
       kernel.api.query<MapView>('world.map'),
       kernel.api.query<NeedState[]>('needs.of'),
       kernel.api.query<AvailableActivity[]>('activities.available'),
+      kernel.api.query<WeatherHere | null>('weather.here'),
     ]);
-    setClock(c); setHere(h); setMap(m); setNeeds(n); setActivities(a);
+    setClock(c); setHere(h); setMap(m); setNeeds(n); setActivities(a); setWeather(w);
   };
 
   useEffect(() => {
@@ -118,8 +121,12 @@ export function LocationScreen(props: { initial: SessionSnapshot; onExit: () => 
         <article class="place">
           <p class="eyebrow">{t(here.region.name_key)}{here.parent ? ` · ${t(here.parent.name_key)}` : ''}</p>
           <h2>{t(here.location.name_key)}</h2>
+          {weather && (weather.environment === 'indoor'
+            ? <p class="weather faint">{t('ui.weather.outside', { weather: t(weather.weather.name_key), temp: weather.temperature })}</p>
+            : <p class={`weather ${weather.weather.magical ? 'magical' : ''}`}>{t('ui.weather.line', { weather: t(weather.weather.name_key), temp: weather.temperature, band: weather.band ? t(weather.band.name_key) : '' })}</p>)}
           {narration && <p class="narration">{narration}</p>}
           <p class="prose">{t(here.location.description_key)}</p>
+          {weather && weather.environment === 'outdoor' && <p class="prose weather-prose">{t(weather.weather.description_key)}</p>}
           {here.visitCount <= 1 && clock.minuteOfEpoch - here.sinceMinute < 60 && <span class="tag warn">{t('ui.world.first_visit')}</span>}
         </article>
       )}
@@ -133,7 +140,7 @@ export function LocationScreen(props: { initial: SessionSnapshot; onExit: () => 
               return (
                 <button key={e.to} class="btn" disabled={busy} onClick={() => go(e.to)}>
                   <span>{t(e.name_key)}{other && <span class="faint"> {t('ui.world.leads_to', { region: regionName(other) })}</span>}</span>
-                  <span class="hint">{t('ui.world.walk', { minutes: e.minutes })}</span>
+                  <span class="hint">{t('ui.world.walk', { minutes: e.minutes })}{e.minutes > e.baseMinutes && <span class="slowed"> · {t('ui.weather.slowed')}</span>}</span>
                 </button>
               );
             })}

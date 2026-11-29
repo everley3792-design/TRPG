@@ -3,9 +3,9 @@
 An offline-first fantasy RPG, life simulation and autonomous world simulation
 for Android, set in the world of Elyndra around Aetherion Academy.
 
-**Status: 0.3.0 — Phase 1 in progress.** Engine, saves, content pipeline and
+**Status: 0.4.0 — Phase 1 in progress.** Engine, saves, content pipeline and
 Android packaging are in place; the world has places, walking travel, world
-rules, needs and context actions. Most gameplay systems are still ahead. See [docs/PROGRESS.md](docs/PROGRESS.md).
+rules, needs, context actions and weather. Most gameplay systems are still ahead. See [docs/PROGRESS.md](docs/PROGRESS.md).
 
 ## Requirements
 
@@ -36,7 +36,7 @@ src/kernel/           engine — no UI or platform imports (runs in a Web Worker
   data/               SQL driver and migrations
   content/            content schemas and registry
   save/               save envelope, storage interface, save slots
-  modules/            gameplay modules (session, clock, flags, world, rules, needs, activities)
+  modules/            gameplay modules (session, clock, flags, world, rules, needs, activities, weather)
   host/               worker entry, protocol, UI-thread client
   runtime.ts          command/query/event bus
   session.ts          one open world

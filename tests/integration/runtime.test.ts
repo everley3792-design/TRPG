@@ -266,3 +266,23 @@ describe('runtime: synchronous nested dispatch', () => {
     expect(session.db.get("SELECT 1 AS x FROM sqlite_master WHERE name = 'sync_seen'")).toBeUndefined();
   });
 });
+
+describe('runtime: ctx.settle()', () => {
+  it('delivers a command’s own events immediately, so it can observe the reactions', async () => {
+    const m: GameModule = {
+      id: 'settler', ownsTables: ['settler_log'],
+      install(api) {
+        api.command({ type: 'settler.go', owner: 'settler', schema: z.strictObject({ settle: z.boolean() }), execute(ctx, p) {
+          ctx.db.run('CREATE TABLE IF NOT EXISTS settler_log (n INTEGER)');
+          ctx.emit({ type: 'settler.ping', payload: {} });
+          if (p.settle) ctx.settle();
+          return { seen: ctx.db.get<{ n: number }>('SELECT count(*) AS n FROM settler_log')!.n };
+        } });
+        api.on('settler.ping', (ctx) => { ctx.db.run('INSERT INTO settler_log VALUES (1)'); });
+      },
+    };
+    const { session } = await newSession({ extraModules: [m] });
+    expect(ok(session.dispatch('settler.go', { settle: false }))).toEqual({ seen: 0 });
+    expect(ok(session.dispatch('settler.go', { settle: true }))).toEqual({ seen: 2 }); // one from before, one now — and not delivered twice
+  });
+});

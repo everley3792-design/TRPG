@@ -22,7 +22,7 @@ import { GameError, serializeError, type SerializedError } from './core/errors';
 import { EVENT_LIMITS, EVENT_TYPE, type DomainEvent, type EmitSpec } from './core/events';
 import type { Logger } from './core/logger';
 import { Rng, seedState, streamSeed, type RngState } from './core/rng';
-import type { SqlDb } from './data/sql';
+import { readOnlyDb, type SqlDb } from './data/sql';
 
 // ───────────────────────────── public types ─────────────────────────────
 
@@ -49,6 +49,12 @@ export interface CommandContext extends QueryContext {
   dispatch<R = unknown>(type: string, payload: unknown): R;
   /** Whether an (optional) module providing this command is installed. */
   hasCommand(type: string): boolean;
+  /**
+   * Deliver every event emitted so far (and the reactions to them) right now.
+   * Composite commands call this at consistent points — e.g. on arriving at
+   * each stop of a journey — so subscribers act before the next step begins.
+   */
+  settle(): void;
 }
 
 export interface CommandDef<P = unknown, R = unknown> {
@@ -167,6 +173,7 @@ export class GameRuntime {
     private readonly log: Logger,
     modules: readonly GameModule[],
   ) {
+    this.roDb = readOnlyDb(db);
     for (const m of orderModules(modules)) this.install(m);
     this.registerBuiltins();
   }
@@ -265,21 +272,13 @@ export class GameRuntime {
   query<R = unknown>(name: string, args?: unknown): R {
     const q = this.queries.get(name);
     if (!q) throw new GameError('NOT_FOUND', `Unknown query "${name}"`);
-    // Queries are read-only by construction: SQLite rejects writes while query_only is on.
-    const nestedInQuery = this.queryDepth > 0;
-    if (!nestedInQuery) this.db.execScript('PRAGMA query_only = ON');
-    this.queryDepth++;
-    try {
-      return q.fn(this.queryContext(), args) as R;
-    } finally {
-      this.queryDepth--;
-      if (!nestedInQuery) this.db.execScript('PRAGMA query_only = OFF');
-    }
+    // Queries are read-only by construction: they receive a connection view with no way to write.
+    return q.fn(this.queryContext(), args) as R;
   }
-  private queryDepth = 0;
+  private readonly roDb: SqlDb;
 
   private queryContext(): QueryContext {
-    return { db: this.db, content: this.content, query: (n, a) => this.query(n, a), hasQuery: (n) => this.queries.has(n), worldMinute: () => this.worldMinute() };
+    return { db: this.roDb, content: this.content, query: (n, a) => this.query(n, a), hasQuery: (n) => this.queries.has(n), worldMinute: () => this.worldMinute() };
   }
 
   // ── commands ──
@@ -344,6 +343,7 @@ export class GameRuntime {
     const q = this.queryContext();
     return {
       ...q,
+      db: this.db, // commands (unlike queries) may write — only to their own module's tables
       actionId,
       actor: scope.actor,
       source,
@@ -353,6 +353,7 @@ export class GameRuntime {
       emit: (spec) => this.emit(scope, spec, module, actionId, depth),
       dispatch: (type, payload) => this.nested(scope, type, payload, actionId, module),
       hasCommand: (type) => this.commands.has(type),
+      settle: () => this.drain(scope),
     };
   }
 

@@ -34,5 +34,11 @@ Smaller decisions:
   get needs (risk R2).
 * Only rules backed by implemented mechanics are declared — no placeholder
   toggles for systems that do not exist yet.
+* Weather: route choice uses base walking times (stable, predictable); the
+  cost paid uses weather multipliers, fixed when each leg is walked.
+* Tests that check travel and needs arithmetic pin calm weather through a mod
+  override of the core climate rather than a test-only code path.
+* Queries get a read-only connection view instead of `PRAGMA query_only`
+  toggling (performance; same guarantee).
 * Locale chosen from the system language (`zh-TW/HK/MO/Hant` → zh-Hant, else
   English) until a settings screen exists.

@@ -35,7 +35,7 @@ describe('rules', () => {
   it('locks in every rule at world creation: defaults, then preset, then explicit choices', async () => {
     const { session } = await newSession();
     expect(rules(session)).toMatchObject({ 'rule.needs.enabled': true, 'rule.needs.decay_rate': 1, 'rule.needs.hydration': true });
-    expect(session.db.get<{ n: number }>('SELECT count(*) AS n FROM world_rules')!.n).toBe(6);
+    expect(session.db.get<{ n: number }>('SELECT count(*) AS n FROM world_rules')!.n).toBe(session.runtime.content.list('rule').length);
   });
 
   it('applies a preset and lets explicit choices override it', async () => {
@@ -176,9 +176,12 @@ describe('activities', () => {
   });
 });
 
-describe('simulation: thirty days of a disciplined student', () => {
+describe.each([
+  ['in calm weather', true],
+  ['in the real climate (rain, cold nights, exposure)', false],
+])('simulation: thirty days of a disciplined student %s', (_label, calm) => {
   it('keeps every need out of the critical band using only the places and activities in core content', async () => {
-    const { session } = await newSession();
+    const { session } = await newSession({ calm, seed: 'student' });
     const critical: unknown[] = [];
     session.runtime.onCommitted((evs: DomainEvent[]) => { for (const e of evs) if (e.type === 'needs.state_changed' && (e.payload as { to: string }).to === 'critical') critical.push(e.payload); });
     const end = 360 + 30 * 1440;
