@@ -1,0 +1,107 @@
+{
+  "type": "topic",
+  "definitions": [
+    {
+      "id": "topic.magic",
+      "name_key": "topic.magic.name",
+      "place_tags": [
+        "study",
+        "classes"
+      ]
+    },
+    {
+      "id": "topic.history",
+      "name_key": "topic.history.name",
+      "place_tags": [
+        "study"
+      ]
+    },
+    {
+      "id": "topic.books",
+      "name_key": "topic.books.name",
+      "place_tags": [
+        "study"
+      ]
+    },
+    {
+      "id": "topic.plants",
+      "name_key": "topic.plants.name",
+      "place_tags": [
+        "garden",
+        "plants"
+      ]
+    },
+    {
+      "id": "topic.fishing",
+      "name_key": "topic.fishing.name",
+      "place_tags": [
+        "fishing",
+        "water"
+      ]
+    },
+    {
+      "id": "topic.cooking",
+      "name_key": "topic.cooking.name",
+      "place_tags": [
+        "food"
+      ]
+    },
+    {
+      "id": "topic.music",
+      "name_key": "topic.music.name",
+      "place_tags": [
+        "tavern"
+      ]
+    },
+    {
+      "id": "topic.combat",
+      "name_key": "topic.combat.name",
+      "place_tags": [
+        "training",
+        "practice"
+      ]
+    },
+    {
+      "id": "topic.trade",
+      "name_key": "topic.trade.name",
+      "place_tags": [
+        "shops"
+      ]
+    },
+    {
+      "id": "topic.town_news",
+      "name_key": "topic.town_news.name",
+      "place_tags": [
+        "gathering"
+      ]
+    },
+    {
+      "id": "topic.weather",
+      "name_key": "topic.weather.name",
+      "place_tags": []
+    },
+    {
+      "id": "topic.travel",
+      "name_key": "topic.travel.name",
+      "place_tags": [
+        "gate",
+        "route"
+      ]
+    },
+    {
+      "id": "topic.academy_life",
+      "name_key": "topic.academy_life.name",
+      "place_tags": [
+        "dormitory",
+        "social"
+      ]
+    },
+    {
+      "id": "topic.crafts",
+      "name_key": "topic.crafts.name",
+      "place_tags": [
+        "shops"
+      ]
+    }
+  ]
+}

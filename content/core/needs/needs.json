@@ -50,6 +50,16 @@
       "low": 30,
       "critical": 10,
       "order": 5
+    },
+    {
+      "id": "need.social",
+      "name_key": "need.social.name",
+      "enabled_by_rule": "rule.needs.social",
+      "initial": 75,
+      "decay_per_hour": 1.5,
+      "low": 30,
+      "critical": 10,
+      "order": 6
     }
   ]
 }

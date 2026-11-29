@@ -6,11 +6,12 @@ import { migration0004 } from './0004_weather';
 import { migration0005 } from './0005_npcs';
 import { migration0006 } from './0006_characters';
 import { migration0007 } from './0007_items_conditions_combat';
+import { migration0008 } from './0008_social';
 
 /**
  * Ordered list of all save-schema migrations. Append only — never edit or
  * reorder a migration that has shipped, or existing saves will diverge.
  */
-export const MIGRATIONS: readonly Migration[] = [migration0001, migration0002, migration0003, migration0004, migration0005, migration0006, migration0007];
+export const MIGRATIONS: readonly Migration[] = [migration0001, migration0002, migration0003, migration0004, migration0005, migration0006, migration0007, migration0008];
 
 export const LATEST_SCHEMA_VERSION = MIGRATIONS[MIGRATIONS.length - 1]!.version;

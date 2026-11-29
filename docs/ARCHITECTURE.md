@@ -32,6 +32,7 @@ chosen fresh (ADR-0001).
 | NPCs module: schedules, itineraries, four simulation levels, need integration (Phase 1.4) | Implemented |
 | Character and dice modules: species, backgrounds, attributes, skills, D20 checks, practice (Phase 2.1) | Implemented |
 | Inventory, shops, conditions, combat; vitals and levels (Phase 2.2–2.3) | Implemented |
+| Knowledge, memory, relationships, social modules; NPC free will (Phase 3) | Implemented |
 | UI shell (title, location view with region map, saves, diagnostics) | Implemented |
 | Android packaging (Capacitor 8, SDK 36, min SDK 24) | APK builds; **not yet installed on a device** |
 | CI (GitHub Actions: verify + APK artifact) | Written; first run happens on push |
@@ -52,7 +53,8 @@ chosen fresh (ADR-0001).
 │     GameRuntime: command bus · query bus · event bus      │
 │     modules/: session · clock · flags · world · rules ·   │
 │     needs · activities · weather · npcs · character ·     │
-│     dice · inventory · shops · conditions · combat        │
+│     dice · inventory · shops · conditions · combat ·      │
+│     knowledge · memory · relationships · social           │
 │   ContentRegistry (static definitions, immutable)         │
 │   SaveService → ByteStorage (proxied to the UI thread)    │
 └───────────────────────────────────────────────────────────┘
@@ -89,6 +91,10 @@ Rules (enforced by `tests/architecture/boundaries.test.ts`):
 | Shop stock and funds | `shops` | `shop_stock`, `shop_state` |
 | Persistent conditions | `conditions` | `entity_conditions` |
 | Fights | `combat` | `combats` |
+| What entities know | `knowledge` | `knowledge` |
+| Event memories | `memory` | `memories` |
+| Regard between entities; social ties | `relationships` | `relationships`, `social_ties` |
+| Conversations, gifts, NPC social life, gossip | `social` | — (acts through the owners above) |
 | RNG stream state, id counters, action log, event log | kernel runtime | `rng_streams`, `id_counters`, `action_log`, `event_log` |
 | Schema version | migrator | `schema_migrations` |
 | Static definitions (calendar, flags, strings, presets…) | content packs | not in the save — loaded from packs every launch |
@@ -171,8 +177,11 @@ each module's `onLoad(ctx)` for upgrades that need content.
 | 10 | needs | apply idle decay + current activity's rates; emit threshold changes |
 | 20 | weather | roll new weather at each period boundary crossed (4 per day); roll daily temperature offsets |
 | 15 | conditions | expire conditions; hourly condition damage and saves |
-| 30 | npcs | replay levels 1–2 precisely (walk, arrive, switch activity, integrate needs); move levels 3–4 on block change / daily; reclassify all NPCs |
-| *30* | *NPC schedules (planned)* | |
+| 30 | npcs | at each block start decide the plan (free will, ADR-0011); replay levels 1–2 precisely (walk, arrive, switch activity, integrate needs); move levels 3–4 on block change / daily; reclassify all NPCs |
+| 35 | social | at hour boundaries, co-located awake NPCs (levels 1–3) may talk: relationships drift, quarrels, gossip |
+| 50 | shops | daily restock |
+| 60 | character | hourly regeneration |
+| 70 | memory | fading memories lose importance every three days |
 
 **Simulation pipeline (Part 3.3).** Phase 0 provides its spine:
 `clock.advance` emits `time.advanced` and per-boundary

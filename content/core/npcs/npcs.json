@@ -13,6 +13,32 @@
       "schedule": "schedule.gate_porter_day",
       "tags": [
         "staff"
+      ],
+      "personality": {
+        "sociability": 1,
+        "warmth": 1,
+        "curiosity": 0,
+        "discipline": 2,
+        "boldness": 1
+      },
+      "values": [
+        "duty",
+        "order"
+      ],
+      "interests": [
+        "topic.weather",
+        "topic.town_news",
+        "topic.travel"
+      ],
+      "dislikes": [
+        "topic.combat"
+      ],
+      "gift_likes": [
+        "item.apple_cider",
+        "item.honey_cake"
+      ],
+      "gift_dislikes": [
+        "item.mire_lurker_hide"
       ]
     },
     {
@@ -27,6 +53,32 @@
       "schedule": "schedule.gate_porter_night",
       "tags": [
         "staff"
+      ],
+      "personality": {
+        "sociability": 0,
+        "warmth": 2,
+        "curiosity": 2,
+        "discipline": 1,
+        "boldness": -1
+      },
+      "values": [
+        "kindness",
+        "patience"
+      ],
+      "interests": [
+        "topic.history",
+        "topic.weather",
+        "topic.books"
+      ],
+      "dislikes": [
+        "topic.town_news"
+      ],
+      "gift_likes": [
+        "item.willowbark_tincture",
+        "item.honey_cake"
+      ],
+      "gift_dislikes": [
+        "category:weapon"
       ]
     },
     {
@@ -42,6 +94,34 @@
       "tags": [
         "staff",
         "wren_house"
+      ],
+      "personality": {
+        "sociability": -1,
+        "warmth": 0,
+        "curiosity": 1,
+        "discipline": 3,
+        "boldness": 1
+      },
+      "values": [
+        "duty",
+        "order",
+        "learning"
+      ],
+      "interests": [
+        "topic.history",
+        "topic.plants",
+        "topic.books"
+      ],
+      "dislikes": [
+        "topic.town_news"
+      ],
+      "gift_likes": [
+        "item.lake_pearl",
+        "item.spring_water"
+      ],
+      "gift_dislikes": [
+        "category:weapon",
+        "item.apple_cider"
       ]
     },
     {
@@ -56,6 +136,32 @@
       "schedule": "schedule.refectory_cook",
       "tags": [
         "staff"
+      ],
+      "personality": {
+        "sociability": 2,
+        "warmth": 2,
+        "curiosity": 0,
+        "discipline": 2,
+        "boldness": 2
+      },
+      "values": [
+        "kindness",
+        "hard_work"
+      ],
+      "interests": [
+        "topic.cooking",
+        "topic.town_news",
+        "topic.fishing"
+      ],
+      "dislikes": [
+        "topic.magic"
+      ],
+      "gift_likes": [
+        "item.smoked_eel",
+        "item.perch_skewer"
+      ],
+      "gift_dislikes": [
+        "item.rye_roll"
       ]
     },
     {
@@ -71,6 +177,33 @@
       "tags": [
         "staff",
         "scholar"
+      ],
+      "personality": {
+        "sociability": -2,
+        "warmth": 1,
+        "curiosity": 3,
+        "discipline": 0,
+        "boldness": -2
+      },
+      "values": [
+        "learning",
+        "patience"
+      ],
+      "interests": [
+        "topic.books",
+        "topic.history",
+        "topic.magic"
+      ],
+      "dislikes": [
+        "topic.combat",
+        "topic.trade"
+      ],
+      "gift_likes": [
+        "item.honey_cake",
+        "item.lake_pearl"
+      ],
+      "gift_dislikes": [
+        "category:weapon"
       ]
     },
     {
@@ -85,6 +218,31 @@
       "schedule": "schedule.tavern_keeper",
       "tags": [
         "town"
+      ],
+      "personality": {
+        "sociability": 2,
+        "warmth": 0,
+        "curiosity": 1,
+        "discipline": 1,
+        "boldness": 3
+      },
+      "values": [
+        "loyalty",
+        "fairness"
+      ],
+      "interests": [
+        "topic.music",
+        "topic.town_news",
+        "topic.trade"
+      ],
+      "dislikes": [
+        "topic.books"
+      ],
+      "gift_likes": [
+        "item.lake_pearl"
+      ],
+      "gift_dislikes": [
+        "item.rye_roll"
       ]
     },
     {
@@ -99,6 +257,33 @@
       "schedule": "schedule.fishmonger",
       "tags": [
         "town"
+      ],
+      "personality": {
+        "sociability": 3,
+        "warmth": 2,
+        "curiosity": 0,
+        "discipline": 0,
+        "boldness": 1
+      },
+      "values": [
+        "loyalty",
+        "hard_work"
+      ],
+      "interests": [
+        "topic.fishing",
+        "topic.weather",
+        "topic.music",
+        "topic.cooking"
+      ],
+      "dislikes": [
+        "topic.history"
+      ],
+      "gift_likes": [
+        "item.apple_cider",
+        "item.honey_cake"
+      ],
+      "gift_dislikes": [
+        "item.smoked_eel"
       ]
     },
     {
@@ -114,6 +299,33 @@
       "tags": [
         "student",
         "wren_house"
+      ],
+      "personality": {
+        "sociability": 0,
+        "warmth": 0,
+        "curiosity": 2,
+        "discipline": 3,
+        "boldness": 1
+      },
+      "values": [
+        "duty",
+        "learning",
+        "fairness"
+      ],
+      "interests": [
+        "topic.magic",
+        "topic.books",
+        "topic.combat"
+      ],
+      "dislikes": [
+        "topic.town_news"
+      ],
+      "gift_likes": [
+        "item.honey_cake",
+        "item.field_bandage"
+      ],
+      "gift_dislikes": [
+        "item.apple_cider"
       ]
     },
     {
@@ -129,6 +341,32 @@
       "tags": [
         "student",
         "wren_house"
+      ],
+      "personality": {
+        "sociability": 1,
+        "warmth": 2,
+        "curiosity": 2,
+        "discipline": -1,
+        "boldness": -2
+      },
+      "values": [
+        "kindness",
+        "learning"
+      ],
+      "interests": [
+        "topic.plants",
+        "topic.magic",
+        "topic.academy_life"
+      ],
+      "dislikes": [
+        "topic.combat"
+      ],
+      "gift_likes": [
+        "item.honey_cake",
+        "item.rye_roll"
+      ],
+      "gift_dislikes": [
+        "category:weapon"
       ]
     },
     {
@@ -144,6 +382,33 @@
       "tags": [
         "town",
         "merchant"
+      ],
+      "personality": {
+        "sociability": 0,
+        "warmth": -1,
+        "curiosity": 1,
+        "discipline": 2,
+        "boldness": 2
+      },
+      "values": [
+        "fairness",
+        "hard_work"
+      ],
+      "interests": [
+        "topic.trade",
+        "topic.crafts",
+        "topic.travel",
+        "topic.weather"
+      ],
+      "dislikes": [
+        "topic.music"
+      ],
+      "gift_likes": [
+        "item.mire_lurker_hide",
+        "item.lake_pearl"
+      ],
+      "gift_dislikes": [
+        "item.honey_cake"
       ]
     }
   ]

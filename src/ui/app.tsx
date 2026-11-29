@@ -12,6 +12,7 @@ import { NewWorldScreen } from './screens/new-world';
 import { CharacterSheetScreen } from './screens/character-sheet';
 import { CombatScreen } from './screens/combat';
 import { InventoryScreen } from './screens/inventory';
+import { PeopleScreen, PersonScreen } from './screens/people';
 import { CreateCharacterScreen, type CharacterChoice } from './screens/create-character';
 import { RulesScreen } from './screens/rules';
 import { SavesScreen } from './screens/saves';
@@ -19,7 +20,7 @@ import { TitleScreen } from './screens/title';
 
 type Screen = { name: 'title' } | { name: 'saves' } | { name: 'newworld' } | { name: 'rules'; from: Screen } | { name: 'sheet'; from: Screen }
   | { name: 'create'; rulePreset: string; rules: Record<string, boolean> } | { name: 'complete'; snapshot: SessionSnapshot }
-  | { name: 'inventory'; from: Screen } | { name: 'combat'; from: Screen } | { name: 'dead' } | { name: 'diagnostics'; from: Screen } | { name: 'world'; snapshot: SessionSnapshot };
+  | { name: 'inventory'; from: Screen } | { name: 'people'; from: Screen } | { name: 'person'; npc: string; from: Screen } | { name: 'combat'; from: Screen } | { name: 'dead' } | { name: 'diagnostics'; from: Screen } | { name: 'world'; snapshot: SessionSnapshot };
 
 function newSeed(): string {
   const b = new Uint8Array(6);
@@ -66,7 +67,7 @@ export function App(props: { kernel: KernelClient; t: Translate; locale: string 
     subs.push(CapApp.addListener('backButton', () => {
       const s = screenRef.current;
       if (s.name === 'title') void CapApp.minimizeApp();
-      else if (s.name === 'diagnostics' || s.name === 'rules' || s.name === 'sheet' || s.name === 'inventory') setScreen(s.from);
+      else if (s.name === 'diagnostics' || s.name === 'rules' || s.name === 'sheet' || s.name === 'inventory' || s.name === 'people' || s.name === 'person') setScreen(s.from);
       else if (s.name === 'combat' || s.name === 'dead') return; // no escaping a fight with the back button
       else if (s.name === 'create') setScreen({ name: 'newworld' });
       else if (s.name === 'world') void exitToTitle();
@@ -135,6 +136,12 @@ export function App(props: { kernel: KernelClient; t: Translate; locale: string 
     case 'inventory':
       body = <InventoryScreen onBack={() => setScreen(screen.from)} />;
       break;
+    case 'people':
+      body = <PeopleScreen onBack={() => setScreen(screen.from)} onPerson={(npc) => setScreen({ name: 'person', npc, from: screen })} />;
+      break;
+    case 'person':
+      body = <PersonScreen key={screen.npc} npc={screen.npc} onBack={() => setScreen(screen.from)} />;
+      break;
     case 'combat':
       body = <CombatScreen onDone={async () => {
         const v = await kernel.api.query<{ dead: boolean } | null>('character.vitals').catch(() => null);
@@ -162,7 +169,7 @@ export function App(props: { kernel: KernelClient; t: Translate; locale: string 
       body = <DiagnosticsScreen log={log} onBack={() => setScreen(screen.from)} />;
       break;
     case 'world':
-      body = <LocationScreen key={screen.snapshot.seed + screen.snapshot.clock.minuteOfEpoch} initial={screen.snapshot} onExit={() => void exitToTitle()} onDiagnostics={() => setScreen({ name: 'diagnostics', from: screen })} onRules={() => setScreen({ name: 'rules', from: screen })} onCharacter={() => setScreen({ name: 'sheet', from: screen })} onInventory={() => setScreen({ name: 'inventory', from: screen })} onCombat={() => setScreen({ name: 'combat', from: { ...screen, snapshot: { ...screen.snapshot } } })} />;
+      body = <LocationScreen key={screen.snapshot.seed + screen.snapshot.clock.minuteOfEpoch} initial={screen.snapshot} onExit={() => void exitToTitle()} onDiagnostics={() => setScreen({ name: 'diagnostics', from: screen })} onRules={() => setScreen({ name: 'rules', from: screen })} onCharacter={() => setScreen({ name: 'sheet', from: screen })} onInventory={() => setScreen({ name: 'inventory', from: screen })} onPeople={() => setScreen({ name: 'people', from: screen })} onPerson={(npc) => setScreen({ name: 'person', npc, from: { ...screen, snapshot: { ...screen.snapshot } } })} onCombat={() => setScreen({ name: 'combat', from: { ...screen, snapshot: { ...screen.snapshot } } })} />;
       break;
   }
 

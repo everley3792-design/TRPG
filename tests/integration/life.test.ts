@@ -5,6 +5,7 @@ import type { DomainEvent } from '../../src/kernel/core/events';
 import type { ClockNow } from '../../src/kernel/modules/clock/clock.module';
 import type { AvailableActivity } from '../../src/kernel/modules/activities/activities.module';
 import type { NeedState } from '../../src/kernel/modules/needs/needs.module';
+import type { NpcPresence } from '../../src/kernel/modules/npcs/npcs.module';
 import type { RuleState } from '../../src/kernel/modules/rules/rules.module';
 import type { HereView } from '../../src/kernel/modules/world/world.module';
 import type { GameModule } from '../../src/kernel/runtime';
@@ -12,7 +13,7 @@ import { GameSession } from '../../src/kernel/session';
 import { SETUP, newSession, ok } from '../helpers';
 
 const loc = (id: string) => `location.${id}`;
-type Needs = { hunger: number; hydration: number; sleep: number; energy: number; hygiene: number };
+type Needs = { hunger: number; hydration: number; sleep: number; energy: number; hygiene: number; social: number };
 const needs = (s: GameSession) => Object.fromEntries(s.query<NeedState[]>('needs.of').map((n) => [n.id.slice(5), n.value])) as Needs;
 const rules = (s: GameSession) => Object.fromEntries(s.query<RuleState[]>('rules.all').map((r) => [r.def.id, r.value]));
 const advance = (s: GameSession, minutes: number) => ok(s.dispatch('clock.advance', { minutes, reason: 't' }));
@@ -20,6 +21,18 @@ const goto = (s: GameSession, place: string) => { if (s.query<HereView>('world.h
 const perform = (s: GameSession, activity: string, opts: { minutes?: number; untilFull?: boolean }) => s.dispatch<{ minutes: number; stoppedEarly: boolean }>('activities.perform', { activity: `activity.${activity}`, ...opts });
 const available = (s: GameSession) => s.query<AvailableActivity[]>('activities.available');
 const hour = (s: GameSession) => s.query<ClockNow>('clock.now').hour;
+/** Find someone awake nearby (trying a few common places) and talk with them. */
+function socialise(s: GameSession): boolean {
+  for (const place of ['aetherion.refectory', 'aetherion.wren_house.common_room', 'aetherion.concourse', 'aetherion.gatehouse']) {
+    goto(s, place);
+    const awake = s.query<NpcPresence[]>('npcs.at', { location: loc(place) }).filter((p) => p.activity?.id !== 'activity.sleep');
+    for (const p of awake) {
+      if (!s.query<boolean>('knowledge.has', { entity: 'player', key: `npc.name:${p.id}` }) && !s.dispatch('social.introduce', { npc: p.id }).ok) continue;
+      if (s.dispatch('social.chat', { npc: p.id, topic: 'topic.weather' }).ok) return true;
+    }
+  }
+  return false;
+}
 
 /** A test pack with a rule that can only be chosen at world creation. */
 const lockedRulePack: RawPack = {
@@ -65,9 +78,9 @@ describe('rules', () => {
 describe('needs', () => {
   it('start at their initial values and decay at their idle rates', async () => {
     const { session } = await newSession();
-    expect(needs(session)).toEqual({ hunger: 80, hydration: 85, sleep: 90, energy: 90, hygiene: 85 });
+    expect(needs(session)).toEqual({ hunger: 80, hydration: 85, sleep: 90, energy: 90, hygiene: 85, social: 75 });
     advance(session, 60);
-    expect(needs(session)).toEqual({ hunger: 75, hydration: 78.5, sleep: 85.75, energy: 88, hygiene: 83 });
+    expect(needs(session)).toEqual({ hunger: 75, hydration: 78.5, sleep: 85.75, energy: 88, hygiene: 83, social: 73.5 });
   });
 
   it('follow the decay-rate rule, and freeze (not reset) when switched off', async () => {
@@ -202,6 +215,7 @@ describe.each([
       if (n.hydration < 60) { goto(session, 'aetherion.concourse'); ok(perform(session, 'drink', { minutes: 5 })); continue; }
       if (n.hygiene < 50) { goto(session, 'aetherion.wren_house'); ok(perform(session, 'wash', { minutes: 20 })); continue; }
       if (n.energy < 40) { goto(session, 'aetherion.wren_house.common_room'); ok(perform(session, 'rest', { minutes: 60 })); continue; }
+      if (n.social < 50 && h >= 7 && h < 21 && socialise(session)) continue;
       ok(perform(session, 'wait', { minutes: 60 }));
     }
     expect(session.query<ClockNow>('clock.now').minuteOfEpoch).toBeGreaterThanOrEqual(end);

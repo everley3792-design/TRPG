@@ -53,6 +53,14 @@
       "default": true
     },
     {
+      "id": "rule.needs.social",
+      "name_key": "rule.needs.social.name",
+      "description_key": "rule.needs.social.desc",
+      "category": "needs",
+      "type": "boolean",
+      "default": true
+    },
+    {
       "id": "rule.weather.exposure",
       "name_key": "rule.weather.exposure.name",
       "description_key": "rule.weather.exposure.desc",

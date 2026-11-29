@@ -17,7 +17,7 @@
 | `weather.set` | weather | `{ region, weather }` — modules/system only | `{ changed }` | `weather.changed { region, from, to, at }` |
 | `world.move` | world | `{ entity, to, at? }` — adjacent step, no clock change, modules only | `{ from, to }` | `world.entity_moved` |
 | `needs.track` | needs | `{ entity, mode }` — modules only | `{ mode }` | — |
-| `needs.integrate` | needs | `{ entity, segments[{activity, minutes, location?}] }` — abstract entities; segments must cover exactly the time since last update | null | `needs.state_changed` |
+| `needs.integrate` | needs | `{ entity, segments[{activity, minutes, location?}], multipliers? }` — abstract entities; segments must cover exactly the time since last update | null | `needs.state_changed` |
 | `character.create` | character | `{ name, species, background, age, adult: true, attributes }` — player, once | `{ created }` | `character.created` |
 | `character.practice` | character | `{ entity, skill, xp, source: self/instruction }` — modules only | `{ gained, level, improved, capped }` | `character.skill_improved` |
 | `dice.check` | dice | `{ entity, attribute, skill?, dc, label_key, advantage?, disadvantage?, modifiers?, hidden? }` — modules only | full `CheckOutcome` | `dice.rolled` |
@@ -30,6 +30,13 @@
 | `combat.start` | combat | modules/system: `{ encounter }` | `{ combat }` | `combat.started` |
 | `combat.act` | combat | player: `{ action: attack/power_strike/defend/second_wind/item/flee/auto, target?, item? }` | `{ combat }` | `dice.rolled`, `combat.ended` |
 | `combat.set_auto` | combat | player: `{ auto }` | | |
+| `social.introduce` | social | player: `{ npc }` — present, awake, not yet introduced; 5 min; CHA (Persuasion) DC 10 | `{ check, attitude, stage, heardOf }` | `dice.rolled`, `relationships.changed`, `social.interacted` |
+| `social.chat` | social | player: `{ npc, topic }` — introduced; 15 min; DC 10 (+3 disliked, −2 liked) | `{ check, reaction, learned, diminished, attitude, stage }` | same |
+| `social.compliment` / `social.rude` | social | player: `{ npc }`; 5 / 2 min | | same |
+| `social.gift` | social | player: `{ npc, item }` — not equipped; two per person per day | `{ reaction: loved/accepted/disliked }` | same |
+| `relationships.adjust` | relationships | modules: `{ from, to, deltas, reason, quiet? }` — clamped to ±100 | relationship | `relationships.changed` (unless quiet), `relationships.stage_changed` |
+| `memory.record` | memory | modules: `{ owner, type, subject?, location?, importance, valence, text_key, params, persistence, source_memory?, source_entity? }` | `{ memory }` | `memory.formed` (importance ≥ 6) |
+| `knowledge.learn` | knowledge | modules: `{ entity, key, value? }` | `{ fresh }` | `knowledge.learned` |
 | `flags.set` | flags | `{ flag, value }` — caller must be the flag's declared owner or `system` | `{ changed }` | `world.flag_changed { flag, from, to }` |
 
 ## Queries
@@ -55,10 +62,16 @@
 | `weather.here { entity? }` | the same plus the location's `environment` |
 | `weather.exposure { entity }` | per-hour need changes from weather and temperature at the entity's location (empty indoors or when the rule is off) |
 | `weather.leg_multiplier { from, to }` | walking-time multiplier for a leg |
-| `needs.mode { entity }` / `needs.last_update { entity }` | tracking mode / minute of last update |
+| `needs.mode { entity }` / `needs.last_update { entity }` / `needs.values { entity }` | tracking mode / minute of last update / values and states without rates (cheap) |
+| `inventory.item_names` | every item id with its name key (for journals: gifts leave the inventory) |
 | `weather.exposure_at { location }` | exposure for anyone standing there now |
-| `npcs.at { location }` | NPCs present: `{ id, epithet_key, description_key, activity{id, doing_key}, level }` — never names |
-| `npcs.state { npc }` | `{ level, blockKey, itinerary, location, activity }` |
+| `npcs.at { location }` | NPCs present: `{ id, epithet_key, description_key, activity{id, doing_key}, level, name_key, attitude }` — `name_key` only once introduced |
+| `npcs.state { npc }` | `{ level, blockKey, itinerary, location, activity, plan{location, activity, reason, since} }` |
+| `social.person { npc }` | what the player can see: name (if known), attitude, stage, learned likes/dislikes/gift preferences, known ties, the player's journal |
+| `social.people` / `social.topics` | people the player knows / conversation topics |
+| `relationships.get { from, to }` / `.of { entity }` / `.ties { entity }` | values + stage + met / all of an entity's / social ties |
+| `memory.of { owner, subject?, limit? }` / `.strongest` / `.opinion` / `.count_since` / `.heard` | memories / most important about a subject / importance-weighted feeling −5…5 / count by type since / whether a story (by root) was heard |
+| `knowledge.has { entity, key }` / `knowledge.list { entity, prefix }` | facts known |
 | `npcs.levels` | count of NPCs per level |
 | `character.sheet { entity? }` | name, species, background, age, attributes {score, modifier}, skills {level, xp, next, capped} — or null |
 | `character.check_bonus { entity, attribute, skill? }` | `{ attributeModifier, skillBonus, level }` |

@@ -92,10 +92,12 @@ function rowsOf(ctx: QueryContext, entity: string) {
   return ctx.db.all<{ need_id: string; value: number; state: NeedLevel; updated_at: number }>('SELECT need_id, value, state, updated_at FROM entity_needs WHERE entity_id = ? ORDER BY need_id', [entity]);
 }
 
-function setValue(ctx: CommandContext, entity: string, def: NeedDef, from: { value: number; state: NeedLevel }, value: number): void {
+function setValue(ctx: CommandContext, entity: string, def: NeedDef, from: { value: number; state: NeedLevel }, value: number, keepTime = false): void {
   const v = clamp(value);
   const state = levelOf(def, v);
-  ctx.db.run('UPDATE entity_needs SET value = ?, state = ?, updated_at = ? WHERE entity_id = ? AND need_id = ?', [v, state, ctx.worldMinute(), entity, def.id]);
+  // An adjustment to an abstract entity is a one-off change, not an integration: its timeline stays where it was.
+  if (keepTime) ctx.db.run('UPDATE entity_needs SET value = ?, state = ? WHERE entity_id = ? AND need_id = ?', [v, state, entity, def.id]);
+  else ctx.db.run('UPDATE entity_needs SET value = ?, state = ?, updated_at = ? WHERE entity_id = ? AND need_id = ?', [v, state, ctx.worldMinute(), entity, def.id]);
   if (state !== from.state) ctx.emit({ type: 'needs.state_changed', payload: { entity, need: def.id, from: from.state, to: state, value: v }, entityIds: [entity, def.id] });
 }
 
@@ -151,6 +153,15 @@ export const needsModule: GameModule = {
       }
     }, { order: 10 });
 
+    /** Cheap: values and states only (no rates, so no weather or activity lookups) — for decisions made often. */
+    api.query('needs.values', (ctx, args: { entity: string }) => {
+      const rules = readRules(ctx);
+      return rowsOf(ctx, args.entity).flatMap((r) => {
+        const def = ctx.content.get('need', r.need_id);
+        return def ? [{ id: def.id, value: r.value, state: r.state, enabled: enabled(rules, def) }] : [];
+      });
+    });
+
     api.query('needs.mode', (ctx, args: { entity: string }) => modeOf(ctx, args.entity) ?? null);
 
     /** Cheap: when the entity's needs were last brought up to date (null if it has none). */
@@ -187,6 +198,8 @@ export const needsModule: GameModule = {
         entity: z.string().min(1),
         /** What the entity did, for how long, and (optionally) where — `location` adds weather exposure. */
         segments: z.array(z.strictObject({ activity: z.string().nullable(), minutes: z.number().int().min(0), location: z.string().optional() })),
+        /** Per-need decay multipliers from who the entity is (e.g. a sociable NPC gets lonely faster). */
+        multipliers: z.record(z.string(), z.number().min(0).max(5)).optional(),
       }),
       validate(ctx, p) {
         if (ctx.source === 'player') return 'Not a player action';
@@ -204,7 +217,8 @@ export const needsModule: GameModule = {
           activity: seg.activity ? ctx.content.get('activity', seg.activity) : undefined,
           exposure: seg.location && ctx.hasQuery('weather.exposure_at') ? ctx.query<Record<string, number>>('weather.exposure_at', { location: seg.location, entity: p.entity }) : {},
         }));
-        const species = speciesOf(ctx, p.entity);
+        const species = { ...speciesOf(ctx, p.entity) };
+        for (const [k, m] of Object.entries(p.multipliers ?? {})) species[k] = (species[k] ?? 1) * m;
         for (const row of rowsOf(ctx, p.entity)) {
           const def = ctx.content.get('need', row.need_id);
           if (!def) continue;
@@ -230,7 +244,7 @@ export const needsModule: GameModule = {
       execute(ctx, p) {
         const def = api.content.get('need', p.need)!;
         const row = ctx.db.get<{ value: number; state: NeedLevel }>('SELECT value, state FROM entity_needs WHERE entity_id = ? AND need_id = ?', [p.entity, p.need])!;
-        setValue(ctx, p.entity, def, row, row.value + p.delta);
+        setValue(ctx, p.entity, def, row, row.value + p.delta, modeOf(ctx, p.entity) === 'abstract');
         return { value: clamp(row.value + p.delta) };
       },
     });

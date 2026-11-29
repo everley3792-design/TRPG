@@ -21,6 +21,11 @@
  *   Level 4:   as level 3, but positions refresh only once per day — and
  *              immediately when the player enters their region.
  *
+ * Free will (utility.ts): at each block start the NPC decides what to do with
+ * it — keep an obligation, eat when hungry, seek out friends when lonely,
+ * follow an interest. The plan (where, doing what, why) is stored with the
+ * NPC and replaces the schedule's suggestion for that block.
+ *
  * Pipeline: `time.advanced` order 30 (after needs 10 and weather 20).
  *
  * Queries  npcs.at { location }   npcs.state { npc }   npcs.levels
@@ -29,12 +34,18 @@
 import type { CalendarDef, NpcDef, ScheduleDef } from '../../content/schema';
 import { metrics } from '../../core/calendar';
 import type { CommandContext, GameModule, QueryContext } from '../../runtime';
-import { blockAt, routineSegments } from './schedule';
+import { blockAt, routineSegments, type ResolvedBlock } from './schedule';
+import { choosePlan, type Intents, type NeedSnapshot, type Place, type Plan } from './utility';
 
 const PLAYER = 'player';
 type Level = 1 | 2 | 3 | 4;
 interface Leg { to: string; at: number }
-type StateRow = { npc_id: string; level: Level; block_key: string; itinerary: string | null; updated_at: number };
+type StateRow = { npc_id: string; level: Level; block_key: string; itinerary: string | null; updated_at: number; plan_location: string | null; plan_activity: string | null; plan_started_at: number | null; plan_reason: string | null };
+
+/** The activities free will chooses between (core intents; a pack may restyle them, not rename them). */
+const INTENTS: Intents = { meal: 'activity.npc.meal', sleep: 'activity.sleep', rest: 'activity.rest', socialize: 'activity.npc.socialize', leisure: 'activity.npc.leisure' };
+const GATHERING_TAGS = ['gathering', 'tavern', 'social'];
+const FRIENDLY = new Set(['friend', 'close_friend']);
 
 export interface NpcPresence {
   id: string;
@@ -42,6 +53,10 @@ export interface NpcPresence {
   description_key: string;
   activity: { id: string; doing_key: string } | null;
   level: Level;
+  /** Set once the player has been introduced (knowledge module). */
+  name_key: string | null;
+  /** How they seem to regard the player (social module), once met. */
+  attitude: string | null;
 }
 
 const cal = (ctx: QueryContext) => ctx.query<CalendarDef>('clock.calendar');
@@ -68,43 +83,105 @@ function setActivity(ctx: CommandContext, id: string, activity: string): void {
   if (cur?.activityId !== activity) ctx.dispatch('activities.set', { entity: id, activity });
 }
 
-function writeState(ctx: CommandContext, id: string, level: Level, blockKey: string, itinerary: Leg[] | null): void {
+function writeState(ctx: CommandContext, id: string, level: Level, blockKey: string, itinerary: Leg[] | null, plan: Plan): void {
   ctx.db.run(
-    `INSERT INTO npc_state (npc_id, level, block_key, itinerary, updated_at) VALUES (?, ?, ?, ?, ?)
-     ON CONFLICT(npc_id) DO UPDATE SET level = excluded.level, block_key = excluded.block_key, itinerary = excluded.itinerary, updated_at = excluded.updated_at`,
-    [id, level, blockKey, itinerary && itinerary.length ? JSON.stringify(itinerary) : null, ctx.worldMinute()],
+    `INSERT INTO npc_state (npc_id, level, block_key, itinerary, updated_at, plan_location, plan_activity, plan_started_at, plan_reason) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+     ON CONFLICT(npc_id) DO UPDATE SET level = excluded.level, block_key = excluded.block_key, itinerary = excluded.itinerary, updated_at = excluded.updated_at,
+       plan_location = excluded.plan_location, plan_activity = excluded.plan_activity, plan_started_at = excluded.plan_started_at, plan_reason = excluded.plan_reason`,
+    [id, level, blockKey, itinerary && itinerary.length ? JSON.stringify(itinerary) : null, ctx.worldMinute(), plan.location, plan.activity, ctx.worldMinute(), plan.reason],
   );
 }
 
-/** Put the NPC where its current block says, doing what it says — no transit (levels 3–4, promotions). */
-function snap(ctx: CommandContext, npc: NpcDef, schedule: ScheduleDef, level: Level, at: number): void {
-  const b = blockAt(cal(ctx), schedule, npc, at);
-  if (where(ctx, npc.id) !== b.location) ctx.dispatch('world.place', { entity: npc.id, location: b.location });
-  setActivity(ctx, npc.id, b.activity);
-  writeState(ctx, npc.id, level, b.key, null);
+/** Travel time from where the NPC stands (Infinity if unreachable). */
+function minutesTo(ctx: QueryContext, id: string, to: string): number {
+  if (where(ctx, id) === to) return 0;
+  const r = ctx.query<{ ok: true; hops: { minutes: number }[] } | { ok: false }>('world.route', { entity: id, to });
+  return r.ok ? r.hops.reduce((n, h) => n + h.minutes, 0) : Infinity;
 }
 
-/** Begin block `b` at minute `at`: plan the walk (if any) from where the NPC stands. */
+function places(ctx: QueryContext, id: string, region: string | null, pred: (tags: string[]) => boolean): Place[] {
+  return ctx.content.list('location')
+    .filter((l) => l.region === region && pred(l.tags))
+    .map((l) => ({ location: l.id, minutes: minutesTo(ctx, id, l.id) }))
+    .filter((p) => Number.isFinite(p.minutes));
+}
+
+/** Free will: decide what to do with block `b` (utility.ts). */
+function decide(ctx: CommandContext, npc: NpcDef, b: ResolvedBlock): Plan {
+  const role = ctx.content.get('activity', b.activity)?.npc_role ?? 'routine';
+  const needs: NeedSnapshot = {};
+  for (const n of ctx.query<{ id: string; value: number; state: 'ok' | 'low' | 'critical'; enabled: boolean }[]>('needs.values', { entity: npc.id })) if (n.enabled) needs[n.id] = { value: n.value, state: n.state };
+  const critical = Object.values(needs).some((n) => n.state === 'critical');
+  const hungry = needs['need.hunger']?.state !== 'ok' && !!needs['need.hunger'];
+  // Most blocks need no deliberation: cheap exit before any route-finding.
+  if (role !== 'free' && !critical) return { location: b.location, activity: b.activity, reason: 'schedule' };
+  const region = regionOf(ctx, b.location);
+  const home = { location: npc.home, minutes: minutesTo(ctx, npc.id, npc.home) };
+  const friends: Place[] = [];
+  if (ctx.hasQuery('relationships.of')) {
+    for (const r of ctx.query<{ to: string; stage: string }[]>('relationships.of', { entity: npc.id })) {
+      if (!FRIENDLY.has(r.stage) || !ctx.content.get('npc', r.to)) continue;
+      const loc = where(ctx, r.to);
+      const act = ctx.query<{ activityId: string } | null>('activities.current', { entity: r.to })?.activityId;
+      if (!loc || act === INTENTS.sleep || regionOf(ctx, loc) !== region || ctx.content.get('location', loc)?.tags.includes('housing')) continue;
+      const m = minutesTo(ctx, npc.id, loc);
+      if (Number.isFinite(m)) friends.push({ location: loc, minutes: m });
+    }
+  }
+  const interestTags = new Set(npc.interests.flatMap((t) => ctx.content.get('topic', t)?.place_tags ?? []));
+  const rng = ctx.rng('npc');
+  const plan = choosePlan({
+    suggested: { location: b.location, activity: b.activity },
+    role, personality: npc.personality, needs, home,
+    food: hungry || critical ? places(ctx, npc.id, region, (t) => t.includes('food')) : [],
+    friends,
+    gatherings: role === 'free' ? places(ctx, npc.id, region, (t) => t.some((x) => GATHERING_TAGS.includes(x))) : [],
+    interests: role === 'free' && interestTags.size ? places(ctx, npc.id, region, (t) => t.some((x) => interestTags.has(x))) : [],
+    intents: INTENTS,
+    noise: () => rng.float(),
+  });
+  // A pack without one of the intents keeps the schedule.
+  return ctx.content.get('activity', plan.activity) ? plan : { location: b.location, activity: b.activity, reason: 'schedule' };
+}
+
+/** The plan for block `b`: the stored one if it was made for this block, else a fresh decision. */
+function planFor(ctx: CommandContext, npc: NpcDef, b: ResolvedBlock): Plan {
+  const row = stateOf(ctx, npc.id);
+  if (row && row.block_key === b.key && row.plan_location && row.plan_activity) return { location: row.plan_location, activity: row.plan_activity, reason: (row.plan_reason ?? 'schedule') as Plan['reason'] };
+  return decide(ctx, npc, b);
+}
+
+/** Put the NPC where its current plan says, doing it — no transit (levels 3–4, promotions). */
+function snap(ctx: CommandContext, npc: NpcDef, schedule: ScheduleDef, level: Level, at: number): void {
+  const b = blockAt(cal(ctx), schedule, npc, at);
+  const plan = planFor(ctx, npc, b);
+  if (where(ctx, npc.id) !== plan.location) ctx.dispatch('world.place', { entity: npc.id, location: plan.location });
+  setActivity(ctx, npc.id, plan.activity);
+  writeState(ctx, npc.id, level, b.key, null, plan);
+}
+
+/** Begin block `b` at minute `at`: decide what to do with it, and plan the walk (if any) from where the NPC stands. */
 function startBlock(ctx: CommandContext, npc: NpcDef, schedule: ScheduleDef, level: Level, at: number): Leg[] {
   const b = blockAt(cal(ctx), schedule, npc, at);
+  const plan = planFor(ctx, npc, b);
   const here = where(ctx, npc.id);
-  if (here === b.location) {
-    setActivity(ctx, npc.id, b.activity);
-    writeState(ctx, npc.id, level, b.key, null);
+  if (here === plan.location) {
+    setActivity(ctx, npc.id, plan.activity);
+    writeState(ctx, npc.id, level, b.key, null, plan);
     return [];
   }
-  const route = ctx.query<{ ok: true; hops: { to: string; minutes: number }[] } | { ok: false; reason: string }>('world.route', { entity: npc.id, to: b.location });
+  const route = ctx.query<{ ok: true; hops: { to: string; minutes: number }[] } | { ok: false; reason: string }>('world.route', { entity: npc.id, to: plan.location });
   if (!route.ok) {
-    ctx.log.warn('NPC cannot reach scheduled place; placing directly', { npc: npc.id, to: b.location, reason: route.reason });
-    ctx.dispatch('world.place', { entity: npc.id, location: b.location, at });
-    setActivity(ctx, npc.id, b.activity);
-    writeState(ctx, npc.id, level, b.key, null);
+    ctx.log.warn('NPC cannot reach planned place; placing directly', { npc: npc.id, to: plan.location, reason: route.reason });
+    ctx.dispatch('world.place', { entity: npc.id, location: plan.location, at });
+    setActivity(ctx, npc.id, plan.activity);
+    writeState(ctx, npc.id, level, b.key, null, plan);
     return [];
   }
   let t = at;
   const legs = route.hops.map((h) => ({ to: h.to, at: (t += h.minutes) }));
   if (ctx.content.get('activity', 'activity.travel.walk')) setActivity(ctx, npc.id, 'activity.travel.walk');
-  writeState(ctx, npc.id, level, b.key, legs);
+  writeState(ctx, npc.id, level, b.key, legs, plan);
   return legs;
 }
 
@@ -135,22 +212,28 @@ function advanceDetailed(ctx: CommandContext, npc: NpcDef, schedule: ScheduleDef
     if (nextArrival <= block.end) {
       const leg = legs.shift()!;
       ctx.dispatch('world.move', { entity: npc.id, to: leg.to, at: leg.at });
-      if (!legs.length) setActivity(ctx, npc.id, block.activity);
-      writeState(ctx, npc.id, level, block.key, legs);
+      const st = stateOf(ctx, npc.id)!;
+      if (!legs.length) setActivity(ctx, npc.id, st.plan_activity ?? block.activity);
+      ctx.db.run('UPDATE npc_state SET itinerary = ?, updated_at = ? WHERE npc_id = ?', [legs.length ? JSON.stringify(legs) : null, ctx.worldMinute(), npc.id]);
     } else {
       block = blockAt(c, schedule, npc, block.end);
       legs = startBlock(ctx, npc, schedule, level, block.start);
     }
   }
   close(to);
-  if (segments.length) ctx.dispatch('needs.integrate', { entity: npc.id, segments });
+  if (segments.length) ctx.dispatch('needs.integrate', { entity: npc.id, segments, multipliers: multipliersOf(npc) });
+}
+
+/** Who someone is changes how fast some needs run down: a sociable person gets lonely sooner. */
+function multipliersOf(npc: NpcDef): Record<string, number> {
+  return { 'need.social': Math.max(0.4, 1 + 0.2 * npc.personality.sociability) };
 }
 
 /** Levels 3–4 (and promotions): integrate needs over the routine the schedule implies. */
 function integrateRoutine(ctx: CommandContext, npc: NpcDef, schedule: ScheduleDef, until: number): void {
   const last = lastNeedUpdate(ctx, npc.id);
   if (last === null || last >= until) return;
-  ctx.dispatch('needs.integrate', { entity: npc.id, segments: routineSegments(cal(ctx), schedule, npc, last, until) });
+  ctx.dispatch('needs.integrate', { entity: npc.id, segments: routineSegments(cal(ctx), schedule, npc, last, until), multipliers: multipliersOf(npc) });
 }
 
 export const npcsModule: GameModule = {
@@ -167,7 +250,9 @@ export const npcsModule: GameModule = {
         if (!npc) continue;
         const cur = ctx.query<{ activityId: string } | null>('activities.current', { entity: id });
         const act = cur ? api.content.get('activity', cur.activityId) : undefined;
-        out.push({ id, epithet_key: npc.epithet_key, description_key: npc.description_key, activity: act ? { id: act.id, doing_key: act.doing_key ?? act.name_key } : null, level: stateOf(ctx, id)?.level ?? 4 });
+        const known = ctx.hasQuery('knowledge.has') && ctx.query<boolean>('knowledge.has', { entity: PLAYER, key: `npc.name:${id}` });
+        const person = known && ctx.hasQuery('social.person') ? ctx.query<{ attitude: string } | null>('social.person', { npc: id }) : null;
+        out.push({ id, epithet_key: npc.epithet_key, description_key: npc.description_key, activity: act ? { id: act.id, doing_key: act.doing_key ?? act.name_key } : null, level: stateOf(ctx, id)?.level ?? 4, name_key: known ? npc.name_key : null, attitude: person?.attitude ?? null });
       }
       return out;
     });
@@ -175,7 +260,10 @@ export const npcsModule: GameModule = {
     api.query('npcs.state', (ctx, args: { npc: string }) => {
       const row = stateOf(ctx, args.npc);
       if (!row) return null;
-      return { level: row.level, blockKey: row.block_key, itinerary: row.itinerary ? (JSON.parse(row.itinerary) as Leg[]) : [], location: where(ctx, args.npc), activity: ctx.query('activities.current', { entity: args.npc }) };
+      return {
+        level: row.level, blockKey: row.block_key, itinerary: row.itinerary ? (JSON.parse(row.itinerary) as Leg[]) : [], location: where(ctx, args.npc), activity: ctx.query('activities.current', { entity: args.npc }),
+        plan: row.plan_location && row.plan_activity ? { location: row.plan_location, activity: row.plan_activity, reason: row.plan_reason ?? 'schedule', since: row.plan_started_at } : null,
+      };
     });
 
     api.query('npcs.levels', (ctx) => {
@@ -194,7 +282,12 @@ export const npcsModule: GameModule = {
         if (!row) continue;
         if (row.level <= 2) advanceDetailed(ctx, npc, schedule, row.level, from, to);
         // Abstract levels only change when their schedule block does (level 4: at most daily).
-        else if ((row.level === 3 || newDay) && blockAt(c, schedule, npc, to).key !== row.block_key) snap(ctx, npc, schedule, row.level, to);
+        // Level 3 is brought up to date first, so its decision sees how it actually feels
+        else if ((row.level === 3 || newDay) && blockAt(c, schedule, npc, to).key !== row.block_key) {
+          // (Only for free time: obligations and routines are kept whatever the needs, short of critical — and those are caught by the daily integration.)
+          if (row.level === 3 && ctx.content.get('activity', blockAt(c, schedule, npc, to).activity)?.npc_role === 'free') integrateRoutine(ctx, npc, schedule, to);
+          snap(ctx, npc, schedule, row.level, to);
+        }
       }
       reclassifyAll(ctx);
     }, { order: 30 });

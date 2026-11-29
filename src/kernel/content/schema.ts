@@ -210,6 +210,13 @@ export const activitySchema = z.strictObject({
   mishap: z.strictObject({ need_deltas: z.record(z.string().regex(DEF_ID), z.number().min(-100).max(0)), text_key: z.string().regex(STRING_KEY) }).optional(),
   /** One line of narration per check outcome (optional). */
   outcome_keys: z.partialRecord(z.enum(OUTCOMES), z.string().regex(STRING_KEY)).optional(),
+  /**
+   * How NPC decision-making treats a schedule block doing this:
+   * `obligation` (work, classes, sleep) is kept unless a need is critical;
+   * `routine` (meals, washing) is kept unless a need is critical;
+   * `free` (leisure, socialising) is time the NPC decides how to spend.
+   */
+  npc_role: z.enum(['obligation', 'routine', 'free']).default('routine'),
   /** Doing this starts a fight (e.g. challenging the training construct). */
   starts_encounter: z.string().regex(DEF_ID).optional(),
 }).refine((a) => !a.player_selectable || a.done_key, { message: 'player-selectable activities need a done_key' });
@@ -301,6 +308,22 @@ export const npcSchema = z.strictObject({
   adult: z.boolean(),
   /** `important` NPCs are always simulated in detail (level 2). */
   importance: z.enum(['important', 'ordinary']),
+  /** Five axes from −3 to +3 that drive choices and compatibility. */
+  personality: z.strictObject({
+    sociability: z.number().int().min(-3).max(3).default(0),
+    warmth: z.number().int().min(-3).max(3).default(0),
+    curiosity: z.number().int().min(-3).max(3).default(0),
+    discipline: z.number().int().min(-3).max(3).default(0),
+    boldness: z.number().int().min(-3).max(3).default(0),
+  }).default({ sociability: 0, warmth: 0, curiosity: 0, discipline: 0, boldness: 0 }),
+  /** What they care about (free tags, compared between people for compatibility). */
+  values: z.array(z.string().regex(/^[a-z][a-z0-9_]*$/)).default([]),
+  /** Topics they enjoy and dislike talking about. */
+  interests: z.array(z.string().regex(DEF_ID)).default([]),
+  dislikes: z.array(z.string().regex(DEF_ID)).default([]),
+  /** Gift preferences: item ids or item categories. */
+  gift_likes: z.array(z.string()).default([]),
+  gift_dislikes: z.array(z.string()).default([]),
   home: z.string().regex(DEF_ID),
   schedule: z.string().regex(DEF_ID),
   tags: z.array(z.string().regex(/^[a-z][a-z0-9_]*$/)).default([]),
@@ -494,6 +517,28 @@ export const encounterSchema = z.strictObject({
 });
 export type EncounterDef = z.infer<typeof encounterSchema>;
 
+export const topicSchema = z.strictObject({
+  id: z.string().regex(DEF_ID),
+  name_key: z.string().regex(STRING_KEY),
+  /** Location tags where someone interested in this topic likes to spend free time. */
+  place_tags: z.array(z.string()).default([]),
+});
+export type TopicDef = z.infer<typeof topicSchema>;
+
+export const RELATIONSHIP_VARIABLES = ['affection', 'trust', 'respect', 'familiarity'] as const;
+const relValues = z.strictObject(Object.fromEntries(RELATIONSHIP_VARIABLES.map((v) => [v, z.number().min(-100).max(100)])) as Record<(typeof RELATIONSHIP_VARIABLES)[number], z.ZodNumber>).partial();
+
+export const socialTieSchema = z.strictObject({
+  id: z.string().regex(DEF_ID),
+  a: z.string().regex(DEF_ID),
+  b: z.string().regex(DEF_ID),
+  type: z.enum(['family', 'friend', 'colleague', 'mentor', 'rival', 'neighbour']),
+  /** Starting values, applied in both directions unless `b_to_a` differs. */
+  values: relValues.default({}),
+  b_to_a: relValues.optional(),
+});
+export type SocialTieDef = z.infer<typeof socialTieSchema>;
+
 /**
  * Registry of definition types. Adding a type = adding a schema here plus a
  * reference extractor; the loader, validator and mod pipeline pick it up.
@@ -524,6 +569,8 @@ export const CONTENT_TYPES = {
   condition: conditionSchema,
   enemy: enemySchema,
   encounter: encounterSchema,
+  topic: topicSchema,
+  social_tie: socialTieSchema,
 } as const;
 
 export type ContentType = keyof typeof CONTENT_TYPES;
@@ -553,6 +600,8 @@ export type ContentDefMap = {
   condition: ConditionDef;
   enemy: EnemyDef;
   encounter: EncounterDef;
+  topic: TopicDef;
+  social_tie: SocialTieDef;
 };
 
 /** References each definition makes to other definitions, checked after all packs load. */
@@ -627,7 +676,11 @@ export const REFERENCES: { [K in ContentType]: (def: ContentDefMap[K]) => { type
   npc: (d) => [
     { type: 'location' as const, id: d.home, field: 'home' },
     { type: 'schedule' as const, id: d.schedule, field: 'schedule' },
+    ...d.interests.map((id, i) => ({ type: 'topic' as const, id, field: `interests.${i}` })),
+    ...d.dislikes.map((id, i) => ({ type: 'topic' as const, id, field: `dislikes.${i}` })),
   ],
+  topic: () => [],
+  social_tie: (d) => [{ type: 'npc' as const, id: d.a, field: 'a' }, { type: 'npc' as const, id: d.b, field: 'b' }],
 };
 
 /** A content file: one type, many definitions. */

@@ -1,5 +1,22 @@
 # Release Notes
 
+## 0.8.0 — Other people (2026-11-29, internal)
+
+* Introduce yourself. People now have names you can learn, personalities,
+  things they love to talk about and things they would rather not — and they
+  remember what you said and did.
+* Talk about any of 14 topics, pay a compliment, give a gift, or be rude.
+  Every word is a roll you can see; their mood shows as an attitude, never a
+  number.
+* The residents have minds of their own: in free time they follow their
+  interests or look for company, and they talk among themselves — growing
+  closer, falling out, and passing on what they have heard about you.
+* A new need: company. Eat with others, chat, and it stays up.
+* The People screen lists everyone you know; each person keeps a journal of
+  your time together.
+* Saves from 0.1.0–0.7.0 load and continue; the residents' existing friendships
+  and rivalries appear on load.
+
 ## 0.7.0 — Steel and coin (2026-11-29, internal)
 
 * Money, items and equipment: carry food, medicine, weapons, armour and a

@@ -130,6 +130,30 @@ exactly how the test suite pins calm weather (`tests/helpers.ts`).
   "importance": "ordinary", "home": "location.lowmere.net_lane", "schedule": "schedule.my_pack.ferryman" }] }
 ```
 
+Give them a mind (all optional; defaults are neutral):
+
+```json
+"personality": { "sociability": 1, "warmth": 2, "curiosity": 0, "discipline": -1, "boldness": 0 },
+"values": ["kindness", "hard_work"],
+"interests": ["topic.fishing", "topic.weather"], "dislikes": ["topic.history"],
+"gift_likes": ["item.apple_cider", "category:food"], "gift_dislikes": ["category:weapon"]
+```
+
+and people they already know:
+
+```json
+{ "type": "social_tie", "definitions": [{ "id": "social_tie.my_pack.ferry_family",
+  "a": "npc.my_pack.ferryman", "b": "npc.bram_kettering", "type": "family",
+  "values": { "affection": 45, "familiarity": 80, "trust": 50 } }] }
+```
+
+Schedule blocks whose activity has `npc_role: "free"` (core: leisure,
+socialising) are decided by the NPC's free will; `obligation` and `routine`
+blocks are kept unless a need is critical. The intents free will chooses
+between are fixed ids (`activity.npc.meal`, `activity.sleep`, `activity.rest`,
+`activity.npc.socialize`, `activity.npc.leisure`): a pack can retune them, not
+rename them.
+
 `adult` must always be stated explicitly. Give every NPC enough sleep (about
 8 h) and three meals: the test suite runs every NPC for 30 simulated days and
 fails if any need reaches *critical*.

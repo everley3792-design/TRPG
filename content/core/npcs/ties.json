@@ -1,0 +1,128 @@
+{
+  "type": "social_tie",
+  "definitions": [
+    {
+      "id": "social_tie.porters",
+      "a": "npc.maren_tallow",
+      "b": "npc.hollis_brann",
+      "type": "colleague",
+      "values": {
+        "affection": 30,
+        "familiarity": 70,
+        "trust": 35,
+        "respect": 20
+      }
+    },
+    {
+      "id": "social_tie.cottages",
+      "a": "npc.tamsin_orrel",
+      "b": "npc.hollis_brann",
+      "type": "neighbour",
+      "values": {
+        "affection": 25,
+        "familiarity": 50,
+        "trust": 20
+      }
+    },
+    {
+      "id": "social_tie.prefect",
+      "a": "npc.ysolde_varrick",
+      "b": "npc.liesl_amaranth",
+      "type": "mentor",
+      "values": {
+        "affection": 35,
+        "familiarity": 60,
+        "trust": 45,
+        "respect": 50
+      },
+      "b_to_a": {
+        "affection": 30,
+        "familiarity": 60,
+        "trust": 40,
+        "respect": 60
+      }
+    },
+    {
+      "id": "social_tie.wren_house",
+      "a": "npc.liesl_amaranth",
+      "b": "npc.joss_wendell",
+      "type": "colleague",
+      "values": {
+        "affection": 10,
+        "familiarity": 30,
+        "trust": 10,
+        "respect": 5
+      },
+      "b_to_a": {
+        "affection": 25,
+        "familiarity": 30,
+        "trust": 15,
+        "respect": 40
+      }
+    },
+    {
+      "id": "social_tie.lantern_regulars",
+      "a": "npc.ines_calloway",
+      "b": "npc.bram_kettering",
+      "type": "friend",
+      "values": {
+        "affection": 40,
+        "familiarity": 70,
+        "trust": 40,
+        "respect": 15
+      }
+    },
+    {
+      "id": "social_tie.net_lane_ab",
+      "a": "npc.bram_kettering",
+      "b": "npc.odile_fenwick",
+      "type": "neighbour",
+      "values": {
+        "affection": 20,
+        "familiarity": 55,
+        "trust": 15
+      }
+    },
+    {
+      "id": "social_tie.net_lane_mo",
+      "a": "npc.maren_tallow",
+      "b": "npc.odile_fenwick",
+      "type": "neighbour",
+      "values": {
+        "affection": 15,
+        "familiarity": 45,
+        "trust": 10
+      }
+    },
+    {
+      "id": "social_tie.scholars",
+      "a": "npc.peregrine_lusk",
+      "b": "npc.ysolde_varrick",
+      "type": "colleague",
+      "values": {
+        "affection": 20,
+        "familiarity": 60,
+        "trust": 25,
+        "respect": 40
+      }
+    },
+    {
+      "id": "social_tie.market_rivals",
+      "a": "npc.odile_fenwick",
+      "b": "npc.ines_calloway",
+      "type": "rival",
+      "values": {
+        "affection": -15,
+        "familiarity": 50,
+        "trust": -10,
+        "respect": 20
+      },
+      "b_to_a": {
+        "affection": -10,
+        "familiarity": 50,
+        "trust": -5,
+        "respect": 15
+      }
+    }
+  ]
+}

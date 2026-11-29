@@ -35,6 +35,8 @@ describe('save fixtures from past releases', () => {
     expect(await engine.query('weather.region', { region: 'region.aetherion' })).not.toBeNull();
     const levels = await engine.query<Record<string, number>>('npcs.levels');
     expect(Object.values(levels).reduce((a, b) => a + b, 0)).toBeGreaterThan(0); // the cast exists in upgraded worlds
+    // Worlds from before 0.8.0 gain the social graph from content.
+    expect((await engine.query<unknown[]>('relationships.ties', { entity: 'npc.ysolde_varrick' })).length).toBeGreaterThan(0);
     // Worlds from before character creation get a character before play continues.
     if (!(await engine.query('character.sheet'))) ok(await engine.dispatch('character.create', HERO));
     expect(await engine.query('character.sheet')).not.toBeNull();

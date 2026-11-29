@@ -23,6 +23,7 @@ numbers appear below.
 
 | 2026-11-29 (0.7.0) | Node 22 | hourly tick: needs, weather, 10 NPCs, conditions, shops, regeneration | 1.83 ms/tick; journeys ≈7.4 ms; 30 days of the cast ≈2.7–3.4 s |
 | 2026-11-29 (0.7.0) | Node 22 | balance suite: 300 auto-played fights | ≈8 s |
+| 2026-11-29 (0.8.0) | Node 22 | hourly tick + free will + hourly NPC social pass (10 NPCs, player at the Concourse, 720 ticks after 48 warm-up) | **2.65–3.06 ms/tick**; same harness on 0.7.0: 1.85–2.14 ms. Social pass ≈0.5–0.7 ms. First version measured 3.3–3.9 ms: unconditional level-3 integration at every block change (10 % of ticks) and full `needs.of` in decisions — fixed |
 
 **0.5.0 NPC cost work.** First NPC version: 1.95 ms/tick. Fixes: a cheap
 `needs.last_update` query instead of computing full need states to read a
@@ -50,6 +51,9 @@ No Android device measurements yet.
   processed in bounded chunks.
 
 ## Watch list
+
+* NPC social pass is O(people per place²) per hour; with dozens of NPCs per
+  place, sample pairs instead of testing every pair (TODO).
 
 * Save export time and size once NPCs exist (R5 in ARCHITECTURE.md).
 * Worker start-up time on low-end devices (WASM compile).

@@ -15,8 +15,8 @@
 | K12 | ~~Critical needs only warn~~ — resolved in 0.7.0 (weakness, exhaustion) | No health loss, check penalties or collapse yet | Health and D20 modifiers in Phase 2 |
 | K13 | Aether glimmer has no mechanical effect yet | Flavour only until the magic system exists | Phase 2+ |
 | K14 | ~~Species temperature tolerance not modelled~~ | Resolved in 0.6.0 (felt temperature) | — |
-| K15 | NPCs cannot be spoken to; names are hidden until introductions exist | Presence only | Dialogue (Phase 4), relationships and first meetings (Phase 3) |
-| K16 | NPC schedules are fixed: no reaction to weather, needs or events | Porters work in the Gatehouse even on fine days | Utility AI (Phase 3) |
+| K15 | ~~NPCs cannot be spoken to~~ — introductions, topics, compliments, gifts in 0.8.0; there is still no authored dialogue | Conversations are systemic (outcome lines), not written exchanges | Dialogue and events (Phase 4) |
+| K16 | ~~NPC schedules are fixed~~ — free will in 0.8.0 for free time and critical needs; weather does not yet affect NPC choices | A free afternoon in the rain is spent as in sun | Weather in the utility score |
 | K17 | Level-3/4 NPC needs ignore walking and weather (integrated from the schedule) | Small, bounded error (≤ 1 day) | Documented approximation (ADR-0008) |
 | K18 | MP is not shown | Nothing uses it before spells | Magic system |
 | K19 | Expert and Master skill levels are unreachable | Self-study caps at Proficient; teaching arrives with courses | Phase 5 |
@@ -24,4 +24,7 @@
 | K21 | Silence, magical suppression and concentration disruption are not implemented | They only matter with spellcasting | Magic system |
 | K22 | No parties, ranged positioning or NPC combatants; one enemy type per encounter in core | Combat is solo | Phase 7 (parties), content |
 | K23 | Enemy exact health is hidden (bar only) by design; there is no "examine" to learn more | | Knowledge system |
+| K24 | NPC free will only uses abstract needs for levels 3–4 (integrated from the schedule, not the plan) | A level-3 NPC who spent free time socialising is integrated as if at leisure; bounded error | Integrate levels 3–4 from stored plans |
+| K25 | Friend-seeking rarely fires in the core cast (no NPC pair reaches *friend* within a month by default) | Free time is mostly schedule or interests | Tune ties/compatibility when the cast grows |
+| K26 | The player cannot yet see NPC–NPC relationships beyond known ties, nor overhear quarrels and gossip as text | Social life is real but mostly invisible | Event/dialogue presentation (Phase 4) |
 | K8 | `debug` APK only; no release signing configuration | Not distributable to stores | Release keystore handling when distribution is planned |

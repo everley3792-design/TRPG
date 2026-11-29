@@ -12,7 +12,9 @@
 5. ~~Phase 1.4 — NPC schedules and simulation levels~~ — done in 0.5.0.
 5a. ~~Phase 2.1 — character creation, species, D20, skills~~ — done in 0.6.0.
 5c. ~~Phase 2.2–2.3~~ — done in 0.7.0.
-5e. **Phase 3 — NPC personalities, utility AI, memory, social graph, relationships** (next).
+5e. ~~Phase 3~~ — done in 0.8.0.
+5g. **Phase 4 — dialogue, event engine, quests, consequences** (next).
+5h. Social pass pair sampling before places hold dozens of NPCs; weather in free-will scores; integrate levels 3–4 from stored plans.
 5f. Export/import save UI; settings screen (still open).
 5b. Cheaper level-3 NPC handling before the cast grows past a few dozen.
 6. ~~Replace the Foundation Harness with the location view~~ — done in 0.2.0.

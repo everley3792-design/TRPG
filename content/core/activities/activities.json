@@ -54,7 +54,8 @@
         "need.hunger": 2.5,
         "need.hydration": 2.5
       },
-      "doing_key": "activity.sleep.doing"
+      "doing_key": "activity.sleep.doing",
+      "npc_role": "obligation"
     },
     {
       "id": "activity.rest",
@@ -111,7 +112,8 @@
       "need_rates": {
         "need.hunger": 150,
         "need.hydration": 40,
-        "need.energy": 4
+        "need.energy": 4,
+        "need.social": 6
       },
       "doing_key": "activity.meal.refectory.doing"
     },
@@ -163,8 +165,10 @@
       "player_selectable": false,
       "need_rates": {
         "need.energy": -3,
-        "need.hygiene": -1
-      }
+        "need.hygiene": -1,
+        "need.social": 3
+      },
+      "npc_role": "obligation"
     },
     {
       "id": "activity.npc.study",
@@ -173,7 +177,8 @@
       "player_selectable": false,
       "need_rates": {
         "need.energy": -1
-      }
+      },
+      "npc_role": "obligation"
     },
     {
       "id": "activity.npc.meal",
@@ -183,7 +188,8 @@
       "need_rates": {
         "need.hunger": 120,
         "need.hydration": 60,
-        "need.energy": 3
+        "need.energy": 3,
+        "need.social": 5
       }
     },
     {
@@ -193,7 +199,8 @@
       "player_selectable": false,
       "need_rates": {
         "need.energy": 6
-      }
+      },
+      "npc_role": "free"
     },
     {
       "id": "activity.npc.socialize",
@@ -202,8 +209,10 @@
       "player_selectable": false,
       "need_rates": {
         "need.hydration": 15,
-        "need.energy": -1
-      }
+        "need.energy": -1,
+        "need.social": 25
+      },
+      "npc_role": "free"
     },
     {
       "id": "activity.npc.wash",

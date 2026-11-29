@@ -38,7 +38,7 @@ describe('npcs: placement and levels', () => {
     const { session } = await newSession();
     travel(session, 'aetherion.gatehouse');
     const people = session.query<NpcPresence[]>('npcs.at', { location: L('aetherion.gatehouse') });
-    expect(people).toEqual([{ id: 'npc.maren_tallow', epithet_key: 'npc.maren_tallow.epithet', description_key: 'npc.maren_tallow.desc', activity: { id: 'activity.npc.work', doing_key: 'activity.npc.work.doing' }, level: 1 }]);
+    expect(people).toEqual([{ id: 'npc.maren_tallow', epithet_key: 'npc.maren_tallow.epithet', description_key: 'npc.maren_tallow.desc', activity: { id: 'activity.npc.work', doing_key: 'activity.npc.work.doing' }, level: 1, name_key: null, attitude: null }]);
     expect(JSON.stringify(people)).not.toContain('.name');
   });
 });

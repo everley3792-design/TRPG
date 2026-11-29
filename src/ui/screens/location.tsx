@@ -26,7 +26,7 @@ type RouteInfo = { ok: true; minutes: number; hops: { to: string }[] } | { ok: f
 interface Pending { to: string; name: string; route: RouteInfo }
 
 /** The player's view of where they are: the place, the way on, and the time it costs. */
-export function LocationScreen(props: { initial: SessionSnapshot; onExit: () => void; onDiagnostics: () => void; onRules: () => void; onCharacter: () => void; onInventory: () => void; onCombat: () => void }) {
+export function LocationScreen(props: { initial: SessionSnapshot; onExit: () => void; onDiagnostics: () => void; onRules: () => void; onCharacter: () => void; onInventory: () => void; onCombat: () => void; onPerson: (npc: string) => void; onPeople: () => void }) {
   const t = useT();
   const { kernel, notify, fail } = useServices();
   const [clock, setClock] = useState<ClockNow>(props.initial.clock);
@@ -189,11 +189,13 @@ export function LocationScreen(props: { initial: SessionSnapshot; onExit: () => 
                 <li key={p.id}>
                   <details>
                     <summary>
-                      <span class="person">{t(p.epithet_key)}</span>
+                      <span class="person">{p.name_key ? t(p.name_key) : t(p.epithet_key)}</span>
                       {p.activity && <span class="doing"> — {t(p.activity.doing_key)}</span>}
                     </summary>
                     <p class="prose muted">{t(p.description_key)}</p>
-                    <p class="faint" style={{ margin: 0, fontSize: 'var(--fs-xs)' }}>{t('ui.people.unknown_name')}</p>
+                    {p.name_key ? <p class="faint" style={{ margin: 0, fontSize: 'var(--fs-xs)' }}>{t(p.name_key)} · {t(`social.attitude.${p.attitude ?? 'neutral'}`)}</p>
+                      : <p class="faint" style={{ margin: 0, fontSize: 'var(--fs-xs)' }}>{t('ui.people.unknown_name')}</p>}
+                    <button class="btn compact" onClick={() => props.onPerson(p.id)}>{t(p.name_key ? 'ui.people.approach' : 'ui.people.approach_stranger')}</button>
                   </details>
                 </li>
               ))}
@@ -305,9 +307,10 @@ export function LocationScreen(props: { initial: SessionSnapshot; onExit: () => 
           <dt>{t('ui.harness.playtime')}</dt><dd>{formatDuration(playtime)}</dd>
           <dt>{t('ui.harness.seed')}</dt><dd class="mono">{props.initial.seed}</dd>
         </dl>
-        <div class="row">
+        <div class="row wrap">
           <button class="btn compact" onClick={props.onCharacter}>{t('ui.world.character')}</button>
           <button class="btn compact" onClick={props.onInventory}>{t('ui.world.inventory')}</button>
+          <button class="btn compact" onClick={props.onPeople}>{t('ui.world.people')}</button>
           <button class="btn compact" onClick={props.onRules}>{t('ui.world.rules')}</button>
           <button class="btn compact" onClick={props.onDiagnostics}>{t('ui.world.dev_tools')}</button>
         </div>

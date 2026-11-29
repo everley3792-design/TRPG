@@ -3,6 +3,39 @@
 All notable changes. Versions follow semantic versioning; the save schema
 version is tracked separately (docs/DATA_SCHEMA.md).
 
+## [0.8.0] — 2026-11-29
+
+### Added
+- `knowledge`, `memory`, `relationships` and `social` modules (save schema
+  8): directed multi-variable relationships (affection, trust, respect,
+  familiarity) with derived stages; social-tie graph seeded from content;
+  structured memories with importance, valence, fading and a 200-per-person
+  cap; knowledge of names, interests and gift preferences.
+- NPC free will (`npcs/utility.ts`): at each schedule block NPCs weigh
+  obligations, needs, friends, gathering places and interests; the plan and
+  its reason are stored in `npc_state`.
+- Autonomous social life: co-located NPCs talk hourly; compatibility moves
+  affection towards a set point; quarrels with a week's cooldown; friendship
+  and enmity milestones become lasting memories; gossip about the player
+  spreads with lineage and colours first impressions.
+- Player actions: introduce (first-impression check), chat about 14 topics,
+  compliment, give gifts, be rude — each takes time, most roll CHA
+  (Persuasion), kindness the same day has diminishing returns.
+- Content types `topic` and `social_tie`; NPC `personality`, `values`,
+  `interests`, `dislikes`, `gift_likes`, `gift_dislikes`; activity
+  `npc_role`; need `need.social` and rule `rule.needs.social`.
+- Person and People screens; names and attitude in "People here"; 0.8.0
+  save fixture; ADR-0011.
+
+### Changed
+- `needs.adjust` on abstract entities keeps their integration timeline;
+  `needs.integrate` accepts per-need `multipliers`.
+- `npcs.at` returns `name_key` (once introduced) and `attitude`.
+
+### Fixed
+- Person journal showed "someone" for the person just met (names loaded
+  before the introduction).
+
 ## [0.7.0] — 2026-11-29
 
 ### Added

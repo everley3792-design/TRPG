@@ -96,6 +96,7 @@ export const inventoryModule: GameModule = {
       const capacity = capacityOf(ctx, entity);
       return { copper: money(ctx.db, entity), items, equipment: eq, weight, capacity, encumbrance: encumbrance(weight, capacity).level };
     });
+    api.query('inventory.item_names', (ctx) => ctx.content.list('item').map((i) => ({ id: i.id, name_key: i.name_key })));
     api.query('inventory.count', (ctx, a: { entity: string; item: string }) => count(ctx.db, a.entity, a.item));
     api.query('inventory.money', (ctx, a: { entity: string }) => money(ctx.db, a.entity));
     api.query('inventory.equipped', (ctx, a: { entity: string }) => equipped(ctx.db, a.entity));

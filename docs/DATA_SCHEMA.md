@@ -23,7 +23,7 @@ Migrations are append-only; never edit a shipped migration.
 | `entity_activity(entity_id PK, activity_id, started_at)` | activities | *(schema 3)* Only exists inside an action; a committed row is an invariant violation |
 | `region_weather(region_id PK, weather_id, since_minute, day_index, day_offset REAL)` | weather | *(schema 4)* Current weather of each region with a climate; temperature is computed, not stored |
 | `need_entities(entity_id PK, mode detailed/abstract)` | needs | *(schema 5)* `detailed` = updated every tick (player); `abstract` = integrated by the owning module (NPCs) |
-| `npc_state(npc_id PK, level 1–4, block_key, itinerary JSON, updated_at)` | npcs | *(schema 5)* Simulation level, the schedule block in effect, legs `[{to, at}]` of the walk in progress |
+| `npc_state(npc_id PK, level 1–4, block_key, itinerary JSON, updated_at, plan_location, plan_activity, plan_started_at, plan_reason)` | npcs | *(schema 5; plan columns schema 8)* Simulation level, the schedule block in effect, legs `[{to, at}]` of the walk in progress, and what free will chose for the block |
 | `characters(entity_id PK, name, species_id, background_id, age, legal_adult 0/1, gender, created_at)` | character | *(schema 6)* Player character now; NPC sheets later |
 | `character_attributes(entity_id, attribute str…cha, score 1–20)` | character | *(schema 6)* Final scores (point buy + species) |
 | `character_skills(entity_id, skill_id, level 0–5, xp)` | character | *(schema 6)* One row per declared skill; `xp ≥ threshold(level)` |
@@ -32,6 +32,10 @@ Migrations are append-only; never edit a shipped migration.
 | `shop_stock(shop_id, item_id, quantity)`, `shop_state(shop_id, funds, restocked_day)` | shops | *(schema 7)* |
 | `entity_conditions(entity_id, condition_id, applied_at, expires_at, source)` | conditions | *(schema 7)* Persistent conditions only |
 | `combats(combat_id, encounter_id, status active/won/lost/fled, state JSON, started_at, ended_at)` | combat | *(schema 7)* At most one active |
+| `knowledge(entity_id, key, value, learned_at)` | knowledge | *(schema 8)* Namespaced facts: `npc.name:<npc>`, `npc.likes:<npc>:<topic>`, `npc.gift_likes:<npc>:<item>`… |
+| `memories(memory_id PK, owner_id, created_at, type, subject_id, location_id, importance 0–10, valence −5…5, text_key, params JSON, persistence lasting/fading, source_memory, source_entity)` | memory | *(schema 8)* ≤ 200 per owner; fading memories lose 1 importance every 3 days |
+| `relationships(from_id, to_id, variable, value −100…100, updated_at)` | relationships | *(schema 8)* Directed; one row per variable (affection, trust, respect, familiarity; romance variables later without migration). A row means they have met |
+| `social_ties(a_id, b_id, type, since)` | relationships | *(schema 8)* Family, friend, colleague, mentor, rival, neighbour — seeded from content |
 
 Retention: `GameRuntime.prune()` runs before each save and keeps the latest
 5,000 actions and 10,000 non-deduplicated events. Dedupe-keyed events are
@@ -49,11 +53,13 @@ never pruned.
 | `rule` | `name_key`, `description_key`, `category`, `new_game_only`, `type` boolean / number (`min`, `max`, `step`) / enum (`values`), `default` | Defaults checked against the type |
 | `rule_preset` | `name_key`, `description_key`, `recommended`, `order`, `values{ruleId: value}` | Values checked against each rule |
 | `need` | `name_key`, `enabled_by_rule` (boolean rule), `initial`, `decay_per_hour`, `low`, `critical`, `order` | `critical < low` |
-| `activity` | `name_key`, `done_key` (required if player-selectable), `doing_key` (third person), `practice{skill, xp_per_hour}`, `check{attribute, skill?, dc, label_key}`, `mishap{need_deltas, text_key}` (on critical failure), `outcome_keys{outcome: key}`, `player_selectable`, `location_tags[]`, `hours[{from,to}]`, `durations[]`, `any_duration`, `until_full{need, max_minutes, label_key}`, `refuse_if_above{need, value, reason_key}`, `need_rates{needId: per hour}`, `hours_key` | Travel in mode M uses `activity.travel.M` if defined |
+| `activity` | `name_key`, `done_key` (required if player-selectable), `doing_key` (third person), `practice{skill, xp_per_hour}`, `check{attribute, skill?, dc, label_key}`, `mishap{need_deltas, text_key}` (on critical failure), `outcome_keys{outcome: key}`, `player_selectable`, `location_tags[]`, `hours[{from,to}]`, `durations[]`, `any_duration`, `until_full{need, max_minutes, label_key}`, `refuse_if_above{need, value, reason_key}`, `need_rates{needId: per hour}`, `hours_key`, `npc_role` (obligation/routine/free — how NPC free will treats a block doing this) | Travel in mode M uses `activity.travel.M` if defined |
 | `weather` | `name_key`, `description_key`, `precipitation` (none/rain/snow), `temp_modifier`, `min_temp`/`max_temp` (on base temperature), `travel_multiplier` (≥1), `exposure_rates{need: per hour}` (outdoors), `magical` | |
 | `climate` | `persistence` (0–0.95), `seasons{seasonId: {temp_mean, temp_range, diurnal, weather{weatherId: weight}}}` | Every calendar season covered; some weather possible at every reachable temperature |
 | `schedule` | `blocks[{days?, from, to, location ('home' or id), activity}]`, `default{location, activity}` | Blocks inside the day, weekdays real, no overlaps per weekday |
-| `npc` | `name_key`, `epithet_key`, `description_key`, `age`, **`adult` (explicit)**, `importance` (important/ordinary), `home`, `schedule`, `tags` | Every place in the schedule reachable from home |
+| `npc` | `name_key`, `epithet_key`, `description_key`, `age`, **`adult` (explicit)**, `importance` (important/ordinary), `home`, `schedule`, `tags`, `personality{sociability, warmth, curiosity, discipline, boldness}` (−3…3), `values[]`, `interests[]`/`dislikes[]` (topics), `gift_likes[]`/`gift_dislikes[]` (item ids or `category:<c>`) | Every place in the schedule reachable from home; topics exist |
+| `topic` | `name_key`, `place_tags[]` (where people interested in it like to spend free time) | |
+| `social_tie` | `a`, `b` (NPCs), `type`, `values{affection, trust, respect, familiarity}`, optional `b_to_a` | Seeded once per world (new worlds and on load) |
 | `skill` | `name_key`, `description_key`, `attribute`, `category` | 36 in core |
 | `species` | `name_key`, `description_key`, `biology_key`, `playable`, `lifespan`, `maturity_age`, `min_player_age` (≥ 18, ≥ maturity), `max_player_age`, `attribute_modifiers`, `need_multipliers`, `temperature_tolerance{cold, heat}` | Modifiers within ±2, total ≤ +2 |
 | `background` | `name_key`, `description_key`, `skills[]` (start at Beginner), `starting_money`, `starting_items[]` | Distinct skills |
@@ -73,7 +79,7 @@ string keys dotted lowercase with at least one dot.
 
 ## Planned tables (not yet created)
 
-Per GDD Part 20.6: `players`, `npc_memories`, `relationships`,
-`quest_progress`, `inventory_entries`, `faction_memberships`, `properties`,
+Per GDD Part 20.6: `players`,
+`quest_progress`, `faction_memberships`, `properties`,
 `households`, `academic_records`, `chronicle_entries`, … Each will arrive with
 its owning module and a new migration.

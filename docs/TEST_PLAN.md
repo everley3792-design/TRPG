@@ -2,7 +2,7 @@
 
 Run everything: `npm run check` (typecheck + tests + content validation).
 
-## Current suite — 214 tests, all passing (2026-11-29, v0.7.0)
+## Current suite — 226 tests, all passing (2026-11-29, v0.8.0)
 
 | File | Layer | Covers |
 |---|---|---|
@@ -25,11 +25,20 @@ Run everything: `npm run check` (typecheck + tests + content validation).
 | `tests/integration/items.test.ts` | integration | background kits; using food; equipping, two-handed swaps; encumbrance slows travel; cloak and cold; shops open by keeper schedule, buy/sell, stock and funds, daily restock; weakness from critical hunger shown in checks and lifted by eating; poison damage and saves; levels, attribute increases; regeneration and sleep |
 | `tests/integration/combat.test.ts` | integration + simulation | training construct end to end (gate, rolls shown, time passes, no death); determinism; manual stamina use; ambush interrupts travel; rescue on defeat; permanent death refuses all actions; 200-fight soak |
 | `tests/simulation/combat-balance.test.ts` | balance | level-1 win-rate bands vs construct and lurker (ADR-0010) |
+| `tests/unit/utility.test.ts` | unit | NPC free will: obligations kept, critical needs override, loneliness seeks friends, hunger, interests by curiosity vs discipline, travel penalty |
+| `tests/integration/social.test.ts` | integration + simulation | social graph seeded and directed; introductions (presence, once, name shown, both remember, 5 min); conversation likes/dislikes learned, diminishing returns; gifts (preferences, item changes hands, two a day); rudeness → lasting memory → gossip once per listener, weaker per telling, colours opinion; two weeks of autonomous life (familiarity grows, free will chooses, values in bounds, nobody lonely to critical); fading and the 200 cap; needs.adjust on abstract NPCs |
 | `tests/integration/fixtures.test.ts` | compatibility | every save in `tests/fixtures/saves/` loads, verifies, plays and re-saves |
 | `tests/simulation/clock-long-run.test.ts` | simulation | one simulated year with irregular steps (each boundary once), step limit, 2,000-action perf budget, pruning keeps dedupe guards |
 | `tests/architecture/boundaries.test.ts` | architecture | table ownership, schema coverage, module import rules, kernel/UI separation, no nondeterminism in modules |
 
 ## Manual / scripted checks
+
+0.8.0: production build in headless Chromium (en, zh-TW): company need on
+the location screen; Gatehouse — the day porter shown by role; approach,
+introduce (name and attitude appear), chat about the weather (liked, learned)
+and fighting (disliked, learned), journal entries, People screen. Found and
+fixed: journal named the person just met "someone"; five footer buttons
+wrapped badly at 390 px. Zero console errors.
 
 0.7.0: production build in headless Chromium (en, zh-TW): permanent-death
 toggle at new world; Minor Nobility kit (short sword, cloak); construct

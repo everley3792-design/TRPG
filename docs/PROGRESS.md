@@ -2,8 +2,8 @@
 
 Read this first when resuming work, then verify against the repository.
 
-* **Current phase:** Phase 2 complete; next Phase 3 (NPC personalities, utility AI, memory, relationships)
-* **Version:** 0.7.0 · **Save schema:** 7 · **Save format:** 1
+* **Current phase:** Phase 3 complete; next Phase 4 (dialogue, event engine, quests, consequences)
+* **Version:** 0.8.0 · **Save schema:** 8 · **Save format:** 1
 * **Last updated:** 2026-11-29
 
 ## Completed modules
@@ -13,9 +13,10 @@ save service, GameSession, GameEngine, worker host + client, modules
 `session`, `clock`, `flags`, `world` (regions, locations, travel, knowledge),
 `rules`, `needs`, `activities`, `weather`, `npcs` (schedules, itineraries,
 four simulation levels, need integration), `character` (incl. vitals and levels), `dice`, `inventory`, `shops`,
-`conditions`, `combat`, character creation and sheet, inventory, combat
+`conditions`, `combat`, `knowledge`, `memory`, `relationships`, `social`
+(NPC free will in `npcs`), person and people screens, character creation and sheet, inventory, combat
 and death screens, dice card, location screen with region map, needs and
-actions, new-world (preset) and World Rules screens, save fixtures for 0.1.0–0.7.0, UI
+actions, new-world (preset) and World Rules screens, save fixtures for 0.1.0–0.8.0, UI
 shell, Capacitor storage, Android project, CI.
 
 ## Partially completed
@@ -24,13 +25,13 @@ shell, Capacitor storage, Android project, CI.
   synchronous within composite commands); no time-driven consumers yet.
 
 ## Test results (2026-11-29)
-`npm run check`: typecheck clean · 214/214 tests passed · content valid.
-Headless Chromium end-to-end (combat, shops, inventory, creation, study, NPCs,
+`npm run check`: typecheck clean · 226/226 tests passed · content valid.
+Headless Chromium end-to-end (introductions, conversation, people, combat, shops, inventory, creation, study, NPCs,
 weather, travel, save/reload): passed.
-`npm run android:apk`: BUILD SUCCESSFUL, debug APK v0.7.0 (versionCode 700).
+`npm run android:apk`: BUILD SUCCESSFUL, debug APK v0.8.0 (versionCode 800).
 
 ## Next recommended task
-TODO.md #1 (device verification), then Phase 3.
+TODO.md #1 (device verification), then Phase 4.
 
 ## Important decisions
 See DECISIONS.md.
