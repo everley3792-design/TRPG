@@ -45,6 +45,8 @@ export interface NewGameOptions {
   backgrounds: import('./content/schema').BackgroundDef[];
   attributePresets: import('./content/schema').AttributePresetDef[];
   skills: import('./content/schema').SkillDef[];
+  currencies: import('./content/schema').CurrencyDef[];
+  newGameRules: import('./content/schema').RuleDef[];
 }
 
 export interface Diagnostics {
@@ -201,6 +203,8 @@ export class GameEngine {
         backgrounds: c.list('background'),
         attributePresets: c.list('attribute_preset'),
         skills: c.list('skill'),
+        currencies: [...c.list('currency')].sort((a, b) => b.value - a.value),
+        newGameRules: c.list('rule').filter((r) => r.new_game_only),
       };
     });
   }

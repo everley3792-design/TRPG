@@ -1,6 +1,6 @@
 # Data Schema
 
-Save schema version: **6** (`src/kernel/data/migrations/`).
+Save schema version: **7** (`src/kernel/data/migrations/`).
 Migrations are append-only; never edit a shipped migration.
 
 ## Dynamic state (inside every save)
@@ -27,6 +27,11 @@ Migrations are append-only; never edit a shipped migration.
 | `characters(entity_id PK, name, species_id, background_id, age, legal_adult 0/1, gender, created_at)` | character | *(schema 6)* Player character now; NPC sheets later |
 | `character_attributes(entity_id, attribute str…cha, score 1–20)` | character | *(schema 6)* Final scores (point buy + species) |
 | `character_skills(entity_id, skill_id, level 0–5, xp)` | character | *(schema 6)* One row per declared skill; `xp ≥ threshold(level)` |
+| `character_vitals(entity_id, hp, sp, experience, level 1–20, attribute_points, dead)` | character | *(schema 7)* Max HP/SP are derived, not stored |
+| `wallets(entity_id, copper ≥ 0)`, `inventory_entries(entity_id, item_id, quantity > 0)`, `equipment(entity_id, slot, item_id)` | inventory | *(schema 7)* |
+| `shop_stock(shop_id, item_id, quantity)`, `shop_state(shop_id, funds, restocked_day)` | shops | *(schema 7)* |
+| `entity_conditions(entity_id, condition_id, applied_at, expires_at, source)` | conditions | *(schema 7)* Persistent conditions only |
+| `combats(combat_id, encounter_id, status active/won/lost/fled, state JSON, started_at, ended_at)` | combat | *(schema 7)* At most one active |
 
 Retention: `GameRuntime.prune()` runs before each save and keeps the latest
 5,000 actions and 10,000 non-deduplicated events. Dedupe-keyed events are
@@ -51,8 +56,14 @@ never pruned.
 | `npc` | `name_key`, `epithet_key`, `description_key`, `age`, **`adult` (explicit)**, `importance` (important/ordinary), `home`, `schedule`, `tags` | Every place in the schedule reachable from home |
 | `skill` | `name_key`, `description_key`, `attribute`, `category` | 36 in core |
 | `species` | `name_key`, `description_key`, `biology_key`, `playable`, `lifespan`, `maturity_age`, `min_player_age` (≥ 18, ≥ maturity), `max_player_age`, `attribute_modifiers`, `need_multipliers`, `temperature_tolerance{cold, heat}` | Modifiers within ±2, total ≤ +2 |
-| `background` | `name_key`, `description_key`, `skills[]` (start at Beginner) | Distinct skills |
+| `background` | `name_key`, `description_key`, `skills[]` (start at Beginner), `starting_money`, `starting_items[]` | Distinct skills |
 | `attribute_preset` | `name_key`, `description_key`, `scores` | Must be a legal point buy |
+| `currency` | `name_key`, `symbol_key`, `value` (copper) | |
+| `item` | `name_key`, `description_key`, `category`, `weight` (kg), `value` (copper), `max_stack`, `consumable{minutes, need_deltas, remove_conditions, heal, usable_in_combat}`, `equipment{slot, two_handed, weapon{damage, damage_type, attribute, skill, reach}, armor{ac, max_dex}, temperature_tolerance}` | |
+| `shop` | `name_key`, `location`, `keeper` (NPC), `markup`, `buys_at`, `buys_categories`, `funds`, `stock[{item, quantity, restock_per_day}]` | |
+| `condition` | `name_key`, `description_key`, `scope` combat/persistent, `rounds`/`minutes`, `save{attribute, dc}`, `from_needs[]`, `effects{check_modifier, attack_disadvantage, ac_modifier, damage_modifier, skip_turn, damage_per_turn, damage_type, need_rates, travel_multiplier}` | Combat conditions need `rounds` |
+| `enemy` | `creature_type`, `level`, `hp`, `ac`, `initiative`, `attacks[{to_hit, damage, damage_type, applies{condition, chance}}]`, `resistances`, `temperament`, `experience`, `loot[]` | |
+| `encounter` | `enemies[{enemy, count}]`, `lethal`, `ambush{location, hours, chance}`, `rescue{location, text_key}`, `intro_key`, `victory_key` | |
 | `temperature_band` | `name_key`, `from` (inclusive) / `to` (exclusive) °C, `exposure_rates` (outdoors and under cover) | Bands must not overlap |
 | `strings` | `locale`, `strings{key: text}` | Tables for one locale merge in load order |
 

@@ -11,6 +11,9 @@ import type { ClockNow } from '../../kernel/modules/clock/clock.module';
 import type { NeedState } from '../../kernel/modules/needs/needs.module';
 import type { NpcPresence } from '../../kernel/modules/npcs/npcs.module';
 import type { WeatherHere } from '../../kernel/modules/weather/weather.module';
+import type { ShopView } from '../../kernel/modules/shops/shops.module';
+import type { ConditionDef } from '../../kernel/content/schema';
+import { formatMoney, useCurrencies } from '../money';
 import type { HereView, MapView } from '../../kernel/modules/world/world.module';
 import { Confirm } from '../components';
 import { formatDate, formatDuration, formatMinutes, formatTime } from '../format';
@@ -23,7 +26,7 @@ type RouteInfo = { ok: true; minutes: number; hops: { to: string }[] } | { ok: f
 interface Pending { to: string; name: string; route: RouteInfo }
 
 /** The player's view of where they are: the place, the way on, and the time it costs. */
-export function LocationScreen(props: { initial: SessionSnapshot; onExit: () => void; onDiagnostics: () => void; onRules: () => void; onCharacter: () => void }) {
+export function LocationScreen(props: { initial: SessionSnapshot; onExit: () => void; onDiagnostics: () => void; onRules: () => void; onCharacter: () => void; onInventory: () => void; onCombat: () => void }) {
   const t = useT();
   const { kernel, notify, fail } = useServices();
   const [clock, setClock] = useState<ClockNow>(props.initial.clock);
@@ -34,6 +37,10 @@ export function LocationScreen(props: { initial: SessionSnapshot; onExit: () => 
   const [activities, setActivities] = useState<AvailableActivity[]>([]);
   const [weather, setWeather] = useState<WeatherHere | null>(null);
   const [people, setPeople] = useState<NpcPresence[]>([]);
+  const [shops, setShops] = useState<ShopView[]>([]);
+  const [conds, setConds] = useState<{ def: ConditionDef }[]>([]);
+  const [money, setMoney] = useState(0);
+  const currencies = useCurrencies(kernel);
   const [result, setResult] = useState<{ check: CheckOutcome | null; lines: string[] } | null>(null);
   const [skillNames, setSkillNames] = useState<Record<string, string>>({});
   const placeRef = useRef<HTMLElement>(null);
@@ -58,7 +65,15 @@ export function LocationScreen(props: { initial: SessionSnapshot; onExit: () => 
       kernel.api.query<WeatherHere | null>('weather.here'),
     ]);
     setClock(c); setHere(h); setMap(m); setNeeds(n); setActivities(a); setWeather(w);
-    setPeople(await kernel.api.query<NpcPresence[]>('npcs.at', { location: h.location.id }));
+    const [pp, sh, cd, mn, fight] = await Promise.all([
+      kernel.api.query<NpcPresence[]>('npcs.at', { location: h.location.id }),
+      kernel.api.query<ShopView[]>('shops.here'),
+      kernel.api.query<{ def: ConditionDef }[]>('conditions.of', { entity: 'player' }),
+      kernel.api.query<number>('inventory.money', { entity: 'player' }),
+      kernel.api.query<string | null>('combat.active'),
+    ]);
+    setPeople(pp); setShops(sh); setConds(cd); setMoney(mn);
+    if (fight) props.onCombat();
   };
 
   useEffect(() => {
@@ -80,8 +95,9 @@ export function LocationScreen(props: { initial: SessionSnapshot; onExit: () => 
   const go = (to: string) => act(async () => {
     setPending(null);
     setResult(null);
-    const out = await kernel.api.dispatch<{ minutes: number; path: string[] }>('world.travel', { to });
-    if (!out.ok) { notify('error', t('ui.error.generic', { message: out.error.message })); return; }
+    const out = await kernel.api.dispatch<{ minutes: number; path: string[]; interrupted?: boolean }>('world.travel', { to });
+    if (!out.ok) { notify('error', t('ui.error.generic', { message: t(out.error.message) })); return; }
+    if (out.result.interrupted) { notify('warn', t('ui.world.interrupted')); return; } // refresh() opens the fight
     const name = nameOf(t, map, here, to);
     const via = out.result.path.slice(0, -1).map((id) => nameOf(t, map, here, id));
     const base = t('ui.world.travelled', { place: name, minutes: out.result.minutes });
@@ -101,6 +117,7 @@ export function LocationScreen(props: { initial: SessionSnapshot; onExit: () => 
     const out = await kernel.api.dispatch<PerformResult>('activities.perform', { activity, ...opts });
     if (!out.ok) { notify('warn', t(out.error.message)); return; }
     const r = out.result;
+    if (r.combat) return; // refresh() opens the fight
     setNarration(t(r.done_key, { duration: formatMinutes(t, r.minutes), minutes: r.minutes }));
     const lines: string[] = [];
     if (r.mishap_key) lines.push(t(r.mishap_key));
@@ -134,6 +151,7 @@ export function LocationScreen(props: { initial: SessionSnapshot; onExit: () => 
         <button class="back" onClick={props.onExit}>← {t('ui.harness.to_title')}</button>
       </header>
       <div class="daybar" aria-hidden="true"><span style={{ width: `${dayProgress}%` }} /></div>
+      {conds.length > 0 && <div class="conditions-row">{conds.map((c) => <span key={c.def.id} class="tag bad" title={t(c.def.description_key)}>{t(c.def.name_key)}</span>)}</div>}
       {needs.some((n) => n.enabled) && (
         <ul class="needs" aria-label="needs">
           {needs.filter((n) => n.enabled).map((n) => (
@@ -215,7 +233,9 @@ export function LocationScreen(props: { initial: SessionSnapshot; onExit: () => 
             <li key={a.id}>
               <span class="slot-head"><span>{t(a.name_key)}</span></span>
               {a.check && <span class="check-line">{t('ui.activity.check', { label: t(a.check.label_key), dc: a.check.dc })}{a.practice ? ` · ${t('ui.activity.practises', { skill: skillNames[a.practice.skill] ?? '' })}` : ''}</span>}
-              {a.available ? (
+              {a.available && a.encounter ? (
+                <div class="row"><button class="btn compact primary" disabled={busy} onClick={() => perform(a.id, {})}>{t('ui.activity.begin')}</button></div>
+              ) : a.available ? (
                 <div class="row">
                   {a.durations.map((m) => <button key={m} class="btn compact" disabled={busy} onClick={() => perform(a.id, { minutes: m })}>{formatMinutes(t, m)}</button>)}
                   {a.anyDuration && cal && (
@@ -230,6 +250,45 @@ export function LocationScreen(props: { initial: SessionSnapshot; onExit: () => 
           ))}
         </ul>
       </section>
+
+      {shops.map((s) => (
+        <section class="panel shop" key={s.shop.id}>
+          <p class="eyebrow">{t(s.shop.name_key)}</p>
+          <span class={`tag ${s.open ? 'warn' : ''}`}>{s.open ? t('ui.shop.open', { keeper: s.keeper_epithet_key ? t(s.keeper_epithet_key) : '' }) : t('ui.shop.closed')}</span>
+          {s.open && (
+            <>
+              <p class="mono faint" style={{ margin: 0 }}>{t('ui.inventory.money')}: {formatMoney(t, currencies, money)}</p>
+              <ul class="list stock">
+                {s.stock.map((x) => (
+                  <li key={x.item.id}>
+                    <span>{t(x.item.name_key)} <span class="faint mono">{t('ui.shop.stock', { n: x.quantity })}</span></span>
+                    <button class="btn compact" disabled={busy || x.quantity < 1 || money < x.price} onClick={() => act(async () => {
+                      const out = await kernel.api.dispatch<{ cost: number }>('shops.buy', { shop: s.shop.id, item: x.item.id, quantity: 1 });
+                      if (!out.ok) notify('warn', t(out.error.message)); else notify('info', t('ui.shop.bought', { item: t(x.item.name_key), money: formatMoney(t, currencies, out.result.cost) }));
+                    })}>{t('ui.shop.buy')} · {formatMoney(t, currencies, x.price)}</button>
+                  </li>
+                ))}
+              </ul>
+              {s.buys.length > 0 && (
+                <>
+                  <p class="eyebrow">{t('ui.shop.sell')} <span class="faint">· {t('ui.shop.funds', { money: formatMoney(t, currencies, s.funds) })}</span></p>
+                  <ul class="list stock">
+                    {s.buys.map((x) => (
+                      <li key={x.item.id}>
+                        <span>{t(x.item.name_key)} <span class="faint mono">×{x.quantity}</span></span>
+                        <button class="btn compact" disabled={busy || s.funds < x.price} onClick={() => act(async () => {
+                          const out = await kernel.api.dispatch<{ paid: number }>('shops.sell', { shop: s.shop.id, item: x.item.id, quantity: 1 });
+                          if (!out.ok) notify('warn', t(out.error.message)); else notify('info', t('ui.shop.sold', { item: t(x.item.name_key), money: formatMoney(t, currencies, out.result.paid) }));
+                        })}>{t('ui.shop.sell')} · {formatMoney(t, currencies, x.price)}</button>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+            </>
+          )}
+        </section>
+      ))}
 
       <section class="panel">
         <p class="eyebrow">{t('ui.world.system')}</p>
@@ -248,6 +307,7 @@ export function LocationScreen(props: { initial: SessionSnapshot; onExit: () => 
         </dl>
         <div class="row">
           <button class="btn compact" onClick={props.onCharacter}>{t('ui.world.character')}</button>
+          <button class="btn compact" onClick={props.onInventory}>{t('ui.world.inventory')}</button>
           <button class="btn compact" onClick={props.onRules}>{t('ui.world.rules')}</button>
           <button class="btn compact" onClick={props.onDiagnostics}>{t('ui.world.dev_tools')}</button>
         </div>

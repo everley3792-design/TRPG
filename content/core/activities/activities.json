@@ -402,6 +402,23 @@
         },
         "text_key": "activity.garden.tend.mishap"
       }
+    },
+    {
+      "id": "activity.train.construct",
+      "name_key": "activity.train.construct.name",
+      "done_key": "activity.train.construct.done",
+      "doing_key": "activity.train.construct.doing",
+      "location_tags": [
+        "training"
+      ],
+      "hours": [
+        {
+          "from": 6,
+          "to": 21
+        }
+      ],
+      "hours_key": "activity.train.hours",
+      "starts_encounter": "encounter.yard_construct"
     }
   ]
 }

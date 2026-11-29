@@ -82,16 +82,21 @@ function recordVisit(ctx: CommandContext, entity: string, location: string, at =
  * weather module is installed. Route *choice* uses base times so it stays
  * stable; the cost the traveller pays uses these.
  */
-function legMinutes(ctx: QueryContext, from: string, to: string, base: number): number {
-  if (!ctx.hasQuery('weather.leg_multiplier')) return base;
-  return Math.ceil(base * ctx.query<number>('weather.leg_multiplier', { from, to }));
+function legMinutes(ctx: QueryContext, from: string, to: string, base: number, entity?: string): number {
+  let m = ctx.hasQuery('weather.leg_multiplier') ? ctx.query<number>('weather.leg_multiplier', { from, to }) : 1;
+  if (entity) {
+    // A heavy pack or a debilitating condition slows the traveller on every leg.
+    if (ctx.hasQuery('inventory.travel_multiplier')) m *= ctx.query<number>('inventory.travel_multiplier', { entity });
+    if (ctx.hasQuery('conditions.effects')) m *= ctx.query<{ travel_multiplier: number }>('conditions.effects', { entity }).travel_multiplier;
+  }
+  return Math.ceil(base * m);
 }
 
 type PlannedRoute = { hops: (Route['hops'][number] & { base: number })[]; minutes: number; baseMinutes: number };
 
-function withWeather(ctx: QueryContext, from: string, route: Route): PlannedRoute {
+function withWeather(ctx: QueryContext, from: string, route: Route, entity?: string): PlannedRoute {
   let at = from;
-  const hops = route.hops.map((h) => { const m = legMinutes(ctx, at, h.to, h.minutes); at = h.to; return { ...h, minutes: m, base: h.minutes }; });
+  const hops = route.hops.map((h) => { const m = legMinutes(ctx, at, h.to, h.minutes, entity); at = h.to; return { ...h, minutes: m, base: h.minutes }; });
   return { hops, minutes: hops.reduce((n, h) => n + h.minutes, 0), baseMinutes: route.minutes };
 }
 
@@ -102,7 +107,7 @@ function planRoute(ctx: QueryContext, entity: string, to: string): { from: strin
   if (pos.location_id === to) return 'Already there';
   if (!knows(ctx, entity, to)) return 'That place is not known';
   const route = graphFor(ctx.content).route(pos.location_id, to, (id) => knows(ctx, entity, id));
-  return route ? { from: pos.location_id, route: withWeather(ctx, pos.location_id, route) } : 'No known route leads there';
+  return route ? { from: pos.location_id, route: withWeather(ctx, pos.location_id, route, entity) } : 'No known route leads there';
 }
 
 export const worldModule: GameModule = {
@@ -138,7 +143,7 @@ export const worldModule: GameModule = {
       const visits = ctx.db.get<{ visit_count: number }>('SELECT visit_count FROM location_knowledge WHERE entity_id = ? AND location_id = ?', [entity, here.id]);
       const exits = graphFor(api.content).edges(here.id)
         .filter((e) => knows(ctx, entity, e.to))
-        .map((e) => { const d = loc(e.to); return { to: e.to, minutes: legMinutes(ctx, here.id, e.to, e.minutes), baseMinutes: e.minutes, mode: e.mode, name_key: d.name_key, kind: d.kind }; });
+        .map((e) => { const d = loc(e.to); return { to: e.to, minutes: legMinutes(ctx, here.id, e.to, e.minutes, entity), baseMinutes: e.minutes, mode: e.mode, name_key: d.name_key, kind: d.kind }; });
       const occupants = ctx.db.all<{ entity_id: string }>('SELECT entity_id FROM entity_locations WHERE location_id = ? AND entity_id <> ? ORDER BY entity_id', [here.id, entity]).map((r) => r.entity_id);
       return { location: here, region: region(here.region), parent: here.parent ? loc(here.parent) : null, sinceMinute: p.since_minute, visitCount: visits?.visit_count ?? 0, exits, occupants };
     });
@@ -195,9 +200,10 @@ export const worldModule: GameModule = {
         const previous = useActivity ? ctx.dispatch<{ previous: string | null }>('activities.set', { entity: p.entity, activity }).previous : null;
         let at = plan.from;
         let total = 0;
+        let interrupted = false;
         for (const hop of plan.route.hops) {
           // Weather can change on the way: each leg's cost is fixed when it is walked.
-          const minutes = legMinutes(ctx, at, hop.to, hop.base);
+          const minutes = legMinutes(ctx, at, hop.to, hop.base, p.entity);
           total += minutes;
           for (let left = minutes; left > 0; left -= TRAVEL_CHUNK_MINUTES) {
             ctx.dispatch('clock.advance', { minutes: Math.min(left, TRAVEL_CHUNK_MINUTES), reason: 'travel' });
@@ -208,13 +214,16 @@ export const worldModule: GameModule = {
           // Arrival is a consistent state: let everything react to it before the next leg.
           ctx.settle();
           at = hop.to;
+          // Something happened here (an ambush): the journey stops at this stop.
+          if (ctx.hasQuery('combat.active') && ctx.query('combat.active')) { interrupted = true; break; }
         }
         if (useActivity) {
           if (previous) ctx.dispatch('activities.set', { entity: p.entity, activity: previous });
           else ctx.dispatch('activities.clear', { entity: p.entity });
         }
-        ctx.emit({ type: 'world.travel_completed', payload: { entity: p.entity, from: plan.from, to: p.to, minutes: total, hops: plan.route.hops.length }, entityIds: [p.entity, plan.from, p.to] });
-        return { from: plan.from, to: p.to, minutes: total, baseMinutes: plan.route.baseMinutes, path: plan.route.hops.map((h) => h.to) };
+        ctx.emit({ type: 'world.travel_completed', payload: { entity: p.entity, from: plan.from, to: at, minutes: total, hops: plan.route.hops.length, interrupted }, entityIds: [p.entity, plan.from, at] });
+        const walked = plan.route.hops.slice(0, plan.route.hops.findIndex((h) => h.to === at) + 1);
+        return { from: plan.from, to: at, minutes: total, baseMinutes: plan.route.baseMinutes, path: walked.map((h) => h.to), ...(interrupted ? { interrupted: true, intended: p.to } : {}) };
       },
     });
 

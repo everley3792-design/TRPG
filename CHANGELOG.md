@@ -3,6 +3,35 @@
 All notable changes. Versions follow semantic versioning; the save schema
 version is tracked separately (docs/DATA_SCHEMA.md).
 
+## [0.7.0] — 2026-11-29
+
+### Added
+- `inventory` (money, items, equipment, use, encumbrance), `shops` (keeper-
+  gated, daily restock and float), `conditions` (persistent, need-driven,
+  hourly damage and saves), `combat` (turn-based, manoeuvres, items, flee,
+  auto mode, enemy AI, ambushes, loot, rescue or permanent death) modules;
+  vitals, experience, levels 1–20 and attribute increases in `character`.
+  Save schema 7.
+- Content types `currency`, `item`, `shop`, `condition`, `enemy`,
+  `encounter`; background kits and purses; activities can start fights.
+- Core content: 4 currencies, 20 items, 3 shops and the outfitter Odile
+  Fenwick, 12 conditions, the warding construct and the mire lurker, the
+  yard bout and the lakeshore ambush, the permanent-death rule.
+- Player-action gates; travel stops at an ambush; species + gear felt
+  temperature; conditions in checks, needs and travel.
+- Inventory, combat and death screens; shops, conditions and fight entry on
+  the location screen; level, HP/SP, AC, weapon and attribute increases on
+  the sheet; new-game-only rules at world creation.
+- Balance regression suite; 0.7.0 save fixture; ADR-0010.
+
+### Fixed
+- Level-1 balance: scholars could never beat the training construct (0%).
+  Damage no longer reduced by negative attribute modifiers; construct
+  softened and its piercing resistance removed; auto-play power strikes only
+  when likely to land and flees when hopeless (see ADR-0010).
+- Critical damage drew a useless extra die from the RNG stream.
+- English combat log agreement ("You hits", "misses You").
+
 ## [0.6.0] — 2026-11-29
 
 ### Added

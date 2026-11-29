@@ -21,6 +21,9 @@ numbers appear below.
 
 | 2026-11-29 (0.6.0) | Node 22 | hourly tick incl. species lookups | 1.43 ms/tick; journeys ≈6.4 ms (unchanged within noise) |
 
+| 2026-11-29 (0.7.0) | Node 22 | hourly tick: needs, weather, 10 NPCs, conditions, shops, regeneration | 1.83 ms/tick; journeys ≈7.4 ms; 30 days of the cast ≈2.7–3.4 s |
+| 2026-11-29 (0.7.0) | Node 22 | balance suite: 300 auto-played fights | ≈8 s |
+
 **0.5.0 NPC cost work.** First NPC version: 1.95 ms/tick. Fixes: a cheap
 `needs.last_update` query instead of computing full need states to read a
 timestamp; weather exposure resolved once per integration segment instead of

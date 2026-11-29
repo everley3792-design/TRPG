@@ -1,0 +1,49 @@
+{
+  "type": "encounter",
+  "definitions": [
+    {
+      "id": "encounter.yard_construct",
+      "name_key": "encounter.yard_construct.name",
+      "intro_key": "encounter.yard_construct.intro",
+      "enemies": [
+        {
+          "enemy": "enemy.warding_construct",
+          "count": 1
+        }
+      ],
+      "lethal": false,
+      "victory_key": "encounter.yard_construct.victory"
+    },
+    {
+      "id": "encounter.lakeshore_lurker",
+      "name_key": "encounter.lakeshore_lurker.name",
+      "intro_key": "encounter.lakeshore_lurker.intro",
+      "enemies": [
+        {
+          "enemy": "enemy.mire_lurker",
+          "count": 1
+        }
+      ],
+      "lethal": true,
+      "ambush": {
+        "location": "location.lowmere.lakeshore",
+        "hours": [
+          {
+            "from": 20,
+            "to": 24
+          },
+          {
+            "from": 0,
+            "to": 5
+          }
+        ],
+        "chance": 0.35
+      },
+      "rescue": {
+        "location": "location.lowmere.square",
+        "text_key": "encounter.lakeshore_lurker.rescue"
+      },
+      "victory_key": "encounter.lakeshore_lurker.victory"
+    }
+  ]
+}

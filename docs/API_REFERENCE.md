@@ -21,6 +21,15 @@
 | `character.create` | character | `{ name, species, background, age, adult: true, attributes }` — player, once | `{ created }` | `character.created` |
 | `character.practice` | character | `{ entity, skill, xp, source: self/instruction }` — modules only | `{ gained, level, improved, capped }` | `character.skill_improved` |
 | `dice.check` | dice | `{ entity, attribute, skill?, dc, label_key, advantage?, disadvantage?, modifiers?, hidden? }` — modules only | full `CheckOutcome` | `dice.rolled` |
+| `inventory.use` / `equip` / `unequip` / `discard` | inventory | player: `{ item }` / `{ item }` / `{ slot }` / `{ item, quantity }` | | `inventory.item_used` |
+| `inventory.give` / `take` / `adjust_money` | inventory | modules only | | `inventory.item_acquired`, `inventory.money_changed` |
+| `shops.buy` / `shops.sell` | shops | player: `{ shop, item, quantity }` — keeper must be present | `{ cost }` / `{ paid }` | `shops.traded` |
+| `conditions.apply` / `remove` | conditions | modules only | | `conditions.applied` / `removed` |
+| `character.damage` / `heal` / `set_vitals` / `gain_experience` / `die` | character | modules only | | `character.hp_changed`, `character.level_up`, `character.died` |
+| `character.raise_attribute` | character | player: `{ attribute }` — needs an attribute point | `{ score }` | `character.attribute_raised` |
+| `combat.start` | combat | modules/system: `{ encounter }` | `{ combat }` | `combat.started` |
+| `combat.act` | combat | player: `{ action: attack/power_strike/defend/second_wind/item/flee/auto, target?, item? }` | `{ combat }` | `dice.rolled`, `combat.ended` |
+| `combat.set_auto` | combat | player: `{ auto }` | | |
 | `flags.set` | flags | `{ flag, value }` — caller must be the flag's declared owner or `system` | `{ changed }` | `world.flag_changed { flag, from, to }` |
 
 ## Queries
@@ -54,6 +63,11 @@
 | `character.sheet { entity? }` | name, species, background, age, attributes {score, modifier}, skills {level, xp, next, capped} — or null |
 | `character.check_bonus { entity, attribute, skill? }` | `{ attributeModifier, skillBonus, level }` |
 | `character.need_multipliers` / `character.temperature_tolerance` `{ entity }` | species traits |
+| `inventory.of { entity? }` | money, items, equipment, weight, capacity, encumbrance |
+| `shops.here { entity? }` | shops at the location: open?, stock with prices, what they would buy, funds |
+| `conditions.of` / `conditions.effects` `{ entity }` | active conditions / combined effects |
+| `character.vitals { entity? }` | HP, SP, level, experience, attribute points, AC, initiative, capacity, weapon, dead |
+| `combat.active` / `combat.view { id? }` | active fight id / full fight state and result |
 | `activities.current { entity }` | `{ activityId, startedAt }` or null |
 | `activities.available { entity? }` | activities possible at this location (with `check` and `practice` info): `{ id, name_key, durations, anyDuration, untilFull, available, reason }` — impossible-here activities are omitted, not-now ones carry a reason |
 

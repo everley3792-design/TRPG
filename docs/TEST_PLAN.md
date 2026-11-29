@@ -2,7 +2,7 @@
 
 Run everything: `npm run check` (typecheck + tests + content validation).
 
-## Current suite — 188 tests, all passing (2026-11-29, v0.6.0)
+## Current suite — 214 tests, all passing (2026-11-29, v0.7.0)
 
 | File | Layer | Covers |
 |---|---|---|
@@ -21,11 +21,22 @@ Run everything: `npm run check` (typecheck + tests + content validation).
 | `tests/unit/d20.test.ts` | unit | modifier formula, outcome bands, breakdown, natural 20/1 shift one band only, advantage/disadvantage (incl. measured rate), automatic, opposed, group, extended |
 | `tests/unit/character-rules.test.ts` | unit | point-buy costs and budget, experience levels and caps, names in any script |
 | `tests/integration/character.test.ts` | integration | creation with species/background/adulthood; refusals (under age, under species maturity, no adulthood confirmation, over budget, bad name, unknown species); creating later for old worlds, once; transparent study check with outcome-scaled experience; checks not player-callable; levelling, self-study cap, instruction; mishap on critical failure; Veyl thirst; cold felt by species |
+| `tests/unit/derived.test.ts` | unit | levels, HP/SP, AC with armour caps, encumbrance, dice parsing and rolling |
+| `tests/integration/items.test.ts` | integration | background kits; using food; equipping, two-handed swaps; encumbrance slows travel; cloak and cold; shops open by keeper schedule, buy/sell, stock and funds, daily restock; weakness from critical hunger shown in checks and lifted by eating; poison damage and saves; levels, attribute increases; regeneration and sleep |
+| `tests/integration/combat.test.ts` | integration + simulation | training construct end to end (gate, rolls shown, time passes, no death); determinism; manual stamina use; ambush interrupts travel; rescue on defeat; permanent death refuses all actions; 200-fight soak |
+| `tests/simulation/combat-balance.test.ts` | balance | level-1 win-rate bands vs construct and lurker (ADR-0010) |
 | `tests/integration/fixtures.test.ts` | compatibility | every save in `tests/fixtures/saves/` loads, verifies, plays and re-saves |
 | `tests/simulation/clock-long-run.test.ts` | simulation | one simulated year with irregular steps (each boundary once), step limit, 2,000-action perf budget, pruning keeps dedupe guards |
 | `tests/architecture/boundaries.test.ts` | architecture | table ownership, schema coverage, module import rules, kernel/UI separation, no nondeterminism in modules |
 
 ## Manual / scripted checks
+
+0.7.0: production build in headless Chromium (en, zh-TW): permanent-death
+toggle at new world; Minor Nobility kit (short sword, cloak); construct
+fight with manual attacks then auto, rolls in the log, victory +10 xp; sheet
+shows level, HP/SP, AC 12, weapon; Market Row at 07:01 — fish stall open,
+outfitter closed; buy and eat a skewer. Found and fixed: English log
+agreement ("You hits"). Zero console errors.
 
 0.6.0: production build in headless Chromium (en, zh-TW): five-step creation
 (Veyl, Scholar's Ward, Scholar preset → 7/8/14/15/15/8 with species

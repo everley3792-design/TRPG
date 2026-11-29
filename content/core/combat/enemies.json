@@ -1,0 +1,78 @@
+{
+  "type": "enemy",
+  "definitions": [
+    {
+      "id": "enemy.warding_construct",
+      "name_key": "enemy.warding_construct.name",
+      "description_key": "enemy.warding_construct.desc",
+      "creature_type": "construct",
+      "level": 1,
+      "hp": 12,
+      "ac": 11,
+      "initiative": 0,
+      "attacks": [
+        {
+          "id": "attack.warding_construct.brass_fist",
+          "name_key": "attack.warding_construct.brass_fist",
+          "to_hit": 2,
+          "damage": "1d4",
+          "damage_type": "bludgeoning"
+        }
+      ],
+      "resistances": {
+        "poison": 0
+      },
+      "temperament": "relentless",
+      "experience": 40
+    },
+    {
+      "id": "enemy.mire_lurker",
+      "name_key": "enemy.mire_lurker.name",
+      "description_key": "enemy.mire_lurker.desc",
+      "creature_type": "beast",
+      "level": 2,
+      "hp": 13,
+      "ac": 12,
+      "initiative": 2,
+      "attacks": [
+        {
+          "id": "attack.mire_lurker.bite",
+          "name_key": "attack.mire_lurker.bite",
+          "to_hit": 4,
+          "damage": "1d6+1",
+          "damage_type": "piercing",
+          "applies": {
+            "condition": "condition.poison",
+            "chance": 0.25
+          }
+        },
+        {
+          "id": "attack.mire_lurker.claws",
+          "name_key": "attack.mire_lurker.claws",
+          "to_hit": 3,
+          "damage": "1d4+1",
+          "damage_type": "slashing",
+          "applies": {
+            "condition": "condition.bleeding",
+            "chance": 0.3
+          }
+        }
+      ],
+      "resistances": {
+        "cold": 0.5
+      },
+      "temperament": "cowardly",
+      "experience": 90,
+      "loot": [
+        {
+          "item": "item.mire_lurker_hide",
+          "chance": 0.8
+        },
+        {
+          "item": "item.lake_pearl",
+          "chance": 0.1
+        }
+      ]
+    }
+  ]
+}

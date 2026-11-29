@@ -1,0 +1,171 @@
+{
+  "type": "condition",
+  "definitions": [
+    {
+      "id": "condition.weakness",
+      "name_key": "condition.weakness.name",
+      "description_key": "condition.weakness.desc",
+      "scope": "persistent",
+      "effects": {
+        "check_modifier": -2,
+        "damage_modifier": -1,
+        "travel_multiplier": 1.2
+      },
+      "from_needs": [
+        "need.hunger",
+        "need.hydration"
+      ]
+    },
+    {
+      "id": "condition.exhaustion",
+      "name_key": "condition.exhaustion.name",
+      "description_key": "condition.exhaustion.desc",
+      "scope": "persistent",
+      "effects": {
+        "check_modifier": -3,
+        "ac_modifier": -1,
+        "travel_multiplier": 1.4
+      },
+      "from_needs": [
+        "need.sleep",
+        "need.energy"
+      ]
+    },
+    {
+      "id": "condition.battered",
+      "name_key": "condition.battered.name",
+      "description_key": "condition.battered.desc",
+      "scope": "persistent",
+      "effects": {
+        "check_modifier": -1,
+        "travel_multiplier": 1.2
+      },
+      "minutes": 480
+    },
+    {
+      "id": "condition.poison",
+      "name_key": "condition.poison.name",
+      "description_key": "condition.poison.desc",
+      "scope": "persistent",
+      "effects": {
+        "check_modifier": -1,
+        "damage_per_turn": "1d4",
+        "damage_type": "poison"
+      },
+      "minutes": 180,
+      "save": {
+        "attribute": "con",
+        "dc": 12
+      }
+    },
+    {
+      "id": "condition.curse",
+      "name_key": "condition.curse.name",
+      "description_key": "condition.curse.desc",
+      "scope": "persistent",
+      "effects": {
+        "check_modifier": -2
+      },
+      "minutes": 1440,
+      "save": {
+        "attribute": "wis",
+        "dc": 15
+      }
+    },
+    {
+      "id": "condition.bleeding",
+      "name_key": "condition.bleeding.name",
+      "description_key": "condition.bleeding.desc",
+      "scope": "combat",
+      "effects": {
+        "damage_per_turn": "1d4",
+        "damage_type": "slashing"
+      },
+      "rounds": 3,
+      "save": {
+        "attribute": "con",
+        "dc": 12
+      }
+    },
+    {
+      "id": "condition.burning",
+      "name_key": "condition.burning.name",
+      "description_key": "condition.burning.desc",
+      "scope": "combat",
+      "effects": {
+        "damage_per_turn": "1d6",
+        "damage_type": "fire"
+      },
+      "rounds": 2,
+      "save": {
+        "attribute": "dex",
+        "dc": 12
+      }
+    },
+    {
+      "id": "condition.freezing",
+      "name_key": "condition.freezing.name",
+      "description_key": "condition.freezing.desc",
+      "scope": "combat",
+      "effects": {
+        "ac_modifier": -2,
+        "damage_per_turn": "1d4",
+        "damage_type": "cold"
+      },
+      "rounds": 2
+    },
+    {
+      "id": "condition.paralysis",
+      "name_key": "condition.paralysis.name",
+      "description_key": "condition.paralysis.desc",
+      "scope": "combat",
+      "effects": {
+        "skip_turn": true
+      },
+      "rounds": 1,
+      "save": {
+        "attribute": "con",
+        "dc": 13
+      }
+    },
+    {
+      "id": "condition.fear",
+      "name_key": "condition.fear.name",
+      "description_key": "condition.fear.desc",
+      "scope": "combat",
+      "effects": {
+        "attack_disadvantage": true
+      },
+      "rounds": 2,
+      "save": {
+        "attribute": "wis",
+        "dc": 12
+      }
+    },
+    {
+      "id": "condition.charm",
+      "name_key": "condition.charm.name",
+      "description_key": "condition.charm.desc",
+      "scope": "combat",
+      "effects": {
+        "skip_turn": true
+      },
+      "rounds": 2,
+      "save": {
+        "attribute": "wis",
+        "dc": 13
+      }
+    },
+    {
+      "id": "condition.blindness",
+      "name_key": "condition.blindness.name",
+      "description_key": "condition.blindness.desc",
+      "scope": "combat",
+      "effects": {
+        "attack_disadvantage": true,
+        "ac_modifier": -2
+      },
+      "rounds": 2
+    }
+  ]
+}

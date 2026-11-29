@@ -80,6 +80,13 @@ export interface ModuleApi {
   on(type: string, handler: EventHandler, opts?: { order?: number }): void;
   /** The clock module registers the authoritative world-time reader. */
   provideTimeSource(fn: (db: SqlDb) => number): void;
+  /**
+   * Register a gate on player actions: called before every command dispatched
+   * with source `player`; returning a reason refuses it (e.g. "you are in a
+   * fight", "you have died"). Gates see the command type so they can allow
+   * the commands that belong to the state they guard.
+   */
+  gate(fn: (ctx: QueryContext, commandType: string) => string | null): void;
 }
 
 export interface GameModule {
@@ -166,6 +173,7 @@ export class GameRuntime {
   private readonly subscribers = new Map<string, Subscriber[]>();
   private readonly listeners = new Set<(events: DomainEvent[]) => void>();
   private timeSource: (db: SqlDb) => number = () => 0;
+  private readonly gates: { module: string; fn: (ctx: QueryContext, commandType: string) => string | null }[] = [];
   private subSeq = 0;
   private scope: ActionScope | null = null;
 
@@ -254,6 +262,7 @@ export class GameRuntime {
         this.subscribers.set(type, list);
       },
       provideTimeSource: (fn) => { this.timeSource = fn; },
+      gate: (fn) => { this.gates.push({ module: m.id, fn }); },
     };
     m.install(api);
   }
@@ -296,6 +305,12 @@ export class GameRuntime {
     const parsed = def.schema.safeParse(payload);
     if (!parsed.success) {
       return { ok: false, error: { code: 'VALIDATION', message: `Invalid payload for "${type}"`, details: { issues: parsed.error.issues.map((i) => ({ path: i.path.join('.'), message: i.message })) } } };
+    }
+    if ((opts.source ?? 'player') === 'player') {
+      for (const g of this.gates) {
+        const reason = g.fn(this.queryContext(), type);
+        if (reason) return { ok: false, error: { code: 'VALIDATION', message: reason, details: { gate: g.module } } };
+      }
     }
     let actionId = '';
     let scope: ActionScope | null = null;

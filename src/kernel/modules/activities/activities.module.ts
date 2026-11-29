@@ -44,6 +44,8 @@ export interface AvailableActivity {
   check: { attribute: string; skill: string | null; dc: number; label_key: string } | null;
   /** The skill practised, if any. */
   practice: { skill: string; xp_per_hour: number } | null;
+  /** Starting it begins a fight. */
+  encounter: boolean;
 }
 
 export interface PerformResult {
@@ -54,6 +56,8 @@ export interface PerformResult {
   outcome_key: string | null;
   mishap_key: string | null;
   practice: { skill: string; gained: number; level: number; improved: boolean; capped: boolean } | null;
+  /** Set when the activity started a fight. */
+  combat?: string;
 }
 
 function current(db: SqlDb, entity: string) {
@@ -120,6 +124,7 @@ export const activitiesModule: GameModule = {
           reason: b,
           check: def.check ? { attribute: def.check.attribute, skill: def.check.skill ?? null, dc: def.check.dc, label_key: def.check.label_key } : null,
           practice: def.practice ? { skill: def.practice.skill, xp_per_hour: def.practice.xp_per_hour } : null,
+          encounter: !!def.starts_encounter,
         });
       }
       return out;
@@ -142,12 +147,18 @@ export const activitiesModule: GameModule = {
           if (!n?.enabled) return 'That need is switched off in this world';
           return null;
         }
+        if (def.starts_encounter) return null;
         if (p.minutes === undefined) return 'Choose a duration';
         if (!def.any_duration && !def.durations.includes(p.minutes)) return `Duration must be one of ${def.durations.join(', ')} minutes`;
         return null;
       },
       execute(ctx, p): PerformResult {
         const def = defOf(p.activity);
+        if (def.starts_encounter) {
+          // Some activities are a fight (e.g. challenging the training construct).
+          const r = ctx.dispatch<{ combat: string }>('combat.start', { encounter: def.starts_encounter });
+          return { minutes: 0, stoppedEarly: false, done_key: def.done_key!, check: null, outcome_key: null, mishap_key: null, practice: null, combat: r.combat };
+        }
         // 1. The check is rolled as the attempt begins; a critical failure has its mishap at once.
         let check: { outcome: Outcome } | null = null;
         let mishap_key: string | null = null;

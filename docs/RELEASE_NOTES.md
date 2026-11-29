@@ -1,5 +1,19 @@
 # Release Notes
 
+## 0.7.0 — Steel and coin (2026-11-29, internal)
+
+* Money, items and equipment: carry food, medicine, weapons, armour and a
+  cloak that keeps the cold off. Your background gives you a starting kit.
+* Shops open when their keepers are there: Bram's fish stall in the morning,
+  the Drowned Lantern from noon, Fenwick's Outfitters by day.
+* Going hungry or sleepless now has teeth: weakness and exhaustion.
+* Fights: challenge the training construct in the Warding Yard, or beware the
+  lakeshore at night. Turn-based, every roll shown, with an auto mode.
+* Levels, hit points, stamina and attribute increases.
+* Choose permanent death when beginning a world — or be found and wake up
+  poorer and bruised.
+* Saves from 0.1.0–0.6.0 load and continue.
+
 ## 0.6.0 — Who you are (2026-11-29, internal)
 
 * Create your character: choose your people (Human, Veyl, Ashkin or Aethari —

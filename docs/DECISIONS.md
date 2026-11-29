@@ -10,6 +10,7 @@ Architecture decision records live in [`adr/`](adr/).
 | [0004](adr/0004-commands-events-transactions.md) | One transaction per action incl. subscribers (savepoint each); persisted, deduplicated events; exclusive table ownership |
 | [0005](adr/0005-content-packs-are-mods.md) | Base content is a mod-format pack; definitions never stored in saves |
 | [0006](adr/0006-deterministic-rng.md) | Named deterministic RNG streams persisted in the save |
+| [0010](adr/0010-items-combat-and-balance.md) | Money in copper; shops open by keeper presence; persistent vs combat conditions; need-driven conditions; player-action gates; combat bands; rescue or permanent death; measured level-1 balance with a CI test |
 | [0009](adr/0009-d20-and-progression.md) | D20 bands with one-step natural shifts; proficiency +0…+8; point buy 25; species as trade-offs; practice-only progression, self-study cap at Proficient |
 | [0008](adr/0008-npc-simulation-levels.md) | Four NPC simulation levels; itineraries; NPC needs integrated over lived timelines; NPC routine unlogged; one-day tick cap |
 | [0007](adr/0007-synchronous-nested-dispatch.md) | `ctx.dispatch()` delivers the nested command's events before returning; `kernel.after_load` runs module `onLoad` upgrades |

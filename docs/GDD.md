@@ -120,6 +120,19 @@ Ranger's Daughter, Apothecary's Apprentice, Minor Nobility.
 Practice: Vellum Library (Research, History; 07–22), Warding Yard (Unarmed
 Combat drills; 06–21), Glass Gardens (Magical Biology; 08–18).
 
+## Combat and economy (Phase 2.2–2.3)
+
+* **Shops**: Bram's fish stall (Market Row, workdays 06–12), the Drowned
+  Lantern's bar (12–02), Fenwick's Outfitters (Market Row, 08–12 and 13–18
+  on workdays; buys gear and hides at 40%). The Refectory stays free.
+* **Danger**: the Veyra Lakeshore between 20:00 and 05:00 (35% per arrival):
+  a mire lurker. Defeat without permanent death: you wake three hours later on
+  a bench by the Tidewell, purse lighter, battered.
+* **Training**: the warding construct in the Warding Yard — non-lethal,
+  a quarter of the experience.
+* **Level-1 balance** (ADR-0010): construct ≈23% for an armed scholar, ≈98%
+  for a duelist; lurker ≈43% for a duelist, ≈65% armoured, ≈2% for a scholar.
+
 ## Realised systems
 
 | System | State |
@@ -132,6 +145,9 @@ Combat drills; 06–21), Glass Gardens (Magical Biology; 08–18).
 | Weather | Implemented: Veyra Highlands climate for both regions; clear, overcast, lake fog, rain, storm, snow, aether glimmer; daily and seasonal temperature; exposure outdoors; travel slowdown |
 | Character creation | Implemented: 4 peoples, 6 backgrounds, point buy or 4 presets, name and age, explicit adulthood; female player character |
 | D20 & skills | Implemented: 36 skills, checks with transparent breakdown, practice activities (library research and history, yard drills, gardening) with experience scaled by outcome, self-study cap at Proficient |
+| Items & shops | Implemented: 20 items, 3 shops open by keeper schedule (fish stall, tavern bar, outfitter), money, encumbrance, background kits |
+| Conditions | Implemented: weakness, exhaustion (from critical needs), battered, poison, curse (persistent); bleeding, burning, freezing, paralysis, fear, charm, blindness (combat) |
+| Combat & progression | Implemented: turn-based fights with transparent rolls, stamina manoeuvres, auto mode, training construct, lakeshore ambush, rescue or permanent death, levels 1–20, attribute increases |
 | NPCs | Implemented: 9 residents and staff with weekday/rest-day schedules, walking between places, four simulation levels; shown to strangers by role, never by name |
 | Locations & travel | Implemented: 2 regions, 15 locations, walking travel along the cheapest known route, hidden places, visit history, region map |
 | Everything else in Parts 4–18 | Planned — see ROADMAP.md |

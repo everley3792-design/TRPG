@@ -210,6 +210,8 @@ export const activitySchema = z.strictObject({
   mishap: z.strictObject({ need_deltas: z.record(z.string().regex(DEF_ID), z.number().min(-100).max(0)), text_key: z.string().regex(STRING_KEY) }).optional(),
   /** One line of narration per check outcome (optional). */
   outcome_keys: z.partialRecord(z.enum(OUTCOMES), z.string().regex(STRING_KEY)).optional(),
+  /** Doing this starts a fight (e.g. challenging the training construct). */
+  starts_encounter: z.string().regex(DEF_ID).optional(),
 }).refine((a) => !a.player_selectable || a.done_key, { message: 'player-selectable activities need a done_key' });
 export type ActivityDef = z.infer<typeof activitySchema>;
 
@@ -346,6 +348,10 @@ export const backgroundSchema = z.strictObject({
   description_key: z.string().regex(STRING_KEY),
   /** Skills the character starts at Beginner (level 1) in. */
   skills: z.array(z.string().regex(DEF_ID)).min(1).max(4),
+  /** Starting purse, in the smallest currency unit (copper). */
+  starting_money: z.number().int().min(0).default(0),
+  /** Starting kit; items with an equipment slot are equipped if the slot is free. */
+  starting_items: z.array(z.strictObject({ item: z.string().regex(DEF_ID), quantity: z.number().int().min(1).max(99).default(1) })).default([]),
 });
 export type BackgroundDef = z.infer<typeof backgroundSchema>;
 
@@ -357,6 +363,136 @@ export const attributePresetSchema = z.strictObject({
   scores: attributeMap,
 });
 export type AttributePresetDef = z.infer<typeof attributePresetSchema>;
+
+export const DAMAGE_TYPES = ['slashing', 'piercing', 'bludgeoning', 'fire', 'cold', 'poison', 'arcane'] as const;
+export const SLOTS = ['main_hand', 'off_hand', 'body', 'cloak'] as const;
+const dice = z.string().regex(/^\d{1,2}d(4|6|8|10|12|20)([+-]\d{1,2})?$/, 'dice like 1d6 or 2d4+1');
+
+export const currencySchema = z.strictObject({
+  id: z.string().regex(DEF_ID),
+  name_key: z.string().regex(STRING_KEY),
+  /** Short symbol key, e.g. "c", "s", "g". */
+  symbol_key: z.string().regex(STRING_KEY),
+  /** Worth in the smallest unit; exactly one currency has value 1. */
+  value: z.number().int().min(1),
+});
+export type CurrencyDef = z.infer<typeof currencySchema>;
+
+export const itemSchema = z.strictObject({
+  id: z.string().regex(DEF_ID),
+  name_key: z.string().regex(STRING_KEY),
+  description_key: z.string().regex(STRING_KEY),
+  category: z.enum(['food', 'drink', 'medicine', 'weapon', 'armor', 'clothing', 'tool', 'material', 'misc']),
+  /** Kilograms per unit. */
+  weight: z.number().min(0).max(500),
+  /** Base price in copper. */
+  value: z.number().int().min(0),
+  max_stack: z.number().int().min(1).max(999).default(20),
+  /** Using it: minutes it takes, need changes, conditions removed, healing. Consumed on use. */
+  consumable: z.strictObject({
+    minutes: z.number().int().min(0).max(120).default(5),
+    need_deltas: z.record(z.string().regex(DEF_ID), z.number().min(-100).max(100)).default({}),
+    remove_conditions: z.array(z.string().regex(DEF_ID)).default([]),
+    heal: dice.optional(),
+    usable_in_combat: z.boolean().default(false),
+  }).optional(),
+  equipment: z.strictObject({
+    slot: z.enum(SLOTS),
+    two_handed: z.boolean().default(false),
+    weapon: z.strictObject({ damage: dice, damage_type: z.enum(DAMAGE_TYPES), attribute: z.enum(['str', 'dex']), skill: z.string().regex(DEF_ID), reach: z.enum(['melee', 'ranged']) }).optional(),
+    armor: z.strictObject({ ac: z.number().int().min(0).max(10), max_dex: z.number().int().min(0).max(10).optional() }).optional(),
+    temperature_tolerance: z.strictObject({ cold: z.number().min(0).max(15).default(0), heat: z.number().min(0).max(15).default(0) }).optional(),
+  }).optional(),
+});
+export type ItemDef = z.infer<typeof itemSchema>;
+
+export const shopSchema = z.strictObject({
+  id: z.string().regex(DEF_ID),
+  name_key: z.string().regex(STRING_KEY),
+  location: z.string().regex(DEF_ID),
+  /** Open only while this NPC is present at the location (their schedule decides). */
+  keeper: z.string().regex(DEF_ID),
+  /** Price multiplier over item value when selling to the player. */
+  markup: z.number().min(0.5).max(5).default(1),
+  /** Fraction of item value paid when buying from the player; 0 = buys nothing. */
+  buys_at: z.number().min(0).max(1).default(0),
+  buys_categories: z.array(z.string()).default([]),
+  /** Coins the shop starts with and refills to each day (limits what it can buy). */
+  funds: z.number().int().min(0).default(0),
+  stock: z.array(z.strictObject({ item: z.string().regex(DEF_ID), quantity: z.number().int().min(0).max(999), restock_per_day: z.number().int().min(0).max(999) })).min(1),
+});
+export type ShopDef = z.infer<typeof shopSchema>;
+
+const conditionEffects = z.strictObject({
+  /** Added to every check (attack rolls included). */
+  check_modifier: z.number().int().min(-10).max(10).default(0),
+  attack_disadvantage: z.boolean().default(false),
+  ac_modifier: z.number().int().min(-10).max(10).default(0),
+  damage_modifier: z.number().int().min(-10).max(10).default(0),
+  /** Lose the turn (combat). */
+  skip_turn: z.boolean().default(false),
+  /** Damage at the start of each combat round, or each hour out of combat for persistent conditions. */
+  damage_per_turn: dice.optional(),
+  damage_type: z.enum(DAMAGE_TYPES).optional(),
+  need_rates: z.record(z.string().regex(DEF_ID), z.number().min(-100).max(100)).default({}),
+  travel_multiplier: z.number().min(1).max(3).default(1),
+});
+
+export const conditionSchema = z.strictObject({
+  id: z.string().regex(DEF_ID),
+  name_key: z.string().regex(STRING_KEY),
+  description_key: z.string().regex(STRING_KEY),
+  /** `combat`: lasts rounds and ends with the fight; `persistent`: lasts world minutes. */
+  scope: z.enum(['combat', 'persistent']),
+  rounds: z.number().int().min(1).max(20).optional(),
+  minutes: z.number().int().min(1).max(60 * 24 * 7).optional(),
+  /** A save to shake it off at the end of each turn (combat) or hour (persistent). */
+  save: z.strictObject({ attribute: z.enum(ATTRIBUTES), dc: z.number().int().min(1).max(30) }).optional(),
+  /** Persistent conditions present exactly while any of these needs is critical (e.g. weakness from hunger). */
+  from_needs: z.array(z.string().regex(DEF_ID)).default([]),
+  effects: conditionEffects.default({ check_modifier: 0, attack_disadvantage: false, ac_modifier: 0, damage_modifier: 0, skip_turn: false, need_rates: {}, travel_multiplier: 1 }),
+}).refine((c) => (c.scope === 'combat' ? c.rounds !== undefined : true), { message: 'combat conditions need rounds' });
+export type ConditionDef = z.infer<typeof conditionSchema>;
+
+export const enemySchema = z.strictObject({
+  id: z.string().regex(DEF_ID),
+  name_key: z.string().regex(STRING_KEY),
+  description_key: z.string().regex(STRING_KEY),
+  creature_type: z.enum(['beast', 'construct', 'humanoid', 'spirit', 'aberration']),
+  level: z.number().int().min(1).max(30),
+  hp: z.number().int().min(1).max(999),
+  ac: z.number().int().min(1).max(30),
+  initiative: z.number().int().min(-5).max(15),
+  attacks: z.array(z.strictObject({
+    id: z.string().regex(DEF_ID),
+    name_key: z.string().regex(STRING_KEY),
+    to_hit: z.number().int().min(-5).max(20),
+    damage: dice,
+    damage_type: z.enum(DAMAGE_TYPES),
+    applies: z.strictObject({ condition: z.string().regex(DEF_ID), chance: z.number().min(0).max(1) }).optional(),
+  })).min(1),
+  resistances: z.partialRecord(z.enum(DAMAGE_TYPES), z.number().min(0).max(2)).default({}),
+  /** `cowardly` flees below 30% health; `relentless` never does. */
+  temperament: z.enum(['aggressive', 'cowardly', 'relentless']),
+  experience: z.number().int().min(0),
+  loot: z.array(z.strictObject({ item: z.string().regex(DEF_ID), chance: z.number().min(0).max(1), quantity: z.number().int().min(1).default(1) })).default([]),
+});
+export type EnemyDef = z.infer<typeof enemySchema>;
+
+export const encounterSchema = z.strictObject({
+  id: z.string().regex(DEF_ID),
+  name_key: z.string().regex(STRING_KEY),
+  intro_key: z.string().regex(STRING_KEY),
+  enemies: z.array(z.strictObject({ enemy: z.string().regex(DEF_ID), count: z.number().int().min(1).max(6) })).min(1),
+  /** Lethal fights follow the death rules; non-lethal ones (training) end at 0 HP with no harm. */
+  lethal: z.boolean(),
+  /** Ambush on arriving here, within these hours, with this chance per arrival. */
+  ambush: z.strictObject({ location: z.string().regex(DEF_ID), hours: z.array(z.strictObject({ from: z.number().int().min(0).max(23), to: z.number().int().min(1).max(24) })), chance: z.number().min(0).max(1) }).optional(),
+  /** On defeat (non-permanent-death rules): where you wake and the story of how. */
+  rescue: z.strictObject({ location: z.string().regex(DEF_ID), text_key: z.string().regex(STRING_KEY) }).optional(),
+  victory_key: z.string().regex(STRING_KEY),
+});
+export type EncounterDef = z.infer<typeof encounterSchema>;
 
 /**
  * Registry of definition types. Adding a type = adding a schema here plus a
@@ -382,6 +518,12 @@ export const CONTENT_TYPES = {
   species: speciesSchema,
   background: backgroundSchema,
   attribute_preset: attributePresetSchema,
+  currency: currencySchema,
+  item: itemSchema,
+  shop: shopSchema,
+  condition: conditionSchema,
+  enemy: enemySchema,
+  encounter: encounterSchema,
 } as const;
 
 export type ContentType = keyof typeof CONTENT_TYPES;
@@ -405,6 +547,12 @@ export type ContentDefMap = {
   species: SpeciesDef;
   background: BackgroundDef;
   attribute_preset: AttributePresetDef;
+  currency: CurrencyDef;
+  item: ItemDef;
+  shop: ShopDef;
+  condition: ConditionDef;
+  enemy: EnemyDef;
+  encounter: EncounterDef;
 };
 
 /** References each definition makes to other definitions, checked after all packs load. */
@@ -432,6 +580,7 @@ export const REFERENCES: { [K in ContentType]: (def: ContentDefMap[K]) => { type
     ...(d.practice ? [{ type: 'skill' as const, id: d.practice.skill, field: 'practice.skill' }] : []),
     ...(d.check?.skill ? [{ type: 'skill' as const, id: d.check.skill, field: 'check.skill' }] : []),
     ...Object.keys(d.mishap?.need_deltas ?? {}).map((id) => ({ type: 'need' as const, id, field: `mishap.need_deltas.${id}` })),
+    ...(d.starts_encounter ? [{ type: 'encounter' as const, id: d.starts_encounter, field: 'starts_encounter' }] : []),
   ],
   weather: (d) => Object.keys(d.exposure_rates).map((id) => ({ type: 'need' as const, id, field: `exposure_rates.${id}` })),
   climate: (d) => Object.entries(d.seasons).flatMap(([season, s]) => Object.keys(s.weather).map((id) => ({ type: 'weather' as const, id, field: `seasons.${season}.weather.${id}` }))),
@@ -446,7 +595,34 @@ export const REFERENCES: { [K in ContentType]: (def: ContentDefMap[K]) => { type
   ],
   skill: () => [],
   species: (d) => Object.keys(d.need_multipliers).map((id) => ({ type: 'need' as const, id, field: `need_multipliers.${id}` })),
-  background: (d) => d.skills.map((id, i) => ({ type: 'skill' as const, id, field: `skills.${i}` })),
+  background: (d) => [
+    ...d.skills.map((id, i) => ({ type: 'skill' as const, id, field: `skills.${i}` })),
+    ...d.starting_items.map((s, i) => ({ type: 'item' as const, id: s.item, field: `starting_items.${i}` })),
+  ],
+  currency: () => [],
+  item: (d) => [
+    ...Object.keys(d.consumable?.need_deltas ?? {}).map((id) => ({ type: 'need' as const, id, field: `consumable.need_deltas.${id}` })),
+    ...(d.consumable?.remove_conditions ?? []).map((id, i) => ({ type: 'condition' as const, id, field: `consumable.remove_conditions.${i}` })),
+    ...(d.equipment?.weapon ? [{ type: 'skill' as const, id: d.equipment.weapon.skill, field: 'equipment.weapon.skill' }] : []),
+  ],
+  shop: (d) => [
+    { type: 'location' as const, id: d.location, field: 'location' },
+    { type: 'npc' as const, id: d.keeper, field: 'keeper' },
+    ...d.stock.map((s, i) => ({ type: 'item' as const, id: s.item, field: `stock.${i}.item` })),
+  ],
+  condition: (d) => [
+    ...Object.keys(d.effects.need_rates).map((id) => ({ type: 'need' as const, id, field: `effects.need_rates.${id}` })),
+    ...d.from_needs.map((id, i) => ({ type: 'need' as const, id, field: `from_needs.${i}` })),
+  ],
+  enemy: (d) => [
+    ...d.attacks.flatMap((a, i) => (a.applies ? [{ type: 'condition' as const, id: a.applies.condition, field: `attacks.${i}.applies.condition` }] : [])),
+    ...d.loot.map((l, i) => ({ type: 'item' as const, id: l.item, field: `loot.${i}.item` })),
+  ],
+  encounter: (d) => [
+    ...d.enemies.map((e, i) => ({ type: 'enemy' as const, id: e.enemy, field: `enemies.${i}.enemy` })),
+    ...(d.ambush ? [{ type: 'location' as const, id: d.ambush.location, field: 'ambush.location' }] : []),
+    ...(d.rescue ? [{ type: 'location' as const, id: d.rescue.location, field: 'rescue.location' }] : []),
+  ],
   attribute_preset: () => [],
   npc: (d) => [
     { type: 'location' as const, id: d.home, field: 'home' },

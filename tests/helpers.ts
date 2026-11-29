@@ -8,7 +8,7 @@ import type { GameModule, NewGameSetup } from '../src/kernel/runtime';
 import { MemoryStorage } from '../src/kernel/save/storage';
 import { GameSession } from '../src/kernel/session';
 
-export const GAME_VERSION = '0.6.0';
+export const GAME_VERSION = '0.7.0';
 let sqlPromise: Promise<SqlJsStatic> | null = null;
 export const getSQL = () => (sqlPromise ??= initSqlJs());
 

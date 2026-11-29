@@ -1,0 +1,29 @@
+{
+  "type": "currency",
+  "definitions": [
+    {
+      "id": "currency.copper",
+      "name_key": "currency.copper.name",
+      "symbol_key": "currency.copper.symbol",
+      "value": 1
+    },
+    {
+      "id": "currency.silver",
+      "name_key": "currency.silver.name",
+      "symbol_key": "currency.silver.symbol",
+      "value": 10
+    },
+    {
+      "id": "currency.gold",
+      "name_key": "currency.gold.name",
+      "symbol_key": "currency.gold.symbol",
+      "value": 100
+    },
+    {
+      "id": "currency.aether_crystal",
+      "name_key": "currency.aether_crystal.name",
+      "symbol_key": "currency.aether_crystal.symbol",
+      "value": 1000
+    }
+  ]
+}

@@ -11,14 +11,17 @@
 | K7 | App icon and splash are Capacitor defaults | Cosmetic | Original icon set before first shared build |
 | K9 | Only walking exists; travel cannot be interrupted mid-route | Journeys always complete | Travel modes (Part 16.4) and interruption with encounters |
 | K10 | The map shows only the current region | Other regions are reachable via exits but not browsable | Region switcher (TODO #10) |
-| K11 | The Refectory is the only food source, at fixed hours | A player with an irregular schedule has no way to eat outside meal times | Tavern and market food with money and inventory (Phases 2 and 6) |
-| K12 | Critical needs only warn | No health loss, check penalties or collapse yet | Health and D20 modifiers in Phase 2 |
+| K11 | ~~Only the Refectory sells food~~ — resolved in 0.7.0 (fish stall, tavern; carryable food) | A player with an irregular schedule has no way to eat outside meal times | Tavern and market food with money and inventory (Phases 2 and 6) |
+| K12 | ~~Critical needs only warn~~ — resolved in 0.7.0 (weakness, exhaustion) | No health loss, check penalties or collapse yet | Health and D20 modifiers in Phase 2 |
 | K13 | Aether glimmer has no mechanical effect yet | Flavour only until the magic system exists | Phase 2+ |
 | K14 | ~~Species temperature tolerance not modelled~~ | Resolved in 0.6.0 (felt temperature) | — |
 | K15 | NPCs cannot be spoken to; names are hidden until introductions exist | Presence only | Dialogue (Phase 4), relationships and first meetings (Phase 3) |
 | K16 | NPC schedules are fixed: no reaction to weather, needs or events | Porters work in the Gatehouse even on fine days | Utility AI (Phase 3) |
 | K17 | Level-3/4 NPC needs ignore walking and weather (integrated from the schedule) | Small, bounded error (≤ 1 day) | Documented approximation (ADR-0008) |
-| K18 | Derived combat stats (HP, MP, SP, AC) are not shown | Deliberate: nothing uses them before combat | Phase 2.3 |
+| K18 | MP is not shown | Nothing uses it before spells | Magic system |
 | K19 | Expert and Master skill levels are unreachable | Self-study caps at Proficient; teaching arrives with courses | Phase 5 |
 | K20 | No species subtypes; no player customisation of appearance | Creation covers people, background, attributes, name and age | Later Phase 2 / 10 |
+| K21 | Silence, magical suppression and concentration disruption are not implemented | They only matter with spellcasting | Magic system |
+| K22 | No parties, ranged positioning or NPC combatants; one enemy type per encounter in core | Combat is solo | Phase 7 (parties), content |
+| K23 | Enemy exact health is hidden (bar only) by design; there is no "examine" to learn more | | Knowledge system |
 | K8 | `debug` APK only; no release signing configuration | Not distributable to stores | Release keystore handling when distribution is planned |

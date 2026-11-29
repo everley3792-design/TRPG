@@ -2,6 +2,7 @@ import { useEffect, useState } from 'preact/hooks';
 import { PROFICIENCY } from '../../kernel/core/d20';
 import { ATTRIBUTES } from '../../kernel/core/d20';
 import type { CharacterSheet } from '../../kernel/modules/character/character.module';
+import type { Vitals } from '../../kernel/modules/character/vitals';
 import { TopBar } from '../components';
 import { useT } from '../i18n';
 import { useServices } from '../kernel-context';
@@ -13,16 +14,34 @@ export function CharacterSheetScreen(props: { onBack: () => void }) {
   const t = useT();
   const { kernel, fail } = useServices();
   const [c, setC] = useState<CharacterSheet | null>(null);
-  useEffect(() => { kernel.api.query<CharacterSheet | null>('character.sheet').then(setC, fail); }, []);
+  const [v, setV] = useState<Vitals | null>(null);
+  const load = () => Promise.all([kernel.api.query<CharacterSheet | null>('character.sheet'), kernel.api.query<Vitals | null>('character.vitals')]).then(([a, b]) => { setC(a); setV(b); }, fail);
+  useEffect(() => { void load(); }, []);
+  const raise = async (attribute: string) => { const out = await kernel.api.dispatch('character.raise_attribute', { attribute }); if (out.ok) await load(); };
   if (!c) return <main class="screen"><TopBar title={t('ui.sheet.title')} onBack={props.onBack} /><p class="faint">{t('ui.common.loading')}</p></main>;
   return (
     <main class="screen">
       <TopBar eyebrow={t('ui.sheet.title')} title={c.name} onBack={props.onBack} />
       <p class="muted" style={{ margin: 0 }}>{t(c.species.name_key)} · {t(c.background.name_key)} · {t('ui.sheet.age', { age: c.age })}</p>
+      {v && (
+        <section class="panel">
+          <p class="eyebrow">{t('ui.sheet.combat')} · {t('ui.sheet.level', { level: v.level })}</p>
+          <dl class="kv">
+            <dt>{t('ui.sheet.hp')}</dt><dd class="mono">{v.hp} / {v.maxHp}</dd>
+            <dt>{t('ui.sheet.sp')}</dt><dd class="mono">{v.sp} / {v.maxSp}</dd>
+            <dt>{t('ui.sheet.ac')}</dt><dd class="mono">{v.ac}</dd>
+            <dt>{t('ui.sheet.initiative')}</dt><dd class="mono">{sign(v.initiative)}</dd>
+            <dt>{t('ui.sheet.weapon')}</dt><dd>{v.weapon.name_key ? t(v.weapon.name_key) : t('ui.sheet.unarmed')} <span class="mono faint">{v.weapon.damage}</span></dd>
+            <dt>{t('ui.sheet.capacity')}</dt><dd class="mono">{v.capacity} kg</dd>
+          </dl>
+          {v.nextLevel && <p class="mono faint" style={{ margin: 0 }}>{t('ui.sheet.xp_level', { xp: v.experience, next: v.nextLevel })}</p>}
+        </section>
+      )}
       <section class="panel">
         <p class="eyebrow">{t('ui.sheet.attributes')}</p>
+        {v && v.attributePoints > 0 && <p class="tag warn">{t('ui.sheet.points', { n: v.attributePoints })}</p>}
         <dl class="kv">
-          {ATTRIBUTES.map((a) => <><dt>{t(`attr.${a}`)}</dt><dd class="mono">{c.attributes[a].score} ({sign(c.attributes[a].modifier)})</dd></>)}
+          {ATTRIBUTES.map((a) => <><dt>{t(`attr.${a}`)}</dt><dd class="mono">{c.attributes[a].score} ({sign(c.attributes[a].modifier)}){v && v.attributePoints > 0 && c.attributes[a].score < 20 && <button class="btn compact inline" onClick={() => raise(a)}>{t('ui.sheet.raise')}</button>}</dd></>)}
         </dl>
       </section>
       {CATEGORIES.map((cat) => (

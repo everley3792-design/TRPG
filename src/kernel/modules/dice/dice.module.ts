@@ -41,11 +41,16 @@ export const diceModule: GameModule = {
       },
       execute(ctx, p): CheckOutcome {
         const bonus = ctx.query<{ attributeModifier: number; skillBonus: number; level: number }>('character.check_bonus', { entity: p.entity, attribute: p.attribute, skill: p.skill });
+        // Conditions (weakness, exhaustion, poison…) apply to every check and are listed by name.
+        const fromConditions = ctx.hasQuery('conditions.effects')
+          ? ctx.query<{ check_sources: { name_key: string; value: number }[] }>('conditions.effects', { entity: p.entity }).check_sources.map((c) => ({ source: c.name_key, value: c.value }))
+          : [];
+        const modifiers = [...(p.modifiers ?? []), ...fromConditions];
         const result = resolveCheck(ctx.rng('dice'), {
           attributeModifier: bonus.attributeModifier,
           skillBonus: bonus.skillBonus,
           dc: p.dc,
-          ...(p.modifiers ? { modifiers: p.modifiers } : {}),
+          ...(modifiers.length ? { modifiers } : {}),
           ...(p.advantage ? { advantage: true } : {}),
           ...(p.disadvantage ? { disadvantage: true } : {}),
         });

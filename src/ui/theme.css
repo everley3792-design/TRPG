@@ -264,3 +264,15 @@ h3 { font-size: var(--fs-lg); }
 .skill-row .xp > span { display: block; height: 100%; background: var(--arcane); }
 .skill-row.trained .skill-name { color: var(--text); }
 .skill-row .skill-name { color: var(--text-muted); }
+
+/* ── Combat ────────────────────────────────────────── */
+.foes { display: grid; gap: var(--space-3); }
+.foe { display: grid; gap: var(--space-1); }
+.foe.out { opacity: 0.4; }
+.foe .need-bar > span { background: var(--crimson); }
+.me { display: grid; gap: var(--space-2); }
+.combat-log li { font-size: var(--fs-sm); }
+.combat .result { border: 1px solid var(--rule); padding: var(--space-4); border-radius: var(--radius); }
+.btn.inline { min-height: 32px; padding: 2px var(--space-2); display: inline-flex; margin-left: var(--space-2); }
+.conditions-row { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.shop .stock li { grid-template-columns: 1fr auto; display: grid !important; align-items: center; }

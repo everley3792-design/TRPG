@@ -8,6 +8,21 @@
       "skills": [
         "skill.research",
         "skill.history"
+      ],
+      "starting_money": 120,
+      "starting_items": [
+        {
+          "item": "item.spring_water",
+          "quantity": 1
+        },
+        {
+          "item": "item.rye_roll",
+          "quantity": 2
+        },
+        {
+          "item": "item.field_bandage",
+          "quantity": 1
+        }
       ]
     },
     {
@@ -17,6 +32,17 @@
       "skills": [
         "skill.fishing",
         "skill.negotiation"
+      ],
+      "starting_money": 80,
+      "starting_items": [
+        {
+          "item": "item.perch_skewer",
+          "quantity": 2
+        },
+        {
+          "item": "item.dagger",
+          "quantity": 1
+        }
       ]
     },
     {
@@ -26,6 +52,21 @@
       "skills": [
         "skill.performance",
         "skill.persuasion"
+      ],
+      "starting_money": 150,
+      "starting_items": [
+        {
+          "item": "item.apple_cider",
+          "quantity": 1
+        },
+        {
+          "item": "item.honey_cake",
+          "quantity": 2
+        },
+        {
+          "item": "item.dagger",
+          "quantity": 1
+        }
       ]
     },
     {
@@ -36,6 +77,25 @@
         "skill.tracking",
         "skill.survival",
         "skill.archery"
+      ],
+      "starting_money": 60,
+      "starting_items": [
+        {
+          "item": "item.hunting_bow",
+          "quantity": 1
+        },
+        {
+          "item": "item.padded_jacket",
+          "quantity": 1
+        },
+        {
+          "item": "item.field_bandage",
+          "quantity": 2
+        },
+        {
+          "item": "item.smoked_eel",
+          "quantity": 1
+        }
       ]
     },
     {
@@ -45,6 +105,21 @@
       "skills": [
         "skill.alchemy",
         "skill.magical_biology"
+      ],
+      "starting_money": 90,
+      "starting_items": [
+        {
+          "item": "item.willowbark_tincture",
+          "quantity": 2
+        },
+        {
+          "item": "item.mire_salve",
+          "quantity": 1
+        },
+        {
+          "item": "item.field_bandage",
+          "quantity": 2
+        }
       ]
     },
     {
@@ -55,6 +130,17 @@
         "skill.insight",
         "skill.persuasion",
         "skill.history"
+      ],
+      "starting_money": 300,
+      "starting_items": [
+        {
+          "item": "item.short_sword",
+          "quantity": 1
+        },
+        {
+          "item": "item.travellers_cloak",
+          "quantity": 1
+        }
       ]
     }
   ]

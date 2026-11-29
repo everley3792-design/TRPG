@@ -59,6 +59,15 @@
       "category": "weather",
       "type": "boolean",
       "default": true
+    },
+    {
+      "id": "rule.combat.permadeath",
+      "name_key": "rule.combat.permadeath.name",
+      "description_key": "rule.combat.permadeath.desc",
+      "category": "combat",
+      "type": "boolean",
+      "default": false,
+      "new_game_only": true
     }
   ]
 }

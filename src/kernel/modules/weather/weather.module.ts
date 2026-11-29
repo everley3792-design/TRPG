@@ -92,7 +92,11 @@ function bandFor(ctx: QueryContext, t: number): TemperatureBandDef | null {
 /** Temperature as it feels to `entity`: species tolerance moves cold and heat toward a mild 15 °C. */
 export function feltTemperature(ctx: QueryContext, entity: string, t: number): number {
   if (!ctx.hasQuery('character.temperature_tolerance')) return t;
-  const tol = ctx.query<{ cold: number; heat: number }>('character.temperature_tolerance', { entity });
+  const tol = { ...ctx.query<{ cold: number; heat: number }>('character.temperature_tolerance', { entity }) };
+  if (ctx.hasQuery('inventory.temperature_tolerance')) {
+    const gear = ctx.query<{ cold: number; heat: number }>('inventory.temperature_tolerance', { entity }); // a cloak, say
+    tol.cold += gear.cold; tol.heat += gear.heat;
+  }
   return t < 15 ? Math.min(15, t + tol.cold) : Math.max(15, t - tol.heat);
 }
 

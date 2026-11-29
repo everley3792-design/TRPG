@@ -1,8 +1,8 @@
 # Architecture
 
-Status: **Phase 2 in progress** — Phases 0–1 complete (foundation, world
-simulation core); Phase 2.1 complete (species, backgrounds, attributes,
-skills, D20, character creation, practice). This document describes what is implemented.
+Status: **Phase 2 complete** — Phases 0–2: foundation, world simulation core,
+and the RPG layer (characters, D20, skills, items, equipment, shops,
+conditions, combat, progression). This document describes what is implemented.
 Planned structure is marked *(planned)*.
 
 ## 1. Phase 0 audit (2026-11-29)
@@ -31,6 +31,7 @@ chosen fresh (ADR-0001).
 | Weather module: climates, temperature, exposure, travel slowdown (Phase 1.3) | Implemented |
 | NPCs module: schedules, itineraries, four simulation levels, need integration (Phase 1.4) | Implemented |
 | Character and dice modules: species, backgrounds, attributes, skills, D20 checks, practice (Phase 2.1) | Implemented |
+| Inventory, shops, conditions, combat; vitals and levels (Phase 2.2–2.3) | Implemented |
 | UI shell (title, location view with region map, saves, diagnostics) | Implemented |
 | Android packaging (Capacitor 8, SDK 36, min SDK 24) | APK builds; **not yet installed on a device** |
 | CI (GitHub Actions: verify + APK artifact) | Written; first run happens on push |
@@ -51,7 +52,7 @@ chosen fresh (ADR-0001).
 │     GameRuntime: command bus · query bus · event bus      │
 │     modules/: session · clock · flags · world · rules ·   │
 │     needs · activities · weather · npcs · character ·     │
-│     dice · (future modules)                               │
+│     dice · inventory · shops · conditions · combat        │
 │   ContentRegistry (static definitions, immutable)         │
 │   SaveService → ByteStorage (proxied to the UI thread)    │
 └───────────────────────────────────────────────────────────┘
@@ -83,7 +84,11 @@ Rules (enforced by `tests/architecture/boundaries.test.ts`):
 | Each region's current weather and daily temperature offset | `weather` | `region_weather` |
 | How each entity's needs are simulated (detailed / integrated) | `needs` | `need_entities` |
 | NPC simulation level, current block, itinerary | `npcs` | `npc_state` |
-| Character identity, attributes, skill levels and experience | `character` | `characters`, `character_attributes`, `character_skills` |
+| Character identity, attributes, skill levels and experience; hit points, stamina, adventure level | `character` | `characters`, `character_attributes`, `character_skills`, `character_vitals` |
+| Money, carried items, equipment | `inventory` | `wallets`, `inventory_entries`, `equipment` |
+| Shop stock and funds | `shops` | `shop_stock`, `shop_state` |
+| Persistent conditions | `conditions` | `entity_conditions` |
+| Fights | `combat` | `combats` |
 | RNG stream state, id counters, action log, event log | kernel runtime | `rng_streams`, `id_counters`, `action_log`, `event_log` |
 | Schema version | migrator | `schema_migrations` |
 | Static definitions (calendar, flags, strings, presets…) | content packs | not in the save — loaded from packs every launch |
@@ -148,6 +153,11 @@ stream and publishes the full breakdown. Pure rules live in `core/d20.ts` and
 `core/character-rules.ts`, shared with the UI so creation screens enforce
 exactly the kernel's rules.
 
+**Player-action gates** (ADR-0010): `api.gate` lets a module veto player
+commands — an active fight allows only `combat.*`, death allows nothing.
+Time-driven subscribers added in Phase 2: shops restock (50), vitals
+regenerate hourly (60).
+
 **Activity clock steps** are one hour (sleep-until-rested: 15 minutes), so
 weather and exposure are re-evaluated at least hourly during long activities.
 
@@ -160,6 +170,7 @@ each module's `onLoad(ctx)` for upgrades that need content.
 |---|---|---|
 | 10 | needs | apply idle decay + current activity's rates; emit threshold changes |
 | 20 | weather | roll new weather at each period boundary crossed (4 per day); roll daily temperature offsets |
+| 15 | conditions | expire conditions; hourly condition damage and saves |
 | 30 | npcs | replay levels 1–2 precisely (walk, arrive, switch activity, integrate needs); move levels 3–4 on block change / daily; reclassify all NPCs |
 | *30* | *NPC schedules (planned)* | |
 

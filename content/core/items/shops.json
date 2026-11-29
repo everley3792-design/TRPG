@@ -1,0 +1,134 @@
+{
+  "type": "shop",
+  "definitions": [
+    {
+      "id": "shop.bram_fish_stall",
+      "name_key": "shop.bram_fish_stall.name",
+      "location": "location.lowmere.market_row",
+      "keeper": "npc.bram_kettering",
+      "stock": [
+        {
+          "item": "item.perch_skewer",
+          "quantity": 12,
+          "restock_per_day": 12
+        },
+        {
+          "item": "item.smoked_eel",
+          "quantity": 6,
+          "restock_per_day": 6
+        }
+      ]
+    },
+    {
+      "id": "shop.drowned_lantern_bar",
+      "name_key": "shop.drowned_lantern_bar.name",
+      "location": "location.lowmere.drowned_lantern",
+      "keeper": "npc.ines_calloway",
+      "stock": [
+        {
+          "item": "item.lantern_stew",
+          "quantity": 10,
+          "restock_per_day": 10
+        },
+        {
+          "item": "item.apple_cider",
+          "quantity": 12,
+          "restock_per_day": 12
+        },
+        {
+          "item": "item.rye_roll",
+          "quantity": 10,
+          "restock_per_day": 10
+        },
+        {
+          "item": "item.honey_cake",
+          "quantity": 6,
+          "restock_per_day": 6
+        },
+        {
+          "item": "item.spring_water",
+          "quantity": 10,
+          "restock_per_day": 10
+        }
+      ]
+    },
+    {
+      "id": "shop.odile_outfitter",
+      "name_key": "shop.odile_outfitter.name",
+      "location": "location.lowmere.market_row",
+      "keeper": "npc.odile_fenwick",
+      "stock": [
+        {
+          "item": "item.dagger",
+          "quantity": 2,
+          "restock_per_day": 1
+        },
+        {
+          "item": "item.short_sword",
+          "quantity": 1,
+          "restock_per_day": 1
+        },
+        {
+          "item": "item.arming_sword",
+          "quantity": 1,
+          "restock_per_day": 0
+        },
+        {
+          "item": "item.hunting_bow",
+          "quantity": 1,
+          "restock_per_day": 0
+        },
+        {
+          "item": "item.buckler",
+          "quantity": 1,
+          "restock_per_day": 1
+        },
+        {
+          "item": "item.padded_jacket",
+          "quantity": 2,
+          "restock_per_day": 1
+        },
+        {
+          "item": "item.leather_coat",
+          "quantity": 1,
+          "restock_per_day": 0
+        },
+        {
+          "item": "item.travellers_cloak",
+          "quantity": 3,
+          "restock_per_day": 1
+        },
+        {
+          "item": "item.field_bandage",
+          "quantity": 6,
+          "restock_per_day": 2
+        },
+        {
+          "item": "item.willowbark_tincture",
+          "quantity": 4,
+          "restock_per_day": 1
+        },
+        {
+          "item": "item.mire_salve",
+          "quantity": 3,
+          "restock_per_day": 1
+        },
+        {
+          "item": "item.spring_water",
+          "quantity": 10,
+          "restock_per_day": 5
+        }
+      ],
+      "markup": 1.2,
+      "buys_at": 0.4,
+      "buys_categories": [
+        "weapon",
+        "armor",
+        "clothing",
+        "material",
+        "misc"
+      ],
+      "funds": 600
+    }
+  ]
+}

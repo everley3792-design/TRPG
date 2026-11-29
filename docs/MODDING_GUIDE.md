@@ -47,7 +47,7 @@ Version ranges: `1.2.3`, `>=`, `>`, `<=`, `<`, `^`, `~`, `*`, space = AND,
 Types available now: `calendar`, `flag`, `world_preset`, `strings`, `region`,
 `location`, `rule`, `rule_preset`, `need`, `activity`, `weather`, `climate`,
 `temperature_band`, `schedule`, `npc`, `skill`, `species`, `background`,
-`attribute_preset`. Their
+`attribute_preset`, `currency`, `item`, `shop`, `condition`, `enemy`, `encounter`. Their
 fields are defined in `src/kernel/content/schema.ts` and documented in
 [DATA_SCHEMA.md](DATA_SCHEMA.md).
 
@@ -148,6 +148,18 @@ fails if any need reaches *critical*.
 A new species must keep its attribute modifiers within ±2 and totalling at
 most +2, and set `min_player_age` to at least 18 and at least its
 `maturity_age`.
+
+## Example: an encounter
+
+```json
+{ "type": "encounter", "definitions": [{ "id": "encounter.my_pack.wolves", "name_key": "…", "intro_key": "…", "victory_key": "…",
+  "enemies": [{ "enemy": "enemy.my_pack.wolf", "count": 2 }], "lethal": true,
+  "ambush": { "location": "location.my_pack.pinewood", "hours": [{ "from": 18, "to": 24 }], "chance": 0.3 },
+  "rescue": { "location": "location.lowmere.square", "text_key": "…" } }] }
+```
+
+Run `npm test` after adding enemies: the balance suite measures level-1 win
+rates against core encounters and fails if they leave their design bands.
 
 ## Validate
 

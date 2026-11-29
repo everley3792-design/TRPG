@@ -1,12 +1,12 @@
 # Roadmap
 
-Each phase ends in a functioning, tested build. Status as of 2026-11-29 (v0.6.0).
+Each phase ends in a functioning, tested build. Status as of 2026-11-29 (v0.7.0).
 
 | Phase | Scope | Status |
 |---|---|---|
 | 0 | Audit, architecture, build, tests, DB, saves, logging, Android packaging | **Done** (device install pending) |
 | 1 | World simulation core: clock ✔, calendar ✔, flags ✔, event bus ✔, locations ✔, travel graph ✔, rules ✔, needs ✔, activities ✔, weather ✔, NPC schedules ✔, pipeline ordering ✔, simulation levels ✔ | **Done** |
-| 2 | 2.1 character creation, species, attributes, skills, D20 checks, practice ✔ · 2.2 inventory, equipment, conditions · 2.3 basic combat, derived stats, progression | In progress (2.1 done) |
+| 2 | 2.1 character creation, species, attributes, skills, D20 checks, practice ✔ · 2.2 inventory, equipment, shops, conditions ✔ · 2.3 combat, derived stats, progression ✔ | **Done** |
 | 3 | NPC personalities, utility AI, memory, social graph, relationships, autonomous social events | Planned |
 | 4 | Dialogue, event engine, quests, branching, consequence tracking | Planned |
 | 5 | Aetherion Academy: departments, courses, exams, clubs, research | Planned |

@@ -130,6 +130,21 @@
         "student",
         "wren_house"
       ]
+    },
+    {
+      "id": "npc.odile_fenwick",
+      "name_key": "npc.odile_fenwick.name",
+      "epithet_key": "npc.odile_fenwick.epithet",
+      "description_key": "npc.odile_fenwick.desc",
+      "age": 51,
+      "adult": true,
+      "importance": "ordinary",
+      "home": "location.lowmere.net_lane",
+      "schedule": "schedule.outfitter",
+      "tags": [
+        "town",
+        "merchant"
+      ]
     }
   ]
 }

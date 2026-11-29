@@ -18,6 +18,7 @@ import { checkPointBuy, levelForXp, NAME_RE, SELF_STUDY_CAP, XP_THRESHOLDS } fro
 import { ATTRIBUTES, modifier, PROFICIENCY_BONUS, type Attribute } from '../../core/d20';
 import { GameError } from '../../core/errors';
 import type { CommandContext, GameModule, QueryContext } from '../../runtime';
+import { installVitals, seedVitals } from './vitals';
 
 const PLAYER = 'player';
 
@@ -72,15 +73,17 @@ function create(ctx: CommandContext, entity: string, c: CharacterCreation): void
     const level = trained.has(skill.id) ? 1 : 0;
     ctx.db.run('INSERT INTO character_skills (entity_id, skill_id, level, xp) VALUES (?, ?, ?, ?)', [entity, skill.id, level, XP_THRESHOLDS[level]]);
   }
+  seedVitals(ctx, entity);
   ctx.emit({ type: 'character.created', payload: { entity, species: c.species, background: c.background }, entityIds: [entity], dedupeKey: `character.created:${entity}` });
 }
 
 export const characterModule: GameModule = {
   id: 'character',
   dependsOn: ['clock'],
-  ownsTables: ['characters', 'character_attributes', 'character_skills'],
+  ownsTables: ['characters', 'character_attributes', 'character_skills', 'character_vitals'],
 
   install(api) {
+    installVitals(api);
     api.query('character.sheet', (ctx, args?: { entity?: string }): CharacterSheet | null => {
       const entity = args?.entity ?? PLAYER;
       const c = characterOf(ctx, entity);
@@ -168,6 +171,7 @@ export const characterModule: GameModule = {
   /** Skills added by later content get a row at level 0. */
   onLoad(ctx) {
     for (const r of ctx.db.all<{ entity_id: string }>('SELECT entity_id FROM characters')) {
+      seedVitals(ctx, r.entity_id); // characters from 0.6.0 gain hit points and stamina
       for (const skill of ctx.content.list('skill')) {
         ctx.db.run('INSERT INTO character_skills (entity_id, skill_id, level, xp) VALUES (?, ?, 0, 0) ON CONFLICT DO NOTHING', [r.entity_id, skill.id]);
       }

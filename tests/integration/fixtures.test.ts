@@ -38,6 +38,8 @@ describe('save fixtures from past releases', () => {
     // Worlds from before character creation get a character before play continues.
     if (!(await engine.query('character.sheet'))) ok(await engine.dispatch('character.create', HERO));
     expect(await engine.query('character.sheet')).not.toBeNull();
+    // Characters from before 0.7.0 gain hit points and stamina.
+    expect(await engine.query<{ hp: number } | null>('character.vitals')).toMatchObject({ hp: expect.any(Number) });
     const here = await engine.query<HereView>('world.here');
     ok(await engine.dispatch('world.travel', { to: here.exits[0]!.to }));
     ok(await engine.dispatch('clock.advance', { minutes: 60, reason: 'fixture check' }));
