@@ -1,0 +1,153 @@
+{
+  "type": "activity",
+  "definitions": [
+    {
+      "id": "activity.travel.walk",
+      "name_key": "activity.travel.walk.name",
+      "done_key": "activity.travel.walk.done",
+      "player_selectable": false,
+      "need_rates": {
+        "need.energy": -10,
+        "need.hydration": -3
+      }
+    },
+    {
+      "id": "activity.wait",
+      "name_key": "activity.wait.name",
+      "done_key": "activity.wait.done",
+      "any_duration": true,
+      "durations": [
+        10,
+        60,
+        480
+      ],
+      "need_rates": {
+        "need.energy": 4
+      }
+    },
+    {
+      "id": "activity.sleep",
+      "name_key": "activity.sleep.name",
+      "done_key": "activity.sleep.done",
+      "location_tags": [
+        "bed"
+      ],
+      "durations": [
+        120,
+        240
+      ],
+      "until_full": {
+        "need": "need.sleep",
+        "max_minutes": 600,
+        "label_key": "activity.sleep.until_full"
+      },
+      "refuse_if_above": {
+        "need": "need.sleep",
+        "value": 85,
+        "reason_key": "activity.sleep.not_tired"
+      },
+      "need_rates": {
+        "need.sleep": 13,
+        "need.energy": 12,
+        "need.hunger": 2.5,
+        "need.hydration": 2.5
+      }
+    },
+    {
+      "id": "activity.rest",
+      "name_key": "activity.rest.name",
+      "done_key": "activity.rest.done",
+      "location_tags": [
+        "seating"
+      ],
+      "durations": [
+        30,
+        60
+      ],
+      "refuse_if_above": {
+        "need": "need.energy",
+        "value": 95,
+        "reason_key": "activity.rest.not_needed"
+      },
+      "need_rates": {
+        "need.energy": 16,
+        "need.sleep": 1.5
+      }
+    },
+    {
+      "id": "activity.meal.refectory",
+      "name_key": "activity.meal.refectory.name",
+      "done_key": "activity.meal.refectory.done",
+      "location_tags": [
+        "meal_hall"
+      ],
+      "hours": [
+        {
+          "from": 6,
+          "to": 9
+        },
+        {
+          "from": 11,
+          "to": 14
+        },
+        {
+          "from": 17,
+          "to": 20
+        }
+      ],
+      "hours_key": "activity.meal.refectory.hours",
+      "durations": [
+        30
+      ],
+      "refuse_if_above": {
+        "need": "need.hunger",
+        "value": 90,
+        "reason_key": "activity.meal.not_hungry"
+      },
+      "need_rates": {
+        "need.hunger": 150,
+        "need.hydration": 40,
+        "need.energy": 4
+      }
+    },
+    {
+      "id": "activity.drink",
+      "name_key": "activity.drink.name",
+      "done_key": "activity.drink.done",
+      "location_tags": [
+        "water_source"
+      ],
+      "durations": [
+        5
+      ],
+      "refuse_if_above": {
+        "need": "need.hydration",
+        "value": 95,
+        "reason_key": "activity.drink.not_thirsty"
+      },
+      "need_rates": {
+        "need.hydration": 700
+      }
+    },
+    {
+      "id": "activity.wash",
+      "name_key": "activity.wash.name",
+      "done_key": "activity.wash.done",
+      "location_tags": [
+        "washroom"
+      ],
+      "durations": [
+        20
+      ],
+      "refuse_if_above": {
+        "need": "need.hygiene",
+        "value": 95,
+        "reason_key": "activity.wash.not_needed"
+      },
+      "need_rates": {
+        "need.hygiene": 250,
+        "need.energy": 3
+      }
+    }
+  ]
+}

@@ -1,11 +1,11 @@
 # Roadmap
 
-Each phase ends in a functioning, tested build. Status as of 2026-11-29 (v0.2.0).
+Each phase ends in a functioning, tested build. Status as of 2026-11-29 (v0.3.0).
 
 | Phase | Scope | Status |
 |---|---|---|
 | 0 | Audit, architecture, build, tests, DB, saves, logging, Android packaging | **Done** (device install pending) |
-| 1 | World simulation core: clock ✔, calendar ✔, flags ✔, event bus ✔, locations ✔, travel graph ✔, player state, needs, weather, NPC schedules, simulation pipeline ordering, simulation levels | In progress (1.1 done) |
+| 1 | World simulation core: clock ✔, calendar ✔, flags ✔, event bus ✔, locations ✔, travel graph ✔, rules ✔, needs ✔, activities ✔, weather, NPC schedules, simulation pipeline ordering, simulation levels | In progress (1.1, 1.2 done) |
 | 2 | Character creation, species, attributes, skills, D20 checks, equipment, conditions, basic combat, progression | Planned |
 | 3 | NPC personalities, utility AI, memory, social graph, relationships, autonomous social events | Planned |
 | 4 | Dialogue, event engine, quests, branching, consequence tracking | Planned |

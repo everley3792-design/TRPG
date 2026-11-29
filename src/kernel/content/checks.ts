@@ -4,10 +4,11 @@
  * pack and file that defined the offending definition.
  */
 import type { ContentIssue, ContentRegistry } from './registry';
+import { checkRuleValue } from './rules';
 
 type Check = (r: ContentRegistry) => ContentIssue[];
 
-const at = (r: ContentRegistry, type: 'location', id: string, severity: ContentIssue['severity'], message: string): ContentIssue => {
+const at = (r: ContentRegistry, type: 'location' | 'rule' | 'rule_preset' | 'need', id: string, severity: ContentIssue['severity'], message: string): ContentIssue => {
   const e = r.entry(type, id);
   return { severity, pack: e?.pack ?? '?', path: e?.path ?? '?', message };
 };
@@ -71,4 +72,28 @@ const reachability: Check = (r) => {
     .map((l) => at(r, 'location', l.id, 'warning', `location "${l.id}" cannot be reached from any world preset's start location`));
 };
 
-export const REGISTRY_CHECKS: readonly Check[] = [parentCycles, travelEdges, reachability];
+/** Rule defaults and preset values must be valid for their rule; need toggles must be boolean rules. */
+const ruleValues: Check = (r) => {
+  const out: ContentIssue[] = [];
+  for (const rule of r.list('rule')) {
+    const p = checkRuleValue(rule, rule.default);
+    if (p) out.push(at(r, 'rule', rule.id, 'error', `default: ${p}`));
+  }
+  for (const preset of r.list('rule_preset')) {
+    for (const [id, v] of Object.entries(preset.values)) {
+      const rule = r.get('rule', id);
+      const p = rule && checkRuleValue(rule, v);
+      if (p) out.push(at(r, 'rule_preset', preset.id, 'error', `values.${id}: ${p}`));
+    }
+  }
+  if (r.list('rule_preset').filter((p) => p.recommended).length > 1) {
+    out.push(at(r, 'rule_preset', r.list('rule_preset').find((p) => p.recommended)!.id, 'warning', 'more than one rule preset is marked recommended'));
+  }
+  for (const need of r.list('need')) {
+    const rule = need.enabled_by_rule ? r.get('rule', need.enabled_by_rule) : undefined;
+    if (rule && rule.type !== 'boolean') out.push(at(r, 'need', need.id, 'error', `enabled_by_rule "${rule.id}" must be a boolean rule`));
+  }
+  return out;
+};
+
+export const REGISTRY_CHECKS: readonly Check[] = [parentCycles, travelEdges, reachability, ruleValues];

@@ -189,3 +189,27 @@ h3 { font-size: var(--fs-lg); }
 .region-map .node:hover .dot, .region-map .node:focus-visible .dot { fill: var(--plum); stroke: var(--brass); }
 .region-map .node:focus-visible { outline: none; }
 .region-map .node:focus-visible text { fill: var(--brass); }
+
+/* ── Needs ─────────────────────────────────────────── */
+.needs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--space-2) var(--space-4); }
+.need { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: var(--space-2); align-items: center; font-family: var(--font-ui); font-size: var(--fs-xs); }
+.need-name { color: var(--text-muted); letter-spacing: 0.04em; }
+.need-state { grid-column: 2; justify-self: end; grid-row: 1; letter-spacing: 0.08em; text-transform: uppercase; }
+.need-bar { grid-column: 1 / -1; height: 3px; background: var(--slate); border-radius: 2px; overflow: hidden; margin-top: 3px; }
+.need-bar > span { display: block; height: 100%; background: var(--parchment); transition: width var(--dur-panel) var(--ease); }
+.need.low .need-bar > span { background: var(--brass); }
+.need.low .need-state { color: var(--brass); }
+.need.critical .need-bar > span { background: var(--crimson); }
+.need.critical .need-state, .need.critical .need-name { color: #c98a8d; }
+
+/* ── Choices, rules ───────────────────────────────── */
+.choices { display: grid; gap: var(--space-2); }
+.choice { text-align: left; display: grid; gap: var(--space-1); padding: var(--space-4); border: 1px solid var(--rule); border-radius: var(--radius); background: transparent; color: var(--text); font-family: var(--font-body); font-size: var(--fs-sm); cursor: pointer; min-height: var(--touch); transition: border-color var(--dur-menu) var(--ease), background var(--dur-menu) var(--ease); }
+.choice.selected { border-color: var(--brass); background: color-mix(in srgb, var(--plum) 55%, transparent); }
+.choice:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+.choice-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); }
+.choice-title { font-family: var(--font-display); font-size: var(--fs-lg); }
+.stepper { display: inline-flex; align-items: center; gap: var(--space-2); }
+.stepper .btn { min-width: 40px; }
+.toggle { min-width: 64px; }
+.activities .row .btn { flex: 0 1 auto; }

@@ -8,10 +8,12 @@ import { I18n, type Translate } from './i18n';
 import { Services, type AppServices, type Notice } from './kernel-context';
 import { DiagnosticsScreen } from './screens/diagnostics';
 import { LocationScreen } from './screens/location';
+import { NewWorldScreen } from './screens/new-world';
+import { RulesScreen } from './screens/rules';
 import { SavesScreen } from './screens/saves';
 import { TitleScreen } from './screens/title';
 
-type Screen = { name: 'title' } | { name: 'saves' } | { name: 'diagnostics'; from: Screen } | { name: 'world'; snapshot: SessionSnapshot };
+type Screen = { name: 'title' } | { name: 'saves' } | { name: 'newworld' } | { name: 'rules'; from: Screen } | { name: 'diagnostics'; from: Screen } | { name: 'world'; snapshot: SessionSnapshot };
 
 function newSeed(): string {
   const b = new Uint8Array(6);
@@ -58,7 +60,7 @@ export function App(props: { kernel: KernelClient; t: Translate; locale: string 
     subs.push(CapApp.addListener('backButton', () => {
       const s = screenRef.current;
       if (s.name === 'title') void CapApp.minimizeApp();
-      else if (s.name === 'diagnostics') setScreen(s.from);
+      else if (s.name === 'diagnostics' || s.name === 'rules') setScreen(s.from);
       else if (s.name === 'world') void exitToTitle();
       else setScreen({ name: 'title' });
     }));
@@ -77,8 +79,8 @@ export function App(props: { kernel: KernelClient; t: Translate; locale: string 
     try { await fn(); } catch (e) { fail(e); } finally { setBusy(false); }
   };
 
-  const startNew = () => run(async () => {
-    const snapshot = await kernel.api.newGame({ seed: newSeed(), presetId: 'world_preset.aetherion_first_term', rules: {} });
+  const startNew = (rulePreset: string) => run(async () => {
+    const snapshot = await kernel.api.newGame({ seed: newSeed(), presetId: 'world_preset.aetherion_first_term', rulePreset, rules: {} });
     setScreen({ name: 'world', snapshot });
   });
 
@@ -104,7 +106,13 @@ export function App(props: { kernel: KernelClient; t: Translate; locale: string 
   let body;
   switch (screen.name) {
     case 'title':
-      body = <TitleScreen latest={latest} busy={busy} onNew={startNew} onContinue={() => latest && load(latest.slot)} onSaves={() => setScreen({ name: 'saves' })} onDiagnostics={() => setScreen({ name: 'diagnostics', from: screen })} />;
+      body = <TitleScreen latest={latest} busy={busy} onNew={() => setScreen({ name: 'newworld' })} onContinue={() => latest && load(latest.slot)} onSaves={() => setScreen({ name: 'saves' })} onDiagnostics={() => setScreen({ name: 'diagnostics', from: screen })} />;
+      break;
+    case 'newworld':
+      body = <NewWorldScreen busy={busy} onBack={() => setScreen({ name: 'title' })} onBegin={startNew} />;
+      break;
+    case 'rules':
+      body = <RulesScreen onBack={() => setScreen(screen.from)} />;
       break;
     case 'saves':
       body = <SavesScreen busy={busy} onBack={() => { void refreshLatest(); setScreen({ name: 'title' }); }} onLoad={load} />;
@@ -113,7 +121,7 @@ export function App(props: { kernel: KernelClient; t: Translate; locale: string 
       body = <DiagnosticsScreen log={log} onBack={() => setScreen(screen.from)} />;
       break;
     case 'world':
-      body = <LocationScreen key={screen.snapshot.seed + screen.snapshot.clock.minuteOfEpoch} initial={screen.snapshot} onExit={() => void exitToTitle()} onDiagnostics={() => setScreen({ name: 'diagnostics', from: screen })} />;
+      body = <LocationScreen key={screen.snapshot.seed + screen.snapshot.clock.minuteOfEpoch} initial={screen.snapshot} onExit={() => void exitToTitle()} onDiagnostics={() => setScreen({ name: 'diagnostics', from: screen })} onRules={() => setScreen({ name: 'rules', from: screen })} />;
       break;
   }
 

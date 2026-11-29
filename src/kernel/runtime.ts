@@ -30,6 +30,8 @@ export interface QueryContext {
   readonly db: SqlDb;
   readonly content: ContentRegistry;
   query<R = unknown>(name: string, args?: unknown): R;
+  /** Whether an (optional) module providing this query is installed. */
+  hasQuery(name: string): boolean;
   worldMinute(): number;
 }
 
@@ -45,6 +47,8 @@ export interface CommandContext extends QueryContext {
   emit<P>(spec: EmitSpec<P>): DomainEvent<P> | null;
   /** Run another command inside this action's transaction. */
   dispatch<R = unknown>(type: string, payload: unknown): R;
+  /** Whether an (optional) module providing this command is installed. */
+  hasCommand(type: string): boolean;
 }
 
 export interface CommandDef<P = unknown, R = unknown> {
@@ -92,7 +96,9 @@ export interface GameModule {
 export interface NewGameSetup {
   seed: string;
   presetId: string;
-  /** Free-form world-rule configuration chosen at new game (validated by owning modules). */
+  /** Rule preset chosen at new game (content type `rule_preset`); its values apply before `rules`. */
+  rulePreset?: string;
+  /** Explicit rule values chosen at new game, by rule id (validated by the rules module). */
   rules: Record<string, unknown>;
 }
 
@@ -170,6 +176,7 @@ export class GameRuntime {
     const setupSchema = z.strictObject({
       seed: z.string().min(1).max(200),
       presetId: z.string().min(1),
+      rulePreset: z.string().min(1).optional(),
       rules: z.record(z.string(), z.unknown()).default({}),
     });
     this.commands.set('kernel.new_game', {
@@ -272,7 +279,7 @@ export class GameRuntime {
   private queryDepth = 0;
 
   private queryContext(): QueryContext {
-    return { db: this.db, content: this.content, query: (n, a) => this.query(n, a), worldMinute: () => this.worldMinute() };
+    return { db: this.db, content: this.content, query: (n, a) => this.query(n, a), hasQuery: (n) => this.queries.has(n), worldMinute: () => this.worldMinute() };
   }
 
   // ── commands ──
@@ -345,6 +352,7 @@ export class GameRuntime {
       nextId: (prefix) => this.allocId(prefix),
       emit: (spec) => this.emit(scope, spec, module, actionId, depth),
       dispatch: (type, payload) => this.nested(scope, type, payload, actionId, module),
+      hasCommand: (type) => this.commands.has(type),
     };
   }
 

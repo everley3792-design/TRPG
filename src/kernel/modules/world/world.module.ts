@@ -3,7 +3,8 @@
  * about places*.
  *
  * Commands
- *   world.travel   { to, entity? }        move along the cheapest known route; time passes hop by hop
+ *   world.travel   { to, entity? }        move along the cheapest known route; time passes hop by hop,
+ *                                         under activity `activity.travel.<mode>` when defined
  *   world.place    { entity, location }   put an entity somewhere instantly (modules/system only)
  *   world.discover { entity, location }   reveal a hidden location (modules/system only)
  * Queries
@@ -166,6 +167,12 @@ export const worldModule: GameModule = {
       execute(ctx, p) {
         const plan = planRoute(ctx, p.entity, p.to);
         if (typeof plan === 'string') throw new GameError('VALIDATION', plan);
+        // Convention: travel in mode M runs activity `activity.travel.M` if content defines it,
+        // so needs (and later NPC awareness) see the traveller as walking.
+        const modes = new Set(plan.route.hops.map((h) => h.mode));
+        const activity = modes.size === 1 ? `activity.travel.${[...modes][0]}` : null;
+        const useActivity = !!activity && ctx.hasCommand('activities.set') && !!ctx.content.get('activity', activity);
+        const previous = useActivity ? ctx.dispatch<{ previous: string | null }>('activities.set', { entity: p.entity, activity }).previous : null;
         let at = plan.from;
         for (const hop of plan.route.hops) {
           for (let left = hop.minutes; left > 0; left -= TRAVEL_CHUNK_MINUTES) {
@@ -175,6 +182,10 @@ export const worldModule: GameModule = {
           ctx.emit({ type: 'world.entity_moved', payload: { entity: p.entity, from: at, to: hop.to, minutes: hop.minutes, mode: hop.mode }, entityIds: [p.entity, at, hop.to] });
           recordVisit(ctx, p.entity, hop.to);
           at = hop.to;
+        }
+        if (useActivity) {
+          if (previous) ctx.dispatch('activities.set', { entity: p.entity, activity: previous });
+          else ctx.dispatch('activities.clear', { entity: p.entity });
         }
         ctx.emit({ type: 'world.travel_completed', payload: { entity: p.entity, from: plan.from, to: p.to, minutes: plan.route.minutes, hops: plan.route.hops.length }, entityIds: [p.entity, plan.from, p.to] });
         return { from: plan.from, to: p.to, minutes: plan.route.minutes, path: plan.route.hops.map((h) => h.to) };

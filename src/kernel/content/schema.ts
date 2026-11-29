@@ -126,6 +126,75 @@ export const locationSchema = z.strictObject({
 });
 export type LocationDef = z.infer<typeof locationSchema>;
 
+const ruleBase = {
+  id: z.string().regex(DEF_ID),
+  name_key: z.string().regex(STRING_KEY),
+  description_key: z.string().regex(STRING_KEY),
+  /** Grouping for the rules screen. */
+  category: z.string().regex(/^[a-z][a-z0-9_]*$/),
+  /** Cannot change after the world is created (changing it would invalidate world state). */
+  new_game_only: z.boolean().default(false),
+};
+export const ruleSchema = z.discriminatedUnion('type', [
+  z.strictObject({ ...ruleBase, type: z.literal('boolean'), default: z.boolean() }),
+  z.strictObject({ ...ruleBase, type: z.literal('number'), default: z.number(), min: z.number(), max: z.number(), step: z.number().positive() }),
+  z.strictObject({ ...ruleBase, type: z.literal('enum'), default: z.string(), values: z.array(z.strictObject({ id: z.string(), name_key: z.string().regex(STRING_KEY) })).min(2) }),
+]);
+export type RuleDef = z.infer<typeof ruleSchema>;
+export type RuleValue = boolean | number | string;
+
+export const rulePresetSchema = z.strictObject({
+  id: z.string().regex(DEF_ID),
+  name_key: z.string().regex(STRING_KEY),
+  description_key: z.string().regex(STRING_KEY),
+  /** Shown first and pre-selected. At most one preset should set this. */
+  recommended: z.boolean().default(false),
+  order: z.number().int().default(0),
+  values: z.record(z.string().regex(DEF_ID), z.union([z.boolean(), z.number(), z.string()])),
+});
+export type RulePresetDef = z.infer<typeof rulePresetSchema>;
+
+export const needSchema = z.strictObject({
+  id: z.string().regex(DEF_ID),
+  name_key: z.string().regex(STRING_KEY),
+  /** Boolean rule that switches this need on; absent means always on (subject to the master rule). */
+  enabled_by_rule: z.string().regex(DEF_ID).optional(),
+  initial: z.number().min(0).max(100),
+  /** Points lost per hour while idle, before the world's decay-rate rule. 100 = fully satisfied. */
+  decay_per_hour: z.number().min(0).max(100),
+  /** At or below `low` the need is low; at or below `critical` it is critical. */
+  low: z.number().min(0).max(100),
+  critical: z.number().min(0).max(100),
+  order: z.number().int().default(0),
+}).refine((n) => n.critical < n.low, { message: 'critical must be lower than low' });
+export type NeedDef = z.infer<typeof needSchema>;
+
+export const activitySchema = z.strictObject({
+  id: z.string().regex(DEF_ID),
+  name_key: z.string().regex(STRING_KEY),
+  /** Narration after completion; receives {minutes} and {hours}. */
+  done_key: z.string().regex(STRING_KEY),
+  /** Whether the player can choose it from the action list (travel sets `walking` itself). */
+  player_selectable: z.boolean().default(true),
+  /** Available where the location has at least one of these tags; empty = anywhere. */
+  location_tags: z.array(z.string()).default([]),
+  /** Start-time windows in hours [from, to); empty = any time. */
+  hours: z.array(z.strictObject({ from: z.number().int().min(0).max(100), to: z.number().int().min(1).max(100) })).default([]),
+  /** Fixed duration choices in minutes (the player picks one). */
+  durations: z.array(z.number().int().min(1).max(60 * 24)).default([]),
+  /** Accept any duration from 1 minute to one day (e.g. waiting until a given hour). */
+  any_duration: z.boolean().default(false),
+  /** Optional "until this need is satisfied" choice, capped at `max_minutes`. */
+  until_full: z.strictObject({ need: z.string().regex(DEF_ID), max_minutes: z.number().int().min(15).max(60 * 24), label_key: z.string().regex(STRING_KEY) }).optional(),
+  /** Refuse to start when this need is already at or above `value`. */
+  refuse_if_above: z.strictObject({ need: z.string().regex(DEF_ID), value: z.number().min(0).max(100), reason_key: z.string().regex(STRING_KEY) }).optional(),
+  /** Change per hour added to each need's idle decay while doing this (positive restores). */
+  need_rates: z.record(z.string().regex(DEF_ID), z.number().min(-1000).max(1000)).default({}),
+  /** Hint shown when the activity is unavailable because of `hours`. */
+  hours_key: z.string().regex(STRING_KEY).optional(),
+});
+export type ActivityDef = z.infer<typeof activitySchema>;
+
 /**
  * Registry of definition types. Adding a type = adding a schema here plus a
  * reference extractor; the loader, validator and mod pipeline pick it up.
@@ -137,6 +206,10 @@ export const CONTENT_TYPES = {
   world_preset: worldPresetSchema,
   region: regionSchema,
   location: locationSchema,
+  rule: ruleSchema,
+  rule_preset: rulePresetSchema,
+  need: needSchema,
+  activity: activitySchema,
 } as const;
 
 export type ContentType = keyof typeof CONTENT_TYPES;
@@ -147,6 +220,10 @@ export type ContentDefMap = {
   world_preset: WorldPresetDef;
   region: RegionDef;
   location: LocationDef;
+  rule: RuleDef;
+  rule_preset: RulePresetDef;
+  need: NeedDef;
+  activity: ActivityDef;
 };
 
 /** References each definition makes to other definitions, checked after all packs load. */
@@ -163,6 +240,14 @@ export const REFERENCES: { [K in ContentType]: (def: ContentDefMap[K]) => { type
     { type: 'region', id: d.region, field: 'region' },
     ...(d.parent ? [{ type: 'location' as const, id: d.parent, field: 'parent' }] : []),
     ...d.connections.map((c, i) => ({ type: 'location' as const, id: c.to, field: `connections.${i}.to` })),
+  ],
+  rule: () => [],
+  rule_preset: (d) => Object.keys(d.values).map((id) => ({ type: 'rule' as const, id, field: `values.${id}` })),
+  need: (d) => (d.enabled_by_rule ? [{ type: 'rule' as const, id: d.enabled_by_rule, field: 'enabled_by_rule' }] : []),
+  activity: (d) => [
+    ...Object.keys(d.need_rates).map((id) => ({ type: 'need' as const, id, field: `need_rates.${id}` })),
+    ...(d.until_full ? [{ type: 'need' as const, id: d.until_full.need, field: 'until_full.need' }] : []),
+    ...(d.refuse_if_above ? [{ type: 'need' as const, id: d.refuse_if_above.need, field: 'refuse_if_above.need' }] : []),
   ],
 };
 

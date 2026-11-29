@@ -3,6 +3,30 @@
 All notable changes. Versions follow semantic versioning; the save schema
 version is tracked separately (docs/DATA_SCHEMA.md).
 
+## [0.3.0] — 2026-11-29
+
+### Added
+- `rules` module with content types `rule` and `rule_preset`: values locked in
+  at world creation, presets (Balanced Adventure, Story, Survival),
+  new-game-only rules, World Rules screen.
+- `needs` module (content type `need`): Nourishment, Hydration, Rest, Energy,
+  Hygiene with idle decay, pace rule, per-need switches, ok/low/critical
+  thresholds and events.
+- `activities` module (content type `activity`): context actions by location
+  tag and hour, fixed/any/until-full durations, refusal reasons, per-hour need
+  rates; travel runs `activity.travel.walk`.
+- New-world screen with rule presets; needs bars and "Here you can" actions on
+  the location screen.
+- Save schema 3; 0.3.0 save fixture; upgraded old saves gain needs and rules.
+- Registry checks for rule defaults, preset values and need toggles.
+
+### Fixed
+- Rest decayed too fast (5.5/h): a normal day ended near critical. Retuned to
+  4.25/h with slower, longer sleep, found by the 30-day routine simulation.
+- Architecture ownership scanner read SQL keywords inside comments.
+- zh-Hant spacing around durations and full-width parentheses in travel
+  narration.
+
 ## [0.2.0] — 2026-11-29
 
 ### Added

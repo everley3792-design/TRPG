@@ -4,6 +4,7 @@ import { z } from 'zod';
 import { describe, expect, it } from 'vitest';
 import type { RawPack } from '../../src/kernel/content/registry';
 import { GameError } from '../../src/kernel/core/errors';
+import { LATEST_SCHEMA_VERSION } from '../../src/kernel/data/migrations';
 import type { DomainEvent } from '../../src/kernel/core/events';
 import { Rng } from '../../src/kernel/core/rng';
 import type { ClockNow } from '../../src/kernel/modules/clock/clock.module';
@@ -171,7 +172,9 @@ describe('world: persistence and upgrades', () => {
     const { engine, logs } = await newEngine(new MemoryStorage());
     await engine.importSave('old', bytes);
     const res = await engine.load('old');
-    expect(res.report.migration).toMatchObject({ from: 1, applied: [{ version: 2, name: 'world_locations' }] });
+    expect(res.report.migration.from).toBe(1);
+    expect(res.report.migration.to).toBe(LATEST_SCHEMA_VERSION);
+    expect(res.report.migration.applied).toContainEqual({ version: 2, name: 'world_locations' });
     expect(res.report.problems).toEqual([]);
     expect(res.report.content.changed.map((c) => c.pack_id)).toEqual(['core']);
     expect(res.snapshot.clock.minuteOfEpoch).toBe(360 + 45 + 600 + 1440);

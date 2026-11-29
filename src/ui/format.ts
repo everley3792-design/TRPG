@@ -30,3 +30,11 @@ export function formatRealTime(iso: string, locale: string): string {
   const d = new Date(iso);
   return Number.isNaN(d.getTime()) ? iso : d.toLocaleString(locale, { dateStyle: 'medium', timeStyle: 'short' });
 }
+
+/** Localised duration from minutes: "45 min", "8 h", "7 h 45 min". */
+export function formatMinutes(t: Translate, minutes: number): string {
+  const h = Math.floor(minutes / 60);
+  const m = Math.round(minutes % 60);
+  if (!h) return t('ui.duration.minutes', { m });
+  return m ? t('ui.duration.hours_minutes', { h, m }) : t('ui.duration.hours', { h });
+}

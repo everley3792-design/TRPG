@@ -2,7 +2,7 @@
 
 Run everything: `npm run check` (typecheck + tests + content validation).
 
-## Current suite — 106 tests, all passing (2026-11-29, v0.2.0)
+## Current suite — 123 tests, all passing (2026-11-29, v0.3.0)
 
 | File | Layer | Covers |
 |---|---|---|
@@ -14,11 +14,18 @@ Run everything: `npm run check` (typecheck + tests + content validation).
 | `tests/integration/runtime.test.ts` | integration | synchronous nested dispatch, rollback discarding nested warnings, atomic commands, full rollback incl. nested + RNG, validation, subscriber isolation, nested failure, dedupe, cascade limit, read-only queries, action log, determinism, re-entrancy guard, install-time checks, flag ownership/types/transitions/events |
 | `tests/integration/save.test.ts` | integration + DB | round-trip, backup recovery, failed write, interrupted rotation, corrupt/empty slots, non-DB payload, autosave rotation, export/import, missing content warning, request serialisation, migrations (upgrade, failure, newer refused, contiguity), pragma persistence after export |
 | `tests/integration/world.test.ts` | integration + simulation | start position, adjacent and multi-leg travel, position correct during each leg's time, cross-region, refusals, hidden places & discovery, long journeys chunked by day, atomic rollback mid-journey, region map, save/load, **real 0.1.0 save upgrade**, entities at removed locations, 400-journey random walk conserving time and visits |
+| `tests/integration/life.test.ts` | integration + simulation | rule lock-in, presets, overrides, invalid choices, new-game-only rules; need decay, pace rule, frozen needs, thresholds, clamping, module-only adjustment; activity availability by place and hour with reasons, rates applied during activities, walking cost, sleep until rested, duration validation; **30-day routine with no critical need** |
 | `tests/integration/fixtures.test.ts` | compatibility | every save in `tests/fixtures/saves/` loads, verifies, plays and re-saves |
 | `tests/simulation/clock-long-run.test.ts` | simulation | one simulated year with irregular steps (each boundary once), step limit, 2,000-action perf budget, pruning keeps dedupe guards |
 | `tests/architecture/boundaries.test.ts` | architecture | table ownership, schema coverage, module import rules, kernel/UI separation, no nondeterminism in modules |
 
 ## Manual / scripted checks
+
+0.3.0: production build in headless Chromium (en and zh-TW): choose
+Balanced Adventure → walk to the Refectory → eat (narration, 06:41) → Wren
+House shows Sleep as unavailable ("not tired enough") → wait to 22:46 →
+sleep until rested (9 h 15 min) → switch Thirst off in World Rules → the
+Hydration bar disappears. Zero console errors.
 
 0.2.0: production build in headless Chromium (en and zh-TW): new world at
 Lantern Gate → exit to the Concourse (06:06) → tap the Glass Gardens on the

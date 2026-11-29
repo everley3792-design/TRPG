@@ -1,5 +1,18 @@
 # Release Notes
 
+## 0.3.0 — A body to look after (2026-11-29, internal)
+
+* Choose how Elyndra treats you when a world begins: Balanced Adventure,
+  Story or Survival. Change most rules later under World Rules.
+* Five needs — Nourishment, Hydration, Rest, Energy, Hygiene — run down as
+  time passes and are shown above each place.
+* Each place offers what makes sense there: meals in the Long Refectory at
+  mealtimes, water at the Concourse fountain and the Tidewell well, sleep and
+  a wash at Wren House, a seat in the common room or the library. What you
+  can't do right now says why.
+* Walking tires you and makes you thirsty.
+* Saves from 0.1.0 and 0.2.0 load and continue.
+
 ## 0.2.0 — Places (2026-11-29, internal)
 
 * Elyndra has places: the Aetherion Grounds (ten locations, from the Lantern

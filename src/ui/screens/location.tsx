@@ -2,10 +2,12 @@ import { useEffect, useMemo, useState } from 'preact/hooks';
 import type { CalendarDef, RegionDef } from '../../kernel/content/schema';
 import type { SessionSnapshot } from '../../kernel/engine';
 import { minutesUntil } from '../../kernel/modules/clock/calendar';
+import type { AvailableActivity } from '../../kernel/modules/activities/activities.module';
 import type { ClockNow } from '../../kernel/modules/clock/clock.module';
+import type { NeedState } from '../../kernel/modules/needs/needs.module';
 import type { HereView, MapView } from '../../kernel/modules/world/world.module';
 import { Confirm } from '../components';
-import { formatDate, formatDuration, formatTime } from '../format';
+import { formatDate, formatDuration, formatMinutes, formatTime } from '../format';
 import { useT, type Translate } from '../i18n';
 import { useServices } from '../kernel-context';
 
@@ -15,13 +17,15 @@ type RouteInfo = { ok: true; minutes: number; hops: { to: string }[] } | { ok: f
 interface Pending { to: string; name: string; route: RouteInfo }
 
 /** The player's view of where they are: the place, the way on, and the time it costs. */
-export function LocationScreen(props: { initial: SessionSnapshot; onExit: () => void; onDiagnostics: () => void }) {
+export function LocationScreen(props: { initial: SessionSnapshot; onExit: () => void; onDiagnostics: () => void; onRules: () => void }) {
   const t = useT();
   const { kernel, notify, fail } = useServices();
   const [clock, setClock] = useState<ClockNow>(props.initial.clock);
   const [cal, setCal] = useState<CalendarDef | null>(null);
   const [here, setHere] = useState<HereView | null>(null);
   const [map, setMap] = useState<MapView | null>(null);
+  const [needs, setNeeds] = useState<NeedState[]>([]);
+  const [activities, setActivities] = useState<AvailableActivity[]>([]);
   const [regions, setRegions] = useState<RegionDef[]>([]);
   const [narration, setNarration] = useState<string | null>(null);
   const [pending, setPending] = useState<Pending | null>(null);
@@ -30,12 +34,14 @@ export function LocationScreen(props: { initial: SessionSnapshot; onExit: () => 
   const [playtime, setPlaytime] = useState(props.initial.playtimeSeconds);
 
   const refresh = async () => {
-    const [c, h, m] = await Promise.all([
+    const [c, h, m, n, a] = await Promise.all([
       kernel.api.query<ClockNow>('clock.now'),
       kernel.api.query<HereView>('world.here'),
       kernel.api.query<MapView>('world.map'),
+      kernel.api.query<NeedState[]>('needs.of'),
+      kernel.api.query<AvailableActivity[]>('activities.available'),
     ]);
-    setClock(c); setHere(h); setMap(m);
+    setClock(c); setHere(h); setMap(m); setNeeds(n); setActivities(a);
   };
 
   useEffect(() => {
@@ -71,10 +77,10 @@ export function LocationScreen(props: { initial: SessionSnapshot; onExit: () => 
     } catch (e) { fail(e); }
   };
 
-  const wait = (minutes: number) => act(async () => {
-    const out = await kernel.api.dispatch('clock.advance', { minutes, reason: 'wait' });
-    if (!out.ok) notify('error', t('ui.error.generic', { message: out.error.message }));
-    setNarration(null);
+  const perform = (activity: string, opts: { minutes?: number; untilFull?: boolean }) => act(async () => {
+    const out = await kernel.api.dispatch<{ minutes: number; done_key: string }>('activities.perform', { activity, ...opts });
+    if (!out.ok) { notify('warn', t(out.error.message)); return; }
+    setNarration(t(out.result.done_key, { duration: formatMinutes(t, out.result.minutes), minutes: out.result.minutes }));
   });
 
   const save = (target: string, kind: 'manual' | 'quick') => act(async () => {
@@ -96,6 +102,17 @@ export function LocationScreen(props: { initial: SessionSnapshot; onExit: () => 
         <button class="back" onClick={props.onExit}>← {t('ui.harness.to_title')}</button>
       </header>
       <div class="daybar" aria-hidden="true"><span style={{ width: `${dayProgress}%` }} /></div>
+      {needs.some((n) => n.enabled) && (
+        <ul class="needs" aria-label="needs">
+          {needs.filter((n) => n.enabled).map((n) => (
+            <li key={n.id} class={`need ${n.state}`}>
+              <span class="need-name">{t(n.name_key)}</span>
+              <span class="need-bar" role="meter" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(n.value)} aria-label={t(n.name_key)}><span style={{ width: `${n.value}%` }} /></span>
+              {n.state !== 'ok' && <span class="need-state">{t(`ui.needs.${n.state}`)}</span>}
+            </li>
+          ))}
+        </ul>
+      )}
 
       {here && (
         <article class="place">
@@ -103,7 +120,7 @@ export function LocationScreen(props: { initial: SessionSnapshot; onExit: () => 
           <h2>{t(here.location.name_key)}</h2>
           {narration && <p class="narration">{narration}</p>}
           <p class="prose">{t(here.location.description_key)}</p>
-          {here.visitCount <= 1 && <span class="tag warn">{t('ui.world.first_visit')}</span>}
+          {here.visitCount <= 1 && clock.minuteOfEpoch - here.sinceMinute < 60 && <span class="tag warn">{t('ui.world.first_visit')}</span>}
         </article>
       )}
 
@@ -132,13 +149,25 @@ export function LocationScreen(props: { initial: SessionSnapshot; onExit: () => 
       )}
 
       <section class="panel">
-        <p class="eyebrow">{t('ui.world.wait')}</p>
-        <div class="grid-actions">
-          <button class="btn compact" disabled={busy} onClick={() => wait(10)}>{t('ui.harness.minutes', { n: 10 })}</button>
-          <button class="btn compact" disabled={busy} onClick={() => wait(60)}>{t('ui.harness.hours', { n: 1 })}</button>
-          <button class="btn compact" disabled={busy} onClick={() => wait(8 * 60)}>{t('ui.harness.hours', { n: 8 })}</button>
-          <button class="btn compact" disabled={busy || !cal} onClick={() => cal && wait(minutesUntil(cal, clock.minuteOfEpoch, 6))}>{t('ui.harness.until_morning')}</button>
-        </div>
+        <p class="eyebrow">{t('ui.activity.heading')}</p>
+        <ul class="list activities">
+          {activities.map((a) => (
+            <li key={a.id}>
+              <span class="slot-head"><span>{t(a.name_key)}</span></span>
+              {a.available ? (
+                <div class="row">
+                  {a.durations.map((m) => <button key={m} class="btn compact" disabled={busy} onClick={() => perform(a.id, { minutes: m })}>{formatMinutes(t, m)}</button>)}
+                  {a.anyDuration && cal && (
+                    <button class="btn compact" disabled={busy} onClick={() => perform(a.id, { minutes: minutesUntil(cal, clock.minuteOfEpoch, 6) })}>{t('ui.harness.until_morning')}</button>
+                  )}
+                  {a.untilFull && <button class="btn compact primary" disabled={busy} onClick={() => perform(a.id, { untilFull: true })}>{t(a.untilFull.label_key)}</button>}
+                </div>
+              ) : (
+                <span class="faint" style={{ fontSize: 'var(--fs-sm)' }}>{a.reason ? t(a.reason.key, a.reason.params) : ''}</span>
+              )}
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section class="panel">
@@ -156,7 +185,10 @@ export function LocationScreen(props: { initial: SessionSnapshot; onExit: () => 
           <dt>{t('ui.harness.playtime')}</dt><dd>{formatDuration(playtime)}</dd>
           <dt>{t('ui.harness.seed')}</dt><dd class="mono">{props.initial.seed}</dd>
         </dl>
-        <button class="btn compact" onClick={props.onDiagnostics}>{t('ui.world.dev_tools')}</button>
+        <div class="row">
+          <button class="btn compact" onClick={props.onRules}>{t('ui.world.rules')}</button>
+          <button class="btn compact" onClick={props.onDiagnostics}>{t('ui.world.dev_tools')}</button>
+        </div>
       </section>
 
       {pending && (

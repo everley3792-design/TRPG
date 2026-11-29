@@ -1,7 +1,7 @@
 # Architecture
 
 Status: **Phase 1 in progress** — Phase 0 foundation complete; Phase 1.1
-(locations and travel) complete. This document describes what is implemented.
+(locations and travel) and 1.2 (rules, needs, activities) complete. This document describes what is implemented.
 Planned structure is marked *(planned)*.
 
 ## 1. Phase 0 audit (2026-11-29)
@@ -26,6 +26,7 @@ chosen fresh (ADR-0001).
 | Clock + calendar module | Implemented (Phase 1 groundwork) |
 | World flags module | Implemented (Phase 1 groundwork) |
 | World module: regions, locations, travel graph, positions, knowledge (Phase 1.1) | Implemented |
+| Rules, needs, activities modules (Phase 1.2) | Implemented |
 | UI shell (title, location view with region map, saves, diagnostics) | Implemented |
 | Android packaging (Capacitor 8, SDK 36, min SDK 24) | APK builds; **not yet installed on a device** |
 | CI (GitHub Actions: verify + APK artifact) | Written; first run happens on push |
@@ -44,7 +45,8 @@ chosen fresh (ADR-0001).
 │ host/worker.ts → GameEngine (serialised request queue)    │
 │   GameSession = SqlDb + GameRuntime + modules             │
 │     GameRuntime: command bus · query bus · event bus      │
-│     modules/: session · clock · flags · world · (future)  │
+│     modules/: session · clock · flags · world · rules ·   │
+│     needs · activities · (future modules)                 │
 │   ContentRegistry (static definitions, immutable)         │
 │   SaveService → ByteStorage (proxied to the UI thread)    │
 └───────────────────────────────────────────────────────────┘
@@ -70,6 +72,9 @@ Rules (enforced by `tests/architecture/boundaries.test.ts`):
 | World flag values | `flags` | `world_flags` |
 | Where every entity is | `world` | `entity_locations` |
 | What each entity knows about places (discovery, visits) | `world` | `location_knowledge` |
+| World rule values (locked in at creation) | `rules` | `world_rules` |
+| Need values and states per entity | `needs` | `entity_needs` |
+| What each entity is doing right now | `activities` | `entity_activity` |
 | RNG stream state, id counters, action log, event log | kernel runtime | `rng_streams`, `id_counters`, `action_log`, `event_log` |
 | Schema version | migrator | `schema_migrations` |
 | Static definitions (calendar, flags, strings, presets…) | content packs | not in the save — loaded from packs every launch |
@@ -116,6 +121,14 @@ system while the traveller is still at the previous stop.
 **Post-load upgrades**: after migrations, the `kernel.after_load` action calls
 each module's `onLoad(ctx)` for upgrades that need content.
 
+**Pipeline order on `time.advanced`** (subscriber `order`, lower first):
+
+| Order | Module | Work |
+|---|---|---|
+| 10 | needs | apply idle decay + current activity's rates; emit threshold changes |
+| *20* | *weather (planned)* | |
+| *30* | *NPC schedules (planned)* | |
+
 **Simulation pipeline (Part 3.3).** Phase 0 provides its spine:
 `clock.advance` emits `time.advanced` and per-boundary
 `time.day_started` / `time.season_started` / `time.year_started`. Phase 1
@@ -142,7 +155,7 @@ duplicate/override checks, reference checks, fingerprinting). See
 | # | Risk | Severity | Mitigation in place | Still open |
 |---|---|---|---|---|
 | R1 | **Save compatibility** across versions and mods | High | Append-only migrations with per-step transactions; newer-schema saves refused; content lock + diff on load; static content kept out of saves | Mod-removal policy for mod-created entities (Phase 9) |
-| R2 | **NPC simulation scale** on low-end Android | High | Kernel off the UI thread; four simulation levels designed into the plan; 0.14 ms/action baseline measured | Needs real NPC load tests in Phase 1/3 and on-device profiling |
+| R2 | **NPC simulation scale** on low-end Android | High | Kernel off the UI thread; four simulation levels designed into the plan; baselines measured (PERFORMANCE.md). Needs are updated eagerly for every entity that has them — fine for the player, **must** move to level-of-detail updates before NPCs get needs | Needs real NPC load tests in Phase 1/3 and on-device profiling |
 | R3 | **Event duplication / infinite loops** | High | Dedupe keys persisted; cascade limits; per-subscriber isolation; long-run tests | — |
 | R4 | **Cross-system consistency** | High | Single-owner tables (tested); all changes via transactional commands | Discipline must hold as modules multiply — tests enforce it |
 | R5 | **Snapshot save size/latency** (whole DB exported per save) | Medium | Saves are async off the UI thread; logs pruned before export | Measure at Phase 3 scale; incremental/native SQLite driver behind the same `SqlDb` interface if needed (ADR-0002) |

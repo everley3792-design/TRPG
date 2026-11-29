@@ -1,0 +1,56 @@
+{
+  "type": "rule",
+  "definitions": [
+    {
+      "id": "rule.needs.enabled",
+      "name_key": "rule.needs.enabled.name",
+      "description_key": "rule.needs.enabled.desc",
+      "category": "needs",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "id": "rule.needs.decay_rate",
+      "name_key": "rule.needs.decay_rate.name",
+      "description_key": "rule.needs.decay_rate.desc",
+      "category": "needs",
+      "type": "number",
+      "default": 1,
+      "min": 0.25,
+      "max": 2,
+      "step": 0.25
+    },
+    {
+      "id": "rule.needs.hunger",
+      "name_key": "rule.needs.hunger.name",
+      "description_key": "rule.needs.hunger.desc",
+      "category": "needs",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "id": "rule.needs.hydration",
+      "name_key": "rule.needs.hydration.name",
+      "description_key": "rule.needs.hydration.desc",
+      "category": "needs",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "id": "rule.needs.fatigue",
+      "name_key": "rule.needs.fatigue.name",
+      "description_key": "rule.needs.fatigue.desc",
+      "category": "needs",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "id": "rule.needs.hygiene",
+      "name_key": "rule.needs.hygiene.name",
+      "description_key": "rule.needs.hygiene.desc",
+      "category": "needs",
+      "type": "boolean",
+      "default": true
+    }
+  ]
+}

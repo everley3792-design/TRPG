@@ -48,11 +48,28 @@ to the academy by the 412-step Cliff Stair.
 | Lowmere | The Cliff Stair —10— Tidewell Square; the Square links Market Row (4), The Drowned Lantern (3), Veyra Lakeshore (9) |
 | Between | Lantern Gate —20— The Cliff Stair |
 
+## Needs balance (Phase 1.2)
+
+100 = satisfied. Idle decay per hour at 1× pace: Nourishment 5, Hydration 6.5,
+Rest 4.25, Energy 2, Hygiene 2. Low at 35/35/30/30/30, critical at 12/12/10/10/10.
+Tuned so that a normal day — up at 06:00, three meals, to bed around 22:00 —
+ends with Rest *low*, not critical; a full night's sleep from *low* takes
+about 7–9 hours. Walking costs an extra 10 Energy and 3 Hydration per hour.
+Verified by a 30-day simulated routine that never reaches *critical*
+(`tests/integration/life.test.ts`). The first version of these numbers failed
+that test (Rest reached critical every night) and was retuned.
+
+Critical needs currently have no mechanical consequence beyond the warning:
+health, check penalties and collapse arrive with Phase 2 (KNOWN_ISSUES K12).
+
 ## Realised systems
 
 | System | State |
 |---|---|
 | World time & calendar | Implemented (authoritative clock, boundary events) |
 | World flags | Implemented (declared, typed, owned) |
+| Rules & presets | Implemented: Balanced Adventure (recommended), Story, Survival; needs master switch, pace (0.25×–2×), per-need switches |
+| Needs | Implemented: Nourishment, Hydration, Rest, Energy, Hygiene |
+| Activities | Implemented: wait, sleep (incl. until rested), sit and rest, refectory meals (06–09, 11–14, 17–20), drink, wash; walking while travelling |
 | Locations & travel | Implemented: 2 regions, 15 locations, walking travel along the cheapest known route, hidden places, visit history, region map |
 | Everything else in Parts 4–18 | Planned — see ROADMAP.md |

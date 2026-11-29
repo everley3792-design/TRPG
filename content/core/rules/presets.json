@@ -1,0 +1,35 @@
+{
+  "type": "rule_preset",
+  "definitions": [
+    {
+      "id": "rule_preset.adventure",
+      "name_key": "rule_preset.adventure.name",
+      "description_key": "rule_preset.adventure.desc",
+      "recommended": true,
+      "order": 0,
+      "values": {
+        "rule.needs.decay_rate": 1
+      }
+    },
+    {
+      "id": "rule_preset.story",
+      "name_key": "rule_preset.story.name",
+      "description_key": "rule_preset.story.desc",
+      "order": 1,
+      "values": {
+        "rule.needs.decay_rate": 0.5,
+        "rule.needs.hydration": false,
+        "rule.needs.hygiene": false
+      }
+    },
+    {
+      "id": "rule_preset.survival",
+      "name_key": "rule_preset.survival.name",
+      "description_key": "rule_preset.survival.desc",
+      "order": 2,
+      "values": {
+        "rule.needs.decay_rate": 1.5
+      }
+    }
+  ]
+}

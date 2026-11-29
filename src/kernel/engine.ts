@@ -180,6 +180,14 @@ export class GameEngine {
     });
   }
 
+  /** Static choices for the new-world screen (no world needs to be open). */
+  newGameOptions(): Promise<{ presets: import('./content/schema').RulePresetDef[]; worldPresets: import('./content/schema').WorldPresetDef[] }> {
+    return this.serial(() => ({
+      presets: [...this.deps.content.list('rule_preset')].sort((a, b) => Number(b.recommended) - Number(a.recommended) || a.order - b.order),
+      worldPresets: this.deps.content.list('world_preset'),
+    }));
+  }
+
   diagnostics(): Promise<Diagnostics> {
     return this.serial(() => {
       const c = this.deps.content;

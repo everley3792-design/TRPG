@@ -45,7 +45,7 @@ Version ranges: `1.2.3`, `>=`, `>`, `<=`, `<`, `^`, `~`, `*`, space = AND,
 ```
 
 Types available now: `calendar`, `flag`, `world_preset`, `strings`, `region`,
-`location`. Their
+`location`, `rule`, `rule_preset`, `need`, `activity`. Their
 fields are defined in `src/kernel/content/schema.ts` and documented in
 [DATA_SCHEMA.md](DATA_SCHEMA.md).
 
@@ -80,6 +80,21 @@ fields are defined in `src/kernel/content/schema.ts` and documented in
 Declare the edge in your own pack (never by editing core). Set
 `"known_by_default": false` for a secret place; something must then reveal it
 with `world.discover`.
+
+## Example: a new activity
+
+```json
+{ "type": "activity", "definitions": [{
+  "id": "activity.my_pack.swim", "name_key": "activity.my_pack.swim.name", "done_key": "activity.my_pack.swim.done",
+  "location_tags": ["water"], "hours": [{ "from": 6, "to": 20 }], "durations": [30, 60],
+  "refuse_if_above": { "need": "need.hygiene", "value": 95, "reason_key": "activity.wash.not_needed" },
+  "need_rates": { "need.hygiene": 80, "need.energy": -12 }
+}] }
+```
+
+`done_key` strings receive `{duration}` (localised) and `{minutes}`. Activities
+appear only where a location carries one of their tags. A journey in travel
+mode M applies the activity `activity.travel.M` if it exists.
 
 ## Validate
 

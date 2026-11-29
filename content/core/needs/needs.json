@@ -1,0 +1,55 @@
+{
+  "type": "need",
+  "definitions": [
+    {
+      "id": "need.hunger",
+      "name_key": "need.hunger.name",
+      "enabled_by_rule": "rule.needs.hunger",
+      "initial": 80,
+      "decay_per_hour": 5,
+      "low": 35,
+      "critical": 12,
+      "order": 1
+    },
+    {
+      "id": "need.hydration",
+      "name_key": "need.hydration.name",
+      "enabled_by_rule": "rule.needs.hydration",
+      "initial": 85,
+      "decay_per_hour": 6.5,
+      "low": 35,
+      "critical": 12,
+      "order": 2
+    },
+    {
+      "id": "need.sleep",
+      "name_key": "need.sleep.name",
+      "enabled_by_rule": "rule.needs.fatigue",
+      "initial": 90,
+      "decay_per_hour": 4.25,
+      "low": 30,
+      "critical": 10,
+      "order": 3
+    },
+    {
+      "id": "need.energy",
+      "name_key": "need.energy.name",
+      "enabled_by_rule": "rule.needs.fatigue",
+      "initial": 90,
+      "decay_per_hour": 2,
+      "low": 30,
+      "critical": 10,
+      "order": 4
+    },
+    {
+      "id": "need.hygiene",
+      "name_key": "need.hygiene.name",
+      "enabled_by_rule": "rule.needs.hygiene",
+      "initial": 85,
+      "decay_per_hour": 2,
+      "low": 30,
+      "critical": 10,
+      "order": 5
+    }
+  ]
+}

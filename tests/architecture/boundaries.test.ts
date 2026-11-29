@@ -9,6 +9,8 @@ const walk = (dir: string): string[] => readdirSync(dir).flatMap((f) => {
   const p = join(dir, f);
   return statSync(p).isDirectory() ? walk(p) : /\.tsx?$/.test(f) ? [p] : [];
 });
+/** Remove comments so prose like "an update to the defaults" is not mistaken for SQL. */
+const stripComments = (src: string) => src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:'"`])\/\/.*$/gm, '$1');
 const WRITE_RE = /\b(?:INSERT\s+(?:OR\s+\w+\s+)?INTO|(?<!DO\s)UPDATE|DELETE\s+FROM|REPLACE\s+INTO|CREATE\s+TABLE(?:\s+IF\s+NOT\s+EXISTS)?|DROP\s+TABLE)\s+([a-z_][a-z0-9_]*)/gi;
 
 describe('architecture rules', () => {
@@ -23,11 +25,16 @@ describe('architecture rules', () => {
     }
   });
 
+  it('the write scanner ignores comments but still sees SQL in strings', () => {
+    const src = stripComments("db.run('UPDATE foo SET x = 1'); // an update to bar\n/* DELETE FROM baz */ db.run(`INSERT INTO qux VALUES (1)`)");
+    expect([...src.matchAll(WRITE_RE)].map((m) => m[1])).toEqual(['foo', 'qux']);
+  });
+
   it('each module only writes to tables it owns', () => {
     for (const m of modules) {
       const dir = join(ROOT, 'src/kernel/modules', m.id);
       for (const file of walk(dir)) {
-        const src = readFileSync(file, 'utf8');
+        const src = stripComments(readFileSync(file, 'utf8'));
         for (const match of src.matchAll(WRITE_RE)) {
           const table = match[1]!.toLowerCase();
           expect(m.ownsTables, `${relative(ROOT, file)} writes "${table}" which module "${m.id}" does not own`).toContain(table);

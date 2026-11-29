@@ -1,7 +1,7 @@
 {
   "name": "arcana-living-academy",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.3.0",
   "type": "module",
   "description": "ARCANA: THE LIVING ACADEMY — offline-first fantasy RPG, life and world simulation for Android.",
   "scripts": {

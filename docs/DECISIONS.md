@@ -24,5 +24,15 @@ Smaller decisions:
   step) and moves the traveller after each leg's time has passed.
 * `world` owns positions for every entity (player and, later, NPCs), so
   "who is here" is one indexed query.
+* Needs use a satisfaction scale (100 = good) so every bar reads the same
+  way; labels are satisfaction nouns (Nourishment, not Hunger).
+* Every rule's value is written into the world at creation, so changing a
+  default in content never alters existing worlds; rules introduced later are
+  locked in with their default on first load.
+* Needs update eagerly on each `time.advanced` for every entity with needs
+  (only the player today); level-of-detail updates are required before NPCs
+  get needs (risk R2).
+* Only rules backed by implemented mechanics are declared — no placeholder
+  toggles for systems that do not exist yet.
 * Locale chosen from the system language (`zh-TW/HK/MO/Hant` → zh-Hant, else
   English) until a settings screen exists.

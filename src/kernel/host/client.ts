@@ -48,7 +48,7 @@ export class KernelClient {
     };
     worker.onerror = (e) => readyReject(new KernelError({ code: 'INVARIANT', message: `Kernel worker crashed: ${e.message}` }));
     this.post({ kind: 'init', locale });
-    const methods: EngineMethod[] = ['newGame', 'load', 'dispatch', 'query', 'snapshot', 'save', 'autosave', 'listSaves', 'deleteSave', 'exportSave', 'importSave', 'closeSession', 'diagnostics'];
+    const methods: EngineMethod[] = ['newGame', 'load', 'dispatch', 'query', 'snapshot', 'save', 'autosave', 'listSaves', 'deleteSave', 'exportSave', 'importSave', 'closeSession', 'diagnostics', 'newGameOptions'];
     this.api = Object.fromEntries(methods.map((m) => [m, (...args: unknown[]) => this.call(m, args)])) as never;
   }
 

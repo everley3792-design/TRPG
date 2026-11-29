@@ -1,6 +1,6 @@
 # Data Schema
 
-Save schema version: **2** (`src/kernel/data/migrations/`).
+Save schema version: **3** (`src/kernel/data/migrations/`).
 Migrations are append-only; never edit a shipped migration.
 
 ## Dynamic state (inside every save)
@@ -18,6 +18,9 @@ Migrations are append-only; never edit a shipped migration.
 | `world_flags(flag_id PK, value JSON, updated_at, updated_by)` | flags | Only flags that differ from their declared default |
 | `entity_locations(entity_id PK, location_id, since_minute)` | world | *(schema 2)* Authoritative position of the player and any other placed entity. Indexed by location |
 | `location_knowledge(entity_id, location_id, discovered_at, first_visit, last_visit, visit_count)` | world | *(schema 2)* Discovery of hidden places and visit history; known-by-default places get a row on first visit |
+| `world_rules(rule_id PK, value JSON, changed_at)` | rules | *(schema 3)* Every declared rule, written at world creation (and for rules added later, on load with their default) |
+| `entity_needs(entity_id, need_id, value REAL 0–100, state ok/low/critical, updated_at)` | needs | *(schema 3)* 100 = satisfied. `updated_at` always equals world time (eager update) |
+| `entity_activity(entity_id PK, activity_id, started_at)` | activities | *(schema 3)* Only exists inside an action; a committed row is an invariant violation |
 
 Retention: `GameRuntime.prune()` runs before each save and keeps the latest
 5,000 actions and 10,000 non-deduplicated events. Dedupe-keyed events are
@@ -32,6 +35,10 @@ never pruned.
 | `world_preset` | `calendar`, `start_location`, `start_minute` | References checked at load |
 | `region` | `name_key`, `description_key`, `map{x,y}` (world map, 0–100) | |
 | `location` | `region`, optional `parent`, `name_key`, `description_key`, `kind` (district/building/room/outdoor/landmark/wilderness), `environment` (indoor/outdoor/covered), `map{x,y}` (region map, 0–100), `known_by_default`, `connections[{to, minutes, mode='walk', bidirectional=true}]`, `tags[]` | Whole-registry checks: no parent cycles, parent in same region, no self-loops, each edge declared once, known places reachable from a start (warning) |
+| `rule` | `name_key`, `description_key`, `category`, `new_game_only`, `type` boolean / number (`min`, `max`, `step`) / enum (`values`), `default` | Defaults checked against the type |
+| `rule_preset` | `name_key`, `description_key`, `recommended`, `order`, `values{ruleId: value}` | Values checked against each rule |
+| `need` | `name_key`, `enabled_by_rule` (boolean rule), `initial`, `decay_per_hour`, `low`, `critical`, `order` | `critical < low` |
+| `activity` | `name_key`, `done_key`, `player_selectable`, `location_tags[]`, `hours[{from,to}]`, `durations[]`, `any_duration`, `until_full{need, max_minutes, label_key}`, `refuse_if_above{need, value, reason_key}`, `need_rates{needId: per hour}`, `hours_key` | Travel in mode M uses `activity.travel.M` if defined |
 | `strings` | `locale`, `strings{key: text}` | Tables for one locale merge in load order |
 
 ID conventions: pack ids `^[a-z][a-z0-9_-]{1,63}$`; definition ids dotted

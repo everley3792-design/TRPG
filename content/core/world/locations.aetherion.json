@@ -66,7 +66,8 @@
       ],
       "tags": [
         "campus",
-        "gathering"
+        "gathering",
+        "water_source"
       ]
     },
     {
@@ -104,7 +105,8 @@
       ],
       "tags": [
         "campus",
-        "study"
+        "study",
+        "seating"
       ]
     },
     {
@@ -148,7 +150,9 @@
       ],
       "tags": [
         "campus",
-        "food"
+        "food",
+        "meal_hall",
+        "seating"
       ]
     },
     {
@@ -171,7 +175,9 @@
       "tags": [
         "campus",
         "dormitory",
-        "housing"
+        "housing",
+        "bed",
+        "washroom"
       ]
     },
     {
@@ -183,13 +189,14 @@
       "environment": "indoor",
       "map": {
         "x": 10,
-        "y": 90
+        "y": 97
       },
       "parent": "location.aetherion.wren_house",
       "tags": [
         "campus",
         "dormitory",
-        "social"
+        "social",
+        "seating"
       ]
     },
     {

@@ -13,6 +13,7 @@ numbers appear below.
 | 2026-11-29 | Debug APK | size | 4.7 MB |
 | 2026-11-29 (0.2.0) | Node 22 | 400 random journeys, 1,109 legs (each leg: nested clock.advance + events + position + knowledge) | 423 ms, **1.06 ms/journey** |
 | 2026-11-29 (0.2.0) | Node 22 | 2,000 × `clock.advance`, re-measured | 333 ms, 0.17 ms/action |
+| 2026-11-29 (0.3.0) | Node 22 | 30 simulated days of a scripted student: 775 player actions (travel, meals, 15-minute sleep steps, needs on every tick) | 1,754 ms, **≈2.3 ms/action** |
 
 No Android device measurements yet.
 

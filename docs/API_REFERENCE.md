@@ -10,6 +10,10 @@
 | `world.travel` | world | `{ to, entity='player' }` — the player may only move themself; destination and route must be known | `{ from, to, minutes, path }` | per leg: `time.*` (via `clock.advance`), `world.entity_moved`, `world.location_first_visit` (dedupe); then `world.travel_completed` |
 | `world.place` | world | `{ entity, location }` — modules/system only | `{ from, to }` | `world.entity_moved` (mode `placed`) |
 | `world.discover` | world | `{ entity='player', location }` — modules/system only | `{ discovered }` | `world.location_discovered` (dedupe) |
+| `rules.set` | rules | `{ rule, value }` — refused for `new_game_only` rules and invalid values | `{ changed }` | `rules.changed { rule, from, to }` |
+| `needs.adjust` | needs | `{ entity, need, delta, reason }` — modules only | `{ value }` | `needs.state_changed` if a threshold is crossed |
+| `activities.perform` | activities | `{ activity, minutes }` or `{ activity, untilFull: true }` — player; must be available here and now | `{ minutes, stoppedEarly, done_key }` | `time.*`, `needs.state_changed`, `activities.completed` |
+| `activities.set` / `activities.clear` | activities | `{ entity, activity }` / `{ entity }` — modules only (travel uses these) | `{ previous }` / null | — |
 | `flags.set` | flags | `{ flag, value }` — caller must be the flag's declared owner or `system` | `{ changed }` | `world.flag_changed { flag, from, to }` |
 
 ## Queries
@@ -28,6 +32,11 @@
 | `world.route { to, entity? }` | `{ ok: true, from, hops, minutes }` or `{ ok: false, reason }` |
 | `world.occupants { location }` | entity ids at a location |
 | `world.regions` | all region definitions |
+| `rules.get { rule }` / `rules.all` | value / `{ def, value, locked }[]` |
+| `rules.presets` | rule presets, recommended first |
+| `needs.of { entity? }` | `{ id, name_key, value, state, enabled, ratePerHour }[]` |
+| `activities.current { entity }` | `{ activityId, startedAt }` or null |
+| `activities.available { entity? }` | activities possible at this location: `{ id, name_key, durations, anyDuration, untilFull, available, reason }` — impossible-here activities are omitted, not-now ones carry a reason |
 
 ## Writing a module
 
@@ -64,7 +73,9 @@ synchronous — no `await` inside `execute` or handlers.
 `newGame(setup)`, `load(slot)`, `dispatch(type, payload, opts?)`,
 `query(name, args?)`, `snapshot()`, `save(slot, kind?, label?)`,
 `autosave(reason)`, `listSaves()`, `deleteSave(slot)`, `exportSave(slot)`,
-`importSave(slot, bytes)`, `closeSession()`, `diagnostics()`. All calls are
+`importSave(slot, bytes)`, `closeSession()`, `diagnostics()`,
+`newGameOptions()` (rule presets and world presets, no world required).
+`newGame` accepts `{ seed, presetId, rulePreset?, rules }`. All calls are
 serialised. From the UI thread they are reached as `kernel.api.*` through the
 worker.
 
