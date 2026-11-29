@@ -1,0 +1,67 @@
+import initSqlJs, { type SqlJsStatic } from 'sql.js';
+import { bundledPacks } from '../src/kernel/content/bundled';
+import { ContentRegistry, type RawPack } from '../src/kernel/content/registry';
+import { LogHub } from '../src/kernel/core/logger';
+import { GameEngine } from '../src/kernel/engine';
+import { coreModules } from '../src/kernel/modules';
+import type { GameModule, NewGameSetup } from '../src/kernel/runtime';
+import { MemoryStorage } from '../src/kernel/save/storage';
+import { GameSession } from '../src/kernel/session';
+
+export const GAME_VERSION = '0.1.0';
+let sqlPromise: Promise<SqlJsStatic> | null = null;
+export const getSQL = () => (sqlPromise ??= initSqlJs());
+
+export const SETUP: NewGameSetup = { seed: 'test-seed', presetId: 'world_preset.aetherion_first_term', rules: {} };
+
+/** A pack used only by tests: declares flags owned by the `probe` test module. */
+export const testPack: RawPack = {
+  origin: 'test:probe',
+  manifest: { mod_id: 'probe', name: 'Probe', version: '1.0.0', author: 'tests', game_version: '*', dependencies: [{ mod_id: 'core', version: '^0.1.0' }] },
+  files: [
+    {
+      path: 'flags/probe.json',
+      data: {
+        type: 'flag',
+        definitions: [
+          { id: 'PROBE_BOOL', owner: 'probe', type: 'boolean', default: false },
+          { id: 'PROBE_COUNT', owner: 'probe', type: 'integer', default: 0, min: 0, max: 10 },
+          { id: 'PROBE_STAGE', owner: 'probe', type: 'enum', default: 'a', values: ['a', 'b', 'c'], transitions: { a: ['b'], b: ['c'] } },
+        ],
+      },
+    },
+  ],
+};
+
+export function loadContent(extra: RawPack[] = []): ContentRegistry {
+  const c = ContentRegistry.load([...bundledPacks(), ...extra], GAME_VERSION);
+  const errors = c.issues.filter((i) => i.severity === 'error');
+  if (errors.length) throw new Error(`content errors: ${JSON.stringify(errors, null, 2)}`);
+  return c;
+}
+
+export function quietLogs(): LogHub { return new LogHub(2000, 'debug'); }
+
+export async function newSession(opts: { extraModules?: GameModule[]; extraPacks?: RawPack[]; seed?: string } = {}) {
+  const SQL = await getSQL();
+  const content = loadContent(opts.extraPacks ?? [testPack]);
+  const logs = quietLogs();
+  const now = () => new Date('2026-01-01T00:00:00Z');
+  const modules = [...coreModules({ gameVersion: GAME_VERSION, now }), ...(opts.extraModules ?? [])];
+  const deps = { SQL, content, logs, gameVersion: GAME_VERSION, now, modules };
+  const session = GameSession.create(deps, { ...SETUP, seed: opts.seed ?? SETUP.seed });
+  return { session, deps, content, logs };
+}
+
+export async function newEngine(storage = new MemoryStorage(), extraPacks: RawPack[] = []) {
+  const SQL = await getSQL();
+  const logs = quietLogs();
+  const engine = new GameEngine({ SQL, content: loadContent(extraPacks), logs, storage, gameVersion: GAME_VERSION, now: () => new Date('2026-01-01T00:00:00Z') });
+  return { engine, storage, logs };
+}
+
+/** Assert-style unwrap of a command outcome. */
+export function ok<R>(o: { ok: true; result: R } | { ok: false; error: { code: string; message: string } }): R {
+  if (!o.ok) throw new Error(`expected ok, got ${o.error.code}: ${o.error.message}`);
+  return o.result;
+}

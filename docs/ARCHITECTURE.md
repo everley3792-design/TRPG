@@ -1,0 +1,141 @@
+# Architecture
+
+Status: **Phase 0 complete** (foundation). This document describes what is
+implemented. Planned structure is marked *(planned)*.
+
+## 1. Phase 0 audit (2026-11-29)
+
+The repository was empty at audit time: no commits, no source, no saves, no
+prior documentation. There was therefore nothing to preserve, migrate or
+deprecate, and no existing stack to justify replacing. The stack below was
+chosen fresh (ADR-0001).
+
+| Area | Status after Phase 0 |
+|---|---|
+| Build pipeline (Vite, TypeScript strict) | Implemented |
+| Test framework (Vitest, 85 tests) | Implemented |
+| Persistence (SQLite via sql.js, migrations) | Implemented |
+| Save system (slots, atomic writes, backup, recovery, import/export API) | Implemented |
+| Command bus / transactions / action log | Implemented |
+| Domain event bus (persisted, deduplicated, isolated subscribers) | Implemented |
+| Deterministic RNG streams | Implemented |
+| Content pipeline (packs = mod format, validation, fingerprints) | Implemented |
+| Localisation (en, zh-Hant) | Implemented |
+| Kernel-in-Web-Worker + UI client | Implemented |
+| Clock + calendar module | Implemented (Phase 1 groundwork) |
+| World flags module | Implemented (Phase 1 groundwork) |
+| UI shell (title, harness, saves, diagnostics) | Implemented; harness is developer-facing |
+| Android packaging (Capacitor 8, SDK 36, min SDK 24) | APK builds; **not yet installed on a device** |
+| CI (GitHub Actions: verify + APK artifact) | Written; first run happens on push |
+| Every gameplay system in GDD Parts 4–18 | Planned |
+
+## 2. Layering
+
+```
+┌──────────────────────── UI thread ────────────────────────┐
+│ src/ui (Preact screens)  ←→  src/kernel/host/client.ts    │
+│ src/platform (Capacitor filesystem, lifecycle)            │
+└───────────────▲───────────────────────────┬───────────────┘
+   postMessage  │ results, events, logs,    │ calls, storage results
+                │ storage requests          ▼
+┌──────────────────────── Kernel worker ────────────────────┐
+│ host/worker.ts → GameEngine (serialised request queue)    │
+│   GameSession = SqlDb + GameRuntime + modules             │
+│     GameRuntime: command bus · query bus · event bus      │
+│     modules/: session · clock · flags · (future modules)  │
+│   ContentRegistry (static definitions, immutable)         │
+│   SaveService → ByteStorage (proxied to the UI thread)    │
+└───────────────────────────────────────────────────────────┘
+```
+
+Rules (enforced by `tests/architecture/boundaries.test.ts`):
+
+* `src/kernel` never imports Preact, Capacitor, `src/ui` or `src/platform`.
+  The kernel runs unchanged in the worker, in Node tests and in scripts.
+* A module writes only to tables listed in its `ownsTables`; no table has two
+  owners; every table in the schema has an owner.
+* Modules import each other only as `import type`. Behaviour crosses module
+  boundaries only through commands, queries and events.
+* Gameplay modules never call `Math.random`, `Date.now()` or `new Date()`.
+
+## 3. Data ownership
+
+| Data | Owner | Table(s) |
+|---|---|---|
+| World seed, preset, rules, playtime, versions | `session` | `save_metadata` |
+| Content packs a save was built with | `session` | `content_lock` |
+| World time | `clock` | `world_clock` |
+| World flag values | `flags` | `world_flags` |
+| RNG stream state, id counters, action log, event log | kernel runtime | `rng_streams`, `id_counters`, `action_log`, `event_log` |
+| Schema version | migrator | `schema_migrations` |
+| Static definitions (calendar, flags, strings, presets…) | content packs | not in the save — loaded from packs every launch |
+
+Static content is deliberately *not* copied into saves: a content or mod update
+changes the definitions without rewriting player state. The save records pack
+versions and fingerprints so changes are detected and reported on load.
+
+## 4. Execution model
+
+Every state change is a **command** (`CommandDef`: type, owning module, zod
+schema, optional `validate`, `execute`). `GameRuntime.dispatch`:
+
+1. Validates the payload against the schema (no transaction opened on failure).
+2. Opens a transaction (SQLite savepoint).
+3. Runs `validate` (business rules) then `execute`. `execute` mutates only the
+   owner's tables, may emit events and may dispatch nested commands (each nested
+   command runs in its own savepoint and gets its own `action_log` row linked
+   by `parent_action`).
+4. Drains the event queue: each event is delivered to subscribers in ascending
+   `order`; **each subscriber runs in its own savepoint**. A subscriber that
+   throws is rolled back alone (its writes, its emitted events and its RNG
+   draws), the event is marked `partial`, and the failure is returned in
+   `outcome.warnings` and logged. Errors are never swallowed silently.
+5. Flushes RNG stream states and writes the `action_log` row.
+6. Commits. Only then are events published to UI listeners.
+
+Any unhandled error rolls the whole action back. Runaway cascades are bounded
+(`EVENT_LIMITS`: depth 24, 5,000 events, 500 nested commands per action) and
+convert into a refused action rather than a hang.
+
+**Queries** are read-only by construction: the runtime switches SQLite to
+`PRAGMA query_only` while a query runs, so an accidental write fails loudly.
+
+**Events** with a `dedupeKey` are one-shot facts (`day:37`, `world.created`).
+A second emission with the same key is dropped. Pruning keeps dedupe rows, so
+the guard survives log rotation.
+
+**Simulation pipeline (Part 3.3).** Phase 0 provides its spine:
+`clock.advance` emits `time.advanced` and per-boundary
+`time.day_started` / `time.season_started` / `time.year_started`. Phase 1
+modules (needs, NPC schedules, weather…) subscribe with explicit `order`
+values, which *is* the pipeline order, executed atomically per action.
+
+## 5. Persistence and saves
+
+See [SAVE_SYSTEM.md](SAVE_SYSTEM.md) and [DATA_SCHEMA.md](DATA_SCHEMA.md).
+In short: the live world is an in-memory SQLite database (sql.js) inside the
+worker; a save is an envelope (magic, header JSON with SHA-256, DB image)
+written with a tmp → verify → rotate → rename protocol that always leaves one
+verifiable generation on disk.
+
+## 6. Content and mods
+
+Base content is the pack `content/core`, loaded through the exact pipeline mods
+will use (manifest validation, dependency ordering, schema validation,
+duplicate/override checks, reference checks, fingerprinting). See
+[MODDING_GUIDE.md](MODDING_GUIDE.md).
+
+## 7. Risk register
+
+| # | Risk | Severity | Mitigation in place | Still open |
+|---|---|---|---|---|
+| R1 | **Save compatibility** across versions and mods | High | Append-only migrations with per-step transactions; newer-schema saves refused; content lock + diff on load; static content kept out of saves | Mod-removal policy for mod-created entities (Phase 9) |
+| R2 | **NPC simulation scale** on low-end Android | High | Kernel off the UI thread; four simulation levels designed into the plan; 0.14 ms/action baseline measured | Needs real NPC load tests in Phase 1/3 and on-device profiling |
+| R3 | **Event duplication / infinite loops** | High | Dedupe keys persisted; cascade limits; per-subscriber isolation; long-run tests | — |
+| R4 | **Cross-system consistency** | High | Single-owner tables (tested); all changes via transactional commands | Discipline must hold as modules multiply — tests enforce it |
+| R5 | **Snapshot save size/latency** (whole DB exported per save) | Medium | Saves are async off the UI thread; logs pruned before export | Measure at Phase 3 scale; incremental/native SQLite driver behind the same `SqlDb` interface if needed (ADR-0002) |
+| R6 | **Android WebView variance** (module workers, WASM) | Medium | Standard APIs only; min SDK 24 | Unverified on device — first device test is the top Phase 1 task |
+| R7 | **Mod isolation** | Medium | Declarative JSON only; zod validation; override permission; `entry_points` reserved | Script sandbox design (Phase 9) |
+| R8 | **Migration mistakes** | Medium | Contiguity check; failing migration leaves last good version; tests | A fixture save from each released version should be kept and loaded in CI (start at first public build) |
+| R9 | **Content scale** (thousands of events) | Medium | Typed definitions + validator CLI + CI gate | Editors and narrative-graph checks (Phase 4/9) |
+| R10 | Toolchain is very new (TS 7, Vite 8, Preact 11) | Low | Exact versions pinned; full suite green | Watch upstream regressions |

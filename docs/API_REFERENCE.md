@@ -1,0 +1,60 @@
+# API Reference (kernel, Phase 0)
+
+## Commands
+
+| Command | Owner | Payload | Result | Events |
+|---|---|---|---|---|
+| `kernel.new_game` | kernel | `{ seed, presetId, rules }` — `source` must be `system` | `{ presetId }` | `world.created` (dedupe) |
+| `clock.advance` | clock | `{ minutes: 1…43200, reason }` | `{ from, to }` | `time.advanced`, `time.day_started` (dedupe `day:N`), `time.season_started` (dedupe), `time.year_started` (dedupe) |
+| `flags.set` | flags | `{ flag, value }` — caller must be the flag's declared owner or `system` | `{ changed }` | `world.flag_changed { flag, from, to }` |
+
+## Queries
+
+| Query | Returns |
+|---|---|
+| `clock.now` | `WorldDate & { calendarId }` — minuteOfEpoch, year, yearIndex, seasonIndex/Id, dayOfSeason, dayOfYear, dayIndex, weekdayIndex/Id, hour, minute |
+| `clock.calendar` | the active `CalendarDef` |
+| `flags.get { flag }` | value (stored or declared default) |
+| `flags.all` | `Record<flag, value>` for every declared flag |
+| `session.info` | `{ worldSeed, presetId, rules, createdAt, createdWithVersion, playtimeSeconds }` |
+| `session.content_lock` | packs this world has used |
+
+## Writing a module
+
+```ts
+export const weatherModule: GameModule = {
+  id: 'weather',
+  dependsOn: ['clock'],
+  ownsTables: ['weather_state'],            // add the table in a new migration
+  install(api) {
+    api.query('weather.current', (ctx) => ctx.db.get('SELECT … FROM weather_state'));
+    api.command({ type: 'weather.roll', owner: 'weather', schema: z.strictObject({}),
+      execute(ctx) { const r = ctx.rng('weather'); /* write weather_state */ ctx.emit({ type: 'weather.changed', payload: {} }); } });
+    api.on('time.day_started', (ctx) => { ctx.dispatch('weather.roll', {}); }, { order: 20 });
+  },
+  initialize(ctx, setup) { /* seed initial rows inside the new-game action */ },
+  verify(ctx) { return []; /* invariant problems after load */ },
+};
+```
+
+`CommandContext`: `db`, `content`, `query`, `worldMinute()`, `actionId`,
+`actor`, `source`, `log`, `rng(stream)`, `nextId(prefix)`, `emit(spec)`,
+`dispatch(type, payload)`.
+
+Rules: commands and queries must be namespaced `<module>.*`; write only your
+own tables; never use `Math.random`/wall-clock time; transactions are
+synchronous — no `await` inside `execute` or handlers.
+
+## Engine (host API, async)
+
+`newGame(setup)`, `load(slot)`, `dispatch(type, payload, opts?)`,
+`query(name, args?)`, `snapshot()`, `save(slot, kind?, label?)`,
+`autosave(reason)`, `listSaves()`, `deleteSave(slot)`, `exportSave(slot)`,
+`importSave(slot, bytes)`, `closeSession()`, `diagnostics()`. All calls are
+serialised. From the UI thread they are reached as `kernel.api.*` through the
+worker.
+
+## Error codes
+
+`VALIDATION`, `NOT_FOUND`, `CONFLICT`, `PERMISSION`, `INVARIANT`, `LIMIT`,
+`STORAGE`, `CORRUPT_SAVE`, `INCOMPATIBLE_SAVE`, `CONTENT`, `NO_SESSION`.

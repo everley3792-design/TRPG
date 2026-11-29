@@ -1,0 +1,11 @@
+{
+  "type": "world_preset",
+  "definitions": [
+    {
+      "id": "world_preset.aetherion_first_term",
+      "name_key": "world_preset.aetherion_first_term.name",
+      "calendar": "calendar.elyndra_mended_sky",
+      "start_minute": 360
+    }
+  ]
+}

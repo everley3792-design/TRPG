@@ -1,0 +1,130 @@
+import { App as CapApp } from '@capacitor/app';
+import { useCallback, useEffect, useRef, useState } from 'preact/hooks';
+import type { LogEntry } from '../kernel/core/logger';
+import type { SessionSnapshot } from '../kernel/engine';
+import { KernelError, type KernelClient } from '../kernel/host/client';
+import type { SlotSummary } from '../kernel/save/save-service';
+import { I18n, type Translate } from './i18n';
+import { Services, type AppServices, type Notice } from './kernel-context';
+import { DiagnosticsScreen } from './screens/diagnostics';
+import { HarnessScreen } from './screens/harness';
+import { SavesScreen } from './screens/saves';
+import { TitleScreen } from './screens/title';
+
+type Screen = { name: 'title' } | { name: 'saves' } | { name: 'diagnostics'; from: Screen } | { name: 'harness'; snapshot: SessionSnapshot };
+
+function newSeed(): string {
+  const b = new Uint8Array(6);
+  crypto.getRandomValues(b);
+  return Array.from(b, (x) => x.toString(16).padStart(2, '0')).join('');
+}
+
+export function App(props: { kernel: KernelClient; t: Translate; locale: string }) {
+  const { kernel, t, locale } = props;
+  const [screen, setScreen] = useState<Screen>({ name: 'title' });
+  const [notices, setNotices] = useState<Notice[]>([]);
+  const [latest, setLatest] = useState<SlotSummary | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [log, setLog] = useState<LogEntry[]>([]);
+  const noticeSeq = useRef(0);
+  const screenRef = useRef(screen);
+  screenRef.current = screen;
+
+  const notify = useCallback((kind: Notice['kind'], text: string) => {
+    const id = ++noticeSeq.current;
+    setNotices((n) => [...n.slice(-2), { id, kind, text }]);
+    setTimeout(() => setNotices((n) => n.filter((x) => x.id !== id)), kind === 'error' ? 7000 : 3500);
+  }, []);
+  const fail = useCallback((err: unknown) => {
+    const message = err instanceof KernelError ? `${err.code}: ${err.message}` : err instanceof Error ? err.message : String(err);
+    console.error(err);
+    notify('error', t('ui.error.generic', { message }));
+  }, [notify, t]);
+  const services: AppServices = { kernel, locale, notify, fail };
+
+  const refreshLatest = useCallback(() => kernel.api.listSaves().then((l) => setLatest(l.find((s) => s.status !== 'corrupt') ?? null), fail), [kernel, fail]);
+
+  useEffect(() => {
+    void refreshLatest();
+    const offLog = kernel.onLog((e) => setLog((l) => [...l.slice(-199), e]));
+
+    // Android lifecycle: autosave when backgrounded (the OS may kill us without warning).
+    const subs: Promise<{ remove: () => Promise<void> }>[] = [];
+    subs.push(CapApp.addListener('appStateChange', ({ isActive }) => {
+      if (!isActive && screenRef.current.name === 'harness') {
+        kernel.api.autosave('background').catch((e) => console.error('autosave failed', e));
+      }
+    }));
+    subs.push(CapApp.addListener('backButton', () => {
+      const s = screenRef.current;
+      if (s.name === 'title') void CapApp.minimizeApp();
+      else if (s.name === 'diagnostics') setScreen(s.from);
+      else if (s.name === 'harness') void exitToTitle();
+      else setScreen({ name: 'title' });
+    }));
+    const onHide = () => { if (document.visibilityState === 'hidden' && screenRef.current.name === 'harness') kernel.api.autosave('hidden').catch(() => undefined); };
+    document.addEventListener('visibilitychange', onHide);
+    return () => {
+      offLog();
+      document.removeEventListener('visibilitychange', onHide);
+      for (const s of subs) void s.then((h) => h.remove()).catch(() => undefined);
+    };
+  }, []);
+
+  const run = async (fn: () => Promise<void>) => {
+    if (busy) return;
+    setBusy(true);
+    try { await fn(); } catch (e) { fail(e); } finally { setBusy(false); }
+  };
+
+  const startNew = () => run(async () => {
+    const snapshot = await kernel.api.newGame({ seed: newSeed(), presetId: 'world_preset.aetherion_first_term', rules: {} });
+    setScreen({ name: 'harness', snapshot });
+  });
+
+  const load = (slot: string) => run(async () => {
+    const res = await kernel.api.load(slot);
+    if (res.recoveredFrom) notify('warn', t('ui.load.recovered'));
+    if (res.report.content.missing.length) notify('warn', t('ui.load.content_missing', { packs: res.report.content.missing.map((p) => p.pack_id).join(', ') }));
+    else if (res.report.content.changed.length) notify('info', t('ui.load.content_changed', { packs: res.report.content.changed.map((p) => p.pack_id).join(', ') }));
+    for (const p of res.report.problems) console.warn('invariant', p);
+    setScreen({ name: 'harness', snapshot: res.snapshot });
+  });
+
+  const exitToTitle = async () => {
+    try {
+      await kernel.api.autosave('exit');
+      notify('info', t('ui.notice.autosaved'));
+    } catch (e) { fail(e); }
+    await kernel.api.closeSession().catch(fail);
+    await refreshLatest();
+    setScreen({ name: 'title' });
+  };
+
+  let body;
+  switch (screen.name) {
+    case 'title':
+      body = <TitleScreen latest={latest} busy={busy} onNew={startNew} onContinue={() => latest && load(latest.slot)} onSaves={() => setScreen({ name: 'saves' })} onDiagnostics={() => setScreen({ name: 'diagnostics', from: screen })} />;
+      break;
+    case 'saves':
+      body = <SavesScreen busy={busy} onBack={() => { void refreshLatest(); setScreen({ name: 'title' }); }} onLoad={load} />;
+      break;
+    case 'diagnostics':
+      body = <DiagnosticsScreen log={log} onBack={() => setScreen(screen.from)} />;
+      break;
+    case 'harness':
+      body = <HarnessScreen key={screen.snapshot.seed + screen.snapshot.clock.minuteOfEpoch} initial={screen.snapshot} onExit={() => void exitToTitle()} />;
+      break;
+  }
+
+  return (
+    <I18n.Provider value={t}>
+      <Services.Provider value={services}>
+        {body}
+        <div class="toast-stack" aria-live="assertive">
+          {notices.map((n) => <div key={n.id} class={`toast ${n.kind}`}>{n.text}</div>)}
+        </div>
+      </Services.Provider>
+    </I18n.Provider>
+  );
+}

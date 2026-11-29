@@ -1,0 +1,13 @@
+{
+  "mod_id": "core",
+  "name": "ARCANA Core",
+  "version": "0.1.0",
+  "author": "ARCANA Development Team",
+  "description": "Base game content. Loaded through the same pipeline as community mods.",
+  "game_version": ">=0.1.0 <1.0.0",
+  "load_order": -1000,
+  "dependencies": [],
+  "content_types": ["calendar", "world_preset", "strings"],
+  "permissions": { "override": [] },
+  "entry_points": []
+}

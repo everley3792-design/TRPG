@@ -1,0 +1,22 @@
+# TODO — next tasks, in order
+
+1. **Device verification (Phase 0 close-out).** Install the debug APK on a
+   physical Android device (ideally one Android 7–9 low-end and one current).
+   Check: worker + WASM start, new game, save, background (autosave fires),
+   kill + relaunch, continue, back button, safe-area insets. Record results in
+   TEST_PLAN.md and PERFORMANCE.md.
+2. **Phase 1.1 — Locations.** `world` module: region/location definitions
+   (content type), location graph with travel connections, player position
+   table, `world.travel` command costing time through `clock.advance`.
+3. **Phase 1.2 — Player state & needs.** `player` module owning player row;
+   needs decay subscribed to `time.advanced` (ordered), configurable via
+   world rules.
+4. **Phase 1.3 — Weather.** Seeded daily weather per region on
+   `time.day_started`.
+5. **Phase 1.4 — NPC schedules (Level 1–4 simulation).** Definitions,
+   instances, schedule resolution per simulation level, long-run invariants.
+6. Replace the Foundation Harness with the location view.
+7. Settings screen: text size, reduced motion, language.
+8. Export/import UI (Android share sheet / file picker).
+9. Format the save-list date with the calendar and locale instead of the
+   neutral `Y1247 S1 D2` label.

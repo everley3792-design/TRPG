@@ -1,0 +1,116 @@
+/**
+ * Content definition schemas.
+ *
+ * Base-game content and mods share one format: a pack manifest plus typed
+ * definition files. The base game is simply the pack `core`, loaded through the
+ * same pipeline mods use — so the mod path is exercised on every launch.
+ */
+import { z } from 'zod';
+import { isValidRange, parseSemver } from '../core/semver';
+
+export const PACK_ID = /^[a-z][a-z0-9_-]{1,63}$/;
+/** Definition IDs: lowercase, dot/underscore separated, e.g. `calendar.elyndra_standard`. */
+export const DEF_ID = /^[a-z][a-z0-9_]*(\.[a-z0-9_]+)*$/;
+/** World flags are SCREAMING_SNAKE, e.g. WORLD_FOREST_INSTABILITY. */
+export const FLAG_ID = /^[A-Z][A-Z0-9_]{2,95}$/;
+/** Localisation keys: dotted lowercase. */
+export const STRING_KEY = /^[a-z][a-z0-9_]*(\.[a-z0-9_]+)+$/;
+
+const semver = z.string().refine((v) => parseSemver(v) !== null, 'must be a semantic version (x.y.z)');
+const range = z.string().refine(isValidRange, 'must be a version range such as ">=0.1.0 <1.0.0" or "^0.1.0"');
+
+export const packManifestSchema = z.strictObject({
+  mod_id: z.string().regex(PACK_ID),
+  name: z.string().min(1).max(120),
+  version: semver,
+  author: z.string().min(1).max(120),
+  description: z.string().max(2000).default(''),
+  game_version: range,
+  /** Lower loads earlier. Dependencies always load before dependants regardless. */
+  load_order: z.number().int().min(-1000).max(1000).default(0),
+  dependencies: z.array(z.strictObject({ mod_id: z.string().regex(PACK_ID), version: range, optional: z.boolean().default(false) })).default([]),
+  content_types: z.array(z.string()).default([]),
+  permissions: z.strictObject({
+    /** Definition IDs (or `type:*`) this pack is allowed to replace. Anything else is a conflict. */
+    override: z.array(z.string()).default([]),
+  }).default({ override: [] }),
+  /** Reserved for sandboxed scripts (Phase 9). Declarative packs leave it empty. */
+  entry_points: z.array(z.string()).default([]),
+});
+export type PackManifest = z.infer<typeof packManifestSchema>;
+
+export const calendarSchema = z.strictObject({
+  id: z.string().regex(DEF_ID),
+  name_key: z.string().regex(STRING_KEY),
+  minutes_per_hour: z.number().int().min(1).max(600),
+  hours_per_day: z.number().int().min(1).max(100),
+  weekdays: z.array(z.strictObject({ id: z.string().regex(DEF_ID), name_key: z.string().regex(STRING_KEY) })).min(1).max(30),
+  seasons: z.array(z.strictObject({ id: z.string().regex(DEF_ID), name_key: z.string().regex(STRING_KEY), days: z.number().int().min(1).max(1000) })).min(1).max(24),
+  /** Year number shown at world minute 0. */
+  epoch_year: z.number().int(),
+  /** Era label key, e.g. "Year 1247 of the Mended Sky". */
+  era_key: z.string().regex(STRING_KEY),
+});
+export type CalendarDef = z.infer<typeof calendarSchema>;
+
+const flagBase = { id: z.string().regex(FLAG_ID), owner: z.string().regex(DEF_ID), description: z.string().max(500).default('') };
+export const flagSchema = z.discriminatedUnion('type', [
+  z.strictObject({ ...flagBase, type: z.literal('boolean'), default: z.boolean() }),
+  z.strictObject({ ...flagBase, type: z.literal('integer'), default: z.number().int(), min: z.number().int().optional(), max: z.number().int().optional() }),
+  z.strictObject({ ...flagBase, type: z.literal('enum'), default: z.string(), values: z.array(z.string()).min(1),
+    /** Optional allowed transitions: from → [to...]. Absent means any value may follow any other. */
+    transitions: z.record(z.string(), z.array(z.string())).optional() }),
+  z.strictObject({ ...flagBase, type: z.literal('string'), default: z.string(), max_length: z.number().int().min(1).max(2000).default(200) }),
+]);
+export type FlagDef = z.infer<typeof flagSchema>;
+
+export const stringsSchema = z.strictObject({
+  /** Unique table id, conventionally strings.<pack>.<locale>. Tables for one locale merge in load order. */
+  id: z.string().regex(DEF_ID),
+  /** BCP-47 locale tag, e.g. "en", "zh-Hant". */
+  locale: z.string().regex(/^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/),
+  strings: z.record(z.string().regex(STRING_KEY), z.string()),
+});
+export type StringsDef = z.infer<typeof stringsSchema>;
+
+export const worldPresetSchema = z.strictObject({
+  id: z.string().regex(DEF_ID),
+  name_key: z.string().regex(STRING_KEY),
+  calendar: z.string().regex(DEF_ID),
+  /** World minute at which a new game starts. */
+  start_minute: z.number().int().min(0),
+});
+export type WorldPresetDef = z.infer<typeof worldPresetSchema>;
+
+/**
+ * Registry of definition types. Adding a type = adding a schema here plus a
+ * reference extractor; the loader, validator and mod pipeline pick it up.
+ */
+export const CONTENT_TYPES = {
+  calendar: calendarSchema,
+  flag: flagSchema,
+  strings: stringsSchema,
+  world_preset: worldPresetSchema,
+} as const;
+
+export type ContentType = keyof typeof CONTENT_TYPES;
+export type ContentDefMap = {
+  calendar: CalendarDef;
+  flag: FlagDef;
+  strings: StringsDef;
+  world_preset: WorldPresetDef;
+};
+
+/** References each definition makes to other definitions, checked after all packs load. */
+export const REFERENCES: { [K in ContentType]: (def: ContentDefMap[K]) => { type: ContentType; id: string; field: string }[] } = {
+  calendar: () => [],
+  flag: () => [],
+  strings: () => [],
+  world_preset: (d) => [{ type: 'calendar', id: d.calendar, field: 'calendar' }],
+};
+
+/** A content file: one type, many definitions. */
+export const contentFileSchema = z.strictObject({
+  type: z.string(),
+  definitions: z.array(z.unknown()).min(1),
+});

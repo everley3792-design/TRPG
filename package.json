@@ -1,0 +1,41 @@
+{
+  "name": "arcana-living-academy",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "ARCANA: THE LIVING ACADEMY \u2014 offline-first fantasy RPG, life and world simulation for Android.",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run typecheck && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "validate:content": "vite-node scripts/validate-content.ts",
+    "android:sync": "npm run build && cap sync android",
+    "android:apk": "npm run android:sync && cd android && ./gradlew assembleDebug",
+    "check": "npm run typecheck && npm test && npm run validate:content"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.6.3",
+    "@capacitor/app": "8.1.2",
+    "@capacitor/core": "8.6.3",
+    "@capacitor/filesystem": "8.1.6",
+    "preact": "11.2.0",
+    "sql.js": "1.17.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.6.3",
+    "@preact/preset-vite": "2.10.6",
+    "@types/node": "26.6.11",
+    "@types/sql.js": "1.16.1",
+    "typescript": "7.0.2",
+    "vite": "8.4.0",
+    "vite-node": "6.0.0",
+    "vitest": "5.1.2"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
