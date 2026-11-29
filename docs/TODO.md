@@ -13,15 +13,14 @@
 5a. ~~Phase 2.1 — character creation, species, D20, skills~~ — done in 0.6.0.
 5c. ~~Phase 2.2–2.3~~ — done in 0.7.0.
 5e. ~~Phase 3~~ — done in 0.8.0.
-5g. **Phase 4 — dialogue, event engine, quests, consequences** (next).
-5h. Social pass pair sampling before places hold dozens of NPCs; weather in free-will scores; integrate levels 3–4 from stored plans.
-5f. Export/import save UI; settings screen (still open).
+5g. ~~Phase 4~~ — done in 0.9.0.
+5h. ~~Pair sampling; weather in free will; plan-based levels 3–4~~ — done in 0.9.0.
+5i. **Phase 5 — Aetherion Academy: departments, courses, exams, clubs, research** (next).
+5f. ~~Export/import save UI; settings screen~~ — 0.9.0 (Android export unverified).
 5b. Cheaper level-3 NPC handling before the cast grows past a few dozen.
 6. ~~Replace the Foundation Harness with the location view~~ — done in 0.2.0.
-7. Settings screen: text size, reduced motion, language. (World Rules screen
-   exists since 0.3.0.)
-8. Export/import UI (Android share sheet / file picker).
+7. ~~Settings screen~~ — 0.9.0.
+8. Export/import: verify on Android; consider the share sheet.
 9. ~~Travel interruption~~ — done in 0.7.0 (ambushes).
 10. Region switcher on the map (browse other regions' known places).
-11. Format the save-list date with the calendar and locale instead of the
-   neutral `Y1247 S1 D2` label.
+11. ~~Calendar save labels~~ — 0.9.0.

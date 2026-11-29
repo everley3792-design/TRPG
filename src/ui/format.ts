@@ -1,4 +1,5 @@
 import type { CalendarDef } from '../kernel/content/schema';
+import { toWorldDate } from '../kernel/core/calendar';
 import type { ClockNow } from '../kernel/modules/clock/clock.module';
 import type { Translate } from './i18n';
 
@@ -18,6 +19,12 @@ export function formatDate(t: Translate, cal: CalendarDef, c: ClockNow): string 
     year: c.year,
     era: t(cal.era_key),
   });
+}
+
+/** A save's world date in the world's own calendar and the player's language (not the neutral `Y1247 S1 D2` label). */
+export function formatWorldMinute(t: Translate, cal: CalendarDef, minute: number): string {
+  const d = toWorldDate(cal, minute);
+  return `${formatDate(t, cal, { ...d, calendarId: cal.id } as ClockNow)} ${pad2(d.hour)}:${pad2(d.minute)}`;
 }
 
 export function formatDuration(seconds: number): string {

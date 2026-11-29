@@ -8,6 +8,7 @@
 import { z } from 'zod';
 import { ATTRIBUTES, OUTCOMES } from '../core/d20';
 import { isValidRange, parseSemver } from '../core/semver';
+import { dialogueRefs, dialogueSchema, questRefs, questSchema, storyEventRefs, storyEventSchema, type DialogueDef, type QuestDef, type StoryEventDef } from './story-schema';
 
 export const PACK_ID = /^[a-z][a-z0-9_-]{1,63}$/;
 /** Definition IDs: lowercase, dot/underscore separated, e.g. `calendar.elyndra_standard`. */
@@ -411,6 +412,8 @@ export const itemSchema = z.strictObject({
   /** Base price in copper. */
   value: z.number().int().min(0),
   max_stack: z.number().int().min(1).max(999).default(20),
+  /** A story item: it cannot be sold, discarded or given away except where the story takes it. */
+  bound: z.boolean().default(false),
   /** Using it: minutes it takes, need changes, conditions removed, healing. Consumed on use. */
   consumable: z.strictObject({
     minutes: z.number().int().min(0).max(120).default(5),
@@ -571,6 +574,9 @@ export const CONTENT_TYPES = {
   encounter: encounterSchema,
   topic: topicSchema,
   social_tie: socialTieSchema,
+  dialogue: dialogueSchema,
+  story_event: storyEventSchema,
+  quest: questSchema,
 } as const;
 
 export type ContentType = keyof typeof CONTENT_TYPES;
@@ -602,6 +608,9 @@ export type ContentDefMap = {
   encounter: EncounterDef;
   topic: TopicDef;
   social_tie: SocialTieDef;
+  dialogue: DialogueDef;
+  story_event: StoryEventDef;
+  quest: QuestDef;
 };
 
 /** References each definition makes to other definitions, checked after all packs load. */
@@ -681,6 +690,9 @@ export const REFERENCES: { [K in ContentType]: (def: ContentDefMap[K]) => { type
   ],
   topic: () => [],
   social_tie: (d) => [{ type: 'npc' as const, id: d.a, field: 'a' }, { type: 'npc' as const, id: d.b, field: 'b' }],
+  dialogue: (d) => dialogueRefs(d) as { type: ContentType; id: string; field: string }[],
+  story_event: (d) => storyEventRefs(d) as { type: ContentType; id: string; field: string }[],
+  quest: (d) => questRefs(d) as { type: ContentType; id: string; field: string }[],
 };
 
 /** A content file: one type, many definitions. */

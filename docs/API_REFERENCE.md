@@ -34,6 +34,10 @@
 | `social.chat` | social | player: `{ npc, topic }` — introduced; 15 min; DC 10 (+3 disliked, −2 liked) | `{ check, reaction, learned, diminished, attitude, stage }` | same |
 | `social.compliment` / `social.rude` | social | player: `{ npc }`; 5 / 2 min | | same |
 | `social.gift` | social | player: `{ npc, item }` — not equipped; two per person per day | `{ reaction: loved/accepted/disliked }` | same |
+| `story.start` | story | player: `{ dialogue }` — offered, conditions hold, the person present and awake | `{ dialogue }` | `story.dialogue_started`, `story.node_entered` |
+| `story.choose` | story | player: `{ choice }` — visible and available at the current node | `{ ended, check }` | `story.choice_made`, `dice.rolled`, `story.node_entered`, quest events |
+| `story.continue` / `story.leave` | story | player: `{}` — leave only at an end node or from a conversation the player started | | `story.dialogue_ended` |
+| `relationships.tie` | relationships | modules: `{ a, b, type, remove? }` | `{ changed }` | `relationships.tie_changed` |
 | `relationships.adjust` | relationships | modules: `{ from, to, deltas, reason, quiet? }` — clamped to ±100 | relationship | `relationships.changed` (unless quiet), `relationships.stage_changed` |
 | `memory.record` | memory | modules: `{ owner, type, subject?, location?, importance, valence, text_key, params, persistence, source_memory?, source_entity? }` | `{ memory }` | `memory.formed` (importance ≥ 6) |
 | `knowledge.learn` | knowledge | modules: `{ entity, key, value? }` | `{ fresh }` | `knowledge.learned` |
@@ -72,6 +76,12 @@
 | `relationships.get { from, to }` / `.of { entity }` / `.ties { entity }` | values + stage + met / all of an entity's / social ties |
 | `memory.of { owner, subject?, limit? }` / `.strongest` / `.opinion` / `.count_since` / `.heard` | memories / most important about a subject / importance-weighted feeling −5…5 / count by type since / whether a story (by root) was heard |
 | `knowledge.has { entity, key }` / `knowledge.list { entity, prefix }` | facts known |
+| `story.active` | the conversation: speaker, line, choices (with check DC and the player's bonus, locked ones marked), transcript, last check, `{player}` param — or null |
+| `story.offers { npc }` | conversations the player can start with this person now |
+| `story.quests` / `story.quest { id }` | quests with current stage, objectives (live), outcome / one quest's status and stage |
+| `story.chronicle { kinds?, limit? }` / `story.recent { location?, minutes? }` | the record / what just happened here (ambient life, events). Params ending `_key` are display keys |
+| `story.seen { key }` | how often a story step happened |
+| `world.visits { location, entity? }` | arrivals at a place |
 | `npcs.levels` | count of NPCs per level |
 | `character.sheet { entity? }` | name, species, background, age, attributes {score, modifier}, skills {level, xp, next, capped} — or null |
 | `character.check_bonus { entity, attribute, skill? }` | `{ attributeModifier, skillBonus, level }` |

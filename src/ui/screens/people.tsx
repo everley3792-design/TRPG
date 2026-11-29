@@ -51,7 +51,7 @@ export function PeopleScreen(props: { onBack: () => void; onPerson: (id: string)
 }
 
 /** One person: what you know of them, how they seem to regard you, and what you can say or give. */
-export function PersonScreen(props: { npc: string; onBack: () => void }) {
+export function PersonScreen(props: { npc: string; onBack: () => void; onDialogue: () => void }) {
   const t = useT();
   const { kernel, notify, fail } = useServices();
   const [p, setP] = useState<Person | null>(null);
@@ -60,11 +60,20 @@ export function PersonScreen(props: { npc: string; onBack: () => void }) {
   const [names, setNames] = useState<Record<string, string>>({});
   const [result, setResult] = useState<SocialResult | null>(null);
   const [rude, setRude] = useState(false);
+  const [offers, setOffers] = useState<{ dialogue: string; label_key: string }[]>([]);
   const [busy, setBusy] = useState(false);
 
   const load = async () => {
-    const [person, inventory] = await Promise.all([kernel.api.query<Person | null>('social.person', { npc: props.npc }), kernel.api.query<InventoryView>('inventory.of')]);
-    setP(person); setInv(inventory);
+    const [person, inventory, o] = await Promise.all([kernel.api.query<Person | null>('social.person', { npc: props.npc }), kernel.api.query<InventoryView>('inventory.of'), kernel.api.query<{ dialogue: string; label_key: string }[]>('story.offers', { npc: props.npc })]);
+    setP(person); setInv(inventory); setOffers(o);
+  };
+  const talk = async (dialogue: string) => {
+    if (busy) return;
+    setBusy(true);
+    try {
+      const out = await kernel.api.dispatch('story.start', { dialogue });
+      if (!out.ok) { notify('warn', t(out.error.message)); await load(); } else props.onDialogue();
+    } catch (e) { fail(e); } finally { setBusy(false); }
   };
   // Names for journal entries: people the player knows, topics and items (reloaded after each action: an introduction adds one).
   const loadNames = () => Promise.all([kernel.api.query<KnownPerson[]>('social.people'), kernel.api.query<{ id: string; name_key: string }[]>('social.topics'), kernel.api.query<{ id: string; name_key: string }[]>('inventory.item_names')])
@@ -78,6 +87,7 @@ export function PersonScreen(props: { npc: string; onBack: () => void }) {
     try {
       const out = await kernel.api.dispatch<SocialResult>(type, { npc: props.npc, ...payload });
       if (!out.ok) notify('warn', t(out.error.message)); else setResult(out.result);
+      if (await kernel.api.query('story.active')) { props.onDialogue(); return; } // the action's time let a scene begin
       await Promise.all([load(), loadNames()]);
     } catch (e) { fail(e); } finally { setBusy(false); }
   };
@@ -86,7 +96,7 @@ export function PersonScreen(props: { npc: string; onBack: () => void }) {
   const title = p.name_key ? t(p.name_key) : t(p.epithet_key);
   const canTalk = p.here && p.awake;
   const equipped = new Set(Object.values(inv?.equipment ?? {}).map((i) => i.id));
-  const giftable = inv?.items.filter(({ item }) => !equipped.has(item.id)) ?? [];
+  const giftable = inv?.items.filter(({ item }) => !equipped.has(item.id) && !item.bound) ?? [];
   return (
     <main class="screen">
       <TopBar eyebrow={p.name_key ? t(p.epithet_key) : undefined} title={title} onBack={props.onBack} />
@@ -102,6 +112,15 @@ export function PersonScreen(props: { npc: string; onBack: () => void }) {
           {result.learned && <p class="narration result-line">{t(`ui.people.learned_${result.learned}`)}</p>}
           {result.heardOf && <p class="narration result-line">{t(`ui.people.heard_${result.heardOf}`)}</p>}
           {result.diminished && <p class="faint">{t('ui.people.diminished')}</p>}
+        </section>
+      )}
+
+      {canTalk && offers.length > 0 && (
+        <section class="panel">
+          <p class="eyebrow">{t('ui.people.conversations')}</p>
+          <div class="menu">
+            {offers.map((o) => <button key={o.dialogue} class="btn primary" disabled={busy} onClick={() => talk(o.dialogue)}>{t(o.label_key)}</button>)}
+          </div>
         </section>
       )}
 

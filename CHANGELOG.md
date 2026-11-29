@@ -3,6 +3,36 @@
 All notable changes. Versions follow semantic versioning; the save schema
 version is tracked separately (docs/DATA_SCHEMA.md).
 
+## [0.9.0] — 2026-11-29
+
+### Added
+- `story` module (save schema 9): dialogue with D20 checks, locked and
+  one-time choices, transcripts; story events (`start`, `arrive`, `hour`)
+  that interrupt activities and journeys; quests with condition objectives,
+  branching, deadlines and failure; the chronicle (quests, choices, events,
+  notes, ambient life the player witnesses).
+- Content types `dialogue`, `story_event`, `quest`; JSON conditions and
+  effects; graph validation and whole-story checks (unknown history, stages,
+  foreign flags); items can be `bound`.
+- The first week: arrival at the Lantern Gate; quests *Finding Your Feet*,
+  *Seeds of Trouble*, *Overdue*, *A Coat of Contention*; kitchen shifts;
+  curfew with the night porter and the housemistress's summons; a letter
+  from home; ten "getting to know you" conversations; small events. 26
+  dialogues, 97 nodes, 10 events, 4 quests, 5 story items, en and zh-Hant.
+- Dialogue and Journal screens; conversations on the person screen; "just
+  now, here" on the location screen; Settings (language, text size, reduced
+  motion); save export and import; saves labelled in the world's calendar.
+- NPC free will considers weather (shelter from rain and cold); levels 3–4
+  integrate needs from their chosen plan; social pairing is linear per place;
+  three more social ties; `relationships.tie`; `world.visits`.
+- 16 new tests (242 total, incl. the 0.9.0 fixture), ADR-0012.
+
+### Fixed
+- The title screen still said character creation was to come.
+- Story content found by validation while writing it: a dialogue led to a
+  missing node and had an unreachable one; a quest's failure effect
+  overwrote the reason it failed.
+
 ## [0.8.0] — 2026-11-29
 
 ### Added

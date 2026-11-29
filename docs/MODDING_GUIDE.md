@@ -185,6 +185,46 @@ most +2, and set `min_player_age` to at least 18 and at least its
 Run `npm test` after adding enemies: the balance suite measures level-1 win
 rates against core encounters and fails if they leave their design bands.
 
+## Example: a conversation and a quest
+
+```json
+{ "type": "flag", "definitions": [{ "id": "MY_PACK_FERRY_PAID", "owner": "story", "type": "boolean", "default": false }] }
+```
+
+```json
+{ "type": "dialogue", "definitions": [{ "id": "dialogue.my_pack.ferry", "npc": "npc.my_pack.ferryman",
+  "offer": { "label_key": "dialogue.my_pack.ferry.offer", "conditions": { "hours": [7, 18] } },
+  "start": "ask",
+  "nodes": {
+    "ask": { "text_key": "dialogue.my_pack.ferry.ask", "choices": [
+      { "id": "pay", "text_key": "dialogue.my_pack.ferry.pay", "conditions": { "money": 5 }, "show_locked": true,
+        "effects": [{ "money": -5 }, { "set_flag": { "flag": "MY_PACK_FERRY_PAID", "value": true } }], "next": "aboard" },
+      { "id": "haggle", "text_key": "dialogue.my_pack.ferry.haggle",
+        "check": { "attribute": "cha", "skill": "skill.negotiation", "dc": 12, "label_key": "story.check.persuade", "success": "aboard", "failure": "ask" } },
+      { "id": "leave", "text_key": "dialogue.my_pack.ferry.leave", "next": "end" } ] },
+    "aboard": { "text_key": "dialogue.my_pack.ferry.aboard", "effects": [{ "advance": 40 }], "end": true } } }] }
+```
+
+A quest's objectives are conditions; a stage completes when every required
+one holds:
+
+```json
+{ "type": "quest", "definitions": [{ "id": "quest.my_pack.crossing", "name_key": "…", "summary_key": "…", "completion_key": "…",
+  "stages": [{ "id": "cross", "journal_key": "…", "objectives": [{ "id": "paid", "text_key": "…", "condition": { "flag": "MY_PACK_FERRY_PAID" } }] }] }] }
+```
+
+Story events start scenes or add a line to the chronicle:
+
+```json
+{ "type": "story_event", "definitions": [{ "id": "story_event.my_pack.fog", "trigger": "arrive", "location": "location.lowmere.lakeshore",
+  "conditions": { "hours": [5, 8] }, "chance": 0.3, "once": false, "cooldown_days": 3, "text_key": "story_event.my_pack.fog.text" }] }
+```
+
+Rules: flags your stories set must be owned by `story`; node and choice ids
+are lower-case words; `seen` keys must name real dialogues, nodes, choices or
+events; text may use `{player}`. Scenes must be answerable to an end: an event
+scene cannot be walked away from.
+
 ## Validate
 
 ```

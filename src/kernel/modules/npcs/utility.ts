@@ -14,18 +14,20 @@
  *   pursue an interest    0.7 + 0.15·curiosity
  *
  * each with a little noise (so the same person does not do the same thing
- * every day) and a travel penalty (an hour's walk costs a point).
+ * every day), a travel penalty (an hour's walk costs a point) and a weather
+ * penalty for places open to rain and cold (`Place.penalty`): on a foul
+ * afternoon an outdoor plan loses to staying in.
  */
 export interface Personality { sociability: number; warmth: number; curiosity: number; discipline: number; boldness: number }
 export type NeedSnapshot = Record<string, { value: number; state: 'ok' | 'low' | 'critical' }>;
-export type PlanReason = 'schedule' | 'hungry' | 'exhausted' | 'tired' | 'lonely' | 'friend' | 'interest';
+export type PlanReason = 'schedule' | 'hungry' | 'exhausted' | 'tired' | 'lonely' | 'friend' | 'interest' | 'shelter';
 export interface Plan { location: string; activity: string; reason: PlanReason }
-export interface Place { location: string; minutes: number }
+export interface Place { location: string; minutes: number; /** Discomfort of being there now (weather), in score points. */ penalty?: number }
 
 export interface Intents { meal: string; sleep: string; rest: string; socialize: string; leisure: string }
 
 export interface PlanInput {
-  suggested: { location: string; activity: string };
+  suggested: { location: string; activity: string; penalty?: number };
   role: 'obligation' | 'routine' | 'free';
   personality: Personality;
   needs: NeedSnapshot;
@@ -42,7 +44,7 @@ export interface PlanInput {
   noise: () => number;
 }
 
-const travel = (p: Place) => p.minutes / 60;
+const travel = (p: Place) => p.minutes / 60 + (p.penalty ?? 0);
 const nearest = (ps: Place[]) => [...ps].sort((a, b) => a.minutes - b.minutes || a.location.localeCompare(b.location))[0];
 
 export function choosePlan(i: PlanInput): Plan {
@@ -56,11 +58,14 @@ export function choosePlan(i: PlanInput): Plan {
   // Critical needs override anything.
   if (sleep?.state === 'critical' && i.suggested.activity !== i.intents.sleep) return { location: i.home.location, activity: i.intents.sleep, reason: 'exhausted' };
   if (hunger?.state === 'critical' && i.suggested.activity !== i.intents.meal) return { location: food.location, activity: i.intents.meal, reason: 'hungry' };
-  if (i.role !== 'free') return { ...i.suggested, reason: 'schedule' };
+  if (i.role !== 'free') return { location: i.suggested.location, activity: i.suggested.activity, reason: 'schedule' };
 
   const options: { plan: Plan; score: number }[] = [];
   const add = (plan: Plan, score: number) => options.push({ plan, score: score + i.noise() * 0.3 });
-  add({ ...i.suggested, reason: 'schedule' }, 1 + 0.1 * i.personality.discipline + (i.suggested.activity === i.intents.socialize && social ? (100 - social.value) / 80 : 0));
+  const { penalty: weather = 0, ...suggested } = i.suggested;
+  add({ ...suggested, reason: 'schedule' }, 1 + 0.1 * i.personality.discipline + (suggested.activity === i.intents.socialize && social ? (100 - social.value) / 80 : 0) - weather);
+  // Foul weather where the schedule says to be: staying in is an option.
+  if (weather > 0.3 && suggested.location !== i.home.location) add({ location: i.home.location, activity: i.intents.leisure, reason: 'shelter' }, 0.9 - travel(i.home));
   if (hunger && hunger.state !== 'ok') add({ location: food.location, activity: i.intents.meal, reason: 'hungry' }, 1.6 + (50 - hunger.value) / 25 - travel(food));
   if (energy && energy.state !== 'ok') add({ location: i.home.location, activity: i.intents.rest, reason: 'tired' }, 1.5 + (40 - energy.value) / 25 - travel(i.home));
   if (social) {

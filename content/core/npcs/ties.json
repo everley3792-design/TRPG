@@ -123,6 +123,40 @@
         "trust": -5,
         "respect": 15
       }
+    },
+    {
+      "id": "social_tie.suppliers",
+      "a": "npc.tamsin_orrel",
+      "b": "npc.bram_kettering",
+      "type": "friend",
+      "values": {
+        "affection": 30,
+        "familiarity": 50,
+        "trust": 25
+      }
+    },
+    {
+      "id": "social_tie.night_readers",
+      "a": "npc.hollis_brann",
+      "b": "npc.peregrine_lusk",
+      "type": "friend",
+      "values": {
+        "affection": 35,
+        "familiarity": 55,
+        "trust": 35,
+        "respect": 30
+      }
+    },
+    {
+      "id": "social_tie.garden_pupil",
+      "a": "npc.peregrine_lusk",
+      "b": "npc.joss_wendell",
+      "type": "mentor",
+      "values": {
+        "affection": 20,
+        "familiarity": 25,
+        "respect": 10
+      }
     }
   ]
 }

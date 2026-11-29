@@ -6,6 +6,7 @@
 import type { ContentIssue, ContentRegistry } from './registry';
 import { checkPointBuy } from '../core/character-rules';
 import { checkRuleValue } from './rules';
+import { storyParts } from './story-schema';
 
 type Check = (r: ContentRegistry) => ContentIssue[];
 
@@ -189,4 +190,42 @@ const characters: Check = (r) => {
   return out;
 };
 
-export const REGISTRY_CHECKS: readonly Check[] = [parentCycles, travelEdges, reachability, ruleValues, climates, schedules, characters];
+/**
+ * Story integrity: quest stages and story history (`seen`) named anywhere must
+ * exist, and flags set by stories must be owned by the story module (only it
+ * may write them).
+ */
+const story: Check = (r) => {
+  const out: ContentIssue[] = [];
+  const where = (type: 'dialogue' | 'story_event' | 'quest', id: string) => { const e = r.entry(type, id); return { pack: e?.pack ?? '?', path: e?.path ?? '?' }; };
+  const seenOk = (k: string): boolean => {
+    const [head, node, choice] = k.split(':');
+    if (!head) return false;
+    if (r.get('story_event', head)) return node === undefined;
+    const d = r.get('dialogue', head);
+    if (!d) return false;
+    if (node === undefined) return true;
+    const n = d.nodes[node];
+    if (!n) return false;
+    return choice === undefined || !!n.choices?.some((c) => c.id === choice);
+  };
+  for (const type of ['dialogue', 'story_event', 'quest'] as const) {
+    for (const def of r.list(type)) {
+      const { conditions, effects } = storyParts(def);
+      const bad = (message: string) => out.push({ severity: 'error', ...where(type, def.id), message: `${type} "${def.id}": ${message}` });
+      for (const c of conditions) {
+        if ('seen' in c && !seenOk(c.seen)) bad(`condition refers to unknown story history "${c.seen}"`);
+        if ('quest' in c && c.stage && !r.get('quest', c.quest)?.stages.some((s) => s.id === c.stage)) bad(`quest "${c.quest}" has no stage "${c.stage}"`);
+      }
+      for (const e of effects) {
+        if ('quest_stage' in e && !r.get('quest', e.quest_stage.quest)?.stages.some((s) => s.id === e.quest_stage.stage)) bad(`quest "${e.quest_stage.quest}" has no stage "${e.quest_stage.stage}"`);
+        const flag = 'set_flag' in e ? e.set_flag.flag : 'add_flag' in e ? e.add_flag.flag : null;
+        const fdef = flag ? r.get('flag', flag) : undefined;
+        if (fdef && fdef.owner !== 'story') bad(`flag "${flag}" is owned by "${fdef.owner}"; stories may only set flags owned by "story"`);
+      }
+    }
+  }
+  return out;
+};
+
+export const REGISTRY_CHECKS: readonly Check[] = [parentCycles, travelEdges, reachability, ruleValues, climates, schedules, characters, story];

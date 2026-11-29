@@ -12,6 +12,7 @@
  * (family, colleagues, rivals…) at world creation and on load.
  *
  * Commands  relationships.adjust { from, to, deltas, reason, quiet? }  (modules)
+ *           relationships.tie { a, b, type, remove? }  (modules) — stories can make or end ties
  * Queries   relationships.get { from, to }  relationships.of { entity }  relationships.ties { entity }
  * Events    relationships.changed { from, to, deltas }  relationships.stage_changed { from, to, stage, previous }
  */
@@ -85,6 +86,18 @@ export const relationshipsModule: GameModule = {
       schema: z.strictObject({ from: z.string(), to: z.string(), deltas: deltaSchema, reason: z.string().min(1).max(80), quiet: z.boolean().optional() }),
       validate: (ctx, p) => (ctx.source === 'player' ? 'Not a player action' : p.from === p.to ? 'Nobody has a relationship with themself here' : null),
       execute: (ctx, p) => adjust(ctx, p.from, p.to, p.deltas, p.reason, p.quiet),
+    });
+    api.command({
+      type: 'relationships.tie', owner: 'relationships', unlogged: true,
+      schema: z.strictObject({ a: z.string(), b: z.string(), type: z.enum(['family', 'friend', 'colleague', 'mentor', 'rival', 'neighbour']), remove: z.boolean().default(false) }),
+      validate: (ctx, p) => (ctx.source === 'player' ? 'Not a player action' : p.a === p.b ? 'A tie needs two people' : null),
+      execute(ctx, p) {
+        if (p.remove) ctx.db.run('DELETE FROM social_ties WHERE type = ? AND ((a_id = ? AND b_id = ?) OR (a_id = ? AND b_id = ?))', [p.type, p.a, p.b, p.b, p.a]);
+        else ctx.db.run('INSERT INTO social_ties (a_id, b_id, type, since) VALUES (?, ?, ?, ?) ON CONFLICT DO NOTHING', [p.a, p.b, p.type, ctx.worldMinute()]);
+        const changed = ctx.db.changes() > 0;
+        if (changed) ctx.emit({ type: 'relationships.tie_changed', payload: { a: p.a, b: p.b, type: p.type, removed: p.remove }, entityIds: [p.a, p.b] });
+        return { changed };
+      },
     });
   },
   initialize: (ctx) => seedTies(ctx),

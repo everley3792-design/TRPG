@@ -12,7 +12,7 @@ import type { HereView, MapView } from '../../src/kernel/modules/world/world.mod
 import type { GameModule } from '../../src/kernel/runtime';
 import { MemoryStorage } from '../../src/kernel/save/storage';
 import { GameSession } from '../../src/kernel/session';
-import { SETUP, getSQL, loadContent, newEngine, newSession, ok, quietLogs, GAME_VERSION } from '../helpers';
+import { SETUP, getSQL, loadContent, newEngine, newSession, ok, quietLogs, quietStoryPack, GAME_VERSION } from '../helpers';
 
 const L = (id: string) => `location.${id}`;
 const GATE = L('aetherion.lantern_gate');
@@ -191,11 +191,11 @@ describe('world: persistence and upgrades', () => {
     const SQL = await getSQL();
     const now = () => new Date('2026-01-01T00:00:00Z');
     const { coreModules } = await import('../../src/kernel/modules');
-    const withPack = { SQL, content: loadContent([worldPack]), logs: quietLogs(), gameVersion: GAME_VERSION, now, modules: [...coreModules({ gameVersion: GAME_VERSION, now }), probe()] };
+    const withPack = { SQL, content: loadContent([worldPack, quietStoryPack()]), logs: quietLogs(), gameVersion: GAME_VERSION, now, modules: [...coreModules({ gameVersion: GAME_VERSION, now }), probe()] };
     const s = GameSession.create(withPack, SETUP);
     ok(s.dispatch('probe.place', { entity: 'npc.ferryman', location: FAR }));
     const payload = s.db.export();
-    const { report, session } = GameSession.open({ ...withPack, content: loadContent([]) }, payload);
+    const { report, session } = GameSession.open({ ...withPack, content: loadContent([quietStoryPack()]) }, payload);
     expect(report.content.missing.map((m) => m.pack_id)).toEqual(['probe_world']);
     expect(report.problems).toEqual([{ module: 'world', problem: `npc.ferryman is at "${FAR}", which is not loaded` }]);
     session.close();

@@ -179,6 +179,9 @@ export const worldModule: GameModule = {
     });
 
     api.query('world.regions', () => api.content.list('region'));
+    /** How many times `entity` has arrived at `location` (0 if never). */
+    api.query('world.visits', (ctx, args: { location: string; entity?: string }) =>
+      ctx.db.get<{ visit_count: number }>('SELECT visit_count FROM location_knowledge WHERE entity_id = ? AND location_id = ?', [args.entity ?? PLAYER, args.location])?.visit_count ?? 0);
 
     api.command({
       type: 'world.travel',
@@ -215,7 +218,7 @@ export const worldModule: GameModule = {
           ctx.settle();
           at = hop.to;
           // Something happened here (an ambush): the journey stops at this stop.
-          if (ctx.hasQuery('combat.active') && ctx.query('combat.active')) { interrupted = true; break; }
+          if ((ctx.hasQuery('combat.active') && ctx.query('combat.active')) || (ctx.hasQuery('story.active') && ctx.query('story.active'))) { interrupted = true; break; }
         }
         if (useActivity) {
           if (previous) ctx.dispatch('activities.set', { entity: p.entity, activity: previous });

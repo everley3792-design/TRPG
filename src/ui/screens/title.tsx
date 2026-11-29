@@ -2,7 +2,7 @@ import type { SlotSummary } from '../../kernel/save/save-service';
 import { Sigil } from '../components';
 import { useT } from '../i18n';
 
-export function TitleScreen(props: { latest: SlotSummary | null; busy: boolean; onNew: () => void; onContinue: () => void; onSaves: () => void; onDiagnostics: () => void }) {
+export function TitleScreen(props: { latest: SlotSummary | null; busy: boolean; onNew: () => void; onContinue: () => void; onSaves: () => void; onSettings: () => void; onDiagnostics: () => void; continueLabel?: string }) {
   const t = useT();
   return (
     <main class="screen title">
@@ -16,11 +16,12 @@ export function TitleScreen(props: { latest: SlotSummary | null; busy: boolean; 
         {props.latest?.header && (
           <button class="btn primary" disabled={props.busy} onClick={props.onContinue}>
             <span>{t('ui.title.continue')}</span>
-            <span class="hint">{props.latest.header.worldDateLabel}</span>
+            <span class="hint">{props.continueLabel ?? props.latest.header.worldDateLabel}</span>
           </button>
         )}
         <button class={`btn ${props.latest ? '' : 'primary'}`} disabled={props.busy} onClick={props.onNew}>{t('ui.title.new_world')}</button>
         <button class="btn" disabled={props.busy} onClick={props.onSaves}>{t('ui.title.load')}</button>
+        <button class="btn" onClick={props.onSettings}>{t('ui.settings.title')}</button>
         <button class="btn" onClick={props.onDiagnostics}>{t('ui.title.diagnostics')}</button>
         <p class="title-meta">{t('ui.title.build_note', { version: __GAME_VERSION__ })}</p>
       </nav>

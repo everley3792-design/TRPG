@@ -1,5 +1,24 @@
 # Release Notes
 
+## 0.9.0 — The first week (2026-11-29, internal)
+
+* Your arrival is a scene now: Maren at the Lantern Gate, your key, your
+  letter, and a prefect to find.
+* Conversations: talk with people about what matters to them. Some answers
+  need a roll — shown in full before you choose — and some are only possible
+  if you have the money, the skill or the history.
+* Four tasks for the first week — help a first-year, rescue a library book
+  from a tavern, settle a quarrel over a coat, and find your feet — each with
+  more than one way to end, and people who remember which you chose.
+* Stay out past ten and the night porter will find you. Three times, and the
+  housemistress will want a word.
+* A Journal keeps your tasks and a chronicle of what you did; the place you
+  stand shows what just happened around you.
+* Settings: language, text size, reduced motion. Export a save to keep or
+  move it; import one from a file.
+* Residents now come in out of the rain.
+* Saves from 0.1.0–0.8.0 load and continue.
+
 ## 0.8.0 — Other people (2026-11-29, internal)
 
 * Introduce yourself. People now have names you can learn, personalities,

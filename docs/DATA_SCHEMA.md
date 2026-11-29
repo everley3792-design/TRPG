@@ -35,7 +35,12 @@ Migrations are append-only; never edit a shipped migration.
 | `knowledge(entity_id, key, value, learned_at)` | knowledge | *(schema 8)* Namespaced facts: `npc.name:<npc>`, `npc.likes:<npc>:<topic>`, `npc.gift_likes:<npc>:<item>`… |
 | `memories(memory_id PK, owner_id, created_at, type, subject_id, location_id, importance 0–10, valence −5…5, text_key, params JSON, persistence lasting/fading, source_memory, source_entity)` | memory | *(schema 8)* ≤ 200 per owner; fading memories lose 1 importance every 3 days |
 | `relationships(from_id, to_id, variable, value −100…100, updated_at)` | relationships | *(schema 8)* Directed; one row per variable (affection, trust, respect, familiarity; romance variables later without migration). A row means they have met |
-| `social_ties(a_id, b_id, type, since)` | relationships | *(schema 8)* Family, friend, colleague, mentor, rival, neighbour — seeded from content |
+| `social_ties(a_id, b_id, type, since)` | relationships | *(schema 8)* Family, friend, colleague, mentor, rival, neighbour — seeded from content; stories can add or remove ties |
+| `story_meta(key, value)` | story | *(schema 9)* `start_day`: the day the world began (for "days since" conditions) |
+| `story_conversation(slot = 1, dialogue_id, node_id, npc_id, source player/event/effect, started_at, transcript JSON, last_check JSON)` | story | *(schema 9)* At most one conversation |
+| `story_seen(key, count, first_at, last_at)` | story | *(schema 9)* `dialogue.x` finished, `dialogue.x:node` reached, `dialogue.x:node:choice` chosen, `story_event.y` fired |
+| `quests(quest_id, status active/completed/failed, stage_id, started_at, updated_at, ended_at)`, `quest_objectives(quest_id, stage_id, objective_id, done_at)` | story | *(schema 9)* A quest runs once |
+| `chronicle(entry_id, at, kind quest/choice/event/ambient/note, text_key, params JSON, location_id, importance 1–5)` | story | *(schema 9)* Ambient entries capped at 300 |
 
 Retention: `GameRuntime.prune()` runs before each save and keeps the latest
 5,000 actions and 10,000 non-deduplicated events. Dedupe-keyed events are
@@ -59,13 +64,18 @@ never pruned.
 | `schedule` | `blocks[{days?, from, to, location ('home' or id), activity}]`, `default{location, activity}` | Blocks inside the day, weekdays real, no overlaps per weekday |
 | `npc` | `name_key`, `epithet_key`, `description_key`, `age`, **`adult` (explicit)**, `importance` (important/ordinary), `home`, `schedule`, `tags`, `personality{sociability, warmth, curiosity, discipline, boldness}` (−3…3), `values[]`, `interests[]`/`dislikes[]` (topics), `gift_likes[]`/`gift_dislikes[]` (item ids or `category:<c>`) | Every place in the schedule reachable from home; topics exist |
 | `topic` | `name_key`, `place_tags[]` (where people interested in it like to spend free time) | |
+| `dialogue` | `npc?`, `offer{label_key, conditions?, priority, once}?`, `start`, `nodes{id: {speaker?, text_key, effects[], next \| choices[{id, text_key, conditions?, show_locked, once, effects[], next \| check{attribute, skill?, dc, label_key, success, failure, partial?, critical_failure?}, chronicle_key?}] \| end}}` | Graph checked on parse (targets exist, all reachable, one way on); `next: "end"` on a choice closes the conversation |
+| `story_event` | `trigger` start/arrive/hour, `location?`, `conditions?`, `chance`, `priority`, `once`, `cooldown_days?`, `wakes`, `dialogue?` or `text_key`, `effects[]` | |
+| `quest` | `name_key`, `summary_key`, `giver?`, `category` main/side/personal, `stages[{id, journal_key, objectives[{id, text_key, condition, optional}], on_complete[], next?}]`, `on_complete[]`, `on_fail[]`, `fail_if?`, `deadline_days?`, `completion_key`, `failure_key?` | Stages and `next` checked |
+| *conditions* | `all`/`any`/`not`, `flag{eq,gte,lte}`, `quest{status,stage}`, `regard{npc,variable,gte,lte,stage}`, `knows`, `item{count}`, `money`, `hours[from,to)`, `weekday[]`, `day{gte,lte}`, `at`, `in_region`, `present`, `visited`, `skill{level}`, `attribute{score}`, `need{gte,lte}`, `seen{count,within_days}` | Unknown `seen` keys and quest stages are load errors |
+| *effects* | `set_flag`, `add_flag`, `regard`, `npc_regard`, `tie`, `meet`, `give`, `take`, `money`, `learn`, `npc_remembers`, `start_quest`, `quest_stage`, `complete_quest`, `fail_quest`, `advance`, `need`, `practice`, `experience`, `combat`, `chronicle` | Flags set by stories must be owned by `story` |
 | `social_tie` | `a`, `b` (NPCs), `type`, `values{affection, trust, respect, familiarity}`, optional `b_to_a` | Seeded once per world (new worlds and on load) |
 | `skill` | `name_key`, `description_key`, `attribute`, `category` | 36 in core |
 | `species` | `name_key`, `description_key`, `biology_key`, `playable`, `lifespan`, `maturity_age`, `min_player_age` (≥ 18, ≥ maturity), `max_player_age`, `attribute_modifiers`, `need_multipliers`, `temperature_tolerance{cold, heat}` | Modifiers within ±2, total ≤ +2 |
 | `background` | `name_key`, `description_key`, `skills[]` (start at Beginner), `starting_money`, `starting_items[]` | Distinct skills |
 | `attribute_preset` | `name_key`, `description_key`, `scores` | Must be a legal point buy |
 | `currency` | `name_key`, `symbol_key`, `value` (copper) | |
-| `item` | `name_key`, `description_key`, `category`, `weight` (kg), `value` (copper), `max_stack`, `consumable{minutes, need_deltas, remove_conditions, heal, usable_in_combat}`, `equipment{slot, two_handed, weapon{damage, damage_type, attribute, skill, reach}, armor{ac, max_dex}, temperature_tolerance}` | |
+| `item` | `name_key`, `description_key`, `category`, `weight` (kg), `value` (copper), `max_stack`, `consumable{minutes, need_deltas, remove_conditions, heal, usable_in_combat}`, `equipment{slot, two_handed, weapon{damage, damage_type, attribute, skill, reach}, armor{ac, max_dex}, temperature_tolerance}`, `bound` (story item: cannot be sold, discarded or given) | |
 | `shop` | `name_key`, `location`, `keeper` (NPC), `markup`, `buys_at`, `buys_categories`, `funds`, `stock[{item, quantity, restock_per_day}]` | |
 | `condition` | `name_key`, `description_key`, `scope` combat/persistent, `rounds`/`minutes`, `save{attribute, dc}`, `from_needs[]`, `effects{check_modifier, attack_disadvantage, ac_modifier, damage_modifier, skip_turn, damage_per_turn, damage_type, need_rates, travel_multiplier}` | Combat conditions need `rounds` |
 | `enemy` | `creature_type`, `level`, `hp`, `ac`, `initiative`, `attacks[{to_hit, damage, damage_type, applies{condition, chance}}]`, `resistances`, `temperament`, `experience`, `loot[]` | |
@@ -79,7 +89,6 @@ string keys dotted lowercase with at least one dot.
 
 ## Planned tables (not yet created)
 
-Per GDD Part 20.6: `players`,
-`quest_progress`, `faction_memberships`, `properties`,
-`households`, `academic_records`, `chronicle_entries`, … Each will arrive with
+Per GDD Part 20.6: `players`, `faction_memberships`, `properties`,
+`households`, `academic_records`, … Each will arrive with
 its owning module and a new migration.

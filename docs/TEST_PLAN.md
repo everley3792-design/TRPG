@@ -2,7 +2,7 @@
 
 Run everything: `npm run check` (typecheck + tests + content validation).
 
-## Current suite — 226 tests, all passing (2026-11-29, v0.8.0)
+## Current suite — 242 tests, all passing (2026-11-29, v0.9.0)
 
 | File | Layer | Covers |
 |---|---|---|
@@ -27,11 +27,21 @@ Run everything: `npm run check` (typecheck + tests + content validation).
 | `tests/simulation/combat-balance.test.ts` | balance | level-1 win-rate bands vs construct and lurker (ADR-0010) |
 | `tests/unit/utility.test.ts` | unit | NPC free will: obligations kept, critical needs override, loneliness seeks friends, hunger, interests by curiosity vs discipline, travel penalty |
 | `tests/integration/social.test.ts` | integration + simulation | social graph seeded and directed; introductions (presence, once, name shown, both remember, 5 min); conversation likes/dislikes learned, diminishing returns; gifts (preferences, item changes hands, two a day); rudeness → lasting memory → gossip once per listener, weaker per telling, colours opinion; two weeks of autonomous life (familiarity grows, free will chooses, values in bounds, nobody lonely to critical); fading and the 200 cap; needs.adjust on abstract NPCs |
+| `tests/unit/story.test.ts` | unit | every condition kind and combinator; dialogue graph validation (dangling, unreachable, malformed); whole-story checks (unknown history, stages, foreign flags) |
+| `tests/integration/story.test.ts` | integration + simulation | the opening scene blocks other actions and must be answered; regard, knowledge, items, quest start; bound items; *Finding Your Feet* end to end; *Seeds of Trouble* both branches (completion vs failure, lasting memory, chronicle); *Overdue* three ways; *A Coat of Contention* peace removes the rivalry tie; curfew scenes interrupt waiting, three marks → summons; save/load mid-conversation; kitchen once a day; ambient chronicle matches witnessed NPC talk; a week of play with every scene answered |
 | `tests/integration/fixtures.test.ts` | compatibility | every save in `tests/fixtures/saves/` loads, verifies, plays and re-saves |
 | `tests/simulation/clock-long-run.test.ts` | simulation | one simulated year with irregular steps (each boundary once), step limit, 2,000-action perf budget, pruning keeps dedupe guards |
 | `tests/architecture/boundaries.test.ts` | architecture | table ownership, schema coverage, module import rules, kernel/UI separation, no nondeterminism in modules |
 
 ## Manual / scripted checks
+
+0.9.0: production build in headless Chromium (en, zh-TW): Settings (text
+size applied live, back to standard); new world opens on the Lantern Gate
+scene; continue, answer (Maren's weather line), play to the end; Journal
+shows *Finding Your Feet* (main) and the chronicle with calendar dates;
+inventory marks the key a keepsake; save; title "Continue" and the save list
+use the world calendar; save list offers Export. Zero console errors.
+Not verified: export/import on Android (no device).
 
 0.8.0: production build in headless Chromium (en, zh-TW): company need on
 the location screen; Gatehouse — the day porter shown by role; approach,

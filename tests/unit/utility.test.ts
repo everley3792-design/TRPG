@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { choosePlan, type PlanInput } from '../../src/kernel/modules/npcs/utility';
+import { routineSegments } from '../../src/kernel/modules/npcs/schedule';
+import { bundledPacks } from '../../src/kernel/content/bundled';
+import { ContentRegistry } from '../../src/kernel/content/registry';
 
 const INTENTS = { meal: 'meal', sleep: 'sleep', rest: 'rest', socialize: 'socialize', leisure: 'leisure' };
 const ok = (value: number) => ({ value, state: (value <= 12 ? 'critical' : value <= 35 ? 'low' : 'ok') as 'ok' | 'low' | 'critical' });
@@ -37,5 +40,32 @@ describe('NPC utility AI', () => {
     const free = { role: 'free' as const, suggested: { location: 'home', activity: 'leisure' } };
     expect(choosePlan(base({ ...free, needs: { 'need.social': ok(50) }, gatherings: [{ location: 'far', minutes: 120 }] }))).toMatchObject({ reason: 'schedule' });
     expect(choosePlan(base({ ...free, needs: { 'need.social': ok(50) }, gatherings: [{ location: 'near', minutes: 5 }], personality: { sociability: 3, warmth: 0, curiosity: 0, discipline: 0, boldness: 0 } }))).toMatchObject({ location: 'near', reason: 'lonely' });
+  });
+});
+
+describe('NPC utility AI and the weather', () => {
+  it('stays in rather than spend free time somewhere wet and cold', () => {
+    const free = { role: 'free' as const };
+    expect(choosePlan(base({ ...free, suggested: { location: 'lakeshore', activity: 'leisure', penalty: 1.2 } }))).toEqual({ location: 'home', activity: 'leisure', reason: 'shelter' });
+    expect(choosePlan(base({ ...free, suggested: { location: 'lakeshore', activity: 'leisure', penalty: 0 } }))).toMatchObject({ location: 'lakeshore', reason: 'schedule' });
+    // Obligations are kept in any weather.
+    expect(choosePlan(base({ suggested: { location: 'lakeshore', activity: 'work', penalty: 2 } }))).toMatchObject({ location: 'lakeshore', reason: 'schedule' });
+  });
+});
+
+
+describe('abstract routine with a plan override', () => {
+  it('counts the planned activity for the planned span, the schedule elsewhere, and the same total time', () => {
+    const c = ContentRegistry.load(bundledPacks(), '0.9.0');
+    const cal = c.list('calendar')[0]!;
+    const npc = c.get('npc', 'npc.bram_kettering')!;
+    const schedule = c.get('schedule', npc.schedule)!;
+    const plain = routineSegments(cal, schedule, npc, 0, 1440);
+    const over = routineSegments(cal, schedule, npc, 0, 1440, { from: 600, to: 720, activity: 'activity.npc.socialize' });
+    const total = (s: { minutes: number }[]) => s.reduce((n, x) => n + x.minutes, 0);
+    expect(total(plain)).toBe(1440);
+    expect(total(over)).toBe(1440);
+    expect(over.filter((s) => s.activity === 'activity.npc.socialize').reduce((n, s) => n + s.minutes, 0))
+      .toBe(plain.filter((s) => s.activity === 'activity.npc.socialize').reduce((n, s) => n + s.minutes, 0) + 120); // Bram works 10:00–12:00
   });
 });

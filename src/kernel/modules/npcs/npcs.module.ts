@@ -99,10 +99,18 @@ function minutesTo(ctx: QueryContext, id: string, to: string): number {
   return r.ok ? r.hops.reduce((n, h) => n + h.minutes, 0) : Infinity;
 }
 
+/** How unpleasant it is to spend time at `location` now: rain, wind and cold, in utility points. */
+function discomfort(ctx: QueryContext, id: string, location: string): number {
+  if (!ctx.hasQuery('weather.exposure_at')) return 0;
+  const rates = ctx.query<Record<string, number>>('weather.exposure_at', { location, entity: id });
+  const harm = Object.values(rates).reduce((n, r) => n + Math.max(0, -r), 0);
+  return Math.round(Math.min(2, harm / 6) * 100) / 100;
+}
+
 function places(ctx: QueryContext, id: string, region: string | null, pred: (tags: string[]) => boolean): Place[] {
   return ctx.content.list('location')
     .filter((l) => l.region === region && pred(l.tags))
-    .map((l) => ({ location: l.id, minutes: minutesTo(ctx, id, l.id) }))
+    .map((l) => ({ location: l.id, minutes: minutesTo(ctx, id, l.id), penalty: discomfort(ctx, id, l.id) }))
     .filter((p) => Number.isFinite(p.minutes));
 }
 
@@ -125,13 +133,13 @@ function decide(ctx: CommandContext, npc: NpcDef, b: ResolvedBlock): Plan {
       const act = ctx.query<{ activityId: string } | null>('activities.current', { entity: r.to })?.activityId;
       if (!loc || act === INTENTS.sleep || regionOf(ctx, loc) !== region || ctx.content.get('location', loc)?.tags.includes('housing')) continue;
       const m = minutesTo(ctx, npc.id, loc);
-      if (Number.isFinite(m)) friends.push({ location: loc, minutes: m });
+      if (Number.isFinite(m)) friends.push({ location: loc, minutes: m, penalty: discomfort(ctx, npc.id, loc) });
     }
   }
   const interestTags = new Set(npc.interests.flatMap((t) => ctx.content.get('topic', t)?.place_tags ?? []));
   const rng = ctx.rng('npc');
   const plan = choosePlan({
-    suggested: { location: b.location, activity: b.activity },
+    suggested: { location: b.location, activity: b.activity, penalty: role === 'free' ? discomfort(ctx, npc.id, b.location) : 0 },
     role, personality: npc.personality, needs, home,
     food: hungry || critical ? places(ctx, npc.id, region, (t) => t.includes('food')) : [],
     friends,
@@ -233,7 +241,14 @@ function multipliersOf(npc: NpcDef): Record<string, number> {
 function integrateRoutine(ctx: CommandContext, npc: NpcDef, schedule: ScheduleDef, until: number): void {
   const last = lastNeedUpdate(ctx, npc.id);
   if (last === null || last >= until) return;
-  ctx.dispatch('needs.integrate', { entity: npc.id, segments: routineSegments(cal(ctx), schedule, npc, last, until), multipliers: multipliersOf(npc) });
+  // While the block the NPC planned for lasts, it did what it chose, not what the schedule suggested.
+  const row = stateOf(ctx, npc.id);
+  let override: { from: number; to: number; activity: string } | undefined;
+  if (row?.plan_activity && row.plan_started_at !== null) {
+    const b = blockAt(cal(ctx), schedule, npc, row.plan_started_at);
+    if (b.key === row.block_key && b.activity !== row.plan_activity) override = { from: row.plan_started_at, to: b.end, activity: row.plan_activity };
+  }
+  ctx.dispatch('needs.integrate', { entity: npc.id, segments: routineSegments(cal(ctx), schedule, npc, last, until, override), multipliers: multipliersOf(npc) });
 }
 
 export const npcsModule: GameModule = {

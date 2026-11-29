@@ -177,7 +177,7 @@ export const inventoryModule: GameModule = {
     api.command({
       type: 'inventory.discard', owner: 'inventory',
       schema: z.strictObject({ item: z.string(), quantity: positiveQty }),
-      validate: (ctx, p) => (count(ctx.db, PLAYER, p.item) >= p.quantity ? null : 'You do not have that many'),
+      validate: (ctx, p) => (api.content.get('item', p.item)?.bound ? 'inventory.bound' : count(ctx.db, PLAYER, p.item) >= p.quantity ? null : 'You do not have that many'),
       execute(ctx, p) { take(ctx, PLAYER, p.item, p.quantity); return { quantity: count(ctx.db, PLAYER, p.item) }; },
     });
 

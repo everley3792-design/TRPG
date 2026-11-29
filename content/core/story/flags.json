@@ -1,0 +1,66 @@
+{
+  "type": "flag",
+  "definitions": [
+    {
+      "id": "STORY_SEEDS",
+      "owner": "story",
+      "type": "enum",
+      "default": "none",
+      "values": [
+        "none",
+        "found",
+        "returned",
+        "sold_back",
+        "lost"
+      ]
+    },
+    {
+      "id": "STORY_ANNALS",
+      "owner": "story",
+      "type": "enum",
+      "default": "none",
+      "values": [
+        "none",
+        "paid",
+        "worked",
+        "persuaded",
+        "forced",
+        "returned"
+      ]
+    },
+    {
+      "id": "STORY_COAT",
+      "owner": "story",
+      "type": "enum",
+      "default": "none",
+      "values": [
+        "none",
+        "ines",
+        "odile",
+        "peace"
+      ]
+    },
+    {
+      "id": "STORY_CURFEW_MARKS",
+      "owner": "story",
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 99
+    },
+    {
+      "id": "STORY_KITCHEN_SHIFTS",
+      "owner": "story",
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 9999
+    },
+    {
+      "id": "STORY_LANTERN_TOLD",
+      "owner": "story",
+      "type": "boolean",
+      "default": false
+    }
+  ]
+}

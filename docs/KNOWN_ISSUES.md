@@ -3,10 +3,10 @@
 | # | Issue | Impact | Plan |
 |---|---|---|---|
 | K1 | APK has not been installed on any device or emulator (no KVM in the build container) | Android runtime behaviour (module worker, WASM, Filesystem, back button, lifecycle autosave) is **unverified on device** | TODO #1 |
-| K2 | Save-list labels use a locale-neutral form (`Y1247 S1 D2 06:00`) | Cosmetic | Format from `worldMinute` with the calendar in the UI |
-| K3 | Export/import exist in the engine API but have no UI | Players cannot yet move saves between devices | TODO #8 |
+| K2 | ~~Save-list labels use a locale-neutral form~~ — resolved in 0.9.0 (world calendar, player's language) | | — |
+| K3 | Export/import UI added in 0.9.0; **Android export (Documents/ARCANA) and the file picker are untested on a device** | Unverified on Android | TODO #1 |
 | K4 | ~~Developer harness was the only gameplay screen~~ | Resolved in 0.2.0 (location view) | — |
-| K5 | No settings screen (text size, reduced motion and language follow system preferences only) | Accessibility options limited | TODO #7 |
+| K5 | ~~No settings screen~~ — 0.9.0: language, text size, reduced motion (device-local) | | — |
 | K6 | Display fonts fall back to system serifs (no bundled font files) | Typography varies by device | Bundle a licensed OFL serif with Chinese coverage in Phase 10 (size budget) |
 | K7 | App icon and splash are Capacitor defaults | Cosmetic | Original icon set before first shared build |
 | K9 | Only walking exists; travel cannot be interrupted mid-route | Journeys always complete | Travel modes (Part 16.4) and interruption with encounters |
@@ -16,7 +16,7 @@
 | K13 | Aether glimmer has no mechanical effect yet | Flavour only until the magic system exists | Phase 2+ |
 | K14 | ~~Species temperature tolerance not modelled~~ | Resolved in 0.6.0 (felt temperature) | — |
 | K15 | ~~NPCs cannot be spoken to~~ — introductions, topics, compliments, gifts in 0.8.0; there is still no authored dialogue | Conversations are systemic (outcome lines), not written exchanges | Dialogue and events (Phase 4) |
-| K16 | ~~NPC schedules are fixed~~ — free will in 0.8.0 for free time and critical needs; weather does not yet affect NPC choices | A free afternoon in the rain is spent as in sun | Weather in the utility score |
+| K16 | ~~NPC schedules are fixed~~ — free will (0.8.0) now weighs weather (0.9.0) | | — |
 | K17 | Level-3/4 NPC needs ignore walking and weather (integrated from the schedule) | Small, bounded error (≤ 1 day) | Documented approximation (ADR-0008) |
 | K18 | MP is not shown | Nothing uses it before spells | Magic system |
 | K19 | Expert and Master skill levels are unreachable | Self-study caps at Proficient; teaching arrives with courses | Phase 5 |
@@ -24,7 +24,10 @@
 | K21 | Silence, magical suppression and concentration disruption are not implemented | They only matter with spellcasting | Magic system |
 | K22 | No parties, ranged positioning or NPC combatants; one enemy type per encounter in core | Combat is solo | Phase 7 (parties), content |
 | K23 | Enemy exact health is hidden (bar only) by design; there is no "examine" to learn more | | Knowledge system |
-| K24 | NPC free will only uses abstract needs for levels 3–4 (integrated from the schedule, not the plan) | A level-3 NPC who spent free time socialising is integrated as if at leisure; bounded error | Integrate levels 3–4 from stored plans |
+| K24 | ~~Levels 3–4 integrated from the schedule, not the plan~~ — 0.9.0 integrates the chosen plan for its block | Walking time between blocks is still not counted for levels 3–4 (K17) | — |
 | K25 | Friend-seeking rarely fires in the core cast (no NPC pair reaches *friend* within a month by default) | Free time is mostly schedule or interests | Tune ties/compatibility when the cast grows |
-| K26 | The player cannot yet see NPC–NPC relationships beyond known ties, nor overhear quarrels and gossip as text | Social life is real but mostly invisible | Event/dialogue presentation (Phase 4) |
+| K26 | ~~NPC social life invisible~~ — 0.9.0 shows conversations and quarrels where the player stands; gossip itself is still not overheard | | Overheard gossip lines |
+| K27 | Story content covers the first week only; after it, offers and events thin out | Long games run out of authored story | Phase 5 (academy life) and content expansion |
+| K28 | Dialogue is systemic in structure (no voice, portraits or animation); NPC lines do not vary by mood | Presentation is text | Phase 10 polish; mood-dependent variants via conditions |
+| K29 | Distant NPCs' activity is refreshed daily, so from afar someone may read as asleep at noon (ADR-0008); the UI never shows it, but tools and tests must travel there to look | | Documented |
 | K8 | `debug` APK only; no release signing configuration | Not distributable to stores | Release keystore handling when distribution is planned |

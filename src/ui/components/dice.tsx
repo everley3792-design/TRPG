@@ -2,7 +2,7 @@ import { useEffect, useState } from 'preact/hooks';
 import type { CheckOutcome } from '../../kernel/modules/dice/dice.module';
 import { useT } from '../i18n';
 
-const reducedMotion = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+import { reducedMotion } from '../settings';
 const sign = (n: number) => (n >= 0 ? `+${n}` : `${n}`);
 
 /** A check, shown in full: the die, every bonus, the DC and the outcome. The roll animates unless motion is reduced. */

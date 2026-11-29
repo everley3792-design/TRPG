@@ -185,13 +185,17 @@ function hourlyLife(ctx: CommandContext, from: number, to: number): void {
     if (!loc || !act || act === SLEEP || !(act in TALK_CHANCE)) continue;
     byPlace.set(loc, [...(byPlace.get(loc) ?? []), npc]);
   }
+  // Each hour everyone in a place is paired at random (one conversation each at most): linear in the
+  // number of people, so a crowded hall costs no more per head than a quiet room.
   const rng = ctx.rng('social');
   for (let h = 0; h < hours; h++) {
-    for (const [loc, people] of [...byPlace].sort(([x], [y]) => x.localeCompare(y))) {
-      for (let i = 0; i < people.length; i++) for (let j = i + 1; j < people.length; j++) {
-        const a = people[i]!, b = people[j]!;
+    for (const [loc, group] of [...byPlace].sort(([x], [y]) => x.localeCompare(y))) {
+      const people = [...group];
+      for (let i = people.length - 1; i > 0; i--) { const j = rng.int(0, i); [people[i], people[j]] = [people[j]!, people[i]!]; }
+      for (let i = 0; i + 1 < people.length; i += 2) {
+        const a = people[i]!, b = people[i + 1]!;
         const p = Math.max(TALK_CHANCE[activityOf(ctx, a.id)!] ?? 0, TALK_CHANCE[activityOf(ctx, b.id)!] ?? 0) * (1 + 0.1 * (a.personality.sociability + b.personality.sociability));
-        if (rng.chance(Math.max(0.02, Math.min(0.9, p / Math.max(1, (people.length - 1) / 2))))) npcsTalk(ctx, a, b, loc);
+        if (rng.chance(Math.max(0.02, Math.min(0.9, p)))) npcsTalk(ctx, a, b, loc);
       }
     }
   }
@@ -304,6 +308,7 @@ export const socialModule: GameModule = {
       schema: z.strictObject({ npc: npcArg, item: z.string() }),
       validate: (ctx, p) => canApproach(ctx, p.npc, true)
         ?? (ctx.query<number>('inventory.count', { entity: PLAYER, item: p.item }) > 0 ? null : 'social.no_such_item')
+        ?? (ctx.content.get('item', p.item)?.bound ? 'inventory.bound' : null)
         ?? (Object.values(ctx.query<{ equipment: Record<string, { id: string }> }>('inventory.of', { entity: PLAYER }).equipment).some((i) => i.id === p.item) ? 'social.unequip_first' : null)
         ?? (ctx.query<number>('memory.count_since', { owner: p.npc, subject: PLAYER, types: ['player.gift'], since: dayStart(ctx) }) >= 2 ? 'social.enough_gifts' : null),
       execute(ctx, p) {

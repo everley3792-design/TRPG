@@ -276,3 +276,25 @@ h3 { font-size: var(--fs-lg); }
 .btn.inline { min-height: 32px; padding: 2px var(--space-2); display: inline-flex; margin-left: var(--space-2); }
 .conditions-row { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .shop .stock li { grid-template-columns: 1fr auto; display: grid !important; align-items: center; }
+
+/* ── story: dialogue and journal ── */
+.dialogue .transcript { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+.dialogue .line { display: grid; gap: 2px; }
+.dialogue .line .who { font-family: var(--font-ui); font-size: var(--fs-xs); letter-spacing: 0.12em; text-transform: uppercase; color: var(--brass); }
+.dialogue .line .what { font-size: calc(1.05rem * var(--text-scale)); line-height: 1.7; }
+.dialogue .line.narrator .what { font-style: italic; color: var(--text-muted); }
+.dialogue .line.player { justify-items: end; text-align: right; }
+.dialogue .line.player .what { color: var(--text-muted); }
+.dialogue .line.past { opacity: 0.62; }
+.dialogue .line.past .what { font-size: var(--fs-sm); }
+.dialogue .line.now { border-left: 2px solid var(--brass); padding-left: var(--space-3); }
+.dialogue .line.now.player { border-left: 0; border-right: 2px solid var(--brass); padding: 0 var(--space-3) 0 0; }
+.dialogue .answers { margin-top: var(--space-2); }
+.dialogue .answers .btn { text-align: left; }
+.btn.locked { opacity: 0.55; }
+.journal .quest { display: grid; gap: var(--space-2); }
+.journal .quest h3 { margin: 0; }
+.journal .objectives { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-1); font-size: var(--fs-sm); }
+.journal .objectives li.done { color: var(--text-faint); text-decoration: line-through; }
+.journal .chronicle li { display: grid; gap: 2px; font-size: var(--fs-sm); }
+.recent { list-style: none; margin: 0 0 var(--space-2); padding: 0; display: grid; gap: var(--space-1); }

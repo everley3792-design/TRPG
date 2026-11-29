@@ -39,6 +39,8 @@ export interface SessionSnapshot {
 export interface LoadResult { snapshot: SessionSnapshot; report: LoadReport; recoveredFrom?: 'bak' | 'tmp' }
 
 export interface NewGameOptions {
+  /** For labelling saves in the world's own calendar before a world is open. */
+  calendars: import('./content/schema').CalendarDef[];
   presets: import('./content/schema').RulePresetDef[];
   worldPresets: import('./content/schema').WorldPresetDef[];
   species: import('./content/schema').SpeciesDef[];
@@ -205,6 +207,7 @@ export class GameEngine {
         skills: c.list('skill'),
         currencies: [...c.list('currency')].sort((a, b) => b.value - a.value),
         newGameRules: c.list('rule').filter((r) => r.new_game_only),
+        calendars: c.list('calendar'),
       };
     });
   }

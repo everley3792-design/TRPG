@@ -13,14 +13,19 @@ import { CharacterSheetScreen } from './screens/character-sheet';
 import { CombatScreen } from './screens/combat';
 import { InventoryScreen } from './screens/inventory';
 import { PeopleScreen, PersonScreen } from './screens/people';
+import { DialogueScreen } from './screens/dialogue';
+import { JournalScreen } from './screens/journal';
 import { CreateCharacterScreen, type CharacterChoice } from './screens/create-character';
 import { RulesScreen } from './screens/rules';
 import { SavesScreen } from './screens/saves';
+import { SettingsScreen } from './screens/settings';
+import { formatWorldMinute } from './format';
+import type { CalendarDef } from '../kernel/content/schema';
 import { TitleScreen } from './screens/title';
 
-type Screen = { name: 'title' } | { name: 'saves' } | { name: 'newworld' } | { name: 'rules'; from: Screen } | { name: 'sheet'; from: Screen }
+type Screen = { name: 'title' } | { name: 'saves' } | { name: 'settings' } | { name: 'newworld' } | { name: 'rules'; from: Screen } | { name: 'sheet'; from: Screen }
   | { name: 'create'; rulePreset: string; rules: Record<string, boolean> } | { name: 'complete'; snapshot: SessionSnapshot }
-  | { name: 'inventory'; from: Screen } | { name: 'people'; from: Screen } | { name: 'person'; npc: string; from: Screen } | { name: 'combat'; from: Screen } | { name: 'dead' } | { name: 'diagnostics'; from: Screen } | { name: 'world'; snapshot: SessionSnapshot };
+  | { name: 'inventory'; from: Screen } | { name: 'people'; from: Screen } | { name: 'journal'; from: Screen } | { name: 'dialogue'; from: Screen } | { name: 'person'; npc: string; from: Screen } | { name: 'combat'; from: Screen } | { name: 'dead' } | { name: 'diagnostics'; from: Screen } | { name: 'world'; snapshot: SessionSnapshot };
 
 function newSeed(): string {
   const b = new Uint8Array(6);
@@ -35,6 +40,7 @@ export function App(props: { kernel: KernelClient; t: Translate; locale: string 
   const [latest, setLatest] = useState<SlotSummary | null>(null);
   const [busy, setBusy] = useState(false);
   const [log, setLog] = useState<LogEntry[]>([]);
+  const [calendar, setCalendar] = useState<CalendarDef | null>(null);
   const noticeSeq = useRef(0);
   const screenRef = useRef(screen);
   screenRef.current = screen;
@@ -55,6 +61,7 @@ export function App(props: { kernel: KernelClient; t: Translate; locale: string 
 
   useEffect(() => {
     void refreshLatest();
+    kernel.api.newGameOptions().then((o) => setCalendar(o.calendars[0] ?? null), () => undefined);
     const offLog = kernel.onLog((e) => setLog((l) => [...l.slice(-199), e]));
 
     // Android lifecycle: autosave when backgrounded (the OS may kill us without warning).
@@ -67,7 +74,8 @@ export function App(props: { kernel: KernelClient; t: Translate; locale: string 
     subs.push(CapApp.addListener('backButton', () => {
       const s = screenRef.current;
       if (s.name === 'title') void CapApp.minimizeApp();
-      else if (s.name === 'diagnostics' || s.name === 'rules' || s.name === 'sheet' || s.name === 'inventory' || s.name === 'people' || s.name === 'person') setScreen(s.from);
+      else if (s.name === 'diagnostics' || s.name === 'rules' || s.name === 'sheet' || s.name === 'inventory' || s.name === 'people' || s.name === 'person' || s.name === 'journal') setScreen(s.from);
+      else if (s.name === 'dialogue') return; // answer the scene; the back button does not skip it
       else if (s.name === 'combat' || s.name === 'dead') return; // no escaping a fight with the back button
       else if (s.name === 'create') setScreen({ name: 'newworld' });
       else if (s.name === 'world') void exitToTitle();
@@ -118,7 +126,8 @@ export function App(props: { kernel: KernelClient; t: Translate; locale: string 
   let body;
   switch (screen.name) {
     case 'title':
-      body = <TitleScreen latest={latest} busy={busy} onNew={() => setScreen({ name: 'newworld' })} onContinue={() => latest && load(latest.slot)} onSaves={() => setScreen({ name: 'saves' })} onDiagnostics={() => setScreen({ name: 'diagnostics', from: screen })} />;
+      body = <TitleScreen latest={latest} busy={busy} onNew={() => setScreen({ name: 'newworld' })} onContinue={() => latest && load(latest.slot)} onSaves={() => setScreen({ name: 'saves' })} onSettings={() => setScreen({ name: 'settings' })} onDiagnostics={() => setScreen({ name: 'diagnostics', from: screen })}
+        {...(latest?.header && calendar ? { continueLabel: formatWorldMinute(t, calendar, latest.header.worldMinute) } : {})} />;
       break;
     case 'newworld':
       body = <NewWorldScreen busy={busy} onBack={() => setScreen({ name: 'title' })} onBegin={(rulePreset, rules) => setScreen({ name: 'create', rulePreset, rules })} />;
@@ -140,7 +149,13 @@ export function App(props: { kernel: KernelClient; t: Translate; locale: string 
       body = <PeopleScreen onBack={() => setScreen(screen.from)} onPerson={(npc) => setScreen({ name: 'person', npc, from: screen })} />;
       break;
     case 'person':
-      body = <PersonScreen key={screen.npc} npc={screen.npc} onBack={() => setScreen(screen.from)} />;
+      body = <PersonScreen key={screen.npc} npc={screen.npc} onBack={() => setScreen(screen.from)} onDialogue={() => setScreen({ name: 'dialogue', from: screen })} />;
+      break;
+    case 'journal':
+      body = <JournalScreen onBack={() => setScreen(screen.from)} />;
+      break;
+    case 'dialogue':
+      body = <DialogueScreen onDone={(next) => setScreen(next === 'combat' ? { name: 'combat', from: screen.from } : screen.from)} />;
       break;
     case 'combat':
       body = <CombatScreen onDone={async () => {
@@ -162,6 +177,9 @@ export function App(props: { kernel: KernelClient; t: Translate; locale: string 
     case 'rules':
       body = <RulesScreen onBack={() => setScreen(screen.from)} />;
       break;
+    case 'settings':
+      body = <SettingsScreen onBack={() => setScreen({ name: 'title' })} />;
+      break;
     case 'saves':
       body = <SavesScreen busy={busy} onBack={() => { void refreshLatest(); setScreen({ name: 'title' }); }} onLoad={load} />;
       break;
@@ -169,7 +187,7 @@ export function App(props: { kernel: KernelClient; t: Translate; locale: string 
       body = <DiagnosticsScreen log={log} onBack={() => setScreen(screen.from)} />;
       break;
     case 'world':
-      body = <LocationScreen key={screen.snapshot.seed + screen.snapshot.clock.minuteOfEpoch} initial={screen.snapshot} onExit={() => void exitToTitle()} onDiagnostics={() => setScreen({ name: 'diagnostics', from: screen })} onRules={() => setScreen({ name: 'rules', from: screen })} onCharacter={() => setScreen({ name: 'sheet', from: screen })} onInventory={() => setScreen({ name: 'inventory', from: screen })} onPeople={() => setScreen({ name: 'people', from: screen })} onPerson={(npc) => setScreen({ name: 'person', npc, from: { ...screen, snapshot: { ...screen.snapshot } } })} onCombat={() => setScreen({ name: 'combat', from: { ...screen, snapshot: { ...screen.snapshot } } })} />;
+      body = <LocationScreen key={screen.snapshot.seed + screen.snapshot.clock.minuteOfEpoch} initial={screen.snapshot} onExit={() => void exitToTitle()} onDiagnostics={() => setScreen({ name: 'diagnostics', from: screen })} onRules={() => setScreen({ name: 'rules', from: screen })} onCharacter={() => setScreen({ name: 'sheet', from: screen })} onInventory={() => setScreen({ name: 'inventory', from: screen })} onPeople={() => setScreen({ name: 'people', from: screen })} onJournal={() => setScreen({ name: 'journal', from: screen })} onDialogue={() => setScreen({ name: 'dialogue', from: { ...screen, snapshot: { ...screen.snapshot } } })} onPerson={(npc) => setScreen({ name: 'person', npc, from: { ...screen, snapshot: { ...screen.snapshot } } })} onCombat={() => setScreen({ name: 'combat', from: { ...screen, snapshot: { ...screen.snapshot } } })} />;
       break;
   }
 

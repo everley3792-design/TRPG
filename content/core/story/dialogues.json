@@ -1,0 +1,2544 @@
+{
+  "type": "dialogue",
+  "definitions": [
+    {
+      "id": "dialogue.maren.arrival",
+      "npc": "npc.maren_tallow",
+      "start": "gate",
+      "nodes": {
+        "gate": {
+          "speaker": "narrator",
+          "text_key": "dialogue.maren.arrival.gate",
+          "next": "name"
+        },
+        "name": {
+          "text_key": "dialogue.maren.arrival.name",
+          "effects": [
+            {
+              "meet": "npc.maren_tallow"
+            }
+          ],
+          "choices": [
+            {
+              "id": "thanks",
+              "text_key": "dialogue.maren.arrival.name.thanks",
+              "next": "breakfast"
+            },
+            {
+              "id": "lost",
+              "text_key": "dialogue.maren.arrival.name.lost",
+              "next": "directions"
+            },
+            {
+              "id": "cold",
+              "text_key": "dialogue.maren.arrival.name.cold",
+              "effects": [
+                {
+                  "regard": {
+                    "npc": "npc.maren_tallow",
+                    "deltas": {
+                      "affection": 4
+                    }
+                  }
+                },
+                {
+                  "learn": "npc.likes:npc.maren_tallow:topic.weather"
+                }
+              ],
+              "next": "weather"
+            }
+          ]
+        },
+        "breakfast": {
+          "text_key": "dialogue.maren.arrival.breakfast",
+          "next": "directions"
+        },
+        "weather": {
+          "text_key": "dialogue.maren.arrival.weather",
+          "next": "directions"
+        },
+        "directions": {
+          "text_key": "dialogue.maren.arrival.directions",
+          "effects": [
+            {
+              "give": {
+                "item": "item.wren_house_key",
+                "quantity": 1
+              }
+            },
+            {
+              "give": {
+                "item": "item.enrolment_letter",
+                "quantity": 1
+              }
+            },
+            {
+              "start_quest": "quest.orientation"
+            }
+          ],
+          "next": "curfew"
+        },
+        "curfew": {
+          "text_key": "dialogue.maren.arrival.curfew",
+          "choices": [
+            {
+              "id": "promise",
+              "text_key": "dialogue.maren.arrival.curfew.promise",
+              "effects": [
+                {
+                  "regard": {
+                    "npc": "npc.maren_tallow",
+                    "deltas": {
+                      "respect": 3
+                    }
+                  }
+                }
+              ],
+              "next": "farewell"
+            },
+            {
+              "id": "hollis",
+              "text_key": "dialogue.maren.arrival.curfew.hollis",
+              "next": "hollis"
+            }
+          ]
+        },
+        "hollis": {
+          "text_key": "dialogue.maren.arrival.hollis",
+          "next": "farewell"
+        },
+        "farewell": {
+          "text_key": "dialogue.maren.arrival.farewell",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.liesl.orientation",
+      "npc": "npc.liesl_amaranth",
+      "offer": {
+        "label_key": "dialogue.liesl.orientation.offer",
+        "conditions": {
+          "any": [
+            {
+              "quest": "quest.orientation",
+              "status": [
+                "inactive"
+              ]
+            },
+            {
+              "quest": "quest.orientation",
+              "stage": "find_prefect"
+            }
+          ]
+        },
+        "priority": 10,
+        "once": true
+      },
+      "start": "hello",
+      "nodes": {
+        "hello": {
+          "text_key": "dialogue.liesl.orientation.hello",
+          "effects": [
+            {
+              "meet": "npc.liesl_amaranth"
+            }
+          ],
+          "choices": [
+            {
+              "id": "fire",
+              "text_key": "dialogue.liesl.orientation.hello.fire",
+              "next": "fire"
+            },
+            {
+              "id": "start",
+              "text_key": "dialogue.liesl.orientation.hello.start",
+              "next": "assign"
+            }
+          ]
+        },
+        "fire": {
+          "text_key": "dialogue.liesl.orientation.fire",
+          "next": "assign"
+        },
+        "assign": {
+          "text_key": "dialogue.liesl.orientation.assign",
+          "effects": [
+            {
+              "start_quest": "quest.orientation"
+            }
+          ],
+          "choices": [
+            {
+              "id": "fine",
+              "text_key": "dialogue.liesl.orientation.assign.fine",
+              "effects": [
+                {
+                  "regard": {
+                    "npc": "npc.liesl_amaranth",
+                    "deltas": {
+                      "respect": 3
+                    }
+                  }
+                }
+              ],
+              "next": "rules"
+            },
+            {
+              "id": "map",
+              "text_key": "dialogue.liesl.orientation.assign.map",
+              "next": "map"
+            }
+          ]
+        },
+        "map": {
+          "text_key": "dialogue.liesl.orientation.map",
+          "next": "rules"
+        },
+        "rules": {
+          "text_key": "dialogue.liesl.orientation.rules",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.liesl.report",
+      "npc": "npc.liesl_amaranth",
+      "offer": {
+        "label_key": "dialogue.liesl.report.offer",
+        "conditions": {
+          "quest": "quest.orientation",
+          "stage": "report"
+        },
+        "priority": 10,
+        "once": true
+      },
+      "start": "ask",
+      "nodes": {
+        "ask": {
+          "text_key": "dialogue.liesl.report.ask",
+          "choices": [
+            {
+              "id": "library",
+              "text_key": "dialogue.liesl.report.ask.library",
+              "effects": [
+                {
+                  "regard": {
+                    "npc": "npc.liesl_amaranth",
+                    "deltas": {
+                      "affection": 4,
+                      "respect": 2
+                    }
+                  }
+                }
+              ],
+              "next": "library"
+            },
+            {
+              "id": "yard",
+              "text_key": "dialogue.liesl.report.ask.yard",
+              "effects": [
+                {
+                  "regard": {
+                    "npc": "npc.liesl_amaranth",
+                    "deltas": {
+                      "affection": 4
+                    }
+                  }
+                }
+              ],
+              "next": "yard"
+            },
+            {
+              "id": "honest",
+              "text_key": "dialogue.liesl.report.ask.honest",
+              "effects": [
+                {
+                  "regard": {
+                    "npc": "npc.liesl_amaranth",
+                    "deltas": {
+                      "trust": 5
+                    }
+                  }
+                }
+              ],
+              "next": "honest"
+            }
+          ]
+        },
+        "library": {
+          "text_key": "dialogue.liesl.report.library",
+          "next": "done"
+        },
+        "yard": {
+          "text_key": "dialogue.liesl.report.yard",
+          "next": "done"
+        },
+        "honest": {
+          "text_key": "dialogue.liesl.report.honest",
+          "next": "done"
+        },
+        "done": {
+          "text_key": "dialogue.liesl.report.done",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.joss.seeds",
+      "npc": "npc.joss_wendell",
+      "offer": {
+        "label_key": "dialogue.joss.seeds.offer",
+        "conditions": {
+          "all": [
+            {
+              "quest": "quest.lost_seeds",
+              "status": [
+                "inactive"
+              ]
+            },
+            {
+              "hours": [
+                7,
+                21
+              ]
+            },
+            {
+              "day": {
+                "gte": 1
+              }
+            }
+          ]
+        },
+        "priority": 5
+      },
+      "start": "fret",
+      "nodes": {
+        "fret": {
+          "speaker": "narrator",
+          "text_key": "dialogue.joss.seeds.fret",
+          "next": "ask"
+        },
+        "ask": {
+          "text_key": "dialogue.joss.seeds.ask",
+          "effects": [
+            {
+              "meet": "npc.joss_wendell"
+            }
+          ],
+          "choices": [
+            {
+              "id": "help",
+              "text_key": "dialogue.joss.seeds.ask.help",
+              "effects": [
+                {
+                  "regard": {
+                    "npc": "npc.joss_wendell",
+                    "deltas": {
+                      "affection": 4
+                    }
+                  }
+                },
+                {
+                  "start_quest": "quest.lost_seeds"
+                }
+              ],
+              "next": "plan"
+            },
+            {
+              "id": "think",
+              "text_key": "dialogue.joss.seeds.ask.think",
+              "effects": [
+                {
+                  "start_quest": "quest.lost_seeds"
+                }
+              ],
+              "check": {
+                "attribute": "wis",
+                "skill": "skill.insight",
+                "dc": 11,
+                "label_key": "story.check.help_remember",
+                "success": "recall",
+                "failure": "muddle"
+              }
+            },
+            {
+              "id": "busy",
+              "text_key": "dialogue.joss.seeds.ask.busy",
+              "next": "busy"
+            }
+          ]
+        },
+        "recall": {
+          "text_key": "dialogue.joss.seeds.recall",
+          "next": "plan2"
+        },
+        "muddle": {
+          "text_key": "dialogue.joss.seeds.muddle",
+          "next": "plan"
+        },
+        "plan": {
+          "text_key": "dialogue.joss.seeds.plan",
+          "end": true
+        },
+        "plan2": {
+          "text_key": "dialogue.joss.seeds.plan2",
+          "end": true
+        },
+        "busy": {
+          "text_key": "dialogue.joss.seeds.busy",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.gardens.search",
+      "start": "look",
+      "nodes": {
+        "look": {
+          "text_key": "dialogue.gardens.search.look",
+          "choices": [
+            {
+              "id": "frames",
+              "text_key": "dialogue.gardens.search.look.frames",
+              "conditions": {
+                "seen": "dialogue.joss.seeds:recall"
+              },
+              "next": "found_easy"
+            },
+            {
+              "id": "search",
+              "text_key": "dialogue.gardens.search.look.search",
+              "check": {
+                "attribute": "int",
+                "skill": "skill.investigation",
+                "dc": 12,
+                "label_key": "story.check.search",
+                "success": "found",
+                "failure": "long_search"
+              }
+            }
+          ]
+        },
+        "found_easy": {
+          "text_key": "dialogue.gardens.search.found_easy",
+          "effects": [
+            {
+              "give": {
+                "item": "item.moonpetal_seeds",
+                "quantity": 1
+              }
+            },
+            {
+              "set_flag": {
+                "flag": "STORY_SEEDS",
+                "value": "found"
+              }
+            },
+            {
+              "advance": 10
+            }
+          ],
+          "end": true
+        },
+        "found": {
+          "text_key": "dialogue.gardens.search.found",
+          "effects": [
+            {
+              "give": {
+                "item": "item.moonpetal_seeds",
+                "quantity": 1
+              }
+            },
+            {
+              "set_flag": {
+                "flag": "STORY_SEEDS",
+                "value": "found"
+              }
+            },
+            {
+              "advance": 30
+            },
+            {
+              "practice": {
+                "skill": "skill.investigation",
+                "xp": 6
+              }
+            }
+          ],
+          "end": true
+        },
+        "long_search": {
+          "text_key": "dialogue.gardens.search.long_search",
+          "effects": [
+            {
+              "advance": 60
+            },
+            {
+              "give": {
+                "item": "item.moonpetal_seeds",
+                "quantity": 1
+              }
+            },
+            {
+              "set_flag": {
+                "flag": "STORY_SEEDS",
+                "value": "found"
+              }
+            },
+            {
+              "need": {
+                "need": "need.hygiene",
+                "delta": -10
+              }
+            }
+          ],
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.joss.return",
+      "npc": "npc.joss_wendell",
+      "offer": {
+        "label_key": "dialogue.joss.return.offer",
+        "conditions": {
+          "all": [
+            {
+              "quest": "quest.lost_seeds",
+              "stage": "return"
+            },
+            {
+              "item": "item.moonpetal_seeds"
+            }
+          ]
+        },
+        "priority": 10,
+        "once": true
+      },
+      "start": "see",
+      "nodes": {
+        "see": {
+          "text_key": "dialogue.joss.return.see",
+          "choices": [
+            {
+              "id": "give",
+              "text_key": "dialogue.joss.return.see.give",
+              "effects": [
+                {
+                  "take": {
+                    "item": "item.moonpetal_seeds",
+                    "quantity": 1
+                  }
+                },
+                {
+                  "set_flag": {
+                    "flag": "STORY_SEEDS",
+                    "value": "returned"
+                  }
+                },
+                {
+                  "regard": {
+                    "npc": "npc.joss_wendell",
+                    "deltas": {
+                      "affection": 12,
+                      "trust": 6
+                    }
+                  }
+                },
+                {
+                  "npc_remembers": {
+                    "npc": "npc.joss_wendell",
+                    "type": "player.kindness",
+                    "importance": 5,
+                    "valence": 3,
+                    "text_key": "memory.npc.helped",
+                    "lasting": true
+                  }
+                }
+              ],
+              "next": "thanks",
+              "chronicle_key": "dialogue.joss.return.see.give.chronicle"
+            },
+            {
+              "id": "price",
+              "text_key": "dialogue.joss.return.see.price",
+              "next": "bargain"
+            }
+          ]
+        },
+        "bargain": {
+          "text_key": "dialogue.joss.return.bargain",
+          "choices": [
+            {
+              "id": "take_money",
+              "text_key": "dialogue.joss.return.bargain.take_money",
+              "effects": [
+                {
+                  "take": {
+                    "item": "item.moonpetal_seeds",
+                    "quantity": 1
+                  }
+                },
+                {
+                  "money": 8
+                },
+                {
+                  "set_flag": {
+                    "flag": "STORY_SEEDS",
+                    "value": "sold_back"
+                  }
+                },
+                {
+                  "regard": {
+                    "npc": "npc.joss_wendell",
+                    "deltas": {
+                      "affection": -8,
+                      "trust": -10
+                    }
+                  }
+                },
+                {
+                  "npc_remembers": {
+                    "npc": "npc.joss_wendell",
+                    "type": "player.extortion",
+                    "importance": 6,
+                    "valence": -3,
+                    "text_key": "memory.npc.extorted",
+                    "lasting": true
+                  }
+                }
+              ],
+              "next": "sold",
+              "chronicle_key": "dialogue.joss.return.bargain.take_money.chronicle"
+            },
+            {
+              "id": "relent",
+              "text_key": "dialogue.joss.return.bargain.relent",
+              "effects": [
+                {
+                  "take": {
+                    "item": "item.moonpetal_seeds",
+                    "quantity": 1
+                  }
+                },
+                {
+                  "set_flag": {
+                    "flag": "STORY_SEEDS",
+                    "value": "returned"
+                  }
+                },
+                {
+                  "regard": {
+                    "npc": "npc.joss_wendell",
+                    "deltas": {
+                      "affection": 8,
+                      "trust": 2
+                    }
+                  }
+                }
+              ],
+              "next": "thanks",
+              "chronicle_key": "dialogue.joss.return.bargain.relent.chronicle"
+            }
+          ]
+        },
+        "thanks": {
+          "text_key": "dialogue.joss.return.thanks",
+          "end": true
+        },
+        "sold": {
+          "text_key": "dialogue.joss.return.sold",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.peregrine.overdue",
+      "npc": "npc.peregrine_lusk",
+      "offer": {
+        "label_key": "dialogue.peregrine.overdue.offer",
+        "conditions": {
+          "all": [
+            {
+              "quest": "quest.overdue",
+              "status": [
+                "inactive"
+              ]
+            },
+            {
+              "day": {
+                "gte": 1
+              }
+            }
+          ]
+        },
+        "priority": 5
+      },
+      "start": "gap",
+      "nodes": {
+        "gap": {
+          "speaker": "narrator",
+          "text_key": "dialogue.peregrine.overdue.gap",
+          "next": "explain"
+        },
+        "explain": {
+          "text_key": "dialogue.peregrine.overdue.explain",
+          "effects": [
+            {
+              "meet": "npc.peregrine_lusk"
+            }
+          ],
+          "choices": [
+            {
+              "id": "go",
+              "text_key": "dialogue.peregrine.overdue.explain.go",
+              "effects": [
+                {
+                  "start_quest": "quest.overdue"
+                },
+                {
+                  "regard": {
+                    "npc": "npc.peregrine_lusk",
+                    "deltas": {
+                      "affection": 4
+                    }
+                  }
+                }
+              ],
+              "next": "bless"
+            },
+            {
+              "id": "why",
+              "text_key": "dialogue.peregrine.overdue.explain.why",
+              "next": "why"
+            }
+          ]
+        },
+        "why": {
+          "text_key": "dialogue.peregrine.overdue.why",
+          "choices": [
+            {
+              "id": "go",
+              "text_key": "dialogue.peregrine.overdue.why.go",
+              "effects": [
+                {
+                  "start_quest": "quest.overdue"
+                },
+                {
+                  "regard": {
+                    "npc": "npc.peregrine_lusk",
+                    "deltas": {
+                      "affection": 3
+                    }
+                  }
+                }
+              ],
+              "next": "bless"
+            },
+            {
+              "id": "no",
+              "text_key": "dialogue.peregrine.overdue.why.no",
+              "next": "decline"
+            }
+          ]
+        },
+        "bless": {
+          "text_key": "dialogue.peregrine.overdue.bless",
+          "end": true
+        },
+        "decline": {
+          "text_key": "dialogue.peregrine.overdue.decline",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.ines.annals",
+      "npc": "npc.ines_calloway",
+      "offer": {
+        "label_key": "dialogue.ines.annals.offer",
+        "conditions": {
+          "quest": "quest.overdue",
+          "stage": "retrieve"
+        },
+        "priority": 5
+      },
+      "start": "ines",
+      "nodes": {
+        "ines": {
+          "text_key": "dialogue.ines.annals.ines",
+          "effects": [
+            {
+              "meet": "npc.ines_calloway"
+            }
+          ],
+          "next": "options"
+        },
+        "options": {
+          "speaker": "narrator",
+          "text_key": "dialogue.ines.annals.options",
+          "choices": [
+            {
+              "id": "pay",
+              "text_key": "dialogue.ines.annals.options.pay",
+              "conditions": {
+                "money": 30
+              },
+              "show_locked": true,
+              "effects": [
+                {
+                  "money": -30
+                },
+                {
+                  "give": {
+                    "item": "item.annals_vii",
+                    "quantity": 1
+                  }
+                },
+                {
+                  "set_flag": {
+                    "flag": "STORY_ANNALS",
+                    "value": "paid"
+                  }
+                },
+                {
+                  "regard": {
+                    "npc": "npc.ines_calloway",
+                    "deltas": {
+                      "affection": 4
+                    }
+                  }
+                }
+              ],
+              "next": "paid",
+              "chronicle_key": "dialogue.ines.annals.options.pay.chronicle"
+            },
+            {
+              "id": "argue",
+              "text_key": "dialogue.ines.annals.options.argue",
+              "once": true,
+              "check": {
+                "attribute": "cha",
+                "skill": "skill.persuasion",
+                "dc": 13,
+                "label_key": "story.check.persuade",
+                "success": "persuaded",
+                "failure": "refused"
+              }
+            },
+            {
+              "id": "work",
+              "text_key": "dialogue.ines.annals.options.work",
+              "once": true,
+              "next": "work"
+            },
+            {
+              "id": "lean",
+              "text_key": "dialogue.ines.annals.options.lean",
+              "once": true,
+              "check": {
+                "attribute": "str",
+                "dc": 15,
+                "label_key": "story.check.lean",
+                "success": "forced",
+                "failure": "thrown"
+              }
+            },
+            {
+              "id": "leave",
+              "text_key": "dialogue.ines.annals.options.leave",
+              "next": "shrug"
+            }
+          ]
+        },
+        "persuaded": {
+          "text_key": "dialogue.ines.annals.persuaded",
+          "effects": [
+            {
+              "give": {
+                "item": "item.annals_vii",
+                "quantity": 1
+              }
+            },
+            {
+              "set_flag": {
+                "flag": "STORY_ANNALS",
+                "value": "persuaded"
+              }
+            },
+            {
+              "regard": {
+                "npc": "npc.ines_calloway",
+                "deltas": {
+                  "respect": 6
+                }
+              }
+            }
+          ],
+          "end": true
+        },
+        "refused": {
+          "text_key": "dialogue.ines.annals.refused",
+          "next": "options"
+        },
+        "work": {
+          "text_key": "dialogue.ines.annals.work",
+          "effects": [
+            {
+              "advance": 120
+            },
+            {
+              "need": {
+                "need": "need.energy",
+                "delta": -20
+              }
+            },
+            {
+              "give": {
+                "item": "item.annals_vii",
+                "quantity": 1
+              }
+            },
+            {
+              "set_flag": {
+                "flag": "STORY_ANNALS",
+                "value": "worked"
+              }
+            },
+            {
+              "regard": {
+                "npc": "npc.ines_calloway",
+                "deltas": {
+                  "affection": 8,
+                  "respect": 4
+                }
+              }
+            }
+          ],
+          "next": "worked"
+        },
+        "worked": {
+          "text_key": "dialogue.ines.annals.worked",
+          "end": true
+        },
+        "forced": {
+          "text_key": "dialogue.ines.annals.forced",
+          "effects": [
+            {
+              "give": {
+                "item": "item.annals_vii",
+                "quantity": 1
+              }
+            },
+            {
+              "set_flag": {
+                "flag": "STORY_ANNALS",
+                "value": "forced"
+              }
+            },
+            {
+              "regard": {
+                "npc": "npc.ines_calloway",
+                "deltas": {
+                  "affection": -18,
+                  "trust": -12
+                }
+              }
+            },
+            {
+              "npc_remembers": {
+                "npc": "npc.ines_calloway",
+                "type": "player.threat",
+                "importance": 7,
+                "valence": -4,
+                "text_key": "memory.npc.threatened",
+                "lasting": true
+              }
+            }
+          ],
+          "end": true
+        },
+        "thrown": {
+          "text_key": "dialogue.ines.annals.thrown",
+          "effects": [
+            {
+              "regard": {
+                "npc": "npc.ines_calloway",
+                "deltas": {
+                  "affection": -12,
+                  "respect": -4
+                }
+              }
+            },
+            {
+              "npc_remembers": {
+                "npc": "npc.ines_calloway",
+                "type": "player.threat",
+                "importance": 6,
+                "valence": -3,
+                "text_key": "memory.npc.threatened",
+                "lasting": true
+              }
+            },
+            {
+              "need": {
+                "need": "need.energy",
+                "delta": -5
+              }
+            }
+          ],
+          "end": true
+        },
+        "shrug": {
+          "text_key": "dialogue.ines.annals.shrug",
+          "end": true
+        },
+        "paid": {
+          "text_key": "dialogue.ines.annals.paid",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.peregrine.return",
+      "npc": "npc.peregrine_lusk",
+      "offer": {
+        "label_key": "dialogue.peregrine.return.offer",
+        "conditions": {
+          "all": [
+            {
+              "quest": "quest.overdue",
+              "stage": "return"
+            },
+            {
+              "item": "item.annals_vii"
+            }
+          ]
+        },
+        "priority": 10,
+        "once": true
+      },
+      "start": "see",
+      "nodes": {
+        "see": {
+          "text_key": "dialogue.peregrine.return.see",
+          "choices": [
+            {
+              "id": "give",
+              "text_key": "dialogue.peregrine.return.see.give",
+              "effects": [
+                {
+                  "take": {
+                    "item": "item.annals_vii",
+                    "quantity": 1
+                  }
+                },
+                {
+                  "set_flag": {
+                    "flag": "STORY_ANNALS",
+                    "value": "returned"
+                  }
+                },
+                {
+                  "regard": {
+                    "npc": "npc.peregrine_lusk",
+                    "deltas": {
+                      "affection": 10,
+                      "respect": 5
+                    }
+                  }
+                }
+              ],
+              "next": "thanks"
+            }
+          ]
+        },
+        "thanks": {
+          "text_key": "dialogue.peregrine.return.thanks",
+          "effects": [
+            {
+              "learn": "npc.likes:npc.peregrine_lusk:topic.books"
+            }
+          ],
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.odile.coat",
+      "npc": "npc.odile_fenwick",
+      "offer": {
+        "label_key": "dialogue.odile.coat.offer",
+        "conditions": {
+          "all": [
+            {
+              "quest": "quest.coat",
+              "status": [
+                "inactive"
+              ]
+            },
+            {
+              "day": {
+                "gte": 1
+              }
+            }
+          ]
+        },
+        "priority": 5
+      },
+      "start": "measure",
+      "nodes": {
+        "measure": {
+          "text_key": "dialogue.odile.coat.measure",
+          "effects": [
+            {
+              "meet": "npc.odile_fenwick"
+            }
+          ],
+          "next": "grievance"
+        },
+        "grievance": {
+          "text_key": "dialogue.odile.coat.grievance",
+          "choices": [
+            {
+              "id": "tell",
+              "text_key": "dialogue.odile.coat.grievance.tell",
+              "effects": [
+                {
+                  "start_quest": "quest.coat"
+                }
+              ],
+              "next": "go"
+            },
+            {
+              "id": "sure",
+              "text_key": "dialogue.odile.coat.grievance.sure",
+              "effects": [
+                {
+                  "start_quest": "quest.coat"
+                },
+                {
+                  "regard": {
+                    "npc": "npc.odile_fenwick",
+                    "deltas": {
+                      "affection": -2
+                    }
+                  }
+                }
+              ],
+              "next": "bristle"
+            }
+          ]
+        },
+        "bristle": {
+          "text_key": "dialogue.odile.coat.bristle",
+          "end": true
+        },
+        "go": {
+          "text_key": "dialogue.odile.coat.go",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.ines.coat",
+      "npc": "npc.ines_calloway",
+      "offer": {
+        "label_key": "dialogue.ines.coat.offer",
+        "conditions": {
+          "quest": "quest.coat",
+          "stage": "hear"
+        },
+        "priority": 6,
+        "once": true
+      },
+      "start": "coat",
+      "nodes": {
+        "coat": {
+          "text_key": "dialogue.ines.coat.coat",
+          "effects": [
+            {
+              "meet": "npc.ines_calloway"
+            }
+          ],
+          "choices": [
+            {
+              "id": "examine",
+              "text_key": "dialogue.ines.coat.coat.examine",
+              "once": true,
+              "check": {
+                "attribute": "int",
+                "skill": "skill.investigation",
+                "dc": 12,
+                "label_key": "story.check.examine",
+                "success": "clue",
+                "failure": "nothing"
+              }
+            },
+            {
+              "id": "side_ines",
+              "text_key": "dialogue.ines.coat.coat.side_ines",
+              "effects": [
+                {
+                  "set_flag": {
+                    "flag": "STORY_COAT",
+                    "value": "ines"
+                  }
+                },
+                {
+                  "regard": {
+                    "npc": "npc.ines_calloway",
+                    "deltas": {
+                      "affection": 6
+                    }
+                  }
+                },
+                {
+                  "regard": {
+                    "npc": "npc.odile_fenwick",
+                    "deltas": {
+                      "affection": -6
+                    }
+                  }
+                },
+                {
+                  "npc_regard": {
+                    "from": "npc.odile_fenwick",
+                    "to": "npc.ines_calloway",
+                    "deltas": {
+                      "affection": -6
+                    }
+                  }
+                },
+                {
+                  "complete_quest": "quest.coat"
+                }
+              ],
+              "next": "ines_wins",
+              "chronicle_key": "dialogue.ines.coat.coat.side_ines.chronicle"
+            },
+            {
+              "id": "side_odile",
+              "text_key": "dialogue.ines.coat.coat.side_odile",
+              "effects": [
+                {
+                  "set_flag": {
+                    "flag": "STORY_COAT",
+                    "value": "odile"
+                  }
+                },
+                {
+                  "regard": {
+                    "npc": "npc.ines_calloway",
+                    "deltas": {
+                      "affection": -6
+                    }
+                  }
+                },
+                {
+                  "regard": {
+                    "npc": "npc.odile_fenwick",
+                    "deltas": {
+                      "affection": 6,
+                      "respect": 3
+                    }
+                  }
+                },
+                {
+                  "complete_quest": "quest.coat"
+                }
+              ],
+              "next": "odile_wins",
+              "chronicle_key": "dialogue.ines.coat.coat.side_odile.chronicle"
+            }
+          ]
+        },
+        "clue": {
+          "text_key": "dialogue.ines.coat.clue",
+          "effects": [
+            {
+              "learn": "story.coat.apprentice"
+            },
+            {
+              "quest_stage": {
+                "quest": "quest.coat",
+                "stage": "decide"
+              }
+            }
+          ],
+          "choices": [
+            {
+              "id": "broker",
+              "text_key": "dialogue.ines.coat.clue.broker",
+              "next": "broker"
+            },
+            {
+              "id": "side_ines",
+              "text_key": "dialogue.ines.coat.clue.side_ines",
+              "effects": [
+                {
+                  "set_flag": {
+                    "flag": "STORY_COAT",
+                    "value": "ines"
+                  }
+                },
+                {
+                  "regard": {
+                    "npc": "npc.ines_calloway",
+                    "deltas": {
+                      "affection": 6
+                    }
+                  }
+                },
+                {
+                  "regard": {
+                    "npc": "npc.odile_fenwick",
+                    "deltas": {
+                      "affection": -8
+                    }
+                  }
+                },
+                {
+                  "npc_regard": {
+                    "from": "npc.odile_fenwick",
+                    "to": "npc.ines_calloway",
+                    "deltas": {
+                      "affection": -6
+                    }
+                  }
+                },
+                {
+                  "complete_quest": "quest.coat"
+                }
+              ],
+              "next": "ines_wins",
+              "chronicle_key": "dialogue.ines.coat.clue.side_ines.chronicle"
+            }
+          ]
+        },
+        "nothing": {
+          "text_key": "dialogue.ines.coat.nothing",
+          "effects": [
+            {
+              "quest_stage": {
+                "quest": "quest.coat",
+                "stage": "decide"
+              }
+            }
+          ],
+          "choices": [
+            {
+              "id": "side_ines",
+              "text_key": "dialogue.ines.coat.nothing.side_ines",
+              "effects": [
+                {
+                  "set_flag": {
+                    "flag": "STORY_COAT",
+                    "value": "ines"
+                  }
+                },
+                {
+                  "regard": {
+                    "npc": "npc.ines_calloway",
+                    "deltas": {
+                      "affection": 6
+                    }
+                  }
+                },
+                {
+                  "regard": {
+                    "npc": "npc.odile_fenwick",
+                    "deltas": {
+                      "affection": -6
+                    }
+                  }
+                },
+                {
+                  "npc_regard": {
+                    "from": "npc.odile_fenwick",
+                    "to": "npc.ines_calloway",
+                    "deltas": {
+                      "affection": -6
+                    }
+                  }
+                },
+                {
+                  "complete_quest": "quest.coat"
+                }
+              ],
+              "next": "ines_wins",
+              "chronicle_key": "dialogue.ines.coat.nothing.side_ines.chronicle"
+            },
+            {
+              "id": "side_odile",
+              "text_key": "dialogue.ines.coat.nothing.side_odile",
+              "effects": [
+                {
+                  "set_flag": {
+                    "flag": "STORY_COAT",
+                    "value": "odile"
+                  }
+                },
+                {
+                  "regard": {
+                    "npc": "npc.ines_calloway",
+                    "deltas": {
+                      "affection": -6
+                    }
+                  }
+                },
+                {
+                  "regard": {
+                    "npc": "npc.odile_fenwick",
+                    "deltas": {
+                      "affection": 6,
+                      "respect": 3
+                    }
+                  }
+                },
+                {
+                  "complete_quest": "quest.coat"
+                }
+              ],
+              "next": "odile_wins",
+              "chronicle_key": "dialogue.ines.coat.nothing.side_odile.chronicle"
+            }
+          ]
+        },
+        "broker": {
+          "text_key": "dialogue.ines.coat.broker",
+          "end": true
+        },
+        "ines_wins": {
+          "text_key": "dialogue.ines.coat.ines_wins",
+          "end": true
+        },
+        "odile_wins": {
+          "text_key": "dialogue.ines.coat.odile_wins",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.odile.settle",
+      "npc": "npc.odile_fenwick",
+      "offer": {
+        "label_key": "dialogue.odile.settle.offer",
+        "conditions": {
+          "all": [
+            {
+              "quest": "quest.coat",
+              "stage": "decide"
+            },
+            {
+              "knows": "story.coat.apprentice"
+            }
+          ]
+        },
+        "priority": 10
+      },
+      "start": "well",
+      "nodes": {
+        "well": {
+          "text_key": "dialogue.odile.settle.well",
+          "choices": [
+            {
+              "id": "truth",
+              "text_key": "dialogue.odile.settle.well.truth",
+              "check": {
+                "attribute": "cha",
+                "skill": "skill.persuasion",
+                "dc": 12,
+                "label_key": "story.check.persuade",
+                "success": "peace",
+                "failure": "stiff"
+              }
+            },
+            {
+              "id": "pay",
+              "text_key": "dialogue.odile.settle.well.pay",
+              "effects": [
+                {
+                  "set_flag": {
+                    "flag": "STORY_COAT",
+                    "value": "odile"
+                  }
+                },
+                {
+                  "regard": {
+                    "npc": "npc.odile_fenwick",
+                    "deltas": {
+                      "affection": 4
+                    }
+                  }
+                },
+                {
+                  "complete_quest": "quest.coat"
+                }
+              ],
+              "next": "hollow",
+              "chronicle_key": "dialogue.odile.settle.well.pay.chronicle"
+            }
+          ]
+        },
+        "peace": {
+          "text_key": "dialogue.odile.settle.peace",
+          "effects": [
+            {
+              "set_flag": {
+                "flag": "STORY_COAT",
+                "value": "peace"
+              }
+            },
+            {
+              "npc_regard": {
+                "from": "npc.odile_fenwick",
+                "to": "npc.ines_calloway",
+                "deltas": {
+                  "affection": 20,
+                  "trust": 10
+                },
+                "both": true
+              }
+            },
+            {
+              "tie": {
+                "a": "npc.odile_fenwick",
+                "b": "npc.ines_calloway",
+                "type": "rival",
+                "remove": true
+              }
+            },
+            {
+              "regard": {
+                "npc": "npc.odile_fenwick",
+                "deltas": {
+                  "affection": 6,
+                  "respect": 8
+                }
+              }
+            },
+            {
+              "regard": {
+                "npc": "npc.ines_calloway",
+                "deltas": {
+                  "affection": 6,
+                  "respect": 4
+                }
+              }
+            },
+            {
+              "complete_quest": "quest.coat"
+            },
+            {
+              "chronicle": {
+                "text_key": "story.coat.peace",
+                "importance": 4
+              }
+            }
+          ],
+          "end": true
+        },
+        "stiff": {
+          "text_key": "dialogue.odile.settle.stiff",
+          "effects": [
+            {
+              "regard": {
+                "npc": "npc.odile_fenwick",
+                "deltas": {
+                  "affection": -4
+                }
+              }
+            }
+          ],
+          "choices": [
+            {
+              "id": "pay",
+              "text_key": "dialogue.odile.settle.stiff.pay",
+              "effects": [
+                {
+                  "set_flag": {
+                    "flag": "STORY_COAT",
+                    "value": "odile"
+                  }
+                },
+                {
+                  "regard": {
+                    "npc": "npc.odile_fenwick",
+                    "deltas": {
+                      "affection": 4
+                    }
+                  }
+                },
+                {
+                  "complete_quest": "quest.coat"
+                }
+              ],
+              "next": "hollow"
+            },
+            {
+              "id": "drop",
+              "text_key": "dialogue.odile.settle.stiff.drop",
+              "effects": [
+                {
+                  "set_flag": {
+                    "flag": "STORY_COAT",
+                    "value": "ines"
+                  }
+                },
+                {
+                  "complete_quest": "quest.coat"
+                }
+              ],
+              "next": "drop",
+              "chronicle_key": "dialogue.odile.settle.stiff.drop.chronicle"
+            }
+          ]
+        },
+        "hollow": {
+          "text_key": "dialogue.odile.settle.hollow",
+          "end": true
+        },
+        "drop": {
+          "text_key": "dialogue.odile.settle.drop",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.tamsin.kitchen",
+      "npc": "npc.tamsin_orrel",
+      "offer": {
+        "label_key": "dialogue.tamsin.kitchen.offer",
+        "conditions": {
+          "all": [
+            {
+              "hours": [
+                17,
+                20
+              ]
+            },
+            {
+              "at": "location.aetherion.refectory"
+            },
+            {
+              "not": {
+                "seen": "dialogue.tamsin.kitchen",
+                "within_days": 1
+              }
+            }
+          ]
+        },
+        "priority": 3
+      },
+      "start": "ask",
+      "nodes": {
+        "ask": {
+          "text_key": "dialogue.tamsin.kitchen.ask",
+          "effects": [
+            {
+              "meet": "npc.tamsin_orrel"
+            }
+          ],
+          "choices": [
+            {
+              "id": "yes",
+              "text_key": "dialogue.tamsin.kitchen.ask.yes",
+              "check": {
+                "attribute": "wis",
+                "skill": "skill.cooking",
+                "dc": 11,
+                "label_key": "story.check.cook",
+                "success": "good",
+                "failure": "burnt",
+                "critical_failure": "disaster"
+              }
+            },
+            {
+              "id": "no",
+              "text_key": "dialogue.tamsin.kitchen.ask.no",
+              "next": "no"
+            }
+          ]
+        },
+        "good": {
+          "text_key": "dialogue.tamsin.kitchen.good",
+          "effects": [
+            {
+              "advance": 90
+            },
+            {
+              "money": 12
+            },
+            {
+              "need": {
+                "need": "need.hunger",
+                "delta": 40
+              }
+            },
+            {
+              "practice": {
+                "skill": "skill.cooking",
+                "xp": 15
+              }
+            },
+            {
+              "regard": {
+                "npc": "npc.tamsin_orrel",
+                "deltas": {
+                  "affection": 4,
+                  "respect": 2
+                }
+              }
+            },
+            {
+              "add_flag": {
+                "flag": "STORY_KITCHEN_SHIFTS",
+                "delta": 1
+              }
+            }
+          ],
+          "end": true
+        },
+        "burnt": {
+          "text_key": "dialogue.tamsin.kitchen.burnt",
+          "effects": [
+            {
+              "advance": 90
+            },
+            {
+              "money": 6
+            },
+            {
+              "need": {
+                "need": "need.hunger",
+                "delta": 25
+              }
+            },
+            {
+              "practice": {
+                "skill": "skill.cooking",
+                "xp": 8
+              }
+            },
+            {
+              "add_flag": {
+                "flag": "STORY_KITCHEN_SHIFTS",
+                "delta": 1
+              }
+            }
+          ],
+          "end": true
+        },
+        "disaster": {
+          "text_key": "dialogue.tamsin.kitchen.disaster",
+          "effects": [
+            {
+              "advance": 45
+            },
+            {
+              "need": {
+                "need": "need.hygiene",
+                "delta": -20
+              }
+            },
+            {
+              "regard": {
+                "npc": "npc.tamsin_orrel",
+                "deltas": {
+                  "affection": -3
+                }
+              }
+            },
+            {
+              "practice": {
+                "skill": "skill.cooking",
+                "xp": 3
+              }
+            }
+          ],
+          "end": true
+        },
+        "no": {
+          "text_key": "dialogue.tamsin.kitchen.no",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.hollis.curfew",
+      "npc": "npc.hollis_brann",
+      "start": "light",
+      "nodes": {
+        "light": {
+          "speaker": "narrator",
+          "text_key": "dialogue.hollis.curfew.light",
+          "next": "book"
+        },
+        "book": {
+          "text_key": "dialogue.hollis.curfew.book",
+          "effects": [
+            {
+              "meet": "npc.hollis_brann"
+            },
+            {
+              "add_flag": {
+                "flag": "STORY_CURFEW_MARKS",
+                "delta": 1
+              }
+            }
+          ],
+          "choices": [
+            {
+              "id": "honest",
+              "text_key": "dialogue.hollis.curfew.book.honest",
+              "effects": [
+                {
+                  "regard": {
+                    "npc": "npc.hollis_brann",
+                    "deltas": {
+                      "affection": 3,
+                      "trust": 3
+                    }
+                  }
+                }
+              ],
+              "next": "honest"
+            },
+            {
+              "id": "lie",
+              "text_key": "dialogue.hollis.curfew.book.lie",
+              "check": {
+                "attribute": "cha",
+                "skill": "skill.deception",
+                "dc": 13,
+                "label_key": "story.check.deceive",
+                "success": "believed",
+                "failure": "caught"
+              }
+            },
+            {
+              "id": "lantern",
+              "text_key": "dialogue.hollis.curfew.book.lantern",
+              "once": true,
+              "next": "story"
+            }
+          ]
+        },
+        "story": {
+          "text_key": "dialogue.hollis.curfew.story",
+          "effects": [
+            {
+              "set_flag": {
+                "flag": "STORY_LANTERN_TOLD",
+                "value": true
+              }
+            },
+            {
+              "regard": {
+                "npc": "npc.hollis_brann",
+                "deltas": {
+                  "affection": 5
+                }
+              }
+            },
+            {
+              "chronicle": {
+                "text_key": "story.lantern.told",
+                "importance": 2
+              }
+            }
+          ],
+          "choices": [
+            {
+              "id": "honest",
+              "text_key": "dialogue.hollis.curfew.story.honest",
+              "effects": [
+                {
+                  "regard": {
+                    "npc": "npc.hollis_brann",
+                    "deltas": {
+                      "affection": 3,
+                      "trust": 3
+                    }
+                  }
+                }
+              ],
+              "next": "honest"
+            },
+            {
+              "id": "lie",
+              "text_key": "dialogue.hollis.curfew.story.lie",
+              "check": {
+                "attribute": "cha",
+                "skill": "skill.deception",
+                "dc": 13,
+                "label_key": "story.check.deceive",
+                "success": "believed",
+                "failure": "caught"
+              }
+            }
+          ]
+        },
+        "honest": {
+          "text_key": "dialogue.hollis.curfew.honest",
+          "end": true
+        },
+        "believed": {
+          "text_key": "dialogue.hollis.curfew.believed",
+          "effects": [
+            {
+              "add_flag": {
+                "flag": "STORY_CURFEW_MARKS",
+                "delta": -1
+              }
+            }
+          ],
+          "end": true
+        },
+        "caught": {
+          "text_key": "dialogue.hollis.curfew.caught",
+          "effects": [
+            {
+              "regard": {
+                "npc": "npc.hollis_brann",
+                "deltas": {
+                  "trust": -6
+                }
+              }
+            },
+            {
+              "add_flag": {
+                "flag": "STORY_CURFEW_MARKS",
+                "delta": 1
+              }
+            },
+            {
+              "npc_remembers": {
+                "npc": "npc.hollis_brann",
+                "type": "player.lie",
+                "importance": 5,
+                "valence": -2,
+                "text_key": "memory.npc.lied_to",
+                "lasting": true
+              }
+            }
+          ],
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.ysolde.summons",
+      "npc": "npc.ysolde_varrick",
+      "start": "study",
+      "nodes": {
+        "study": {
+          "text_key": "dialogue.ysolde.summons.study",
+          "effects": [
+            {
+              "meet": "npc.ysolde_varrick"
+            }
+          ],
+          "choices": [
+            {
+              "id": "sorry",
+              "text_key": "dialogue.ysolde.summons.study.sorry",
+              "effects": [
+                {
+                  "regard": {
+                    "npc": "npc.ysolde_varrick",
+                    "deltas": {
+                      "respect": 2
+                    }
+                  }
+                },
+                {
+                  "set_flag": {
+                    "flag": "STORY_CURFEW_MARKS",
+                    "value": 0
+                  }
+                }
+              ],
+              "next": "warned"
+            },
+            {
+              "id": "excuse",
+              "text_key": "dialogue.ysolde.summons.study.excuse",
+              "check": {
+                "attribute": "cha",
+                "skill": "skill.persuasion",
+                "dc": 15,
+                "label_key": "story.check.plead",
+                "success": "softened",
+                "failure": "unmoved"
+              }
+            },
+            {
+              "id": "defy",
+              "text_key": "dialogue.ysolde.summons.study.defy",
+              "effects": [
+                {
+                  "regard": {
+                    "npc": "npc.ysolde_varrick",
+                    "deltas": {
+                      "affection": -10,
+                      "respect": -6
+                    }
+                  }
+                },
+                {
+                  "set_flag": {
+                    "flag": "STORY_CURFEW_MARKS",
+                    "value": 0
+                  }
+                },
+                {
+                  "npc_remembers": {
+                    "npc": "npc.ysolde_varrick",
+                    "type": "player.defiance",
+                    "importance": 6,
+                    "valence": -3,
+                    "text_key": "memory.npc.defied",
+                    "lasting": true
+                  }
+                }
+              ],
+              "next": "cold",
+              "chronicle_key": "dialogue.ysolde.summons.study.defy.chronicle"
+            }
+          ]
+        },
+        "warned": {
+          "text_key": "dialogue.ysolde.summons.warned",
+          "end": true
+        },
+        "softened": {
+          "text_key": "dialogue.ysolde.summons.softened",
+          "effects": [
+            {
+              "set_flag": {
+                "flag": "STORY_CURFEW_MARKS",
+                "value": 0
+              }
+            },
+            {
+              "regard": {
+                "npc": "npc.ysolde_varrick",
+                "deltas": {
+                  "respect": 3
+                }
+              }
+            }
+          ],
+          "end": true
+        },
+        "unmoved": {
+          "text_key": "dialogue.ysolde.summons.unmoved",
+          "effects": [
+            {
+              "set_flag": {
+                "flag": "STORY_CURFEW_MARKS",
+                "value": 1
+              }
+            },
+            {
+              "regard": {
+                "npc": "npc.ysolde_varrick",
+                "deltas": {
+                  "affection": -3
+                }
+              }
+            }
+          ],
+          "end": true
+        },
+        "cold": {
+          "text_key": "dialogue.ysolde.summons.cold",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.letter",
+      "start": "bed",
+      "nodes": {
+        "bed": {
+          "text_key": "dialogue.letter.bed",
+          "effects": [
+            {
+              "give": {
+                "item": "item.letter_from_home",
+                "quantity": 1
+              }
+            }
+          ],
+          "next": "read"
+        },
+        "read": {
+          "text_key": "dialogue.letter.read",
+          "choices": [
+            {
+              "id": "write",
+              "text_key": "dialogue.letter.read.write",
+              "effects": [
+                {
+                  "advance": 30
+                },
+                {
+                  "need": {
+                    "need": "need.social",
+                    "delta": 20
+                  }
+                }
+              ],
+              "next": "wrote",
+              "chronicle_key": "dialogue.letter.read.write.chronicle"
+            },
+            {
+              "id": "later",
+              "text_key": "dialogue.letter.read.later",
+              "next": "later"
+            }
+          ]
+        },
+        "wrote": {
+          "text_key": "dialogue.letter.wrote",
+          "end": true
+        },
+        "later": {
+          "text_key": "dialogue.letter.later",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.ysolde.about",
+      "npc": "npc.ysolde_varrick",
+      "offer": {
+        "label_key": "dialogue.ysolde.about.offer",
+        "conditions": {
+          "regard": {
+            "npc": "npc.ysolde_varrick",
+            "stage": [
+              "first_meeting",
+              "acquaintance",
+              "friend",
+              "close_friend"
+            ]
+          }
+        },
+        "once": true
+      },
+      "start": "ferns",
+      "nodes": {
+        "ferns": {
+          "text_key": "dialogue.ysolde.about.ferns",
+          "effects": [
+            {
+              "meet": "npc.ysolde_varrick"
+            },
+            {
+              "learn": "npc.likes:npc.ysolde_varrick:topic.plants"
+            },
+            {
+              "regard": {
+                "npc": "npc.ysolde_varrick",
+                "deltas": {
+                  "affection": 3
+                }
+              }
+            }
+          ],
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.bram.lake",
+      "npc": "npc.bram_kettering",
+      "offer": {
+        "label_key": "dialogue.bram.lake.offer",
+        "conditions": {
+          "regard": {
+            "npc": "npc.bram_kettering",
+            "stage": [
+              "first_meeting",
+              "acquaintance",
+              "friend",
+              "close_friend"
+            ]
+          }
+        },
+        "once": true
+      },
+      "start": "lake",
+      "nodes": {
+        "lake": {
+          "text_key": "dialogue.bram.lake.lake",
+          "effects": [
+            {
+              "meet": "npc.bram_kettering"
+            },
+            {
+              "learn": "npc.likes:npc.bram_kettering:topic.fishing"
+            },
+            {
+              "regard": {
+                "npc": "npc.bram_kettering",
+                "deltas": {
+                  "affection": 3
+                }
+              }
+            }
+          ],
+          "next": "weather"
+        },
+        "weather": {
+          "text_key": "dialogue.bram.lake.weather",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.ines.name",
+      "npc": "npc.ines_calloway",
+      "offer": {
+        "label_key": "dialogue.ines.name.offer",
+        "conditions": {
+          "regard": {
+            "npc": "npc.ines_calloway",
+            "stage": [
+              "first_meeting",
+              "acquaintance",
+              "friend",
+              "close_friend"
+            ]
+          }
+        },
+        "once": true
+      },
+      "start": "name",
+      "nodes": {
+        "name": {
+          "text_key": "dialogue.ines.name.name",
+          "effects": [
+            {
+              "meet": "npc.ines_calloway"
+            },
+            {
+              "regard": {
+                "npc": "npc.ines_calloway",
+                "deltas": {
+                  "affection": 3
+                }
+              }
+            }
+          ],
+          "next": "music"
+        },
+        "music": {
+          "text_key": "dialogue.ines.name.music",
+          "effects": [
+            {
+              "learn": "npc.likes:npc.ines_calloway:topic.music"
+            }
+          ],
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.peregrine.library",
+      "npc": "npc.peregrine_lusk",
+      "offer": {
+        "label_key": "dialogue.peregrine.library.offer",
+        "conditions": {
+          "regard": {
+            "npc": "npc.peregrine_lusk",
+            "stage": [
+              "first_meeting",
+              "acquaintance",
+              "friend",
+              "close_friend"
+            ]
+          }
+        },
+        "once": true
+      },
+      "start": "hum",
+      "nodes": {
+        "hum": {
+          "text_key": "dialogue.peregrine.library.hum",
+          "effects": [
+            {
+              "meet": "npc.peregrine_lusk"
+            },
+            {
+              "learn": "npc.likes:npc.peregrine_lusk:topic.history"
+            },
+            {
+              "regard": {
+                "npc": "npc.peregrine_lusk",
+                "deltas": {
+                  "affection": 3,
+                  "respect": 1
+                }
+              }
+            }
+          ],
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.maren.post",
+      "npc": "npc.maren_tallow",
+      "offer": {
+        "label_key": "dialogue.maren.post.offer",
+        "conditions": {
+          "regard": {
+            "npc": "npc.maren_tallow",
+            "stage": [
+              "first_meeting",
+              "acquaintance",
+              "friend",
+              "close_friend"
+            ]
+          }
+        },
+        "once": true
+      },
+      "start": "post",
+      "nodes": {
+        "post": {
+          "text_key": "dialogue.maren.post.post",
+          "effects": [
+            {
+              "meet": "npc.maren_tallow"
+            },
+            {
+              "regard": {
+                "npc": "npc.maren_tallow",
+                "deltas": {
+                  "affection": 2
+                }
+              }
+            }
+          ],
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.joss.plants",
+      "npc": "npc.joss_wendell",
+      "offer": {
+        "label_key": "dialogue.joss.plants.offer",
+        "conditions": {
+          "regard": {
+            "npc": "npc.joss_wendell",
+            "stage": [
+              "first_meeting",
+              "acquaintance",
+              "friend",
+              "close_friend"
+            ]
+          }
+        },
+        "once": true
+      },
+      "start": "plants",
+      "nodes": {
+        "plants": {
+          "text_key": "dialogue.joss.plants.plants",
+          "effects": [
+            {
+              "meet": "npc.joss_wendell"
+            },
+            {
+              "learn": "npc.likes:npc.joss_wendell:topic.plants"
+            },
+            {
+              "regard": {
+                "npc": "npc.joss_wendell",
+                "deltas": {
+                  "affection": 4
+                }
+              }
+            }
+          ],
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.tamsin.cook",
+      "npc": "npc.tamsin_orrel",
+      "offer": {
+        "label_key": "dialogue.tamsin.cook.offer",
+        "conditions": {
+          "regard": {
+            "npc": "npc.tamsin_orrel",
+            "stage": [
+              "first_meeting",
+              "acquaintance",
+              "friend",
+              "close_friend"
+            ]
+          }
+        },
+        "once": true
+      },
+      "start": "ship",
+      "nodes": {
+        "ship": {
+          "text_key": "dialogue.tamsin.cook.ship",
+          "effects": [
+            {
+              "meet": "npc.tamsin_orrel"
+            },
+            {
+              "learn": "npc.likes:npc.tamsin_orrel:topic.cooking"
+            },
+            {
+              "regard": {
+                "npc": "npc.tamsin_orrel",
+                "deltas": {
+                  "affection": 3
+                }
+              }
+            }
+          ],
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.liesl.pin",
+      "npc": "npc.liesl_amaranth",
+      "offer": {
+        "label_key": "dialogue.liesl.pin.offer",
+        "conditions": {
+          "regard": {
+            "npc": "npc.liesl_amaranth",
+            "stage": [
+              "first_meeting",
+              "acquaintance",
+              "friend",
+              "close_friend"
+            ]
+          }
+        },
+        "once": true
+      },
+      "start": "pin",
+      "nodes": {
+        "pin": {
+          "text_key": "dialogue.liesl.pin.pin",
+          "effects": [
+            {
+              "meet": "npc.liesl_amaranth"
+            },
+            {
+              "regard": {
+                "npc": "npc.liesl_amaranth",
+                "deltas": {
+                  "affection": 3,
+                  "trust": 2
+                }
+              }
+            }
+          ],
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.odile.trade",
+      "npc": "npc.odile_fenwick",
+      "offer": {
+        "label_key": "dialogue.odile.trade.offer",
+        "conditions": {
+          "regard": {
+            "npc": "npc.odile_fenwick",
+            "stage": [
+              "first_meeting",
+              "acquaintance",
+              "friend",
+              "close_friend"
+            ]
+          }
+        },
+        "once": true
+      },
+      "start": "craft",
+      "nodes": {
+        "craft": {
+          "text_key": "dialogue.odile.trade.craft",
+          "effects": [
+            {
+              "meet": "npc.odile_fenwick"
+            },
+            {
+              "learn": "npc.likes:npc.odile_fenwick:topic.crafts"
+            },
+            {
+              "regard": {
+                "npc": "npc.odile_fenwick",
+                "deltas": {
+                  "affection": 2,
+                  "respect": 2
+                }
+              }
+            }
+          ],
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.hollis.night",
+      "npc": "npc.hollis_brann",
+      "offer": {
+        "label_key": "dialogue.hollis.night.offer",
+        "conditions": {
+          "regard": {
+            "npc": "npc.hollis_brann",
+            "stage": [
+              "first_meeting",
+              "acquaintance",
+              "friend",
+              "close_friend"
+            ]
+          }
+        },
+        "once": true
+      },
+      "start": "night",
+      "nodes": {
+        "night": {
+          "text_key": "dialogue.hollis.night.night",
+          "effects": [
+            {
+              "meet": "npc.hollis_brann"
+            },
+            {
+              "learn": "npc.likes:npc.hollis_brann:topic.books"
+            },
+            {
+              "regard": {
+                "npc": "npc.hollis_brann",
+                "deltas": {
+                  "affection": 3
+                }
+              }
+            }
+          ],
+          "end": true
+        }
+      }
+    }
+  ]
+}

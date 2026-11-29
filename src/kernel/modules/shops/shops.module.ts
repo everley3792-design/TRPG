@@ -28,7 +28,7 @@ export interface ShopView {
 }
 
 export const priceToBuy = (shop: ShopDef, item: ItemDef) => Math.max(1, Math.ceil(item.value * shop.markup));
-export const priceToSell = (shop: ShopDef, item: ItemDef) => (shop.buys_at > 0 && shop.buys_categories.includes(item.category) ? Math.floor(item.value * shop.buys_at) : 0);
+export const priceToSell = (shop: ShopDef, item: ItemDef) => (!item.bound && shop.buys_at > 0 && shop.buys_categories.includes(item.category) ? Math.floor(item.value * shop.buys_at) : 0);
 
 const where = (ctx: QueryContext, e: string) => ctx.query<{ locationId: string } | null>('world.location_of', { entity: e })?.locationId ?? null;
 const isOpen = (ctx: QueryContext, shop: ShopDef) => where(ctx, shop.keeper) === shop.location;

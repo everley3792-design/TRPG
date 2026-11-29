@@ -29,15 +29,28 @@ export function blockAt(cal: CalendarDef, schedule: ScheduleDef, npc: NpcDef, mi
   return { key: `${d.dayIndex}:gap${gapFrom}`, location: place(schedule.default.location), activity: schedule.default.activity, start: dayStart + gapFrom * mph, end: dayStart + gapTo * mph };
 }
 
-/** The routine between two minutes as (activity, minutes) segments — used to integrate abstract needs. */
-export function routineSegments(cal: CalendarDef, schedule: ScheduleDef, npc: NpcDef, from: number, to: number): { activity: string; minutes: number }[] {
+/**
+ * The routine between two minutes as (activity, minutes) segments — used to
+ * integrate abstract needs. `override` replaces the activity over a span (the
+ * NPC's own plan for a block, which differs from the schedule's suggestion).
+ */
+export function routineSegments(cal: CalendarDef, schedule: ScheduleDef, npc: NpcDef, from: number, to: number, override?: { from: number; to: number; activity: string }): { activity: string; minutes: number }[] {
   const out: { activity: string; minutes: number }[] = [];
+  const push = (activity: string, minutes: number) => {
+    if (minutes <= 0) return;
+    const last = out[out.length - 1];
+    if (last && last.activity === activity) last.minutes += minutes;
+    else out.push({ activity, minutes });
+  };
   for (let t = from; t < to; ) {
     const b = blockAt(cal, schedule, npc, t);
-    const end = Math.min(b.end, to);
-    const last = out[out.length - 1];
-    if (last && last.activity === b.activity) last.minutes += end - t;
-    else out.push({ activity: b.activity, minutes: end - t });
+    let end = Math.min(b.end, to);
+    if (override && t < override.to && end > override.from) {
+      const a = Math.max(t, override.from), z = Math.min(end, override.to);
+      push(b.activity, a - t);
+      push(override.activity, z - a);
+      end = z; // continue from the end of the overridden span
+    } else push(b.activity, end - t);
     t = end;
   }
   return out;

@@ -11,6 +11,8 @@ import type { ClockNow } from '../../kernel/modules/clock/clock.module';
 import type { NeedState } from '../../kernel/modules/needs/needs.module';
 import type { NpcPresence } from '../../kernel/modules/npcs/npcs.module';
 import type { WeatherHere } from '../../kernel/modules/weather/weather.module';
+import type { ChronicleEntry } from '../../kernel/modules/story/story.module';
+import { storyParams } from '../story-text';
 import type { ShopView } from '../../kernel/modules/shops/shops.module';
 import type { ConditionDef } from '../../kernel/content/schema';
 import { formatMoney, useCurrencies } from '../money';
@@ -19,6 +21,7 @@ import { Confirm } from '../components';
 import { formatDate, formatDuration, formatMinutes, formatTime } from '../format';
 import { useT, type Translate } from '../i18n';
 import { useServices } from '../kernel-context';
+import { reducedMotion } from '../settings';
 
 const MANUAL_SLOTS = ['manual_1', 'manual_2', 'manual_3'];
 
@@ -26,7 +29,7 @@ type RouteInfo = { ok: true; minutes: number; hops: { to: string }[] } | { ok: f
 interface Pending { to: string; name: string; route: RouteInfo }
 
 /** The player's view of where they are: the place, the way on, and the time it costs. */
-export function LocationScreen(props: { initial: SessionSnapshot; onExit: () => void; onDiagnostics: () => void; onRules: () => void; onCharacter: () => void; onInventory: () => void; onCombat: () => void; onPerson: (npc: string) => void; onPeople: () => void }) {
+export function LocationScreen(props: { initial: SessionSnapshot; onExit: () => void; onDiagnostics: () => void; onRules: () => void; onCharacter: () => void; onInventory: () => void; onCombat: () => void; onPerson: (npc: string) => void; onPeople: () => void; onDialogue: () => void; onJournal: () => void }) {
   const t = useT();
   const { kernel, notify, fail } = useServices();
   const [clock, setClock] = useState<ClockNow>(props.initial.clock);
@@ -40,13 +43,14 @@ export function LocationScreen(props: { initial: SessionSnapshot; onExit: () => 
   const [shops, setShops] = useState<ShopView[]>([]);
   const [conds, setConds] = useState<{ def: ConditionDef }[]>([]);
   const [money, setMoney] = useState(0);
+  const [recent, setRecent] = useState<ChronicleEntry[]>([]);
   const currencies = useCurrencies(kernel);
   const [result, setResult] = useState<{ check: CheckOutcome | null; lines: string[] } | null>(null);
   const [skillNames, setSkillNames] = useState<Record<string, string>>({});
   const placeRef = useRef<HTMLElement>(null);
   // Actions sit low on the page and their results appear under the place heading: bring the result into view.
   const showResult = () => requestAnimationFrame(() => placeRef.current?.scrollIntoView({
-    behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start',
+    behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start',
   }));
   const [regions, setRegions] = useState<RegionDef[]>([]);
   const [narration, setNarration] = useState<string | null>(null);
@@ -65,15 +69,18 @@ export function LocationScreen(props: { initial: SessionSnapshot; onExit: () => 
       kernel.api.query<WeatherHere | null>('weather.here'),
     ]);
     setClock(c); setHere(h); setMap(m); setNeeds(n); setActivities(a); setWeather(w);
-    const [pp, sh, cd, mn, fight] = await Promise.all([
+    const [pp, sh, cd, mn, fight, scene, rc] = await Promise.all([
       kernel.api.query<NpcPresence[]>('npcs.at', { location: h.location.id }),
       kernel.api.query<ShopView[]>('shops.here'),
       kernel.api.query<{ def: ConditionDef }[]>('conditions.of', { entity: 'player' }),
       kernel.api.query<number>('inventory.money', { entity: 'player' }),
       kernel.api.query<string | null>('combat.active'),
+      kernel.api.query<unknown>('story.active'),
+      kernel.api.query<ChronicleEntry[]>('story.recent', { minutes: 90 }),
     ]);
-    setPeople(pp); setShops(sh); setConds(cd); setMoney(mn);
+    setPeople(pp); setShops(sh); setConds(cd); setMoney(mn); setRecent(rc);
     if (fight) props.onCombat();
+    else if (scene) props.onDialogue();
   };
 
   useEffect(() => {
@@ -97,7 +104,7 @@ export function LocationScreen(props: { initial: SessionSnapshot; onExit: () => 
     setResult(null);
     const out = await kernel.api.dispatch<{ minutes: number; path: string[]; interrupted?: boolean }>('world.travel', { to });
     if (!out.ok) { notify('error', t('ui.error.generic', { message: t(out.error.message) })); return; }
-    if (out.result.interrupted) { notify('warn', t('ui.world.interrupted')); return; } // refresh() opens the fight
+    if (out.result.interrupted) { if (!(await kernel.api.query('story.active'))) notify('warn', t('ui.world.interrupted')); return; } // refresh() opens the fight or the scene
     const name = nameOf(t, map, here, to);
     const via = out.result.path.slice(0, -1).map((id) => nameOf(t, map, here, id));
     const base = t('ui.world.travelled', { place: name, minutes: out.result.minutes });
@@ -182,6 +189,11 @@ export function LocationScreen(props: { initial: SessionSnapshot; onExit: () => 
 
       {here && (
         <section class="panel">
+          {recent.length > 0 && (
+            <ul class="recent" aria-label={t('ui.world.recent')}>
+              {recent.map((e) => <li key={e.id} class="narration">{t(e.text_key, storyParams(t, e.params))}</li>)}
+            </ul>
+          )}
           <p class="eyebrow">{t('ui.people.heading')}</p>
           {people.length === 0 ? <p class="faint" style={{ margin: 0, fontSize: 'var(--fs-sm)' }}>{t('ui.people.none')}</p> : (
             <ul class="list people">
@@ -311,6 +323,7 @@ export function LocationScreen(props: { initial: SessionSnapshot; onExit: () => 
           <button class="btn compact" onClick={props.onCharacter}>{t('ui.world.character')}</button>
           <button class="btn compact" onClick={props.onInventory}>{t('ui.world.inventory')}</button>
           <button class="btn compact" onClick={props.onPeople}>{t('ui.world.people')}</button>
+          <button class="btn compact" onClick={props.onJournal}>{t('ui.world.journal')}</button>
           <button class="btn compact" onClick={props.onRules}>{t('ui.world.rules')}</button>
           <button class="btn compact" onClick={props.onDiagnostics}>{t('ui.world.dev_tools')}</button>
         </div>

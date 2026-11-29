@@ -33,6 +33,7 @@ chosen fresh (ADR-0001).
 | Character and dice modules: species, backgrounds, attributes, skills, D20 checks, practice (Phase 2.1) | Implemented |
 | Inventory, shops, conditions, combat; vitals and levels (Phase 2.2–2.3) | Implemented |
 | Knowledge, memory, relationships, social modules; NPC free will (Phase 3) | Implemented |
+| Story module: dialogue, story events, quests, chronicle (Phase 4) | Implemented |
 | UI shell (title, location view with region map, saves, diagnostics) | Implemented |
 | Android packaging (Capacitor 8, SDK 36, min SDK 24) | APK builds; **not yet installed on a device** |
 | CI (GitHub Actions: verify + APK artifact) | Written; first run happens on push |
@@ -54,7 +55,7 @@ chosen fresh (ADR-0001).
 │     modules/: session · clock · flags · world · rules ·   │
 │     needs · activities · weather · npcs · character ·     │
 │     dice · inventory · shops · conditions · combat ·      │
-│     knowledge · memory · relationships · social           │
+│     knowledge · memory · relationships · social · story   │
 │   ContentRegistry (static definitions, immutable)         │
 │   SaveService → ByteStorage (proxied to the UI thread)    │
 └───────────────────────────────────────────────────────────┘
@@ -95,6 +96,7 @@ Rules (enforced by `tests/architecture/boundaries.test.ts`):
 | Event memories | `memory` | `memories` |
 | Regard between entities; social ties | `relationships` | `relationships`, `social_ties` |
 | Conversations, gifts, NPC social life, gossip | `social` | — (acts through the owners above) |
+| Dialogue in progress, story history, quests, chronicle | `story` | `story_meta`, `story_conversation`, `story_seen`, `quests`, `quest_objectives`, `chronicle` |
 | RNG stream state, id counters, action log, event log | kernel runtime | `rng_streams`, `id_counters`, `action_log`, `event_log` |
 | Schema version | migrator | `schema_migrations` |
 | Static definitions (calendar, flags, strings, presets…) | content packs | not in the save — loaded from packs every launch |
@@ -182,6 +184,7 @@ each module's `onLoad(ctx)` for upgrades that need content.
 | 50 | shops | daily restock |
 | 60 | character | hourly regeneration |
 | 70 | memory | fading memories lose importance every three days |
+| 90 | story | re-evaluate quests; at hour boundaries fire `hour` story events (also on `world.travel_completed`: `arrive` events) |
 
 **Simulation pipeline (Part 3.3).** Phase 0 provides its spine:
 `clock.advance` emits `time.advanced` and per-boundary

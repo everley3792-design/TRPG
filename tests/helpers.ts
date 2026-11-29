@@ -8,7 +8,7 @@ import type { GameModule, NewGameSetup } from '../src/kernel/runtime';
 import { MemoryStorage } from '../src/kernel/save/storage';
 import { GameSession } from '../src/kernel/session';
 
-export const GAME_VERSION = '0.8.0';
+export const GAME_VERSION = '0.9.0';
 let sqlPromise: Promise<SqlJsStatic> | null = null;
 export const getSQL = () => (sqlPromise ??= initSqlJs());
 
@@ -47,6 +47,24 @@ export const calmPack: RawPack = {
     seasons: { 'season.kindling': calmSeason, 'season.highsun': calmSeason, 'season.emberfall': calmSeason, 'season.stillfrost': calmSeason } }] } }],
 };
 
+/**
+ * Silences every core story event (a mod override with a condition that never
+ * holds), so tests of other systems are not interrupted by scenes. Story tests
+ * opt in with `story: true`.
+ */
+export function quietStoryPack(): RawPack {
+  const events = bundledPacks().flatMap((p) => p.files).filter((f) => (f.data as { type: string }).type === 'story_event')
+    .flatMap((f) => (f.data as { definitions: { id: string; trigger: string; dialogue?: string; text_key?: string }[] }).definitions);
+  return {
+    origin: 'test:quiet-story',
+    manifest: { mod_id: 'quiet_story', name: 'Quiet story', version: '1.0.0', author: 'tests', game_version: '*', load_order: 100,
+      dependencies: [{ mod_id: 'core', version: '*' }], permissions: { override: events.map((e) => e.id) } },
+    files: [{ path: 'events.json', data: { type: 'story_event', definitions: events.map((e) => ({
+      id: e.id, trigger: e.trigger, conditions: { not: { day: { gte: 0 } } }, ...(e.dialogue ? { dialogue: e.dialogue } : {}), ...(e.text_key ? { text_key: e.text_key } : {}),
+    })) } }],
+  };
+}
+
 export function loadContent(extra: RawPack[] = []): ContentRegistry {
   const c = ContentRegistry.load([...bundledPacks(), ...extra], GAME_VERSION);
   const errors = c.issues.filter((i) => i.severity === 'error');
@@ -62,9 +80,9 @@ export const HERO = {
   attributes: { str: 8, dex: 8, con: 13, int: 15, wis: 14, cha: 8 },
 };
 
-export async function newSession(opts: { extraModules?: GameModule[]; extraPacks?: RawPack[]; seed?: string; calm?: boolean; character?: unknown } = {}) {
+export async function newSession(opts: { extraModules?: GameModule[]; extraPacks?: RawPack[]; seed?: string; calm?: boolean; character?: unknown; story?: boolean } = {}) {
   const SQL = await getSQL();
-  const content = loadContent([...(opts.extraPacks ?? [testPack]), ...(opts.calm === false ? [] : [calmPack])]);
+  const content = loadContent([...(opts.extraPacks ?? [testPack]), ...(opts.calm === false ? [] : [calmPack]), ...(opts.story ? [] : [quietStoryPack()])]);
   const logs = quietLogs();
   const now = () => new Date('2026-01-01T00:00:00Z');
   const modules = [...coreModules({ gameVersion: GAME_VERSION, now }), ...(opts.extraModules ?? [])];
@@ -73,10 +91,10 @@ export async function newSession(opts: { extraModules?: GameModule[]; extraPacks
   return { session, deps, content, logs };
 }
 
-export async function newEngine(storage = new MemoryStorage(), extraPacks: RawPack[] = []) {
+export async function newEngine(storage = new MemoryStorage(), extraPacks: RawPack[] = [], opts: { story?: boolean } = {}) {
   const SQL = await getSQL();
   const logs = quietLogs();
-  const engine = new GameEngine({ SQL, content: loadContent(extraPacks), logs, storage, gameVersion: GAME_VERSION, now: () => new Date('2026-01-01T00:00:00Z') });
+  const engine = new GameEngine({ SQL, content: loadContent([...extraPacks, ...(opts.story ? [] : [quietStoryPack()])]), logs, storage, gameVersion: GAME_VERSION, now: () => new Date('2026-01-01T00:00:00Z') });
   return { engine, storage, logs };
 }
 

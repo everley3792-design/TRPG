@@ -31,6 +31,10 @@ const CHUNK_MINUTES = 60;
 const MAX_MINUTES = 24 * 60;
 export const FULL_ENOUGH = 98;
 
+/** Something demands the player's attention (a scene began, a fight started): stop what they are doing. */
+const interrupted = (ctx: QueryContext) =>
+  (ctx.hasQuery('story.active') && !!ctx.query('story.active')) || (ctx.hasQuery('combat.active') && !!ctx.query('combat.active'));
+
 export interface AvailableActivity {
   id: string;
   name_key: string;
@@ -179,12 +183,14 @@ export const activitiesModule: GameModule = {
             const step = Math.min(STEP_MINUTES, max_minutes - spent);
             ctx.dispatch('clock.advance', { minutes: step, reason: def.id });
             spent += step;
+            if (interrupted(ctx)) { stoppedEarly = true; break; }
           }
         } else {
           for (let left = p.minutes!; left > 0; left -= CHUNK_MINUTES) {
             const step = Math.min(left, CHUNK_MINUTES);
             ctx.dispatch('clock.advance', { minutes: step, reason: def.id });
             spent += step;
+            if (interrupted(ctx) && left > step) { stoppedEarly = true; break; }
           }
         }
         ctx.db.run('DELETE FROM entity_activity WHERE entity_id = ?', [PLAYER]);
