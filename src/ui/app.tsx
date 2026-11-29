@@ -9,11 +9,14 @@ import { Services, type AppServices, type Notice } from './kernel-context';
 import { DiagnosticsScreen } from './screens/diagnostics';
 import { LocationScreen } from './screens/location';
 import { NewWorldScreen } from './screens/new-world';
+import { CharacterSheetScreen } from './screens/character-sheet';
+import { CreateCharacterScreen, type CharacterChoice } from './screens/create-character';
 import { RulesScreen } from './screens/rules';
 import { SavesScreen } from './screens/saves';
 import { TitleScreen } from './screens/title';
 
-type Screen = { name: 'title' } | { name: 'saves' } | { name: 'newworld' } | { name: 'rules'; from: Screen } | { name: 'diagnostics'; from: Screen } | { name: 'world'; snapshot: SessionSnapshot };
+type Screen = { name: 'title' } | { name: 'saves' } | { name: 'newworld' } | { name: 'rules'; from: Screen } | { name: 'sheet'; from: Screen }
+  | { name: 'create'; rulePreset: string } | { name: 'complete'; snapshot: SessionSnapshot } | { name: 'diagnostics'; from: Screen } | { name: 'world'; snapshot: SessionSnapshot };
 
 function newSeed(): string {
   const b = new Uint8Array(6);
@@ -60,7 +63,8 @@ export function App(props: { kernel: KernelClient; t: Translate; locale: string 
     subs.push(CapApp.addListener('backButton', () => {
       const s = screenRef.current;
       if (s.name === 'title') void CapApp.minimizeApp();
-      else if (s.name === 'diagnostics' || s.name === 'rules') setScreen(s.from);
+      else if (s.name === 'diagnostics' || s.name === 'rules' || s.name === 'sheet') setScreen(s.from);
+      else if (s.name === 'create') setScreen({ name: 'newworld' });
       else if (s.name === 'world') void exitToTitle();
       else setScreen({ name: 'title' });
     }));
@@ -79,8 +83,8 @@ export function App(props: { kernel: KernelClient; t: Translate; locale: string 
     try { await fn(); } catch (e) { fail(e); } finally { setBusy(false); }
   };
 
-  const startNew = (rulePreset: string) => run(async () => {
-    const snapshot = await kernel.api.newGame({ seed: newSeed(), presetId: 'world_preset.aetherion_first_term', rulePreset, rules: {} });
+  const startNew = (rulePreset: string, character: CharacterChoice) => run(async () => {
+    const snapshot = await kernel.api.newGame({ seed: newSeed(), presetId: 'world_preset.aetherion_first_term', rulePreset, rules: {}, character });
     setScreen({ name: 'world', snapshot });
   });
 
@@ -90,7 +94,9 @@ export function App(props: { kernel: KernelClient; t: Translate; locale: string 
     if (res.report.content.missing.length) notify('warn', t('ui.load.content_missing', { packs: res.report.content.missing.map((p) => p.pack_id).join(', ') }));
     else if (res.report.content.changed.length) notify('info', t('ui.load.content_changed', { packs: res.report.content.changed.map((p) => p.pack_id).join(', ') }));
     for (const p of res.report.problems) console.warn('invariant', p);
-    setScreen({ name: 'world', snapshot: res.snapshot });
+    // Worlds begun before characters existed must create one before play continues.
+    const sheet = await kernel.api.query('character.sheet');
+    setScreen(sheet ? { name: 'world', snapshot: res.snapshot } : { name: 'complete', snapshot: res.snapshot });
   });
 
   const exitToTitle = async () => {
@@ -109,7 +115,20 @@ export function App(props: { kernel: KernelClient; t: Translate; locale: string 
       body = <TitleScreen latest={latest} busy={busy} onNew={() => setScreen({ name: 'newworld' })} onContinue={() => latest && load(latest.slot)} onSaves={() => setScreen({ name: 'saves' })} onDiagnostics={() => setScreen({ name: 'diagnostics', from: screen })} />;
       break;
     case 'newworld':
-      body = <NewWorldScreen busy={busy} onBack={() => setScreen({ name: 'title' })} onBegin={startNew} />;
+      body = <NewWorldScreen busy={busy} onBack={() => setScreen({ name: 'title' })} onBegin={(rulePreset) => setScreen({ name: 'create', rulePreset })} />;
+      break;
+    case 'create':
+      body = <CreateCharacterScreen busy={busy} onBack={() => setScreen({ name: 'newworld' })} onDone={(c) => startNew(screen.rulePreset, c)} />;
+      break;
+    case 'complete':
+      body = <CreateCharacterScreen busy={busy} notice={t('ui.create.missing')} onBack={() => void exitToTitle()} onDone={(c) => run(async () => {
+        const out = await kernel.api.dispatch('character.create', c);
+        if (!out.ok) { notify('error', t('ui.error.generic', { message: out.error.message })); return; }
+        setScreen({ name: 'world', snapshot: screen.snapshot });
+      })} />;
+      break;
+    case 'sheet':
+      body = <CharacterSheetScreen onBack={() => setScreen(screen.from)} />;
       break;
     case 'rules':
       body = <RulesScreen onBack={() => setScreen(screen.from)} />;
@@ -121,7 +140,7 @@ export function App(props: { kernel: KernelClient; t: Translate; locale: string 
       body = <DiagnosticsScreen log={log} onBack={() => setScreen(screen.from)} />;
       break;
     case 'world':
-      body = <LocationScreen key={screen.snapshot.seed + screen.snapshot.clock.minuteOfEpoch} initial={screen.snapshot} onExit={() => void exitToTitle()} onDiagnostics={() => setScreen({ name: 'diagnostics', from: screen })} onRules={() => setScreen({ name: 'rules', from: screen })} />;
+      body = <LocationScreen key={screen.snapshot.seed + screen.snapshot.clock.minuteOfEpoch} initial={screen.snapshot} onExit={() => void exitToTitle()} onDiagnostics={() => setScreen({ name: 'diagnostics', from: screen })} onRules={() => setScreen({ name: 'rules', from: screen })} onCharacter={() => setScreen({ name: 'sheet', from: screen })} />;
       break;
   }
 

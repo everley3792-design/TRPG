@@ -105,6 +105,21 @@ hidden from the player until introductions exist (Phase 3).
 All NPCs are adults with explicitly stated adult status. New places: the
 Gatehouse (indoor, beside the Lantern Gate), Porters' Cottages, Net Lane.
 
+## Peoples of Elyndra (Phase 2.1)
+
+| People | Strengths | Costs | Lifespan / player age |
+|---|---|---|---|
+| Human | — (no weaknesses either) | — | ~80 / 18–70 |
+| Veyl, lake and fjord folk | cold +6 °C, +1 WIS, +1 CON | heat −3 °C, thirst ×1.3, −1 STR | ~140 / 20–120 |
+| Ashkin, ember-blooded | heat +8 °C, sleep ×0.9, +1 STR, +1 CON | cold −4 °C, hunger ×1.25, −1 WIS | ~90 / 18–75 |
+| Aethari, born near Fracture sites | sleep ×0.8, +1 INT, +1 CHA | energy ×1.15, −1 CON | ~300 / 25–280 |
+
+Backgrounds: Scholar's Ward, Lowmere Born, Travelling Players, Borderland
+Ranger's Daughter, Apothecary's Apprentice, Minor Nobility.
+
+Practice: Vellum Library (Research, History; 07–22), Warding Yard (Unarmed
+Combat drills; 06–21), Glass Gardens (Magical Biology; 08–18).
+
 ## Realised systems
 
 | System | State |
@@ -115,6 +130,8 @@ Gatehouse (indoor, beside the Lantern Gate), Porters' Cottages, Net Lane.
 | Needs | Implemented: Nourishment, Hydration, Rest, Energy, Hygiene |
 | Activities | Implemented: wait, sleep (incl. until rested), sit and rest, refectory meals (06–09, 11–14, 17–20), drink, wash; walking while travelling |
 | Weather | Implemented: Veyra Highlands climate for both regions; clear, overcast, lake fog, rain, storm, snow, aether glimmer; daily and seasonal temperature; exposure outdoors; travel slowdown |
+| Character creation | Implemented: 4 peoples, 6 backgrounds, point buy or 4 presets, name and age, explicit adulthood; female player character |
+| D20 & skills | Implemented: 36 skills, checks with transparent breakdown, practice activities (library research and history, yard drills, gardening) with experience scaled by outcome, self-study cap at Proficient |
 | NPCs | Implemented: 9 residents and staff with weekday/rest-day schedules, walking between places, four simulation levels; shown to strangers by role, never by name |
 | Locations & travel | Implemented: 2 regions, 15 locations, walking travel along the cheapest known route, hidden places, visit history, region map |
 | Everything else in Parts 4–18 | Planned — see ROADMAP.md |

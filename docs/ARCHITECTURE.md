@@ -1,8 +1,8 @@
 # Architecture
 
-Status: **Phase 1 complete** — foundation (Phase 0) plus world simulation
-core: locations and travel, rules, needs, activities, weather, NPC schedules
-and simulation levels. This document describes what is implemented.
+Status: **Phase 2 in progress** — Phases 0–1 complete (foundation, world
+simulation core); Phase 2.1 complete (species, backgrounds, attributes,
+skills, D20, character creation, practice). This document describes what is implemented.
 Planned structure is marked *(planned)*.
 
 ## 1. Phase 0 audit (2026-11-29)
@@ -30,6 +30,7 @@ chosen fresh (ADR-0001).
 | Rules, needs, activities modules (Phase 1.2) | Implemented |
 | Weather module: climates, temperature, exposure, travel slowdown (Phase 1.3) | Implemented |
 | NPCs module: schedules, itineraries, four simulation levels, need integration (Phase 1.4) | Implemented |
+| Character and dice modules: species, backgrounds, attributes, skills, D20 checks, practice (Phase 2.1) | Implemented |
 | UI shell (title, location view with region map, saves, diagnostics) | Implemented |
 | Android packaging (Capacitor 8, SDK 36, min SDK 24) | APK builds; **not yet installed on a device** |
 | CI (GitHub Actions: verify + APK artifact) | Written; first run happens on push |
@@ -49,7 +50,8 @@ chosen fresh (ADR-0001).
 │   GameSession = SqlDb + GameRuntime + modules             │
 │     GameRuntime: command bus · query bus · event bus      │
 │     modules/: session · clock · flags · world · rules ·   │
-│     needs · activities · weather · npcs · (future)        │
+│     needs · activities · weather · npcs · character ·     │
+│     dice · (future modules)                               │
 │   ContentRegistry (static definitions, immutable)         │
 │   SaveService → ByteStorage (proxied to the UI thread)    │
 └───────────────────────────────────────────────────────────┘
@@ -81,6 +83,7 @@ Rules (enforced by `tests/architecture/boundaries.test.ts`):
 | Each region's current weather and daily temperature offset | `weather` | `region_weather` |
 | How each entity's needs are simulated (detailed / integrated) | `needs` | `need_entities` |
 | NPC simulation level, current block, itinerary | `npcs` | `npc_state` |
+| Character identity, attributes, skill levels and experience | `character` | `characters`, `character_attributes`, `character_skills` |
 | RNG stream state, id counters, action log, event log | kernel runtime | `rng_streams`, `id_counters`, `action_log`, `event_log` |
 | Schema version | migrator | `schema_migrations` |
 | Static definitions (calendar, flags, strings, presets…) | content packs | not in the save — loaded from packs every launch |
@@ -138,6 +141,12 @@ simulation tick (PERFORMANCE.md).
 the player's region, distant. Movement is an itinerary planned at each
 schedule block; NPC needs are integrated by the npcs module over what each NPC
 actually did. Ticks are capped at one day.
+
+**Checks** (ADR-0009): modules request them with `dice.check`; the dice
+module reads bonuses from `character.check_bonus`, draws from the `dice` RNG
+stream and publishes the full breakdown. Pure rules live in `core/d20.ts` and
+`core/character-rules.ts`, shared with the UI so creation screens enforce
+exactly the kernel's rules.
 
 **Activity clock steps** are one hour (sleep-until-rested: 15 minutes), so
 weather and exposure are re-evaluated at least hourly during long activities.

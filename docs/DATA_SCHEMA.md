@@ -1,6 +1,6 @@
 # Data Schema
 
-Save schema version: **5** (`src/kernel/data/migrations/`).
+Save schema version: **6** (`src/kernel/data/migrations/`).
 Migrations are append-only; never edit a shipped migration.
 
 ## Dynamic state (inside every save)
@@ -24,6 +24,9 @@ Migrations are append-only; never edit a shipped migration.
 | `region_weather(region_id PK, weather_id, since_minute, day_index, day_offset REAL)` | weather | *(schema 4)* Current weather of each region with a climate; temperature is computed, not stored |
 | `need_entities(entity_id PK, mode detailed/abstract)` | needs | *(schema 5)* `detailed` = updated every tick (player); `abstract` = integrated by the owning module (NPCs) |
 | `npc_state(npc_id PK, level 1–4, block_key, itinerary JSON, updated_at)` | npcs | *(schema 5)* Simulation level, the schedule block in effect, legs `[{to, at}]` of the walk in progress |
+| `characters(entity_id PK, name, species_id, background_id, age, legal_adult 0/1, gender, created_at)` | character | *(schema 6)* Player character now; NPC sheets later |
+| `character_attributes(entity_id, attribute str…cha, score 1–20)` | character | *(schema 6)* Final scores (point buy + species) |
+| `character_skills(entity_id, skill_id, level 0–5, xp)` | character | *(schema 6)* One row per declared skill; `xp ≥ threshold(level)` |
 
 Retention: `GameRuntime.prune()` runs before each save and keeps the latest
 5,000 actions and 10,000 non-deduplicated events. Dedupe-keyed events are
@@ -41,11 +44,15 @@ never pruned.
 | `rule` | `name_key`, `description_key`, `category`, `new_game_only`, `type` boolean / number (`min`, `max`, `step`) / enum (`values`), `default` | Defaults checked against the type |
 | `rule_preset` | `name_key`, `description_key`, `recommended`, `order`, `values{ruleId: value}` | Values checked against each rule |
 | `need` | `name_key`, `enabled_by_rule` (boolean rule), `initial`, `decay_per_hour`, `low`, `critical`, `order` | `critical < low` |
-| `activity` | `name_key`, `done_key` (required if player-selectable), `doing_key` (third person), `player_selectable`, `location_tags[]`, `hours[{from,to}]`, `durations[]`, `any_duration`, `until_full{need, max_minutes, label_key}`, `refuse_if_above{need, value, reason_key}`, `need_rates{needId: per hour}`, `hours_key` | Travel in mode M uses `activity.travel.M` if defined |
+| `activity` | `name_key`, `done_key` (required if player-selectable), `doing_key` (third person), `practice{skill, xp_per_hour}`, `check{attribute, skill?, dc, label_key}`, `mishap{need_deltas, text_key}` (on critical failure), `outcome_keys{outcome: key}`, `player_selectable`, `location_tags[]`, `hours[{from,to}]`, `durations[]`, `any_duration`, `until_full{need, max_minutes, label_key}`, `refuse_if_above{need, value, reason_key}`, `need_rates{needId: per hour}`, `hours_key` | Travel in mode M uses `activity.travel.M` if defined |
 | `weather` | `name_key`, `description_key`, `precipitation` (none/rain/snow), `temp_modifier`, `min_temp`/`max_temp` (on base temperature), `travel_multiplier` (≥1), `exposure_rates{need: per hour}` (outdoors), `magical` | |
 | `climate` | `persistence` (0–0.95), `seasons{seasonId: {temp_mean, temp_range, diurnal, weather{weatherId: weight}}}` | Every calendar season covered; some weather possible at every reachable temperature |
 | `schedule` | `blocks[{days?, from, to, location ('home' or id), activity}]`, `default{location, activity}` | Blocks inside the day, weekdays real, no overlaps per weekday |
 | `npc` | `name_key`, `epithet_key`, `description_key`, `age`, **`adult` (explicit)**, `importance` (important/ordinary), `home`, `schedule`, `tags` | Every place in the schedule reachable from home |
+| `skill` | `name_key`, `description_key`, `attribute`, `category` | 36 in core |
+| `species` | `name_key`, `description_key`, `biology_key`, `playable`, `lifespan`, `maturity_age`, `min_player_age` (≥ 18, ≥ maturity), `max_player_age`, `attribute_modifiers`, `need_multipliers`, `temperature_tolerance{cold, heat}` | Modifiers within ±2, total ≤ +2 |
+| `background` | `name_key`, `description_key`, `skills[]` (start at Beginner) | Distinct skills |
+| `attribute_preset` | `name_key`, `description_key`, `scores` | Must be a legal point buy |
 | `temperature_band` | `name_key`, `from` (inclusive) / `to` (exclusive) °C, `exposure_rates` (outdoors and under cover) | Bands must not overlap |
 | `strings` | `locale`, `strings{key: text}` | Tables for one locale merge in load order |
 

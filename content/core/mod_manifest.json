@@ -1,7 +1,7 @@
 {
   "mod_id": "core",
   "name": "ARCANA Core",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "author": "ARCANA Development Team",
   "description": "Base game content. Loaded through the same pipeline as community mods.",
   "game_version": ">=0.1.0 <1.0.0",
@@ -21,7 +21,11 @@
     "climate",
     "temperature_band",
     "schedule",
-    "npc"
+    "npc",
+    "skill",
+    "species",
+    "background",
+    "attribute_preset"
   ],
   "permissions": {
     "override": []

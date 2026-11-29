@@ -1,0 +1,61 @@
+{
+  "type": "background",
+  "definitions": [
+    {
+      "id": "background.scholars_ward",
+      "name_key": "background.scholars_ward.name",
+      "description_key": "background.scholars_ward.desc",
+      "skills": [
+        "skill.research",
+        "skill.history"
+      ]
+    },
+    {
+      "id": "background.lowmere_born",
+      "name_key": "background.lowmere_born.name",
+      "description_key": "background.lowmere_born.desc",
+      "skills": [
+        "skill.fishing",
+        "skill.negotiation"
+      ]
+    },
+    {
+      "id": "background.travelling_players",
+      "name_key": "background.travelling_players.name",
+      "description_key": "background.travelling_players.desc",
+      "skills": [
+        "skill.performance",
+        "skill.persuasion"
+      ]
+    },
+    {
+      "id": "background.borderland_ranger",
+      "name_key": "background.borderland_ranger.name",
+      "description_key": "background.borderland_ranger.desc",
+      "skills": [
+        "skill.tracking",
+        "skill.survival",
+        "skill.archery"
+      ]
+    },
+    {
+      "id": "background.apothecarys_apprentice",
+      "name_key": "background.apothecarys_apprentice.name",
+      "description_key": "background.apothecarys_apprentice.desc",
+      "skills": [
+        "skill.alchemy",
+        "skill.magical_biology"
+      ]
+    },
+    {
+      "id": "background.minor_nobility",
+      "name_key": "background.minor_nobility.name",
+      "description_key": "background.minor_nobility.desc",
+      "skills": [
+        "skill.insight",
+        "skill.persuasion",
+        "skill.history"
+      ]
+    }
+  ]
+}

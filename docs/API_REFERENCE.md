@@ -18,6 +18,9 @@
 | `world.move` | world | `{ entity, to, at? }` — adjacent step, no clock change, modules only | `{ from, to }` | `world.entity_moved` |
 | `needs.track` | needs | `{ entity, mode }` — modules only | `{ mode }` | — |
 | `needs.integrate` | needs | `{ entity, segments[{activity, minutes, location?}] }` — abstract entities; segments must cover exactly the time since last update | null | `needs.state_changed` |
+| `character.create` | character | `{ name, species, background, age, adult: true, attributes }` — player, once | `{ created }` | `character.created` |
+| `character.practice` | character | `{ entity, skill, xp, source: self/instruction }` — modules only | `{ gained, level, improved, capped }` | `character.skill_improved` |
+| `dice.check` | dice | `{ entity, attribute, skill?, dc, label_key, advantage?, disadvantage?, modifiers?, hidden? }` — modules only | full `CheckOutcome` | `dice.rolled` |
 | `flags.set` | flags | `{ flag, value }` — caller must be the flag's declared owner or `system` | `{ changed }` | `world.flag_changed { flag, from, to }` |
 
 ## Queries
@@ -48,8 +51,11 @@
 | `npcs.at { location }` | NPCs present: `{ id, epithet_key, description_key, activity{id, doing_key}, level }` — never names |
 | `npcs.state { npc }` | `{ level, blockKey, itinerary, location, activity }` |
 | `npcs.levels` | count of NPCs per level |
+| `character.sheet { entity? }` | name, species, background, age, attributes {score, modifier}, skills {level, xp, next, capped} — or null |
+| `character.check_bonus { entity, attribute, skill? }` | `{ attributeModifier, skillBonus, level }` |
+| `character.need_multipliers` / `character.temperature_tolerance` `{ entity }` | species traits |
 | `activities.current { entity }` | `{ activityId, startedAt }` or null |
-| `activities.available { entity? }` | activities possible at this location: `{ id, name_key, durations, anyDuration, untilFull, available, reason }` — impossible-here activities are omitted, not-now ones carry a reason |
+| `activities.available { entity? }` | activities possible at this location (with `check` and `practice` info): `{ id, name_key, durations, anyDuration, untilFull, available, reason }` — impossible-here activities are omitted, not-now ones carry a reason |
 
 ## Writing a module
 
@@ -89,8 +95,9 @@ synchronous — no `await` inside `execute` or handlers.
 `query(name, args?)`, `snapshot()`, `save(slot, kind?, label?)`,
 `autosave(reason)`, `listSaves()`, `deleteSave(slot)`, `exportSave(slot)`,
 `importSave(slot, bytes)`, `closeSession()`, `diagnostics()`,
-`newGameOptions()` (rule presets and world presets, no world required).
-`newGame` accepts `{ seed, presetId, rulePreset?, rules }`. All calls are
+`newGameOptions()` (rule presets, world presets, playable species,
+backgrounds, attribute presets, skills — no world required).
+`newGame` accepts `{ seed, presetId, rulePreset?, rules, character? }`. All calls are
 serialised. From the UI thread they are reached as `kernel.api.*` through the
 worker.
 

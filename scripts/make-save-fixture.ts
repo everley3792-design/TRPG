@@ -16,7 +16,11 @@ import { MemoryStorage } from '../src/kernel/save/storage';
 const SQL = await initSqlJs();
 const content = ContentRegistry.load(bundledPacks(), pkg.version);
 const engine = new GameEngine({ SQL, content, logs: new LogHub(), storage: new MemoryStorage(), gameVersion: pkg.version, now: () => new Date('2026-11-29T00:00:00Z') });
-await engine.newGame({ seed: 'fixture', presetId: 'world_preset.aetherion_first_term', rules: {} });
+await engine.newGame({
+  seed: 'fixture', presetId: 'world_preset.aetherion_first_term', rules: {},
+  // From 0.6.0 fixtures include a character (older ones are created without, as those builds were).
+  character: { name: 'Fixture', species: 'species.veyl', background: 'background.scholars_ward', age: 21, adult: true, attributes: { str: 8, dex: 8, con: 13, int: 15, wis: 14, cha: 8 } },
+});
 for (const minutes of [45, 600, 1440]) {
   const out = await engine.dispatch('clock.advance', { minutes, reason: 'fixture' });
   if (!out.ok) throw new Error(out.error.message);

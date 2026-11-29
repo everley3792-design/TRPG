@@ -3,6 +3,30 @@
 All notable changes. Versions follow semantic versioning; the save schema
 version is tracked separately (docs/DATA_SCHEMA.md).
 
+## [0.6.0] — 2026-11-29
+
+### Added
+- `character` module (save schema 6): creation (name, people, background,
+  age with explicit adulthood, point-buy attributes), sheets, skill experience
+  and levels, practice with a self-study cap.
+- `dice` module and pure `core/d20.ts`: checks with five outcome bands,
+  one-step natural 20/1 shifts, advantage/disadvantage, opposed, group and
+  extended checks; transparent `dice.rolled` events.
+- Content types `skill` (36), `species` (4), `background` (6),
+  `attribute_preset` (4); activities gain `practice`, `check`, `mishap`,
+  `outcome_keys`; 4 practice activities at the Library, Warding Yard and Glass
+  Gardens.
+- Species need multipliers and felt temperature (cold/heat tolerance).
+- Character creation (5 steps), character sheet, dice card with skippable
+  animation; older worlds prompt for a character on load.
+- Content checks: legal presets, species modifiers as trade-offs, distinct
+  background skills. ADR-0009.
+
+### Fixed
+- Results of actions appeared above the fold on phones; the view now scrolls
+  to them.
+- zh-Hant colon in "trained in" line; English third-person activity text.
+
 ## [0.5.0] — 2026-11-29
 
 ### Added

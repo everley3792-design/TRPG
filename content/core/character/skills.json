@@ -1,0 +1,257 @@
+{
+  "type": "skill",
+  "definitions": [
+    {
+      "id": "skill.swordsmanship",
+      "name_key": "skill.swordsmanship.name",
+      "description_key": "skill.swordsmanship.desc",
+      "attribute": "str",
+      "category": "combat"
+    },
+    {
+      "id": "skill.archery",
+      "name_key": "skill.archery.name",
+      "description_key": "skill.archery.desc",
+      "attribute": "dex",
+      "category": "combat"
+    },
+    {
+      "id": "skill.shield_techniques",
+      "name_key": "skill.shield_techniques.name",
+      "description_key": "skill.shield_techniques.desc",
+      "attribute": "str",
+      "category": "combat"
+    },
+    {
+      "id": "skill.unarmed_combat",
+      "name_key": "skill.unarmed_combat.name",
+      "description_key": "skill.unarmed_combat.desc",
+      "attribute": "str",
+      "category": "combat"
+    },
+    {
+      "id": "skill.evasion",
+      "name_key": "skill.evasion.name",
+      "description_key": "skill.evasion.desc",
+      "attribute": "dex",
+      "category": "combat"
+    },
+    {
+      "id": "skill.tactical_awareness",
+      "name_key": "skill.tactical_awareness.name",
+      "description_key": "skill.tactical_awareness.desc",
+      "attribute": "wis",
+      "category": "combat"
+    },
+    {
+      "id": "skill.arcane_theory",
+      "name_key": "skill.arcane_theory.name",
+      "description_key": "skill.arcane_theory.desc",
+      "attribute": "int",
+      "category": "magic"
+    },
+    {
+      "id": "skill.elemental_magic",
+      "name_key": "skill.elemental_magic.name",
+      "description_key": "skill.elemental_magic.desc",
+      "attribute": "int",
+      "category": "magic"
+    },
+    {
+      "id": "skill.healing",
+      "name_key": "skill.healing.name",
+      "description_key": "skill.healing.desc",
+      "attribute": "wis",
+      "category": "magic"
+    },
+    {
+      "id": "skill.summoning",
+      "name_key": "skill.summoning.name",
+      "description_key": "skill.summoning.desc",
+      "attribute": "cha",
+      "category": "magic"
+    },
+    {
+      "id": "skill.illusion",
+      "name_key": "skill.illusion.name",
+      "description_key": "skill.illusion.desc",
+      "attribute": "cha",
+      "category": "magic"
+    },
+    {
+      "id": "skill.rune_magic",
+      "name_key": "skill.rune_magic.name",
+      "description_key": "skill.rune_magic.desc",
+      "attribute": "int",
+      "category": "magic"
+    },
+    {
+      "id": "skill.necromancy",
+      "name_key": "skill.necromancy.name",
+      "description_key": "skill.necromancy.desc",
+      "attribute": "int",
+      "category": "magic"
+    },
+    {
+      "id": "skill.enchantment",
+      "name_key": "skill.enchantment.name",
+      "description_key": "skill.enchantment.desc",
+      "attribute": "int",
+      "category": "magic"
+    },
+    {
+      "id": "skill.research",
+      "name_key": "skill.research.name",
+      "description_key": "skill.research.desc",
+      "attribute": "int",
+      "category": "academic"
+    },
+    {
+      "id": "skill.history",
+      "name_key": "skill.history.name",
+      "description_key": "skill.history.desc",
+      "attribute": "int",
+      "category": "academic"
+    },
+    {
+      "id": "skill.linguistics",
+      "name_key": "skill.linguistics.name",
+      "description_key": "skill.linguistics.desc",
+      "attribute": "int",
+      "category": "academic"
+    },
+    {
+      "id": "skill.magical_biology",
+      "name_key": "skill.magical_biology.name",
+      "description_key": "skill.magical_biology.desc",
+      "attribute": "wis",
+      "category": "academic"
+    },
+    {
+      "id": "skill.alchemy",
+      "name_key": "skill.alchemy.name",
+      "description_key": "skill.alchemy.desc",
+      "attribute": "int",
+      "category": "academic"
+    },
+    {
+      "id": "skill.ancient_civilizations",
+      "name_key": "skill.ancient_civilizations.name",
+      "description_key": "skill.ancient_civilizations.desc",
+      "attribute": "int",
+      "category": "academic"
+    },
+    {
+      "id": "skill.cooking",
+      "name_key": "skill.cooking.name",
+      "description_key": "skill.cooking.desc",
+      "attribute": "wis",
+      "category": "lifestyle"
+    },
+    {
+      "id": "skill.farming",
+      "name_key": "skill.farming.name",
+      "description_key": "skill.farming.desc",
+      "attribute": "wis",
+      "category": "lifestyle"
+    },
+    {
+      "id": "skill.fishing",
+      "name_key": "skill.fishing.name",
+      "description_key": "skill.fishing.desc",
+      "attribute": "wis",
+      "category": "lifestyle"
+    },
+    {
+      "id": "skill.crafting",
+      "name_key": "skill.crafting.name",
+      "description_key": "skill.crafting.desc",
+      "attribute": "dex",
+      "category": "lifestyle"
+    },
+    {
+      "id": "skill.repair",
+      "name_key": "skill.repair.name",
+      "description_key": "skill.repair.desc",
+      "attribute": "dex",
+      "category": "lifestyle"
+    },
+    {
+      "id": "skill.animal_care",
+      "name_key": "skill.animal_care.name",
+      "description_key": "skill.animal_care.desc",
+      "attribute": "wis",
+      "category": "lifestyle"
+    },
+    {
+      "id": "skill.persuasion",
+      "name_key": "skill.persuasion.name",
+      "description_key": "skill.persuasion.desc",
+      "attribute": "cha",
+      "category": "social"
+    },
+    {
+      "id": "skill.deception",
+      "name_key": "skill.deception.name",
+      "description_key": "skill.deception.desc",
+      "attribute": "cha",
+      "category": "social"
+    },
+    {
+      "id": "skill.insight",
+      "name_key": "skill.insight.name",
+      "description_key": "skill.insight.desc",
+      "attribute": "wis",
+      "category": "social"
+    },
+    {
+      "id": "skill.negotiation",
+      "name_key": "skill.negotiation.name",
+      "description_key": "skill.negotiation.desc",
+      "attribute": "cha",
+      "category": "social"
+    },
+    {
+      "id": "skill.performance",
+      "name_key": "skill.performance.name",
+      "description_key": "skill.performance.desc",
+      "attribute": "cha",
+      "category": "social"
+    },
+    {
+      "id": "skill.stealth",
+      "name_key": "skill.stealth.name",
+      "description_key": "skill.stealth.desc",
+      "attribute": "dex",
+      "category": "exploration"
+    },
+    {
+      "id": "skill.tracking",
+      "name_key": "skill.tracking.name",
+      "description_key": "skill.tracking.desc",
+      "attribute": "wis",
+      "category": "exploration"
+    },
+    {
+      "id": "skill.survival",
+      "name_key": "skill.survival.name",
+      "description_key": "skill.survival.desc",
+      "attribute": "wis",
+      "category": "exploration"
+    },
+    {
+      "id": "skill.investigation",
+      "name_key": "skill.investigation.name",
+      "description_key": "skill.investigation.desc",
+      "attribute": "int",
+      "category": "exploration"
+    },
+    {
+      "id": "skill.navigation",
+      "name_key": "skill.navigation.name",
+      "description_key": "skill.navigation.desc",
+      "attribute": "wis",
+      "category": "exploration"
+    }
+  ]
+}

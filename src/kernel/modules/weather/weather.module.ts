@@ -89,6 +89,13 @@ function bandFor(ctx: QueryContext, t: number): TemperatureBandDef | null {
   return ctx.content.list('temperature_band').find((b) => (b.from === undefined || t >= b.from) && (b.to === undefined || t < b.to)) ?? null;
 }
 
+/** Temperature as it feels to `entity`: species tolerance moves cold and heat toward a mild 15 °C. */
+export function feltTemperature(ctx: QueryContext, entity: string, t: number): number {
+  if (!ctx.hasQuery('character.temperature_tolerance')) return t;
+  const tol = ctx.query<{ cold: number; heat: number }>('character.temperature_tolerance', { entity });
+  return t < 15 ? Math.min(15, t + tol.cold) : Math.max(15, t - tol.heat);
+}
+
 function climateOf(ctx: QueryContext, regionId: string): ClimateDef | undefined {
   const region = ctx.content.get('region', regionId);
   return region?.climate ? ctx.content.get('climate', region.climate) : undefined;
@@ -157,11 +164,14 @@ export const weatherModule: GameModule = {
 
     api.query('weather.exposure', (ctx, args: { entity: string }): Record<string, number> => {
       const loc = locationOf(ctx, args.entity);
-      return loc ? ctx.query<Record<string, number>>('weather.exposure_at', { location: loc.id }) : {};
+      return loc ? ctx.query<Record<string, number>>('weather.exposure_at', { location: loc.id, entity: args.entity }) : {};
     });
 
-    /** Exposure for anyone standing at `location` right now. */
-    api.query('weather.exposure_at', (ctx, args: { location: string }): Record<string, number> => {
+    /**
+     * Exposure for someone standing at `location` right now. With `entity`, the
+     * temperature band uses their *felt* temperature (species tolerance).
+     */
+    api.query('weather.exposure_at', (ctx, args: { location: string; entity?: string }): Record<string, number> => {
       if (ctx.content.get('rule', EXPOSURE_RULE) && !ctx.query<boolean>('rules.get', { rule: EXPOSURE_RULE })) return {};
       const loc = ctx.content.get('location', args.location);
       if (!loc || loc.environment === 'indoor') return {};
@@ -169,7 +179,8 @@ export const weatherModule: GameModule = {
       if (!v) return {};
       const out: Record<string, number> = {};
       const add = (rates: Record<string, number>) => { for (const [k, r] of Object.entries(rates)) out[k] = (out[k] ?? 0) + r; };
-      if (v.band) add(v.band.exposure_rates);
+      const band = args.entity ? bandFor(ctx, feltTemperature(ctx, args.entity, v.temperature)) : v.band;
+      if (band) add(band.exposure_rates);
       if (loc.environment === 'outdoor') add(v.weather.exposure_rates);
       return out;
     });

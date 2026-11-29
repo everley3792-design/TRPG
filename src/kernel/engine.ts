@@ -38,6 +38,15 @@ export interface SessionSnapshot {
 
 export interface LoadResult { snapshot: SessionSnapshot; report: LoadReport; recoveredFrom?: 'bak' | 'tmp' }
 
+export interface NewGameOptions {
+  presets: import('./content/schema').RulePresetDef[];
+  worldPresets: import('./content/schema').WorldPresetDef[];
+  species: import('./content/schema').SpeciesDef[];
+  backgrounds: import('./content/schema').BackgroundDef[];
+  attributePresets: import('./content/schema').AttributePresetDef[];
+  skills: import('./content/schema').SkillDef[];
+}
+
 export interface Diagnostics {
   gameVersion: string;
   schemaVersion: number;
@@ -182,11 +191,18 @@ export class GameEngine {
   }
 
   /** Static choices for the new-world screen (no world needs to be open). */
-  newGameOptions(): Promise<{ presets: import('./content/schema').RulePresetDef[]; worldPresets: import('./content/schema').WorldPresetDef[] }> {
-    return this.serial(() => ({
-      presets: [...this.deps.content.list('rule_preset')].sort((a, b) => Number(b.recommended) - Number(a.recommended) || a.order - b.order),
-      worldPresets: this.deps.content.list('world_preset'),
-    }));
+  newGameOptions(): Promise<NewGameOptions> {
+    return this.serial(() => {
+      const c = this.deps.content;
+      return {
+        presets: [...c.list('rule_preset')].sort((a, b) => Number(b.recommended) - Number(a.recommended) || a.order - b.order),
+        worldPresets: c.list('world_preset'),
+        species: c.list('species').filter((s) => s.playable),
+        backgrounds: c.list('background'),
+        attributePresets: c.list('attribute_preset'),
+        skills: c.list('skill'),
+      };
+    });
   }
 
   diagnostics(): Promise<Diagnostics> {

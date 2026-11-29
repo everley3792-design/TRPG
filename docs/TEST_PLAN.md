@@ -2,7 +2,7 @@
 
 Run everything: `npm run check` (typecheck + tests + content validation).
 
-## Current suite — 155 tests, all passing (2026-11-29, v0.5.0)
+## Current suite — 188 tests, all passing (2026-11-29, v0.6.0)
 
 | File | Layer | Covers |
 |---|---|---|
@@ -18,11 +18,21 @@ Run everything: `npm run check` (typecheck + tests + content validation).
 | `tests/integration/weather.test.ts` | integration + simulation | determinism per seed; a full simulated year: seasonal and diurnal temperature, snow only in Stillfrost, no rain in hard frost, persistence keeps change rate in 10–45%; exposure outdoors / under cover / indoors / rule off; leg slowdown outdoor vs indoor; weather turning mid-journey slows the remaining legs; regions without climate; player cannot set weather |
 | `tests/unit/sql-readonly.test.ts` | unit | read-only SQL classifier (WITH…DELETE, string literals, stacked statements, RETURNING, pragmas) |
 | `tests/integration/npcs.test.ts` | integration + simulation | initial placement and levels; presence without names; important NPCs walk and arrive at the computed minute; level 3 appears without transit; level 4 refreshed when the player enters the region; promotion integrates needs first; abstract integration equals hour-by-hour simulation; **all 9 NPCs for 30 days, calm and real climate, never critical, positions match schedules**; persistence |
+| `tests/unit/d20.test.ts` | unit | modifier formula, outcome bands, breakdown, natural 20/1 shift one band only, advantage/disadvantage (incl. measured rate), automatic, opposed, group, extended |
+| `tests/unit/character-rules.test.ts` | unit | point-buy costs and budget, experience levels and caps, names in any script |
+| `tests/integration/character.test.ts` | integration | creation with species/background/adulthood; refusals (under age, under species maturity, no adulthood confirmation, over budget, bad name, unknown species); creating later for old worlds, once; transparent study check with outcome-scaled experience; checks not player-callable; levelling, self-study cap, instruction; mishap on critical failure; Veyl thirst; cold felt by species |
 | `tests/integration/fixtures.test.ts` | compatibility | every save in `tests/fixtures/saves/` loads, verifies, plays and re-saves |
 | `tests/simulation/clock-long-run.test.ts` | simulation | one simulated year with irregular steps (each boundary once), step limit, 2,000-action perf budget, pruning keeps dedupe guards |
 | `tests/architecture/boundaries.test.ts` | architecture | table ownership, schema coverage, module import rules, kernel/UI separation, no nondeterminism in modules |
 
 ## Manual / scripted checks
+
+0.6.0: production build in headless Chromium (en, zh-TW): five-step creation
+(Veyl, Scholar's Ward, Scholar preset → 7/8/14/15/15/8 with species
+modifiers; + disabled at budget; Next blocked until name and adulthood) →
+Library → wait for opening → research 2 h: check line "Intelligence +
+Research vs DC 12", dice card (d20 15 +2 +1 = 18, Success) scrolled into
+view, outcome text, +20 experience, sheet shows Research. Zero console errors.
 
 0.5.0: production build in headless Chromium: the day porter at work in the
 Gatehouse (description expands on tap, name withheld); the Refectory at

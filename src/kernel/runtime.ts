@@ -106,6 +106,8 @@ export interface NewGameSetup {
   rulePreset?: string;
   /** Explicit rule values chosen at new game, by rule id (validated by the rules module). */
   rules: Record<string, unknown>;
+  /** The player character (validated by the character module). Absent = created later in play. */
+  character?: unknown;
 }
 
 export interface SubscriberFailure {
@@ -185,6 +187,7 @@ export class GameRuntime {
       presetId: z.string().min(1),
       rulePreset: z.string().min(1).optional(),
       rules: z.record(z.string(), z.unknown()).default({}),
+      character: z.unknown().optional(),
     });
     this.commands.set('kernel.new_game', {
       type: 'kernel.new_game',

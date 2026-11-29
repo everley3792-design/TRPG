@@ -31,7 +31,7 @@ export function NewWorldScreen(props: { busy: boolean; onBack: () => void; onBeg
         ))}
       </div>
       <p class="faint" style={{ margin: 0, fontSize: 'var(--fs-sm)' }}>{t('ui.newworld.later')}</p>
-      <button class="btn primary compact" disabled={!chosen || props.busy} onClick={() => chosen && props.onBegin(chosen)}>{t('ui.newworld.begin')}</button>
+      <button class="btn primary compact" disabled={!chosen || props.busy} onClick={() => chosen && props.onBegin(chosen)}>{t('ui.create.next')}</button>
     </main>
   );
 }

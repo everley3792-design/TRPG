@@ -1,0 +1,49 @@
+import { useEffect, useState } from 'preact/hooks';
+import { PROFICIENCY } from '../../kernel/core/d20';
+import { ATTRIBUTES } from '../../kernel/core/d20';
+import type { CharacterSheet } from '../../kernel/modules/character/character.module';
+import { TopBar } from '../components';
+import { useT } from '../i18n';
+import { useServices } from '../kernel-context';
+
+const sign = (n: number) => (n >= 0 ? `+${n}` : `${n}`);
+const CATEGORIES = ['academic', 'magic', 'combat', 'social', 'exploration', 'lifestyle'] as const;
+
+export function CharacterSheetScreen(props: { onBack: () => void }) {
+  const t = useT();
+  const { kernel, fail } = useServices();
+  const [c, setC] = useState<CharacterSheet | null>(null);
+  useEffect(() => { kernel.api.query<CharacterSheet | null>('character.sheet').then(setC, fail); }, []);
+  if (!c) return <main class="screen"><TopBar title={t('ui.sheet.title')} onBack={props.onBack} /><p class="faint">{t('ui.common.loading')}</p></main>;
+  return (
+    <main class="screen">
+      <TopBar eyebrow={t('ui.sheet.title')} title={c.name} onBack={props.onBack} />
+      <p class="muted" style={{ margin: 0 }}>{t(c.species.name_key)} · {t(c.background.name_key)} · {t('ui.sheet.age', { age: c.age })}</p>
+      <section class="panel">
+        <p class="eyebrow">{t('ui.sheet.attributes')}</p>
+        <dl class="kv">
+          {ATTRIBUTES.map((a) => <><dt>{t(`attr.${a}`)}</dt><dd class="mono">{c.attributes[a].score} ({sign(c.attributes[a].modifier)})</dd></>)}
+        </dl>
+      </section>
+      {CATEGORIES.map((cat) => (
+        <section class="panel" key={cat}>
+          <p class="eyebrow">{t(`skill_category.${cat}`)}</p>
+          <ul class="list">
+            {c.skills.filter((s) => s.category === cat).sort((a, b) => b.xp - a.xp || a.id.localeCompare(b.id)).map((s) => {
+              const prev = [0, 60, 200, 500, 1100, 2300][s.level]!;
+              const pct = s.next ? Math.min(100, ((s.xp - prev) / (s.next - prev)) * 100) : 100;
+              return (
+                <li key={s.id} class={`skill-row ${s.level > 0 ? 'trained' : ''}`}>
+                  <span class="skill-name">{t(s.name_key)} <span class="faint mono">{t(`attr.${s.attribute}.short`)}</span></span>
+                  <span class="tag">{t(`proficiency.${PROFICIENCY[s.level]}`)}</span>
+                  {s.xp > 0 && <span class="xp" title={s.next ? t('ui.sheet.xp', { xp: Math.floor(s.xp), next: s.next }) : ''}><span style={{ width: `${pct}%` }} /></span>}
+                  {s.capped && s.next && s.xp >= s.next - 1 && <span class="faint" style={{ gridColumn: '1 / -1', fontSize: 'var(--fs-xs)' }}>{t('ui.sheet.self_cap')}</span>}
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))}
+    </main>
+  );
+}

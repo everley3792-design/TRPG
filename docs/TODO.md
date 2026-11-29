@@ -10,7 +10,9 @@
    player identity row moves to Phase 2 character creation.
 4. ~~Phase 1.3 — Weather~~ — done in 0.4.0.
 5. ~~Phase 1.4 — NPC schedules and simulation levels~~ — done in 0.5.0.
-5a. **Phase 2 — Character creation, species, attributes, skills, D20** (next).
+5a. ~~Phase 2.1 — character creation, species, D20, skills~~ — done in 0.6.0.
+5c. **Phase 2.2 — inventory, equipment, status conditions** (next).
+5d. Phase 2.3 — basic combat, derived stats (HP/MP/SP/AC), progression.
 5b. Cheaper level-3 NPC handling before the cast grows past a few dozen.
 6. ~~Replace the Foundation Harness with the location view~~ — done in 0.2.0.
 7. Settings screen: text size, reduced motion, language. (World Rules screen

@@ -1,0 +1,57 @@
+{
+  "type": "attribute_preset",
+  "definitions": [
+    {
+      "id": "attribute_preset.scholar",
+      "name_key": "attribute_preset.scholar.name",
+      "description_key": "attribute_preset.scholar.desc",
+      "scores": {
+        "str": 8,
+        "dex": 8,
+        "con": 13,
+        "int": 15,
+        "wis": 14,
+        "cha": 8
+      }
+    },
+    {
+      "id": "attribute_preset.duelist",
+      "name_key": "attribute_preset.duelist.name",
+      "description_key": "attribute_preset.duelist.desc",
+      "scores": {
+        "str": 14,
+        "dex": 15,
+        "con": 13,
+        "int": 8,
+        "wis": 8,
+        "cha": 8
+      }
+    },
+    {
+      "id": "attribute_preset.envoy",
+      "name_key": "attribute_preset.envoy.name",
+      "description_key": "attribute_preset.envoy.desc",
+      "scores": {
+        "str": 8,
+        "dex": 10,
+        "con": 8,
+        "int": 13,
+        "wis": 13,
+        "cha": 15
+      }
+    },
+    {
+      "id": "attribute_preset.all_rounder",
+      "name_key": "attribute_preset.all_rounder.name",
+      "description_key": "attribute_preset.all_rounder.desc",
+      "scores": {
+        "str": 12,
+        "dex": 12,
+        "con": 12,
+        "int": 12,
+        "wis": 12,
+        "cha": 12
+      }
+    }
+  ]
+}

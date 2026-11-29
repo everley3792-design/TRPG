@@ -20,6 +20,8 @@ import { z } from 'zod';
 import type { ActivityDef } from '../../content/schema';
 import { GameError } from '../../core/errors';
 import type { SqlDb } from '../../data/sql';
+import { PRACTICE_MULTIPLIER } from '../../core/character-rules';
+import type { Outcome } from '../../core/d20';
 import type { GameModule, QueryContext } from '../../runtime';
 
 const PLAYER = 'player';
@@ -38,6 +40,20 @@ export interface AvailableActivity {
   available: boolean;
   /** Why it cannot start now (string key + params), when unavailable. */
   reason: { key: string; params?: Record<string, string | number> } | null;
+  /** The check rolled at the start, if any (shown before choosing). */
+  check: { attribute: string; skill: string | null; dc: number; label_key: string } | null;
+  /** The skill practised, if any. */
+  practice: { skill: string; xp_per_hour: number } | null;
+}
+
+export interface PerformResult {
+  minutes: number;
+  stoppedEarly: boolean;
+  done_key: string;
+  check: unknown | null;
+  outcome_key: string | null;
+  mishap_key: string | null;
+  practice: { skill: string; gained: number; level: number; improved: boolean; capped: boolean } | null;
 }
 
 function current(db: SqlDb, entity: string) {
@@ -65,12 +81,13 @@ function blocker(ctx: QueryContext, entity: string, def: ActivityDef): Available
     const n = needValue(ctx, entity, def.refuse_if_above.need);
     if (n && n.enabled && n.value >= def.refuse_if_above.value) return { key: def.refuse_if_above.reason_key };
   }
+  if ((def.check || def.practice) && ctx.hasQuery('character.sheet') && !ctx.query('character.sheet', { entity })) return { key: 'ui.activity.needs_character' };
   return null;
 }
 
 export const activitiesModule: GameModule = {
   id: 'activities',
-  dependsOn: ['world', 'needs'],
+  dependsOn: ['world', 'needs', 'character', 'dice'],
   ownsTables: ['entity_activity'],
 
   install(api) {
@@ -101,6 +118,8 @@ export const activitiesModule: GameModule = {
           untilFull: def.until_full && target?.enabled ? { need: def.until_full.need, maxMinutes: def.until_full.max_minutes, label_key: def.until_full.label_key } : null,
           available: b === null,
           reason: b,
+          check: def.check ? { attribute: def.check.attribute, skill: def.check.skill ?? null, dc: def.check.dc, label_key: def.check.label_key } : null,
+          practice: def.practice ? { skill: def.practice.skill, xp_per_hour: def.practice.xp_per_hour } : null,
         });
       }
       return out;
@@ -127,8 +146,18 @@ export const activitiesModule: GameModule = {
         if (!def.any_duration && !def.durations.includes(p.minutes)) return `Duration must be one of ${def.durations.join(', ')} minutes`;
         return null;
       },
-      execute(ctx, p) {
+      execute(ctx, p): PerformResult {
         const def = defOf(p.activity);
+        // 1. The check is rolled as the attempt begins; a critical failure has its mishap at once.
+        let check: { outcome: Outcome } | null = null;
+        let mishap_key: string | null = null;
+        if (def.check) {
+          check = ctx.dispatch<{ outcome: Outcome }>('dice.check', { entity: PLAYER, attribute: def.check.attribute, ...(def.check.skill ? { skill: def.check.skill } : {}), dc: def.check.dc, label_key: def.check.label_key });
+          if (check.outcome === 'critical_failure' && def.mishap) {
+            for (const [need, delta] of Object.entries(def.mishap.need_deltas)) ctx.dispatch('needs.adjust', { entity: PLAYER, need, delta, reason: def.id });
+            mishap_key = def.mishap.text_key;
+          }
+        }
         ctx.db.run('INSERT INTO entity_activity (entity_id, activity_id, started_at) VALUES (?, ?, ?)', [PLAYER, def.id, ctx.worldMinute()]);
         let spent = 0;
         let stoppedEarly = false;
@@ -148,8 +177,17 @@ export const activitiesModule: GameModule = {
           }
         }
         ctx.db.run('DELETE FROM entity_activity WHERE entity_id = ?', [PLAYER]);
-        ctx.emit({ type: 'activities.completed', payload: { entity: PLAYER, activity: def.id, minutes: spent, stoppedEarly }, entityIds: [PLAYER, def.id] });
-        return { minutes: spent, stoppedEarly, done_key: def.done_key! };
+        // 2. Practice: experience for the time spent, scaled by how the attempt went.
+        let practice: PerformResult['practice'] = null;
+        if (def.practice && spent > 0) {
+          const mult = check ? PRACTICE_MULTIPLIER[check.outcome] : 1;
+          const r = ctx.dispatch<{ gained: number; level: number; improved: boolean; capped: boolean }>('character.practice', {
+            entity: PLAYER, skill: def.practice.skill, xp: Math.round(def.practice.xp_per_hour * (spent / 60) * mult * 100) / 100, source: 'self',
+          });
+          practice = { skill: def.practice.skill, ...r };
+        }
+        ctx.emit({ type: 'activities.completed', payload: { entity: PLAYER, activity: def.id, minutes: spent, stoppedEarly, outcome: check?.outcome ?? null }, entityIds: [PLAYER, def.id] });
+        return { minutes: spent, stoppedEarly, done_key: def.done_key!, check, outcome_key: check ? def.outcome_keys?.[check.outcome] ?? null : null, mishap_key, practice };
       },
     });
 

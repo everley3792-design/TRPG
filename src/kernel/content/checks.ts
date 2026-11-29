@@ -4,11 +4,12 @@
  * pack and file that defined the offending definition.
  */
 import type { ContentIssue, ContentRegistry } from './registry';
+import { checkPointBuy } from '../core/character-rules';
 import { checkRuleValue } from './rules';
 
 type Check = (r: ContentRegistry) => ContentIssue[];
 
-const at = (r: ContentRegistry, type: 'location' | 'rule' | 'rule_preset' | 'need' | 'climate' | 'temperature_band' | 'schedule' | 'npc', id: string, severity: ContentIssue['severity'], message: string): ContentIssue => {
+const at = (r: ContentRegistry, type: 'location' | 'rule' | 'rule_preset' | 'need' | 'climate' | 'temperature_band' | 'schedule' | 'npc' | 'attribute_preset' | 'species' | 'background', id: string, severity: ContentIssue['severity'], message: string): ContentIssue => {
   const e = r.entry(type, id);
   return { severity, pack: e?.pack ?? '?', path: e?.path ?? '?', message };
 };
@@ -166,4 +167,26 @@ const schedules: Check = (r) => {
   return out;
 };
 
-export const REGISTRY_CHECKS: readonly Check[] = [parentCycles, travelEdges, reachability, ruleValues, climates, schedules];
+/**
+ * Character content: presets must be legal point buys; species modifiers are
+ * trade-offs (each within ±2, total at most +2) so no people is simply better;
+ * backgrounds list distinct skills.
+ */
+const characters: Check = (r) => {
+  const out: ContentIssue[] = [];
+  for (const p of r.list('attribute_preset')) {
+    const problem = checkPointBuy(p.scores);
+    if (problem) out.push(at(r, 'attribute_preset', p.id, 'error', problem));
+  }
+  for (const s of r.list('species')) {
+    const mods = Object.values(s.attribute_modifiers) as number[];
+    if (mods.some((m) => Math.abs(m) > 2)) out.push(at(r, 'species', s.id, 'error', 'attribute modifiers must be within ±2'));
+    if (mods.reduce((a, b) => a + b, 0) > 2) out.push(at(r, 'species', s.id, 'error', 'attribute modifiers may total at most +2 — give strengths a cost'));
+  }
+  for (const b of r.list('background')) {
+    if (new Set(b.skills).size !== b.skills.length) out.push(at(r, 'background', b.id, 'error', 'lists a skill twice'));
+  }
+  return out;
+};
+
+export const REGISTRY_CHECKS: readonly Check[] = [parentCycles, travelEdges, reachability, ruleValues, climates, schedules, characters];

@@ -46,7 +46,8 @@ Version ranges: `1.2.3`, `>=`, `>`, `<=`, `<`, `^`, `~`, `*`, space = AND,
 
 Types available now: `calendar`, `flag`, `world_preset`, `strings`, `region`,
 `location`, `rule`, `rule_preset`, `need`, `activity`, `weather`, `climate`,
-`temperature_band`, `schedule`, `npc`. Their
+`temperature_band`, `schedule`, `npc`, `skill`, `species`, `background`,
+`attribute_preset`. Their
 fields are defined in `src/kernel/content/schema.ts` and documented in
 [DATA_SCHEMA.md](DATA_SCHEMA.md).
 
@@ -132,6 +133,21 @@ exactly how the test suite pins calm weather (`tests/helpers.ts`).
 `adult` must always be stated explicitly. Give every NPC enough sleep (about
 8 h) and three meals: the test suite runs every NPC for 30 simulated days and
 fails if any need reaches *critical*.
+
+## Example: a practice activity
+
+```json
+{ "id": "activity.my_pack.sketch", "name_key": "…", "done_key": "…", "location_tags": ["study"],
+  "durations": [60, 120],
+  "practice": { "skill": "skill.ancient_civilizations", "xp_per_hour": 8 },
+  "check": { "attribute": "int", "skill": "skill.ancient_civilizations", "dc": 13, "label_key": "…" },
+  "mishap": { "need_deltas": { "need.energy": -5 }, "text_key": "…" },
+  "outcome_keys": { "success": "…", "failure": "…" } }
+```
+
+A new species must keep its attribute modifiers within ±2 and totalling at
+most +2, and set `min_player_age` to at least 18 and at least its
+`maturity_age`.
 
 ## Validate
 

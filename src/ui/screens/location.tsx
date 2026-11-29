@@ -1,8 +1,12 @@
-import { useEffect, useMemo, useState } from 'preact/hooks';
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { CalendarDef, RegionDef } from '../../kernel/content/schema';
 import type { SessionSnapshot } from '../../kernel/engine';
 import { minutesUntil } from '../../kernel/core/calendar';
-import type { AvailableActivity } from '../../kernel/modules/activities/activities.module';
+import type { AvailableActivity, PerformResult } from '../../kernel/modules/activities/activities.module';
+import type { CheckOutcome } from '../../kernel/modules/dice/dice.module';
+import type { CharacterSheet } from '../../kernel/modules/character/character.module';
+import { PROFICIENCY } from '../../kernel/core/d20';
+import { DiceCard } from '../components/dice';
 import type { ClockNow } from '../../kernel/modules/clock/clock.module';
 import type { NeedState } from '../../kernel/modules/needs/needs.module';
 import type { NpcPresence } from '../../kernel/modules/npcs/npcs.module';
@@ -19,7 +23,7 @@ type RouteInfo = { ok: true; minutes: number; hops: { to: string }[] } | { ok: f
 interface Pending { to: string; name: string; route: RouteInfo }
 
 /** The player's view of where they are: the place, the way on, and the time it costs. */
-export function LocationScreen(props: { initial: SessionSnapshot; onExit: () => void; onDiagnostics: () => void; onRules: () => void }) {
+export function LocationScreen(props: { initial: SessionSnapshot; onExit: () => void; onDiagnostics: () => void; onRules: () => void; onCharacter: () => void }) {
   const t = useT();
   const { kernel, notify, fail } = useServices();
   const [clock, setClock] = useState<ClockNow>(props.initial.clock);
@@ -30,6 +34,13 @@ export function LocationScreen(props: { initial: SessionSnapshot; onExit: () => 
   const [activities, setActivities] = useState<AvailableActivity[]>([]);
   const [weather, setWeather] = useState<WeatherHere | null>(null);
   const [people, setPeople] = useState<NpcPresence[]>([]);
+  const [result, setResult] = useState<{ check: CheckOutcome | null; lines: string[] } | null>(null);
+  const [skillNames, setSkillNames] = useState<Record<string, string>>({});
+  const placeRef = useRef<HTMLElement>(null);
+  // Actions sit low on the page and their results appear under the place heading: bring the result into view.
+  const showResult = () => requestAnimationFrame(() => placeRef.current?.scrollIntoView({
+    behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start',
+  }));
   const [regions, setRegions] = useState<RegionDef[]>([]);
   const [narration, setNarration] = useState<string | null>(null);
   const [pending, setPending] = useState<Pending | null>(null);
@@ -55,6 +66,7 @@ export function LocationScreen(props: { initial: SessionSnapshot; onExit: () => 
       .then(([c, r]) => { setCal(c); setRegions(r); })
       .catch(fail);
     refresh().catch(fail);
+    kernel.api.query<CharacterSheet | null>('character.sheet').then((c) => c && setSkillNames(Object.fromEntries(c.skills.map((s) => [s.id, t(s.name_key)])))).catch(() => undefined);
     const tick = setInterval(() => kernel.api.snapshot().then((s) => s && setPlaytime(s.playtimeSeconds), () => undefined), 15000);
     return () => clearInterval(tick);
   }, []);
@@ -67,12 +79,14 @@ export function LocationScreen(props: { initial: SessionSnapshot; onExit: () => 
 
   const go = (to: string) => act(async () => {
     setPending(null);
+    setResult(null);
     const out = await kernel.api.dispatch<{ minutes: number; path: string[] }>('world.travel', { to });
     if (!out.ok) { notify('error', t('ui.error.generic', { message: out.error.message })); return; }
     const name = nameOf(t, map, here, to);
     const via = out.result.path.slice(0, -1).map((id) => nameOf(t, map, here, id));
     const base = t('ui.world.travelled', { place: name, minutes: out.result.minutes });
     setNarration(via.length ? t('ui.world.with_via', { text: base, via: t('ui.world.travel_via', { via: via.join(t('ui.common.list_sep')) }) }) : base);
+    showResult();
   });
 
   const ask = async (to: string) => {
@@ -84,9 +98,21 @@ export function LocationScreen(props: { initial: SessionSnapshot; onExit: () => 
   };
 
   const perform = (activity: string, opts: { minutes?: number; untilFull?: boolean }) => act(async () => {
-    const out = await kernel.api.dispatch<{ minutes: number; done_key: string }>('activities.perform', { activity, ...opts });
+    const out = await kernel.api.dispatch<PerformResult>('activities.perform', { activity, ...opts });
     if (!out.ok) { notify('warn', t(out.error.message)); return; }
-    setNarration(t(out.result.done_key, { duration: formatMinutes(t, out.result.minutes), minutes: out.result.minutes }));
+    const r = out.result;
+    setNarration(t(r.done_key, { duration: formatMinutes(t, r.minutes), minutes: r.minutes }));
+    const lines: string[] = [];
+    if (r.mishap_key) lines.push(t(r.mishap_key));
+    if (r.outcome_key) lines.push(t(r.outcome_key));
+    if (r.practice) {
+      const name = skillNames[r.practice.skill] ?? r.practice.skill;
+      if (r.practice.gained > 0) lines.push(t('ui.practice.gained', { skill: name, xp: r.practice.gained }));
+      if (r.practice.improved) lines.push(t('ui.practice.improved', { skill: name, level: t(`proficiency.${PROFICIENCY[r.practice.level]}`) }));
+      if (r.practice.capped) lines.push(t('ui.practice.capped', { skill: name }));
+    }
+    setResult(r.check || lines.length ? { check: (r.check as CheckOutcome | null) ?? null, lines } : null);
+    showResult();
   });
 
   const save = (target: string, kind: 'manual' | 'quick') => act(async () => {
@@ -121,13 +147,15 @@ export function LocationScreen(props: { initial: SessionSnapshot; onExit: () => 
       )}
 
       {here && (
-        <article class="place">
+        <article class="place" ref={placeRef}>
           <p class="eyebrow">{t(here.region.name_key)}{here.parent ? ` · ${t(here.parent.name_key)}` : ''}</p>
           <h2>{t(here.location.name_key)}</h2>
           {weather && (weather.environment === 'indoor'
             ? <p class="weather faint">{t('ui.weather.outside', { weather: t(weather.weather.name_key), temp: weather.temperature })}</p>
             : <p class={`weather ${weather.weather.magical ? 'magical' : ''}`}>{t('ui.weather.line', { weather: t(weather.weather.name_key), temp: weather.temperature, band: weather.band ? t(weather.band.name_key) : '' })}</p>)}
           {narration && <p class="narration">{narration}</p>}
+          {result?.check && <DiceCard check={result.check} skillName={result.check.skill ? skillNames[result.check.skill] : undefined} />}
+          {result?.lines.map((l) => <p class="narration result-line">{l}</p>)}
           <p class="prose">{t(here.location.description_key)}</p>
           {weather && weather.environment === 'outdoor' && <p class="prose weather-prose">{t(weather.weather.description_key)}</p>}
           {here.visitCount <= 1 && clock.minuteOfEpoch - here.sinceMinute < 60 && <span class="tag warn">{t('ui.world.first_visit')}</span>}
@@ -186,6 +214,7 @@ export function LocationScreen(props: { initial: SessionSnapshot; onExit: () => 
           {activities.map((a) => (
             <li key={a.id}>
               <span class="slot-head"><span>{t(a.name_key)}</span></span>
+              {a.check && <span class="check-line">{t('ui.activity.check', { label: t(a.check.label_key), dc: a.check.dc })}{a.practice ? ` · ${t('ui.activity.practises', { skill: skillNames[a.practice.skill] ?? '' })}` : ''}</span>}
               {a.available ? (
                 <div class="row">
                   {a.durations.map((m) => <button key={m} class="btn compact" disabled={busy} onClick={() => perform(a.id, { minutes: m })}>{formatMinutes(t, m)}</button>)}
@@ -218,6 +247,7 @@ export function LocationScreen(props: { initial: SessionSnapshot; onExit: () => 
           <dt>{t('ui.harness.seed')}</dt><dd class="mono">{props.initial.seed}</dd>
         </dl>
         <div class="row">
+          <button class="btn compact" onClick={props.onCharacter}>{t('ui.world.character')}</button>
           <button class="btn compact" onClick={props.onRules}>{t('ui.world.rules')}</button>
           <button class="btn compact" onClick={props.onDiagnostics}>{t('ui.world.dev_tools')}</button>
         </div>

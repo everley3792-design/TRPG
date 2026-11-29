@@ -4,11 +4,12 @@ import { migration0002 } from './0002_world_locations';
 import { migration0003 } from './0003_rules_needs_activities';
 import { migration0004 } from './0004_weather';
 import { migration0005 } from './0005_npcs';
+import { migration0006 } from './0006_characters';
 
 /**
  * Ordered list of all save-schema migrations. Append only — never edit or
  * reorder a migration that has shipped, or existing saves will diverge.
  */
-export const MIGRATIONS: readonly Migration[] = [migration0001, migration0002, migration0003, migration0004, migration0005];
+export const MIGRATIONS: readonly Migration[] = [migration0001, migration0002, migration0003, migration0004, migration0005, migration0006];
 
 export const LATEST_SCHEMA_VERSION = MIGRATIONS[MIGRATIONS.length - 1]!.version;

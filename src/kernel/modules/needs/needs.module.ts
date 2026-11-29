@@ -72,10 +72,15 @@ function exposureOf(ctx: QueryContext, entity: string): Record<string, number> {
   return ctx.hasQuery('weather.exposure') ? ctx.query<Record<string, number>>('weather.exposure', { entity }) : {};
 }
 
-export function ratePerHour(rules: NeedRules, def: NeedDef, activity: ActivityDef | undefined, exposure: Record<string, number> = {}): number {
+/** Species need multipliers for an entity (character module, if installed). */
+function speciesOf(ctx: QueryContext, entity: string): Record<string, number> {
+  return ctx.hasQuery('character.need_multipliers') ? ctx.query<Record<string, number>>('character.need_multipliers', { entity }) : {};
+}
+
+export function ratePerHour(rules: NeedRules, def: NeedDef, activity: ActivityDef | undefined, exposure: Record<string, number> = {}, species: Record<string, number> = {}): number {
   const mult = rules.mult;
   const scale = (r: number) => (r < 0 ? r * mult : r);
-  return -def.decay_per_hour * mult + scale(activity?.need_rates[def.id] ?? 0) + scale(exposure[def.id] ?? 0);
+  return -def.decay_per_hour * mult * (species[def.id] ?? 1) + scale(activity?.need_rates[def.id] ?? 0) + scale(exposure[def.id] ?? 0);
 }
 
 function rowsOf(ctx: QueryContext, entity: string) {
@@ -111,6 +116,7 @@ export const needsModule: GameModule = {
       const entity = args?.entity ?? PLAYER;
       const activity = activityOf(ctx, entity);
       const exposure = exposureOf(ctx, entity);
+      const species = speciesOf(ctx, entity);
       const rules = readRules(ctx);
       return rowsOf(ctx, entity)
         .map((r) => ({ r, def: api.content.get('need', r.need_id) }))
@@ -118,7 +124,7 @@ export const needsModule: GameModule = {
         .sort((a, b) => a.def.order - b.def.order)
         .map(({ r, def }) => {
           const on = enabled(rules, def);
-          return { id: def.id, name_key: def.name_key, value: r.value, state: r.state, enabled: on, ratePerHour: on ? ratePerHour(rules, def, activity, exposure) : 0, updatedAt: r.updated_at };
+          return { id: def.id, name_key: def.name_key, value: r.value, state: r.state, enabled: on, ratePerHour: on ? ratePerHour(rules, def, activity, exposure, species) : 0, updatedAt: r.updated_at };
         });
     });
 
@@ -130,10 +136,11 @@ export const needsModule: GameModule = {
       for (const entity of entities) {
         const activity = activityOf(ctx, entity);
         const exposure = exposureOf(ctx, entity);
+        const species = speciesOf(ctx, entity);
         for (const row of rowsOf(ctx, entity)) {
           const def = ctx.content.get('need', row.need_id);
           if (!def) continue; // need from a removed pack: frozen
-          const delta = enabled(rules, def) ? (ratePerHour(rules, def, activity, exposure) * minutes) / 60 : 0;
+          const delta = enabled(rules, def) ? (ratePerHour(rules, def, activity, exposure, species) * minutes) / 60 : 0;
           setValue(ctx, entity, def, row, row.value + delta);
         }
       }
@@ -190,14 +197,15 @@ export const needsModule: GameModule = {
         const segs = p.segments.map((seg) => ({
           minutes: seg.minutes,
           activity: seg.activity ? ctx.content.get('activity', seg.activity) : undefined,
-          exposure: seg.location && ctx.hasQuery('weather.exposure_at') ? ctx.query<Record<string, number>>('weather.exposure_at', { location: seg.location }) : {},
+          exposure: seg.location && ctx.hasQuery('weather.exposure_at') ? ctx.query<Record<string, number>>('weather.exposure_at', { location: seg.location, entity: p.entity }) : {},
         }));
+        const species = speciesOf(ctx, p.entity);
         for (const row of rowsOf(ctx, p.entity)) {
           const def = ctx.content.get('need', row.need_id);
           if (!def) continue;
           let v = row.value;
           if (enabled(rules, def)) {
-            for (const seg of segs) v = clamp(v + (ratePerHour(rules, def, seg.activity, seg.exposure) * seg.minutes) / 60); // clamp per segment, as a lived day would
+            for (const seg of segs) v = clamp(v + (ratePerHour(rules, def, seg.activity, seg.exposure, species) * seg.minutes) / 60); // clamp per segment, as a lived day would
           }
           setValue(ctx, p.entity, def, row, v);
         }

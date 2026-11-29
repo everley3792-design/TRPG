@@ -1,5 +1,18 @@
 # Release Notes
 
+## 0.6.0 — Who you are (2026-11-29, internal)
+
+* Create your character: choose your people (Human, Veyl, Ashkin or Aethari —
+  each with real strengths and costs), your background, your attributes
+  (presets or point buy), your name and age.
+* Your skills grow by practice. Research and read history in the Vellum
+  Library, drill in the Warding Yard, tend the Glass Gardens. Each session
+  rolls a d20 check — shown in full — and how well it goes decides how much
+  you learn. Some failures sting.
+* A Veyl shrugs off cold that would tire a human; an Ashkin hungers sooner.
+* Your character sheet shows your attributes and every skill.
+* Older worlds load, then ask you to create your character before continuing.
+
 ## 0.5.0 — People (2026-11-29, internal)
 
 * Aetherion and Lowmere are inhabited: porters, the housemistress, the cook,

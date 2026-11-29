@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import type { HereView } from '../../src/kernel/modules/world/world.module';
 import { readHeader } from '../../src/kernel/save/envelope';
 import { MemoryStorage } from '../../src/kernel/save/storage';
-import { newEngine, ok } from '../helpers';
+import { HERO, newEngine, ok } from '../helpers';
 
 /**
  * Backward compatibility gate (risk R8): every save fixture produced by a past
@@ -35,6 +35,9 @@ describe('save fixtures from past releases', () => {
     expect(await engine.query('weather.region', { region: 'region.aetherion' })).not.toBeNull();
     const levels = await engine.query<Record<string, number>>('npcs.levels');
     expect(Object.values(levels).reduce((a, b) => a + b, 0)).toBeGreaterThan(0); // the cast exists in upgraded worlds
+    // Worlds from before character creation get a character before play continues.
+    if (!(await engine.query('character.sheet'))) ok(await engine.dispatch('character.create', HERO));
+    expect(await engine.query('character.sheet')).not.toBeNull();
     const here = await engine.query<HereView>('world.here');
     ok(await engine.dispatch('world.travel', { to: here.exits[0]!.to }));
     ok(await engine.dispatch('clock.advance', { minutes: 60, reason: 'fixture check' }));

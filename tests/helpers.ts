@@ -8,7 +8,7 @@ import type { GameModule, NewGameSetup } from '../src/kernel/runtime';
 import { MemoryStorage } from '../src/kernel/save/storage';
 import { GameSession } from '../src/kernel/session';
 
-export const GAME_VERSION = '0.5.0';
+export const GAME_VERSION = '0.6.0';
 let sqlPromise: Promise<SqlJsStatic> | null = null;
 export const getSQL = () => (sqlPromise ??= initSqlJs());
 
@@ -56,14 +56,20 @@ export function loadContent(extra: RawPack[] = []): ContentRegistry {
 
 export function quietLogs(): LogHub { return new LogHub(2000, 'debug'); }
 
-export async function newSession(opts: { extraModules?: GameModule[]; extraPacks?: RawPack[]; seed?: string; calm?: boolean } = {}) {
+/** A legal default player character for tests that need one. */
+export const HERO = {
+  name: 'Aster Vale', species: 'species.human', background: 'background.scholars_ward', age: 19, adult: true as const,
+  attributes: { str: 8, dex: 8, con: 13, int: 15, wis: 14, cha: 8 },
+};
+
+export async function newSession(opts: { extraModules?: GameModule[]; extraPacks?: RawPack[]; seed?: string; calm?: boolean; character?: unknown } = {}) {
   const SQL = await getSQL();
   const content = loadContent([...(opts.extraPacks ?? [testPack]), ...(opts.calm === false ? [] : [calmPack])]);
   const logs = quietLogs();
   const now = () => new Date('2026-01-01T00:00:00Z');
   const modules = [...coreModules({ gameVersion: GAME_VERSION, now }), ...(opts.extraModules ?? [])];
   const deps = { SQL, content, logs, gameVersion: GAME_VERSION, now, modules };
-  const session = GameSession.create(deps, { ...SETUP, seed: opts.seed ?? SETUP.seed });
+  const session = GameSession.create(deps, { ...SETUP, seed: opts.seed ?? SETUP.seed, ...(opts.character ? { character: opts.character } : {}) });
   return { session, deps, content, logs };
 }
 

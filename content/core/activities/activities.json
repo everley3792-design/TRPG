@@ -213,6 +213,195 @@
       "need_rates": {
         "need.hygiene": 200
       }
+    },
+    {
+      "id": "activity.study.research",
+      "name_key": "activity.study.research.name",
+      "done_key": "activity.study.research.done",
+      "doing_key": "activity.study.research.doing",
+      "outcome_keys": {
+        "critical_success": "activity.study.research.outcome.critical_success",
+        "success": "activity.study.research.outcome.success",
+        "partial": "activity.study.research.outcome.partial",
+        "failure": "activity.study.research.outcome.failure",
+        "critical_failure": "activity.study.research.outcome.critical_failure"
+      },
+      "location_tags": [
+        "study"
+      ],
+      "hours": [
+        {
+          "from": 7,
+          "to": 22
+        }
+      ],
+      "hours_key": "activity.study.hours",
+      "durations": [
+        60,
+        120,
+        180
+      ],
+      "practice": {
+        "skill": "skill.research",
+        "xp_per_hour": 10
+      },
+      "check": {
+        "attribute": "int",
+        "skill": "skill.research",
+        "dc": 12,
+        "label_key": "activity.study.research.check"
+      },
+      "need_rates": {
+        "need.energy": -2
+      },
+      "mishap": {
+        "need_deltas": {
+          "need.energy": -8
+        },
+        "text_key": "activity.study.research.mishap"
+      }
+    },
+    {
+      "id": "activity.study.history",
+      "name_key": "activity.study.history.name",
+      "done_key": "activity.study.history.done",
+      "doing_key": "activity.study.history.doing",
+      "outcome_keys": {
+        "critical_success": "activity.study.history.outcome.critical_success",
+        "success": "activity.study.history.outcome.success",
+        "partial": "activity.study.history.outcome.partial",
+        "failure": "activity.study.history.outcome.failure",
+        "critical_failure": "activity.study.history.outcome.critical_failure"
+      },
+      "location_tags": [
+        "study"
+      ],
+      "hours": [
+        {
+          "from": 7,
+          "to": 22
+        }
+      ],
+      "hours_key": "activity.study.hours",
+      "durations": [
+        60,
+        120,
+        180
+      ],
+      "practice": {
+        "skill": "skill.history",
+        "xp_per_hour": 10
+      },
+      "check": {
+        "attribute": "int",
+        "skill": "skill.history",
+        "dc": 11,
+        "label_key": "activity.study.history.check"
+      },
+      "need_rates": {
+        "need.energy": -2
+      },
+      "mishap": {
+        "need_deltas": {
+          "need.energy": -8
+        },
+        "text_key": "activity.study.history.mishap"
+      }
+    },
+    {
+      "id": "activity.train.drills",
+      "name_key": "activity.train.drills.name",
+      "done_key": "activity.train.drills.done",
+      "doing_key": "activity.train.drills.doing",
+      "outcome_keys": {
+        "critical_success": "activity.train.drills.outcome.critical_success",
+        "success": "activity.train.drills.outcome.success",
+        "partial": "activity.train.drills.outcome.partial",
+        "failure": "activity.train.drills.outcome.failure",
+        "critical_failure": "activity.train.drills.outcome.critical_failure"
+      },
+      "location_tags": [
+        "training"
+      ],
+      "hours": [
+        {
+          "from": 6,
+          "to": 21
+        }
+      ],
+      "hours_key": "activity.train.hours",
+      "durations": [
+        60,
+        120
+      ],
+      "practice": {
+        "skill": "skill.unarmed_combat",
+        "xp_per_hour": 12
+      },
+      "check": {
+        "attribute": "str",
+        "skill": "skill.unarmed_combat",
+        "dc": 12,
+        "label_key": "activity.train.drills.check"
+      },
+      "need_rates": {
+        "need.energy": -10,
+        "need.hydration": -4,
+        "need.hygiene": -3
+      },
+      "mishap": {
+        "need_deltas": {
+          "need.energy": -15
+        },
+        "text_key": "activity.train.drills.mishap"
+      }
+    },
+    {
+      "id": "activity.garden.tend",
+      "name_key": "activity.garden.tend.name",
+      "done_key": "activity.garden.tend.done",
+      "doing_key": "activity.garden.tend.doing",
+      "outcome_keys": {
+        "critical_success": "activity.garden.tend.outcome.critical_success",
+        "success": "activity.garden.tend.outcome.success",
+        "partial": "activity.garden.tend.outcome.partial",
+        "failure": "activity.garden.tend.outcome.failure",
+        "critical_failure": "activity.garden.tend.outcome.critical_failure"
+      },
+      "location_tags": [
+        "garden"
+      ],
+      "hours": [
+        {
+          "from": 8,
+          "to": 18
+        }
+      ],
+      "hours_key": "activity.garden.hours",
+      "durations": [
+        60,
+        120
+      ],
+      "practice": {
+        "skill": "skill.magical_biology",
+        "xp_per_hour": 10
+      },
+      "check": {
+        "attribute": "wis",
+        "skill": "skill.magical_biology",
+        "dc": 11,
+        "label_key": "activity.garden.tend.check"
+      },
+      "need_rates": {
+        "need.energy": -3,
+        "need.hygiene": -2
+      },
+      "mishap": {
+        "need_deltas": {
+          "need.hygiene": -15
+        },
+        "text_key": "activity.garden.tend.mishap"
+      }
     }
   ]
 }

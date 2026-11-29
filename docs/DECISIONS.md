@@ -10,6 +10,7 @@ Architecture decision records live in [`adr/`](adr/).
 | [0004](adr/0004-commands-events-transactions.md) | One transaction per action incl. subscribers (savepoint each); persisted, deduplicated events; exclusive table ownership |
 | [0005](adr/0005-content-packs-are-mods.md) | Base content is a mod-format pack; definitions never stored in saves |
 | [0006](adr/0006-deterministic-rng.md) | Named deterministic RNG streams persisted in the save |
+| [0009](adr/0009-d20-and-progression.md) | D20 bands with one-step natural shifts; proficiency +0…+8; point buy 25; species as trade-offs; practice-only progression, self-study cap at Proficient |
 | [0008](adr/0008-npc-simulation-levels.md) | Four NPC simulation levels; itineraries; NPC needs integrated over lived timelines; NPC routine unlogged; one-day tick cap |
 | [0007](adr/0007-synchronous-nested-dispatch.md) | `ctx.dispatch()` delivers the nested command's events before returning; `kernel.after_load` runs module `onLoad` upgrades |
 
@@ -45,5 +46,9 @@ Smaller decisions:
   role (`epithet_key`) until introductions exist.
 * Porters work in an indoor Gatehouse: the fix for night-shift exhaustion was
   a place the world should have had, not lower numbers.
+* Combat-derived stats are not displayed until combat uses them (no
+  decorative numbers).
+* After an action, the view scrolls to its result (actions sit low on the
+  page; results appear under the place heading).
 * Locale chosen from the system language (`zh-TW/HK/MO/Hant` → zh-Hant, else
   English) until a settings screen exists.

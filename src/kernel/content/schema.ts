@@ -6,6 +6,7 @@
  * same pipeline mods use — so the mod path is exercised on every launch.
  */
 import { z } from 'zod';
+import { ATTRIBUTES, OUTCOMES } from '../core/d20';
 import { isValidRange, parseSemver } from '../core/semver';
 
 export const PACK_ID = /^[a-z][a-z0-9_-]{1,63}$/;
@@ -196,6 +197,19 @@ export const activitySchema = z.strictObject({
   need_rates: z.record(z.string().regex(DEF_ID), z.number().min(-1000).max(1000)).default({}),
   /** Hint shown when the activity is unavailable because of `hours`. */
   hours_key: z.string().regex(STRING_KEY).optional(),
+  /** Skill practised while doing this; experience per hour before the check's multiplier. */
+  practice: z.strictObject({ skill: z.string().regex(DEF_ID), xp_per_hour: z.number().min(0).max(100) }).optional(),
+  /** A D20 check rolled when the activity starts; its outcome scales practice and may cause a mishap. */
+  check: z.strictObject({
+    attribute: z.enum(ATTRIBUTES),
+    skill: z.string().regex(DEF_ID).optional(),
+    dc: z.number().int().min(1).max(40),
+    label_key: z.string().regex(STRING_KEY),
+  }).optional(),
+  /** Immediate need changes on a critical failure (a strained muscle, a spilled inkwell…). */
+  mishap: z.strictObject({ need_deltas: z.record(z.string().regex(DEF_ID), z.number().min(-100).max(0)), text_key: z.string().regex(STRING_KEY) }).optional(),
+  /** One line of narration per check outcome (optional). */
+  outcome_keys: z.partialRecord(z.enum(OUTCOMES), z.string().regex(STRING_KEY)).optional(),
 }).refine((a) => !a.player_selectable || a.done_key, { message: 'player-selectable activities need a done_key' });
 export type ActivityDef = z.infer<typeof activitySchema>;
 
@@ -291,6 +305,59 @@ export const npcSchema = z.strictObject({
 });
 export type NpcDef = z.infer<typeof npcSchema>;
 
+export const skillSchema = z.strictObject({
+  id: z.string().regex(DEF_ID),
+  name_key: z.string().regex(STRING_KEY),
+  description_key: z.string().regex(STRING_KEY),
+  /** Attribute whose modifier is added to checks with this skill. */
+  attribute: z.enum(ATTRIBUTES),
+  category: z.enum(['combat', 'magic', 'academic', 'lifestyle', 'social', 'exploration']),
+});
+export type SkillDef = z.infer<typeof skillSchema>;
+
+const attributeMap = z.strictObject(Object.fromEntries(ATTRIBUTES.map((a) => [a, z.number().int()])) as Record<(typeof ATTRIBUTES)[number], z.ZodNumber>);
+
+export const speciesSchema = z.strictObject({
+  id: z.string().regex(DEF_ID),
+  name_key: z.string().regex(STRING_KEY),
+  description_key: z.string().regex(STRING_KEY),
+  /** Biology and culture notes shown at character creation. */
+  biology_key: z.string().regex(STRING_KEY),
+  playable: z.boolean().default(true),
+  /** Typical lifespan in years. */
+  lifespan: z.number().int().min(1).max(10000),
+  /** Biological maturity (years). Never used to infer legal adulthood. */
+  maturity_age: z.number().int().min(1).max(1000),
+  /** Youngest age a player character of this species may be: must be ≥ 18 and ≥ maturity. */
+  min_player_age: z.number().int().min(18).max(1000),
+  max_player_age: z.number().int().min(18).max(10000),
+  /** Added to the six attributes at creation. Trade-offs, not rankings: totals should be small. */
+  attribute_modifiers: attributeMap.partial().default({}),
+  /** Multipliers on need decay (e.g. 0.8 = that need runs down 20% slower). */
+  need_multipliers: z.record(z.string().regex(DEF_ID), z.number().min(0.25).max(3)).default({}),
+  /** Degrees (°C) by which cold and heat feel milder to this species. */
+  temperature_tolerance: z.strictObject({ cold: z.number().min(-20).max(20), heat: z.number().min(-20).max(20) }).default({ cold: 0, heat: 0 }),
+}).refine((s) => s.min_player_age >= s.maturity_age && s.max_player_age > s.min_player_age, { message: 'min_player_age must be ≥ maturity_age and below max_player_age' });
+export type SpeciesDef = z.infer<typeof speciesSchema>;
+
+export const backgroundSchema = z.strictObject({
+  id: z.string().regex(DEF_ID),
+  name_key: z.string().regex(STRING_KEY),
+  description_key: z.string().regex(STRING_KEY),
+  /** Skills the character starts at Beginner (level 1) in. */
+  skills: z.array(z.string().regex(DEF_ID)).min(1).max(4),
+});
+export type BackgroundDef = z.infer<typeof backgroundSchema>;
+
+export const attributePresetSchema = z.strictObject({
+  id: z.string().regex(DEF_ID),
+  name_key: z.string().regex(STRING_KEY),
+  description_key: z.string().regex(STRING_KEY),
+  /** Base scores before species modifiers; must be a legal point-buy. */
+  scores: attributeMap,
+});
+export type AttributePresetDef = z.infer<typeof attributePresetSchema>;
+
 /**
  * Registry of definition types. Adding a type = adding a schema here plus a
  * reference extractor; the loader, validator and mod pipeline pick it up.
@@ -311,6 +378,10 @@ export const CONTENT_TYPES = {
   temperature_band: temperatureBandSchema,
   schedule: scheduleSchema,
   npc: npcSchema,
+  skill: skillSchema,
+  species: speciesSchema,
+  background: backgroundSchema,
+  attribute_preset: attributePresetSchema,
 } as const;
 
 export type ContentType = keyof typeof CONTENT_TYPES;
@@ -330,6 +401,10 @@ export type ContentDefMap = {
   temperature_band: TemperatureBandDef;
   schedule: ScheduleDef;
   npc: NpcDef;
+  skill: SkillDef;
+  species: SpeciesDef;
+  background: BackgroundDef;
+  attribute_preset: AttributePresetDef;
 };
 
 /** References each definition makes to other definitions, checked after all packs load. */
@@ -354,6 +429,9 @@ export const REFERENCES: { [K in ContentType]: (def: ContentDefMap[K]) => { type
     ...Object.keys(d.need_rates).map((id) => ({ type: 'need' as const, id, field: `need_rates.${id}` })),
     ...(d.until_full ? [{ type: 'need' as const, id: d.until_full.need, field: 'until_full.need' }] : []),
     ...(d.refuse_if_above ? [{ type: 'need' as const, id: d.refuse_if_above.need, field: 'refuse_if_above.need' }] : []),
+    ...(d.practice ? [{ type: 'skill' as const, id: d.practice.skill, field: 'practice.skill' }] : []),
+    ...(d.check?.skill ? [{ type: 'skill' as const, id: d.check.skill, field: 'check.skill' }] : []),
+    ...Object.keys(d.mishap?.need_deltas ?? {}).map((id) => ({ type: 'need' as const, id, field: `mishap.need_deltas.${id}` })),
   ],
   weather: (d) => Object.keys(d.exposure_rates).map((id) => ({ type: 'need' as const, id, field: `exposure_rates.${id}` })),
   climate: (d) => Object.entries(d.seasons).flatMap(([season, s]) => Object.keys(s.weather).map((id) => ({ type: 'weather' as const, id, field: `seasons.${season}.weather.${id}` }))),
@@ -366,6 +444,10 @@ export const REFERENCES: { [K in ContentType]: (def: ContentDefMap[K]) => { type
     ...(d.default.location === 'home' ? [] : [{ type: 'location' as const, id: d.default.location, field: 'default.location' }]),
     { type: 'activity' as const, id: d.default.activity, field: 'default.activity' },
   ],
+  skill: () => [],
+  species: (d) => Object.keys(d.need_multipliers).map((id) => ({ type: 'need' as const, id, field: `need_multipliers.${id}` })),
+  background: (d) => d.skills.map((id, i) => ({ type: 'skill' as const, id, field: `skills.${i}` })),
+  attribute_preset: () => [],
   npc: (d) => [
     { type: 'location' as const, id: d.home, field: 'home' },
     { type: 'schedule' as const, id: d.schedule, field: 'schedule' },
