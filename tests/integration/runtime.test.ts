@@ -143,8 +143,9 @@ describe('runtime: commands and transactions', () => {
     const { session } = await newSession({ extraModules: [probeModule()] });
     ok(session.dispatch('clock.advance', { minutes: 45, reason: 'test' }));
     ok(session.dispatch('probe.bump', { by: 2 }));
+    // (NPC simulation adds its own nested actions; this test follows the probe's.)
     const rows = session.db.all<{ command: string; source: string; parent_action: string | null; started_minute: number; ended_minute: number; rng_draws: number }>(
-      'SELECT command, source, parent_action, started_minute, ended_minute, rng_draws FROM action_log ORDER BY seq');
+      "SELECT command, source, parent_action, started_minute, ended_minute, rng_draws FROM action_log WHERE command IN ('kernel.new_game', 'clock.advance', 'flags.set', 'probe.bump') ORDER BY seq");
     expect(rows.map((r) => r.command)).toEqual(['kernel.new_game', 'clock.advance', 'flags.set', 'probe.bump']);
     expect(rows[1]).toMatchObject({ started_minute: 360, ended_minute: 405 });
     expect(rows[2]).toMatchObject({ source: 'probe' });

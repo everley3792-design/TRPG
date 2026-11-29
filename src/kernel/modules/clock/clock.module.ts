@@ -19,8 +19,13 @@ import type { SqlDb } from '../../data/sql';
 import type { GameModule } from '../../runtime';
 import { metrics, toWorldDate, type WorldDate } from '../../core/calendar';
 
-/** Upper bound for a single advance; longer skips must be broken up so each day is simulated. */
-export const MAX_ADVANCE_MINUTES = 60 * 24 * 30;
+/**
+ * Upper bound for a single advance. Simulation fidelity is the tick length
+ * (systems evaluate state at the start of each tick), so longer skips must be
+ * broken into steps. Gameplay ticks are far shorter: activities step hourly,
+ * travel by leg.
+ */
+export const MAX_ADVANCE_MINUTES = 60 * 24;
 
 export type ClockNow = WorldDate & { calendarId: string };
 

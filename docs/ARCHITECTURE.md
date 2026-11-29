@@ -1,8 +1,8 @@
 # Architecture
 
-Status: **Phase 1 in progress** — Phase 0 foundation complete; Phase 1.1
-(locations and travel), 1.2 (rules, needs, activities) and 1.3 (weather)
-complete. This document describes what is implemented.
+Status: **Phase 1 complete** — foundation (Phase 0) plus world simulation
+core: locations and travel, rules, needs, activities, weather, NPC schedules
+and simulation levels. This document describes what is implemented.
 Planned structure is marked *(planned)*.
 
 ## 1. Phase 0 audit (2026-11-29)
@@ -29,6 +29,7 @@ chosen fresh (ADR-0001).
 | World module: regions, locations, travel graph, positions, knowledge (Phase 1.1) | Implemented |
 | Rules, needs, activities modules (Phase 1.2) | Implemented |
 | Weather module: climates, temperature, exposure, travel slowdown (Phase 1.3) | Implemented |
+| NPCs module: schedules, itineraries, four simulation levels, need integration (Phase 1.4) | Implemented |
 | UI shell (title, location view with region map, saves, diagnostics) | Implemented |
 | Android packaging (Capacitor 8, SDK 36, min SDK 24) | APK builds; **not yet installed on a device** |
 | CI (GitHub Actions: verify + APK artifact) | Written; first run happens on push |
@@ -48,7 +49,7 @@ chosen fresh (ADR-0001).
 │   GameSession = SqlDb + GameRuntime + modules             │
 │     GameRuntime: command bus · query bus · event bus      │
 │     modules/: session · clock · flags · world · rules ·   │
-│     needs · activities · weather · (future modules)       │
+│     needs · activities · weather · npcs · (future)        │
 │   ContentRegistry (static definitions, immutable)         │
 │   SaveService → ByteStorage (proxied to the UI thread)    │
 └───────────────────────────────────────────────────────────┘
@@ -78,6 +79,8 @@ Rules (enforced by `tests/architecture/boundaries.test.ts`):
 | Need values and states per entity | `needs` | `entity_needs` |
 | What each entity is doing right now | `activities` | `entity_activity` |
 | Each region's current weather and daily temperature offset | `weather` | `region_weather` |
+| How each entity's needs are simulated (detailed / integrated) | `needs` | `need_entities` |
+| NPC simulation level, current block, itinerary | `npcs` | `npc_state` |
 | RNG stream state, id counters, action log, event log | kernel runtime | `rng_streams`, `id_counters`, `action_log`, `event_log` |
 | Schema version | migrator | `schema_migrations` |
 | Static definitions (calendar, flags, strings, presets…) | content packs | not in the save — loaded from packs every launch |
@@ -131,6 +134,11 @@ read-only (`isReadOnlySql`, cached per SQL string). This replaced toggling
 `PRAGMA query_only` around every query, which had grown to ~70% of a
 simulation tick (PERFORMANCE.md).
 
+**NPC simulation** (ADR-0008): four levels — nearby, important, ordinary in
+the player's region, distant. Movement is an itinerary planned at each
+schedule block; NPC needs are integrated by the npcs module over what each NPC
+actually did. Ticks are capped at one day.
+
 **Activity clock steps** are one hour (sleep-until-rested: 15 minutes), so
 weather and exposure are re-evaluated at least hourly during long activities.
 
@@ -143,6 +151,7 @@ each module's `onLoad(ctx)` for upgrades that need content.
 |---|---|---|
 | 10 | needs | apply idle decay + current activity's rates; emit threshold changes |
 | 20 | weather | roll new weather at each period boundary crossed (4 per day); roll daily temperature offsets |
+| 30 | npcs | replay levels 1–2 precisely (walk, arrive, switch activity, integrate needs); move levels 3–4 on block change / daily; reclassify all NPCs |
 | *30* | *NPC schedules (planned)* | |
 
 **Simulation pipeline (Part 3.3).** Phase 0 provides its spine:
@@ -171,7 +180,7 @@ duplicate/override checks, reference checks, fingerprinting). See
 | # | Risk | Severity | Mitigation in place | Still open |
 |---|---|---|---|---|
 | R1 | **Save compatibility** across versions and mods | High | Append-only migrations with per-step transactions; newer-schema saves refused; content lock + diff on load; static content kept out of saves | Mod-removal policy for mod-created entities (Phase 9) |
-| R2 | **NPC simulation scale** on low-end Android | High | Kernel off the UI thread; four simulation levels designed into the plan; baselines measured (PERFORMANCE.md). Needs are updated eagerly for every entity that has them — fine for the player, **must** move to level-of-detail updates before NPCs get needs | Needs real NPC load tests in Phase 1/3 and on-device profiling |
+| R2 | **NPC simulation scale** on low-end Android | High | Kernel off the UI thread; four simulation levels implemented (ADR-0008); NPC needs integrated per level; NPC routine kept out of the action log; ~0.1 ms per NPC per tick (desktop) | Unmeasured on device; level-3 cost should drop further before the cast grows past a few dozen | Needs real NPC load tests in Phase 1/3 and on-device profiling |
 | R3 | **Event duplication / infinite loops** | High | Dedupe keys persisted; cascade limits; per-subscriber isolation; long-run tests | — |
 | R4 | **Cross-system consistency** | High | Single-owner tables (tested); all changes via transactional commands | Discipline must hold as modules multiply — tests enforce it |
 | R5 | **Snapshot save size/latency** (whole DB exported per save) | Medium | Saves are async off the UI thread; logs pruned before export | Measure at Phase 3 scale; incremental/native SQLite driver behind the same `SqlDb` interface if needed (ADR-0002) |

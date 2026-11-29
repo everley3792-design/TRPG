@@ -257,6 +257,7 @@ export class GameRuntime {
 
   get moduleList(): readonly GameModule[] { return [...this.modules.values()]; }
   hasCommand(type: string): boolean { return this.commands.has(type); }
+  hasQuery(name: string): boolean { return this.queries.has(name); }
   commandTypes(): string[] { return [...this.commands.keys()].sort(); }
 
   /** Listen to committed events (UI, notifications). Never called inside a transaction. */

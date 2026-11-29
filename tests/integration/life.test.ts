@@ -92,12 +92,12 @@ describe('needs', () => {
   it('emits a state change exactly when a threshold is crossed, and never leaves 0–100', async () => {
     const { session } = await newSession();
     const changes: unknown[] = [];
-    session.runtime.onCommitted((evs: DomainEvent[]) => { for (const e of evs) if (e.type === 'needs.state_changed' && (e.payload as { need: string }).need === 'need.hunger') changes.push(e.payload); });
+    session.runtime.onCommitted((evs: DomainEvent[]) => { for (const e of evs) if (e.type === 'needs.state_changed' && (e.payload as { need: string; entity: string }).need === 'need.hunger' && (e.payload as { entity: string }).entity === 'player') changes.push(e.payload); });
     advance(session, 8 * 60); // 80 → 40
     expect(changes).toEqual([]);
     advance(session, 60); // → 35: low
     expect(changes).toMatchObject([{ from: 'ok', to: 'low', value: 35 }]);
-    advance(session, 30 * 24 * 60);
+    for (let d = 0; d < 30; d++) advance(session, 24 * 60);
     expect(changes).toMatchObject([{ to: 'low' }, { from: 'low', to: 'critical' }]);
     expect(Math.min(...Object.values(needs(session)))).toBe(0);
     expect(session.runtime.verify()).toEqual([]);
@@ -183,7 +183,7 @@ describe.each([
   it('keeps every need out of the critical band using only the places and activities in core content', async () => {
     const { session } = await newSession({ calm, seed: 'student' });
     const critical: unknown[] = [];
-    session.runtime.onCommitted((evs: DomainEvent[]) => { for (const e of evs) if (e.type === 'needs.state_changed' && (e.payload as { to: string }).to === 'critical') critical.push(e.payload); });
+    session.runtime.onCommitted((evs: DomainEvent[]) => { for (const e of evs) if (e.type === 'needs.state_changed' && (e.payload as { to: string; entity: string }).to === 'critical' && (e.payload as { entity: string }).entity === 'player') critical.push(e.payload); });
     const end = 360 + 30 * 1440;
     const t0 = performance.now();
     let steps = 0;

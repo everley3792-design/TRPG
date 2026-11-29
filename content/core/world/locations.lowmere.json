@@ -103,6 +103,28 @@
         "water",
         "fishing"
       ]
+    },
+    {
+      "id": "location.lowmere.net_lane",
+      "region": "region.lowmere",
+      "name_key": "location.lowmere.net_lane.name",
+      "description_key": "location.lowmere.net_lane.desc",
+      "kind": "district",
+      "environment": "outdoor",
+      "map": {
+        "x": 80,
+        "y": 28
+      },
+      "connections": [
+        {
+          "to": "location.lowmere.square",
+          "minutes": 4
+        }
+      ],
+      "tags": [
+        "town",
+        "housing"
+      ]
     }
   ]
 }

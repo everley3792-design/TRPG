@@ -1,6 +1,6 @@
 # Data Schema
 
-Save schema version: **4** (`src/kernel/data/migrations/`).
+Save schema version: **5** (`src/kernel/data/migrations/`).
 Migrations are append-only; never edit a shipped migration.
 
 ## Dynamic state (inside every save)
@@ -22,6 +22,8 @@ Migrations are append-only; never edit a shipped migration.
 | `entity_needs(entity_id, need_id, value REAL 0–100, state ok/low/critical, updated_at)` | needs | *(schema 3)* 100 = satisfied. `updated_at` always equals world time (eager update) |
 | `entity_activity(entity_id PK, activity_id, started_at)` | activities | *(schema 3)* Only exists inside an action; a committed row is an invariant violation |
 | `region_weather(region_id PK, weather_id, since_minute, day_index, day_offset REAL)` | weather | *(schema 4)* Current weather of each region with a climate; temperature is computed, not stored |
+| `need_entities(entity_id PK, mode detailed/abstract)` | needs | *(schema 5)* `detailed` = updated every tick (player); `abstract` = integrated by the owning module (NPCs) |
+| `npc_state(npc_id PK, level 1–4, block_key, itinerary JSON, updated_at)` | npcs | *(schema 5)* Simulation level, the schedule block in effect, legs `[{to, at}]` of the walk in progress |
 
 Retention: `GameRuntime.prune()` runs before each save and keeps the latest
 5,000 actions and 10,000 non-deduplicated events. Dedupe-keyed events are
@@ -39,9 +41,11 @@ never pruned.
 | `rule` | `name_key`, `description_key`, `category`, `new_game_only`, `type` boolean / number (`min`, `max`, `step`) / enum (`values`), `default` | Defaults checked against the type |
 | `rule_preset` | `name_key`, `description_key`, `recommended`, `order`, `values{ruleId: value}` | Values checked against each rule |
 | `need` | `name_key`, `enabled_by_rule` (boolean rule), `initial`, `decay_per_hour`, `low`, `critical`, `order` | `critical < low` |
-| `activity` | `name_key`, `done_key`, `player_selectable`, `location_tags[]`, `hours[{from,to}]`, `durations[]`, `any_duration`, `until_full{need, max_minutes, label_key}`, `refuse_if_above{need, value, reason_key}`, `need_rates{needId: per hour}`, `hours_key` | Travel in mode M uses `activity.travel.M` if defined |
+| `activity` | `name_key`, `done_key` (required if player-selectable), `doing_key` (third person), `player_selectable`, `location_tags[]`, `hours[{from,to}]`, `durations[]`, `any_duration`, `until_full{need, max_minutes, label_key}`, `refuse_if_above{need, value, reason_key}`, `need_rates{needId: per hour}`, `hours_key` | Travel in mode M uses `activity.travel.M` if defined |
 | `weather` | `name_key`, `description_key`, `precipitation` (none/rain/snow), `temp_modifier`, `min_temp`/`max_temp` (on base temperature), `travel_multiplier` (≥1), `exposure_rates{need: per hour}` (outdoors), `magical` | |
 | `climate` | `persistence` (0–0.95), `seasons{seasonId: {temp_mean, temp_range, diurnal, weather{weatherId: weight}}}` | Every calendar season covered; some weather possible at every reachable temperature |
+| `schedule` | `blocks[{days?, from, to, location ('home' or id), activity}]`, `default{location, activity}` | Blocks inside the day, weekdays real, no overlaps per weekday |
+| `npc` | `name_key`, `epithet_key`, `description_key`, `age`, **`adult` (explicit)**, `importance` (important/ordinary), `home`, `schedule`, `tags` | Every place in the schedule reachable from home |
 | `temperature_band` | `name_key`, `from` (inclusive) / `to` (exclusive) °C, `exposure_rates` (outdoors and under cover) | Bands must not overlap |
 | `strings` | `locale`, `strings{key: text}` | Tables for one locale merge in load order |
 
@@ -51,8 +55,7 @@ string keys dotted lowercase with at least one dot.
 
 ## Planned tables (not yet created)
 
-Per GDD Part 20.6: `players`, `npc_instances`, `npc_needs`, `npc_schedules`,
-`npc_memories`, `relationships`,
+Per GDD Part 20.6: `players`, `npc_memories`, `relationships`,
 `quest_progress`, `inventory_entries`, `faction_memberships`, `properties`,
 `households`, `academic_records`, `chronicle_entries`, … Each will arrive with
 its owning module and a new migration.

@@ -1,5 +1,16 @@
 # Release Notes
 
+## 0.5.0 — People (2026-11-29, internal)
+
+* Aetherion and Lowmere are inhabited: porters, the housemistress, the cook,
+  the archivist, the tavern keeper, the fishmonger and two students go about
+  their days — working, eating, studying, sleeping — whether you watch or not.
+* See who is here and what they are doing. You know them only by sight for
+  now; names come with introductions in a later update.
+* New places: the Gatehouse, the Porters' Cottages and Net Lane.
+* Saves from 0.1.0–0.4.0 load and continue; the residents appear where their
+  day has them.
+
 ## 0.4.0 — Weather (2026-11-29, internal)
 
 * Elyndra has weather: clear skies, overcast, lake fog, rain, summer storms,

@@ -9,7 +9,8 @@
       "need_rates": {
         "need.energy": -10,
         "need.hydration": -3
-      }
+      },
+      "doing_key": "activity.travel.walk.doing"
     },
     {
       "id": "activity.wait",
@@ -23,7 +24,8 @@
       ],
       "need_rates": {
         "need.energy": 4
-      }
+      },
+      "doing_key": "activity.wait.doing"
     },
     {
       "id": "activity.sleep",
@@ -51,7 +53,8 @@
         "need.energy": 12,
         "need.hunger": 2.5,
         "need.hydration": 2.5
-      }
+      },
+      "doing_key": "activity.sleep.doing"
     },
     {
       "id": "activity.rest",
@@ -72,7 +75,8 @@
       "need_rates": {
         "need.energy": 16,
         "need.sleep": 1.5
-      }
+      },
+      "doing_key": "activity.rest.doing"
     },
     {
       "id": "activity.meal.refectory",
@@ -108,7 +112,8 @@
         "need.hunger": 150,
         "need.hydration": 40,
         "need.energy": 4
-      }
+      },
+      "doing_key": "activity.meal.refectory.doing"
     },
     {
       "id": "activity.drink",
@@ -127,7 +132,8 @@
       },
       "need_rates": {
         "need.hydration": 700
-      }
+      },
+      "doing_key": "activity.drink.doing"
     },
     {
       "id": "activity.wash",
@@ -147,6 +153,65 @@
       "need_rates": {
         "need.hygiene": 250,
         "need.energy": 3
+      },
+      "doing_key": "activity.wash.doing"
+    },
+    {
+      "id": "activity.npc.work",
+      "name_key": "activity.npc.work.name",
+      "doing_key": "activity.npc.work.doing",
+      "player_selectable": false,
+      "need_rates": {
+        "need.energy": -3,
+        "need.hygiene": -1
+      }
+    },
+    {
+      "id": "activity.npc.study",
+      "name_key": "activity.npc.study.name",
+      "doing_key": "activity.npc.study.doing",
+      "player_selectable": false,
+      "need_rates": {
+        "need.energy": -1
+      }
+    },
+    {
+      "id": "activity.npc.meal",
+      "name_key": "activity.npc.meal.name",
+      "doing_key": "activity.npc.meal.doing",
+      "player_selectable": false,
+      "need_rates": {
+        "need.hunger": 120,
+        "need.hydration": 60,
+        "need.energy": 3
+      }
+    },
+    {
+      "id": "activity.npc.leisure",
+      "name_key": "activity.npc.leisure.name",
+      "doing_key": "activity.npc.leisure.doing",
+      "player_selectable": false,
+      "need_rates": {
+        "need.energy": 6
+      }
+    },
+    {
+      "id": "activity.npc.socialize",
+      "name_key": "activity.npc.socialize.name",
+      "doing_key": "activity.npc.socialize.doing",
+      "player_selectable": false,
+      "need_rates": {
+        "need.hydration": 15,
+        "need.energy": -1
+      }
+    },
+    {
+      "id": "activity.npc.wash",
+      "name_key": "activity.npc.wash.name",
+      "doing_key": "activity.npc.wash.doing",
+      "player_selectable": false,
+      "need_rates": {
+        "need.hygiene": 200
       }
     }
   ]

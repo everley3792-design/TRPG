@@ -10,6 +10,7 @@ Architecture decision records live in [`adr/`](adr/).
 | [0004](adr/0004-commands-events-transactions.md) | One transaction per action incl. subscribers (savepoint each); persisted, deduplicated events; exclusive table ownership |
 | [0005](adr/0005-content-packs-are-mods.md) | Base content is a mod-format pack; definitions never stored in saves |
 | [0006](adr/0006-deterministic-rng.md) | Named deterministic RNG streams persisted in the save |
+| [0008](adr/0008-npc-simulation-levels.md) | Four NPC simulation levels; itineraries; NPC needs integrated over lived timelines; NPC routine unlogged; one-day tick cap |
 | [0007](adr/0007-synchronous-nested-dispatch.md) | `ctx.dispatch()` delivers the nested command's events before returning; `kernel.after_load` runs module `onLoad` upgrades |
 
 Smaller decisions:
@@ -40,5 +41,9 @@ Smaller decisions:
   override of the core climate rather than a test-only code path.
 * Queries get a read-only connection view instead of `PRAGMA query_only`
   toggling (performance; same guarantee).
+* The player does not learn NPC names by seeing them; strangers are shown by
+  role (`epithet_key`) until introductions exist.
+* Porters work in an indoor Gatehouse: the fix for night-shift exhaustion was
+  a place the world should have had, not lower numbers.
 * Locale chosen from the system language (`zh-TW/HK/MO/Hant` → zh-Hant, else
   English) until a settings screen exists.

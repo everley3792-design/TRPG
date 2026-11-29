@@ -17,6 +17,14 @@ numbers appear below.
 | 2026-11-29 (0.4.0, before fix) | Node 22 | hourly tick incl. needs + weather (2 regions) | 0.86 ms/tick — regression |
 | 2026-11-29 (0.4.0) | Node 22 | same, after read-only query view + rules read once per tick | **0.41 ms/tick**; 400 journeys 2.03 ms/journey; 30 days 776 actions in ~0.9–1.0 s |
 
+| 2026-11-29 (0.5.0) | Node 22 | hourly tick with needs, weather and 9 NPCs (levels 1–4) | 1.35–1.4 ms/tick (≈0.1 ms per NPC); journeys ≈5 ms; 30 days of the full cast ≈1.7–2.4 s |
+
+**0.5.0 NPC cost work.** First NPC version: 1.95 ms/tick. Fixes: a cheap
+`needs.last_update` query instead of computing full need states to read a
+timestamp; weather exposure resolved once per integration segment instead of
+once per need; abstract NPCs re-placed only when their schedule block changes;
+NPC routine commands unlogged. Result 1.35–1.4 ms/tick.
+
 **Regression found and fixed in 0.4.0.** Profiling showed ~37 `PRAGMA
 query_only` toggles per tick (two per query) costing ~70% of the tick, and the
 needs module re-reading every rule once per need. Queries now get a read-only

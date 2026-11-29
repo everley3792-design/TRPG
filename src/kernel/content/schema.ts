@@ -174,8 +174,10 @@ export type NeedDef = z.infer<typeof needSchema>;
 export const activitySchema = z.strictObject({
   id: z.string().regex(DEF_ID),
   name_key: z.string().regex(STRING_KEY),
-  /** Narration after completion; receives {minutes} and {hours}. */
-  done_key: z.string().regex(STRING_KEY),
+  /** Narration after completion; receives {duration} and {minutes}. Required when player-selectable. */
+  done_key: z.string().regex(STRING_KEY).optional(),
+  /** Third-person present ("sleeping", "at work") shown when someone else is doing it. */
+  doing_key: z.string().regex(STRING_KEY).optional(),
   /** Whether the player can choose it from the action list (travel sets `walking` itself). */
   player_selectable: z.boolean().default(true),
   /** Available where the location has at least one of these tags; empty = anywhere. */
@@ -194,7 +196,7 @@ export const activitySchema = z.strictObject({
   need_rates: z.record(z.string().regex(DEF_ID), z.number().min(-1000).max(1000)).default({}),
   /** Hint shown when the activity is unavailable because of `hours`. */
   hours_key: z.string().regex(STRING_KEY).optional(),
-});
+}).refine((a) => !a.player_selectable || a.done_key, { message: 'player-selectable activities need a done_key' });
 export type ActivityDef = z.infer<typeof activitySchema>;
 
 export const weatherSchema = z.strictObject({
@@ -245,6 +247,50 @@ export const temperatureBandSchema = z.strictObject({
 });
 export type TemperatureBandDef = z.infer<typeof temperatureBandSchema>;
 
+/** A place reference in a schedule: a location id, or "home" (the NPC's home). */
+const placeRef = z.union([z.literal('home'), z.string().regex(DEF_ID)]);
+
+export const scheduleSchema = z.strictObject({
+  id: z.string().regex(DEF_ID),
+  /**
+   * Hour blocks. A block applies on the listed weekdays (all days if omitted)
+   * from hour `from` (inclusive) to `to` (exclusive). Blocks for the same day
+   * must not overlap. Hours not covered fall back to `default`.
+   */
+  blocks: z.array(z.strictObject({
+    days: z.array(z.string().regex(DEF_ID)).optional(),
+    from: z.number().int().min(0).max(99),
+    to: z.number().int().min(1).max(100),
+    location: placeRef,
+    activity: z.string().regex(DEF_ID),
+  })).min(1),
+  default: z.strictObject({ location: placeRef, activity: z.string().regex(DEF_ID) }),
+});
+export type ScheduleDef = z.infer<typeof scheduleSchema>;
+
+export const npcSchema = z.strictObject({
+  id: z.string().regex(DEF_ID),
+  /** Personal name — shown only once the player knows it (Phase 3 introductions). */
+  name_key: z.string().regex(STRING_KEY),
+  /** How a stranger would describe them: "the gate porter". */
+  epithet_key: z.string().regex(STRING_KEY),
+  /** One or two sentences of appearance and manner. */
+  description_key: z.string().regex(STRING_KEY),
+  /** Chronological age in years. */
+  age: z.number().int().min(0).max(5000),
+  /**
+   * Legal adulthood, stated explicitly — never inferred from age or species
+   * (GDD Part 4.5). Required for every NPC.
+   */
+  adult: z.boolean(),
+  /** `important` NPCs are always simulated in detail (level 2). */
+  importance: z.enum(['important', 'ordinary']),
+  home: z.string().regex(DEF_ID),
+  schedule: z.string().regex(DEF_ID),
+  tags: z.array(z.string().regex(/^[a-z][a-z0-9_]*$/)).default([]),
+});
+export type NpcDef = z.infer<typeof npcSchema>;
+
 /**
  * Registry of definition types. Adding a type = adding a schema here plus a
  * reference extractor; the loader, validator and mod pipeline pick it up.
@@ -263,6 +309,8 @@ export const CONTENT_TYPES = {
   weather: weatherSchema,
   climate: climateSchema,
   temperature_band: temperatureBandSchema,
+  schedule: scheduleSchema,
+  npc: npcSchema,
 } as const;
 
 export type ContentType = keyof typeof CONTENT_TYPES;
@@ -280,6 +328,8 @@ export type ContentDefMap = {
   weather: WeatherDef;
   climate: ClimateDef;
   temperature_band: TemperatureBandDef;
+  schedule: ScheduleDef;
+  npc: NpcDef;
 };
 
 /** References each definition makes to other definitions, checked after all packs load. */
@@ -308,6 +358,18 @@ export const REFERENCES: { [K in ContentType]: (def: ContentDefMap[K]) => { type
   weather: (d) => Object.keys(d.exposure_rates).map((id) => ({ type: 'need' as const, id, field: `exposure_rates.${id}` })),
   climate: (d) => Object.entries(d.seasons).flatMap(([season, s]) => Object.keys(s.weather).map((id) => ({ type: 'weather' as const, id, field: `seasons.${season}.weather.${id}` }))),
   temperature_band: (d) => Object.keys(d.exposure_rates).map((id) => ({ type: 'need' as const, id, field: `exposure_rates.${id}` })),
+  schedule: (d) => [
+    ...d.blocks.flatMap((b, i) => [
+      ...(b.location === 'home' ? [] : [{ type: 'location' as const, id: b.location, field: `blocks.${i}.location` }]),
+      { type: 'activity' as const, id: b.activity, field: `blocks.${i}.activity` },
+    ]),
+    ...(d.default.location === 'home' ? [] : [{ type: 'location' as const, id: d.default.location, field: 'default.location' }]),
+    { type: 'activity' as const, id: d.default.activity, field: 'default.activity' },
+  ],
+  npc: (d) => [
+    { type: 'location' as const, id: d.home, field: 'home' },
+    { type: 'schedule' as const, id: d.schedule, field: 'schedule' },
+  ],
 };
 
 /** A content file: one type, many definitions. */

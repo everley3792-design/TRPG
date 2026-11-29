@@ -8,7 +8,7 @@ import { checkRuleValue } from './rules';
 
 type Check = (r: ContentRegistry) => ContentIssue[];
 
-const at = (r: ContentRegistry, type: 'location' | 'rule' | 'rule_preset' | 'need' | 'climate' | 'temperature_band', id: string, severity: ContentIssue['severity'], message: string): ContentIssue => {
+const at = (r: ContentRegistry, type: 'location' | 'rule' | 'rule_preset' | 'need' | 'climate' | 'temperature_band' | 'schedule' | 'npc', id: string, severity: ContentIssue['severity'], message: string): ContentIssue => {
   const e = r.entry(type, id);
   return { severity, pack: e?.pack ?? '?', path: e?.path ?? '?', message };
 };
@@ -126,4 +126,44 @@ const climates: Check = (r) => {
   return out;
 };
 
-export const REGISTRY_CHECKS: readonly Check[] = [parentCycles, travelEdges, reachability, ruleValues, climates];
+/**
+ * Schedules: blocks inside the day, weekday ids real, no overlaps on any day.
+ * NPCs: every place their schedule names must be reachable from their home
+ * along known locations, or they would be stranded.
+ */
+const schedules: Check = (r) => {
+  const out: ContentIssue[] = [];
+  const cals = r.list('calendar');
+  const weekdays = new Set(cals.flatMap((c) => c.weekdays.map((w) => w.id)));
+  const hoursPerDay = Math.min(...cals.map((c) => c.hours_per_day));
+  for (const s of r.list('schedule')) {
+    s.blocks.forEach((b, i) => {
+      if (b.from >= b.to) out.push(at(r, 'schedule', s.id, 'error', `blocks.${i}: from (${b.from}) must be before to (${b.to})`));
+      if (b.to > hoursPerDay) out.push(at(r, 'schedule', s.id, 'error', `blocks.${i}: ends after hour ${hoursPerDay}`));
+      for (const d of b.days ?? []) if (!weekdays.has(d)) out.push(at(r, 'schedule', s.id, 'error', `blocks.${i}: unknown weekday "${d}"`));
+    });
+    for (const day of weekdays) {
+      const blocks = s.blocks.map((b, i) => ({ ...b, i })).filter((b) => !b.days || b.days.includes(day)).sort((a, b) => a.from - b.from);
+      for (let k = 1; k < blocks.length; k++) {
+        if (blocks[k]!.from < blocks[k - 1]!.to) { out.push(at(r, 'schedule', s.id, 'error', `blocks ${blocks[k - 1]!.i} and ${blocks[k]!.i} overlap on ${day}`)); break; }
+      }
+    }
+  }
+  const adj = new Map<string, string[]>();
+  const add = (a: string, b: string) => adj.set(a, [...(adj.get(a) ?? []), b]);
+  for (const loc of r.list('location')) for (const c of loc.connections) { if (r.get('location', c.to)?.known_by_default && loc.known_by_default) { add(loc.id, c.to); if (c.bidirectional) add(c.to, loc.id); } }
+  for (const npc of r.list('npc')) {
+    const sched = r.get('schedule', npc.schedule);
+    if (!sched) continue;
+    const reached = new Set<string>([npc.home]);
+    const stack = [npc.home];
+    while (stack.length) for (const n of adj.get(stack.pop()!) ?? []) if (!reached.has(n)) { reached.add(n); stack.push(n); }
+    for (const place of [...sched.blocks.map((b) => b.location), sched.default.location]) {
+      const id = place === 'home' ? npc.home : place;
+      if (!reached.has(id)) out.push(at(r, 'npc', npc.id, 'error', `schedule sends them to "${id}", which is not reachable from their home "${npc.home}"`));
+    }
+  }
+  return out;
+};
+
+export const REGISTRY_CHECKS: readonly Check[] = [parentCycles, travelEdges, reachability, ruleValues, climates, schedules];

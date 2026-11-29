@@ -28,11 +28,16 @@ export interface EmitSpec<P = unknown> {
   dedupeKey?: string;
 }
 
-/** Hard limits that turn runaway cascades into a rejected action instead of a frozen game. */
+/**
+ * Hard limits that turn runaway cascades into a rejected action instead of a
+ * frozen game. Depth catches recursion; the counts catch loops at one depth.
+ * The counts are sized for legitimate world simulation (a day of a populated
+ * world is thousands of nested commands), about one second of work.
+ */
 export const EVENT_LIMITS = {
   maxDepth: 24,
-  maxEventsPerAction: 5000,
-  maxNestedCommands: 500,
+  maxEventsPerAction: 50000,
+  maxNestedCommands: 20000,
 } as const;
 
 export const EVENT_TYPE = /^[a-z][a-z0-9_]*(\.[a-z0-9_]+)+$/;

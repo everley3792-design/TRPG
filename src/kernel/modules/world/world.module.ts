@@ -5,7 +5,9 @@
  * Commands
  *   world.travel   { to, entity? }        move along the cheapest known route; time passes hop by hop,
  *                                         under activity `activity.travel.<mode>` when defined
- *   world.place    { entity, location }   put an entity somewhere instantly (modules/system only)
+ *   world.place    { entity, location, at? }  put an entity somewhere instantly (modules/system only)
+ *   world.move     { entity, to, at? }    step to an adjacent location without advancing the clock
+ *                                         (modules only — how NPCs walk; `at` back-dates the arrival)
  *   world.discover { entity, location }   reveal a hidden location (modules/system only)
  * Queries
  *   world.location_of { entity }  world.here  world.map { region? }  world.route { to, entity? }
@@ -58,15 +60,15 @@ function knows(ctx: QueryContext, entity: string, locationId: string): boolean {
   return !!ctx.db.get('SELECT 1 AS x FROM location_knowledge WHERE entity_id = ? AND location_id = ?', [entity, locationId]);
 }
 
-function setPosition(ctx: CommandContext, entity: string, location: string): void {
+function setPosition(ctx: CommandContext, entity: string, location: string, at = ctx.worldMinute()): void {
   ctx.db.run(
     'INSERT INTO entity_locations (entity_id, location_id, since_minute) VALUES (?, ?, ?) ON CONFLICT(entity_id) DO UPDATE SET location_id = excluded.location_id, since_minute = excluded.since_minute',
-    [entity, location, ctx.worldMinute()],
+    [entity, location, at],
   );
 }
 
-function recordVisit(ctx: CommandContext, entity: string, location: string): void {
-  const now = ctx.worldMinute();
+function recordVisit(ctx: CommandContext, entity: string, location: string, at = ctx.worldMinute()): void {
+  const now = at;
   ctx.db.run(
     `INSERT INTO location_knowledge (entity_id, location_id, discovered_at, first_visit, last_visit, visit_count) VALUES (?, ?, ?, ?, ?, 1)
      ON CONFLICT(entity_id, location_id) DO UPDATE SET first_visit = coalesce(first_visit, excluded.first_visit), last_visit = excluded.last_visit, visit_count = visit_count + 1`,
@@ -216,17 +218,43 @@ export const worldModule: GameModule = {
       },
     });
 
+    const atSchema = z.number().int().min(0).optional();
+    const validAt = (ctx: QueryContext, at: number | undefined) => (at !== undefined && at > ctx.worldMinute() ? 'Cannot arrive in the future' : null);
+
+    api.command({
+      type: 'world.move',
+      owner: 'world',
+      unlogged: true, // NPC footsteps; each still emits world.entity_moved
+      schema: z.strictObject({ entity: z.string().regex(ENTITY_ID), to: z.string(), at: atSchema }),
+      validate(ctx, p) {
+        if (ctx.source === 'player') return 'Use world.travel';
+        const pos = positionOf(ctx.db, p.entity);
+        if (!pos) return `"${p.entity}" is not anywhere`;
+        if (!graphFor(ctx.content).edges(pos.location_id).some((e) => e.to === p.to)) return `"${p.to}" is not adjacent to "${pos.location_id}"`;
+        return validAt(ctx, p.at);
+      },
+      execute(ctx, p) {
+        const from = positionOf(ctx.db, p.entity)!.location_id;
+        const edge = graphFor(ctx.content).edges(from).find((e) => e.to === p.to)!;
+        setPosition(ctx, p.entity, p.to, p.at);
+        ctx.emit({ type: 'world.entity_moved', payload: { entity: p.entity, from, to: p.to, minutes: edge.minutes, mode: edge.mode }, entityIds: [p.entity, from, p.to] });
+        recordVisit(ctx, p.entity, p.to, p.at);
+        return { from, to: p.to };
+      },
+    });
+
     api.command({
       type: 'world.place',
       owner: 'world',
-      schema: z.strictObject({ entity: z.string().regex(ENTITY_ID), location: z.string() }),
+      schema: z.strictObject({ entity: z.string().regex(ENTITY_ID), location: z.string(), at: atSchema }),
       validate(ctx, p) {
         if (ctx.source === 'player') return 'Placement is not a player action';
-        return ctx.content.get('location', p.location) ? null : `Unknown location "${p.location}"`;
+        if (!ctx.content.get('location', p.location)) return `Unknown location "${p.location}"`;
+        return validAt(ctx, p.at);
       },
       execute(ctx, p) {
         const from = positionOf(ctx.db, p.entity)?.location_id ?? null;
-        setPosition(ctx, p.entity, p.location);
+        setPosition(ctx, p.entity, p.location, p.at);
         ctx.emit({ type: 'world.entity_moved', payload: { entity: p.entity, from, to: p.location, minutes: 0, mode: 'placed' }, entityIds: [p.entity, p.location] });
         return { from, to: p.location };
       },

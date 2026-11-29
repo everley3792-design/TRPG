@@ -29,7 +29,7 @@ describe('simulation: one year of world time', () => {
     let now = 360;
     let actions = 0;
     while (now < target) {
-      const minutes = Math.min(target - now, step.pick([1, 7, 30, 90, 240, 600, 1440, 2880]));
+      const minutes = Math.min(target - now, step.pick([1, 7, 30, 90, 240, 600, 1440]));
       ok(session.dispatch('clock.advance', { minutes, reason: 'sim' }));
       now += minutes;
       actions++;
@@ -45,7 +45,7 @@ describe('simulation: one year of world time', () => {
 
   it('refuses single advances longer than the simulation step limit', async () => {
     const { session } = await newSession();
-    expect(session.dispatch('clock.advance', { minutes: 60 * 24 * 31, reason: 'skip' })).toMatchObject({ ok: false, error: { code: 'VALIDATION' } });
+    expect(session.dispatch('clock.advance', { minutes: 60 * 24 + 1, reason: 'skip' })).toMatchObject({ ok: false, error: { code: 'VALIDATION' } });
     expect(session.dispatch('clock.advance', { minutes: 0, reason: 'nothing' })).toMatchObject({ ok: false });
   });
 

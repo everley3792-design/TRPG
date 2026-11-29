@@ -3,6 +3,40 @@
 All notable changes. Versions follow semantic versioning; the save schema
 version is tracked separately (docs/DATA_SCHEMA.md).
 
+## [0.5.0] — 2026-11-29
+
+### Added
+- `npcs` module (save schema 5) with content types `schedule` and `npc`:
+  weekday/rest-day hour blocks, walking itineraries over the weather-adjusted
+  graph, four simulation levels (nearby, important, ordinary in region,
+  distant), refresh on entering a region, promotion with catch-up.
+- Need tracking modes and `needs.integrate` (segments of activity, minutes,
+  location); `world.move` (adjacent step, back-dated arrival); `doing_key` for
+  third-person activity text; `weather.exposure_at`.
+- Core content: 9 residents and staff, NPC activities, the Gatehouse, Porters'
+  Cottages and Net Lane; bilingual text.
+- "People here" on the location screen (role and activity; names withheld);
+  NPC levels in diagnostics.
+- Content validation: every `*_key` referenced by any definition must have
+  English text (found 50 missing keys on first run); schedules checked for
+  overlaps and reachability.
+- 0.5.0 save fixture; older saves gain the cast on load.
+- ADR-0008.
+
+### Changed
+- `clock.advance` is capped at one day; runaway limits sized for a populated
+  day (20,000 nested commands, 50,000 events).
+- NPC routine commands are not written to the action log.
+
+### Fixed
+- NPCs starved: needs were ticked with the activity held at each tick start,
+  which for hour-long schedule blocks was always "walking". NPC needs are now
+  integrated over the timeline actually lived (found by the 30-day cast test).
+- Day porter had no breakfast; night porter and cook slept 7 h; night porter
+  exhausted on cold, wet nights outdoors (now works in the Gatehouse).
+- Distant NPCs were not refreshed when the player entered their region.
+- Map label overlap (Gatehouse × Wren House Common Room).
+
 ## [0.4.0] — 2026-11-29
 
 ### Added

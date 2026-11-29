@@ -24,6 +24,7 @@ export function DiagnosticsScreen(props: { onBack: () => void; log: LogEntry[] }
               <dt>modules</dt><dd class="mono">{d.session?.modules.join(', ') ?? '—'}</dd>
               <dt>actions</dt><dd class="mono">{d.session?.actionCount ?? '—'}</dd>
               <dt>events</dt><dd class="mono">{d.session?.eventCount ?? '—'}</dd>
+              <dt>NPCs by level</dt><dd class="mono">{d.session?.npcLevels ? `L1 ${d.session.npcLevels['1']} · L2 ${d.session.npcLevels['2']} · L3 ${d.session.npcLevels['3']} · L4 ${d.session.npcLevels['4']}` : '—'}</dd>
               <dt>invariants</dt><dd class="mono">{d.session ? (d.session.problems.length ? d.session.problems.map((p) => `${p.module}: ${p.problem}`).join('; ') : 'ok') : '—'}</dd>
             </dl>
           </section>

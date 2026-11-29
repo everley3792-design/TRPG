@@ -33,6 +33,8 @@ describe('save fixtures from past releases', () => {
     const rules = await engine.query<{ def: { id: string } }[]>('rules.all');
     expect(rules.length).toBeGreaterThan(0);
     expect(await engine.query('weather.region', { region: 'region.aetherion' })).not.toBeNull();
+    const levels = await engine.query<Record<string, number>>('npcs.levels');
+    expect(Object.values(levels).reduce((a, b) => a + b, 0)).toBeGreaterThan(0); // the cast exists in upgraded worlds
     const here = await engine.query<HereView>('world.here');
     ok(await engine.dispatch('world.travel', { to: here.exits[0]!.to }));
     ok(await engine.dispatch('clock.advance', { minutes: 60, reason: 'fixture check' }));

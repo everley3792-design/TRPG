@@ -51,6 +51,7 @@ export interface Diagnostics {
     recentActions: { action_id: string; command: string; source: string; started_minute: number; ended_minute: number; status: string }[];
     recentEvents: { event_id: string; type: string; action_id: string; world_minute: number; status: string }[];
     problems: { module: string; problem: string }[];
+    npcLevels: Record<string, number> | null;
   };
 }
 
@@ -206,6 +207,7 @@ export class GameEngine {
               recentActions: s.db.all('SELECT action_id, command, source, started_minute, ended_minute, status FROM action_log ORDER BY seq DESC LIMIT 20') as never,
               recentEvents: s.db.all('SELECT event_id, type, action_id, world_minute, status FROM event_log ORDER BY seq DESC LIMIT 30') as never,
               problems: s.runtime.verify(),
+              npcLevels: s.runtime.hasQuery('npcs.levels') ? s.query<Record<string, number>>('npcs.levels') : null,
             }
           : null,
       };

@@ -156,8 +156,14 @@ export const weatherModule: GameModule = {
     });
 
     api.query('weather.exposure', (ctx, args: { entity: string }): Record<string, number> => {
-      if (ctx.content.get('rule', EXPOSURE_RULE) && !ctx.query<boolean>('rules.get', { rule: EXPOSURE_RULE })) return {};
       const loc = locationOf(ctx, args.entity);
+      return loc ? ctx.query<Record<string, number>>('weather.exposure_at', { location: loc.id }) : {};
+    });
+
+    /** Exposure for anyone standing at `location` right now. */
+    api.query('weather.exposure_at', (ctx, args: { location: string }): Record<string, number> => {
+      if (ctx.content.get('rule', EXPOSURE_RULE) && !ctx.query<boolean>('rules.get', { rule: EXPOSURE_RULE })) return {};
+      const loc = ctx.content.get('location', args.location);
       if (!loc || loc.environment === 'indoor') return {};
       const v = view(ctx, loc.region);
       if (!v) return {};

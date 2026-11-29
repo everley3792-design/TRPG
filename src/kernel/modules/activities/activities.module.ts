@@ -149,13 +149,14 @@ export const activitiesModule: GameModule = {
         }
         ctx.db.run('DELETE FROM entity_activity WHERE entity_id = ?', [PLAYER]);
         ctx.emit({ type: 'activities.completed', payload: { entity: PLAYER, activity: def.id, minutes: spent, stoppedEarly }, entityIds: [PLAYER, def.id] });
-        return { minutes: spent, stoppedEarly, done_key: def.done_key };
+        return { minutes: spent, stoppedEarly, done_key: def.done_key! };
       },
     });
 
     api.command({
       type: 'activities.set',
       owner: 'activities',
+      unlogged: true, // NPC routine changes many times a day; the action log is for meaningful actions
       schema: z.strictObject({ entity: z.string(), activity: z.string() }),
       validate: (ctx, p) => (ctx.source === 'player' ? 'Not a player action' : api.content.get('activity', p.activity) ? null : `Unknown activity "${p.activity}"`),
       execute(ctx, p) {
@@ -168,6 +169,7 @@ export const activitiesModule: GameModule = {
     api.command({
       type: 'activities.clear',
       owner: 'activities',
+      unlogged: true,
       schema: z.strictObject({ entity: z.string() }),
       validate: (ctx) => (ctx.source === 'player' ? 'Not a player action' : null),
       execute(ctx, p) {
@@ -178,8 +180,13 @@ export const activitiesModule: GameModule = {
   },
 
   verify(ctx) {
-    // Activities only exist inside an action; a committed one means an action leaked state.
-    return ctx.db.all<{ entity_id: string; activity_id: string }>('SELECT entity_id, activity_id FROM entity_activity')
-      .map((r) => `${r.entity_id} is stuck in activity ${r.activity_id}`);
+    // The player's activity only exists inside an action; a committed one means an action leaked state.
+    // (NPC activities persist: they are what an NPC is doing between player actions.)
+    const problems = ctx.db.all<{ activity_id: string }>('SELECT activity_id FROM entity_activity WHERE entity_id = ?', [PLAYER])
+      .map((r) => `player is stuck in activity ${r.activity_id}`);
+    for (const r of ctx.db.all<{ entity_id: string; activity_id: string }>('SELECT entity_id, activity_id FROM entity_activity')) {
+      if (!ctx.content.get('activity', r.activity_id)) problems.push(`${r.entity_id} is doing unknown activity ${r.activity_id}`);
+    }
+    return problems;
   },
 };

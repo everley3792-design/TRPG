@@ -5,6 +5,7 @@ import { minutesUntil } from '../../kernel/core/calendar';
 import type { AvailableActivity } from '../../kernel/modules/activities/activities.module';
 import type { ClockNow } from '../../kernel/modules/clock/clock.module';
 import type { NeedState } from '../../kernel/modules/needs/needs.module';
+import type { NpcPresence } from '../../kernel/modules/npcs/npcs.module';
 import type { WeatherHere } from '../../kernel/modules/weather/weather.module';
 import type { HereView, MapView } from '../../kernel/modules/world/world.module';
 import { Confirm } from '../components';
@@ -28,6 +29,7 @@ export function LocationScreen(props: { initial: SessionSnapshot; onExit: () => 
   const [needs, setNeeds] = useState<NeedState[]>([]);
   const [activities, setActivities] = useState<AvailableActivity[]>([]);
   const [weather, setWeather] = useState<WeatherHere | null>(null);
+  const [people, setPeople] = useState<NpcPresence[]>([]);
   const [regions, setRegions] = useState<RegionDef[]>([]);
   const [narration, setNarration] = useState<string | null>(null);
   const [pending, setPending] = useState<Pending | null>(null);
@@ -45,6 +47,7 @@ export function LocationScreen(props: { initial: SessionSnapshot; onExit: () => 
       kernel.api.query<WeatherHere | null>('weather.here'),
     ]);
     setClock(c); setHere(h); setMap(m); setNeeds(n); setActivities(a); setWeather(w);
+    setPeople(await kernel.api.query<NpcPresence[]>('npcs.at', { location: h.location.id }));
   };
 
   useEffect(() => {
@@ -129,6 +132,28 @@ export function LocationScreen(props: { initial: SessionSnapshot; onExit: () => 
           {weather && weather.environment === 'outdoor' && <p class="prose weather-prose">{t(weather.weather.description_key)}</p>}
           {here.visitCount <= 1 && clock.minuteOfEpoch - here.sinceMinute < 60 && <span class="tag warn">{t('ui.world.first_visit')}</span>}
         </article>
+      )}
+
+      {here && (
+        <section class="panel">
+          <p class="eyebrow">{t('ui.people.heading')}</p>
+          {people.length === 0 ? <p class="faint" style={{ margin: 0, fontSize: 'var(--fs-sm)' }}>{t('ui.people.none')}</p> : (
+            <ul class="list people">
+              {people.map((p) => (
+                <li key={p.id}>
+                  <details>
+                    <summary>
+                      <span class="person">{t(p.epithet_key)}</span>
+                      {p.activity && <span class="doing"> — {t(p.activity.doing_key)}</span>}
+                    </summary>
+                    <p class="prose muted">{t(p.description_key)}</p>
+                    <p class="faint" style={{ margin: 0, fontSize: 'var(--fs-xs)' }}>{t('ui.people.unknown_name')}</p>
+                  </details>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
       )}
 
       {here && (

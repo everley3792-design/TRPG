@@ -62,7 +62,9 @@ describe('world: positions and travel', () => {
     expect(h.location.id).toBe(GATE);
     expect(h.region.id).toBe('region.aetherion');
     expect(h.visitCount).toBe(1);
-    expect(h.exits.map((e) => [e.to, e.minutes])).toEqual([[CONCOURSE, 6], [L('lowmere.cliff_stair'), 20]]);
+    // cheapest first; includes the connection to Lowmere
+    expect(h.exits.map((e) => e.minutes)).toEqual([...h.exits.map((e) => e.minutes)].sort((a, b) => a - b));
+    expect(h.exits.map((e) => [e.to, e.minutes])).toEqual(expect.arrayContaining([[CONCOURSE, 6], [L('lowmere.cliff_stair'), 20]]));
   });
 
   it('travels to an adjacent location: time passes, position and knowledge update, events fire', async () => {
@@ -71,10 +73,11 @@ describe('world: positions and travel', () => {
     expect(ok(out)).toEqual({ from: GATE, to: CONCOURSE, minutes: 6, baseMinutes: 6, path: [CONCOURSE] });
     expect(minute(session)).toBe(366);
     expect(here(session)).toMatchObject({ location: { id: CONCOURSE }, sinceMinute: 366, visitCount: 1 });
-    if (out.ok) expect(out.events.map((e) => e.type)).toEqual(['time.advanced', 'world.entity_moved', 'world.location_first_visit', 'world.travel_completed']);
+    const mine = (evs: DomainEvent[]) => evs.filter((e) => e.type.startsWith('time.') || (e.payload as { entity?: string }).entity === 'player').map((e) => e.type);
+    if (out.ok) expect(mine(out.events)).toEqual(['time.advanced', 'world.entity_moved', 'world.location_first_visit', 'world.travel_completed']);
     ok(travel(session, GATE));
     const back = travel(session, CONCOURSE);
-    if (back.ok) expect(back.events.map((e) => e.type)).not.toContain('world.location_first_visit'); // one-shot
+    if (back.ok) expect(mine(back.events)).not.toContain('world.location_first_visit'); // one-shot
   });
 
   it('follows the cheapest known route hop by hop, with the traveller in the right place at every step', async () => {
@@ -84,7 +87,7 @@ describe('world: positions and travel', () => {
     // Time subscribers see the traveller still at the previous stop while each leg's time passes.
     expect(log).toEqual([{ minute: 366, at: GATE }, { minute: 371, at: CONCOURSE }, { minute: 377, at: L('aetherion.lecture_wing') }]);
     expect(here(session).location.id).toBe(GARDENS);
-    expect(session.db.all('SELECT location_id FROM location_knowledge WHERE visit_count > 0 ORDER BY location_id').length).toBe(4);
+    expect(session.db.all("SELECT location_id FROM location_knowledge WHERE entity_id = 'player' AND visit_count > 0").length).toBe(4);
   });
 
   it('crosses regions', async () => {
@@ -146,12 +149,13 @@ describe('world: positions and travel', () => {
     const { session } = await newSession({ extraModules: [probe()], extraPacks: [worldPack] });
     const map = session.query<MapView>('world.map');
     expect(map.region.id).toBe('region.aetherion');
-    expect(map.nodes).toHaveLength(10); // the hidden passage is not drawn
+    const known = session.runtime.content.list('location').filter((l) => l.region === 'region.aetherion' && l.known_by_default).length;
+    expect(map.nodes).toHaveLength(known); // the hidden passage is not drawn
     expect(map.nodes.find((n) => n.current)?.id).toBe(GATE);
     expect(map.links).toEqual([{ from: GATE, to: L('lowmere.cliff_stair'), region: 'region.lowmere' }]);
     expect(map.edges.every((e) => e.a < e.b)).toBe(true);
     ok(session.dispatch('probe.discover', { location: SECRET }));
-    expect(session.query<MapView>('world.map').nodes).toHaveLength(11);
+    expect(session.query<MapView>('world.map').nodes).toHaveLength(known + 1);
   });
 });
 
@@ -215,7 +219,7 @@ describe('simulation: a long random walk', () => {
     }
     console.info(`[perf] 400 journeys / ${hops} hops: ${(performance.now() - t0).toFixed(0)} ms (${((performance.now() - t0) / 400).toFixed(2)} ms/journey)`);
     expect(minute(session)).toBe(expectedMinute);
-    const visits = session.db.get<{ n: number }>('SELECT sum(visit_count) AS n FROM location_knowledge')!.n;
+    const visits = session.db.get<{ n: number }>("SELECT sum(visit_count) AS n FROM location_knowledge WHERE entity_id = 'player'")!.n;
     expect(visits).toBe(hops + 1); // +1 for the arrival at the start
     expect(session.runtime.verify()).toEqual([]);
   });

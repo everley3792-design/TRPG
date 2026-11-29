@@ -68,6 +68,11 @@ export class ContentRegistry {
     return [...(this.defs.get(type)?.values() ?? [])].map((e) => e.def as ContentDefMap[K]);
   }
 
+  /** Content types that have at least one loaded definition. */
+  types(): ContentType[] {
+    return [...this.defs.keys()];
+  }
+
   entry<K extends ContentType>(type: K, id: string): DefinitionEntry<K> | undefined {
     return this.defs.get(type)?.get(id) as DefinitionEntry<K> | undefined;
   }

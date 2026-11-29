@@ -85,6 +85,26 @@ cold (0–8) −2 Energy, mild (8–22), warm (22–28) −1.5 Hydration, hot (�
 light, the sky "remembering the Fracture". It currently has no mechanical
 effect; it is reserved for the magic system (Phase 2+) and the main story.
 
+## Residents (Phase 1.4)
+
+Ordinary residents and staff — not the romance cast (Phase 8). Names are
+hidden from the player until introductions exist (Phase 3).
+
+| NPC | Role | Home | Routine (workdays) |
+|---|---|---|---|
+| Maren Tallow, 46 | day porter | Net Lane, Lowmere | Gatehouse 06–14, lunch at the Drowned Lantern, evenings there |
+| Hollis Brann, 58 | night porter | Porters' Cottages | Gatehouse 22–06, sleeps by day |
+| Ysolde Varrick, 61 · *important* | housemistress | Wren House | Wren House rounds, meals in the Refectory |
+| Tamsin Orrel, 39 | Refectory cook | Porters' Cottages | kitchen 06–20 with breaks |
+| Peregrine Lusk, 72 | archivist | Vellum Library | the stacks; Glass Gardens on Hearthday |
+| Ines Calloway, 44 | keeper of the Drowned Lantern | the tavern | serves 12–02 |
+| Bram Kettering, 33 | fishmonger | Net Lane | lakeshore at dawn, Market Row 06–12 |
+| Liesl Amaranth, 19 · *important* | second-year prefect | Wren House | lectures, library, practice yard; Lowmere on Hearthday |
+| Joss Wendell, 18 | first-year | Wren House | lectures, Glass Gardens; Market Row on Hearthday |
+
+All NPCs are adults with explicitly stated adult status. New places: the
+Gatehouse (indoor, beside the Lantern Gate), Porters' Cottages, Net Lane.
+
 ## Realised systems
 
 | System | State |
@@ -95,5 +115,6 @@ effect; it is reserved for the magic system (Phase 2+) and the main story.
 | Needs | Implemented: Nourishment, Hydration, Rest, Energy, Hygiene |
 | Activities | Implemented: wait, sleep (incl. until rested), sit and rest, refectory meals (06–09, 11–14, 17–20), drink, wash; walking while travelling |
 | Weather | Implemented: Veyra Highlands climate for both regions; clear, overcast, lake fog, rain, storm, snow, aether glimmer; daily and seasonal temperature; exposure outdoors; travel slowdown |
+| NPCs | Implemented: 9 residents and staff with weekday/rest-day schedules, walking between places, four simulation levels; shown to strangers by role, never by name |
 | Locations & travel | Implemented: 2 regions, 15 locations, walking travel along the cheapest known route, hidden places, visit history, region map |
 | Everything else in Parts 4–18 | Planned — see ROADMAP.md |

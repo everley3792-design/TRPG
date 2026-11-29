@@ -29,6 +29,11 @@ describe('content registry', () => {
     expect(new Strings(r, 'en').t('ui.title.build_note', { version: '9' })).toContain('9');
   });
 
+  it('every *_key referenced by any core definition has English text', () => {
+    const r = ContentRegistry.load(core(), GAME_VERSION);
+    expect(Strings.unresolvedReferences(r)).toEqual([]);
+  });
+
   it('every name_key used by core definitions exists in en', () => {
     const r = ContentRegistry.load(core(), GAME_VERSION);
     const s = new Strings(r, 'en');

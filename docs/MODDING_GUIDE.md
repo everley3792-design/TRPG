@@ -46,7 +46,7 @@ Version ranges: `1.2.3`, `>=`, `>`, `<=`, `<`, `^`, `~`, `*`, space = AND,
 
 Types available now: `calendar`, `flag`, `world_preset`, `strings`, `region`,
 `location`, `rule`, `rule_preset`, `need`, `activity`, `weather`, `climate`,
-`temperature_band`. Their
+`temperature_band`, `schedule`, `npc`. Their
 fields are defined in `src/kernel/content/schema.ts` and documented in
 [DATA_SCHEMA.md](DATA_SCHEMA.md).
 
@@ -62,6 +62,8 @@ fields are defined in `src/kernel/content/schema.ts` and documented in
 * Cross-references (e.g. a preset's calendar) must resolve.
 * String tables for a locale merge in load order — this is how translation
   mods work.
+* Every `*_key` field in any definition must have English text (otherwise the
+  UI would show the raw key).
 * Locations: no parent cycles; a child must be in its parent's region; no
   self-connections; each travel edge declared once (bidirectional edges count
   both ways); a known location unreachable from every world start is reported
@@ -105,6 +107,31 @@ refuses a climate whose season has no possible weather at some temperature it
 can reach (e.g. only rain in a season that can drop below freezing). Weather
 and climates of core can be replaced with `permissions.override`, which is
 exactly how the test suite pins calm weather (`tests/helpers.ts`).
+
+## Example: an NPC
+
+```json
+{ "type": "schedule", "definitions": [{ "id": "schedule.my_pack.ferryman",
+  "blocks": [
+    { "from": 0, "to": 6, "location": "home", "activity": "activity.sleep" },
+    { "from": 6, "to": 7, "location": "home", "activity": "activity.npc.meal" },
+    { "from": 7, "to": 18, "location": "location.lowmere.lakeshore", "activity": "activity.npc.work" },
+    { "from": 18, "to": 19, "location": "location.lowmere.drowned_lantern", "activity": "activity.npc.meal" },
+    { "from": 22, "to": 24, "location": "home", "activity": "activity.sleep" }
+  ],
+  "default": { "location": "home", "activity": "activity.npc.leisure" } }] }
+```
+
+```json
+{ "type": "npc", "definitions": [{ "id": "npc.my_pack.ferryman",
+  "name_key": "npc.my_pack.ferryman.name", "epithet_key": "npc.my_pack.ferryman.epithet",
+  "description_key": "npc.my_pack.ferryman.desc", "age": 52, "adult": true,
+  "importance": "ordinary", "home": "location.lowmere.net_lane", "schedule": "schedule.my_pack.ferryman" }] }
+```
+
+`adult` must always be stated explicitly. Give every NPC enough sleep (about
+8 h) and three meals: the test suite runs every NPC for 30 simulated days and
+fails if any need reaches *critical*.
 
 ## Validate
 

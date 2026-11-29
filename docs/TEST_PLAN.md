@@ -2,7 +2,7 @@
 
 Run everything: `npm run check` (typecheck + tests + content validation).
 
-## Current suite — 143 tests, all passing (2026-11-29, v0.4.0)
+## Current suite — 155 tests, all passing (2026-11-29, v0.5.0)
 
 | File | Layer | Covers |
 |---|---|---|
@@ -17,11 +17,19 @@ Run everything: `npm run check` (typecheck + tests + content validation).
 | `tests/integration/life.test.ts` | integration + simulation | rule lock-in, presets, overrides, invalid choices, new-game-only rules; need decay, pace rule, frozen needs, thresholds, clamping, module-only adjustment; activity availability by place and hour with reasons, rates applied during activities, walking cost, sleep until rested, duration validation; **30-day routine with no critical need, in calm weather and in the real climate** |
 | `tests/integration/weather.test.ts` | integration + simulation | determinism per seed; a full simulated year: seasonal and diurnal temperature, snow only in Stillfrost, no rain in hard frost, persistence keeps change rate in 10–45%; exposure outdoors / under cover / indoors / rule off; leg slowdown outdoor vs indoor; weather turning mid-journey slows the remaining legs; regions without climate; player cannot set weather |
 | `tests/unit/sql-readonly.test.ts` | unit | read-only SQL classifier (WITH…DELETE, string literals, stacked statements, RETURNING, pragmas) |
+| `tests/integration/npcs.test.ts` | integration + simulation | initial placement and levels; presence without names; important NPCs walk and arrive at the computed minute; level 3 appears without transit; level 4 refreshed when the player enters the region; promotion integrates needs first; abstract integration equals hour-by-hour simulation; **all 9 NPCs for 30 days, calm and real climate, never critical, positions match schedules**; persistence |
 | `tests/integration/fixtures.test.ts` | compatibility | every save in `tests/fixtures/saves/` loads, verifies, plays and re-saves |
 | `tests/simulation/clock-long-run.test.ts` | simulation | one simulated year with irregular steps (each boundary once), step limit, 2,000-action perf budget, pruning keeps dedupe guards |
 | `tests/architecture/boundaries.test.ts` | architecture | table ownership, schema coverage, module import rules, kernel/UI separation, no nondeterminism in modules |
 
 ## Manual / scripted checks
+
+0.5.0: production build in headless Chromium: the day porter at work in the
+Gatehouse (description expands on tap, name withheld); the Refectory at
+06:19 (night porter eating, cook at work) and 08:19 (two students and the
+archivist eating); diagnostics L1 4 · L2 1 · L3 2 · L4 2, invariants ok.
+**Map label overlap check** in both regions and locales (40 labels, no
+overlaps; one found and fixed). Zero console errors.
 
 0.4.0: production build in headless Chromium (en, zh-TW): weather line and
 outdoor description at the Lantern Gate; "Outside: …" indoors; temperature

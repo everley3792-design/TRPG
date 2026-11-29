@@ -15,6 +15,9 @@
 | `activities.perform` | activities | `{ activity, minutes }` or `{ activity, untilFull: true }` — player; must be available here and now | `{ minutes, stoppedEarly, done_key }` | `time.*`, `needs.state_changed`, `activities.completed` |
 | `activities.set` / `activities.clear` | activities | `{ entity, activity }` / `{ entity }` — modules only (travel uses these) | `{ previous }` / null | — |
 | `weather.set` | weather | `{ region, weather }` — modules/system only | `{ changed }` | `weather.changed { region, from, to, at }` |
+| `world.move` | world | `{ entity, to, at? }` — adjacent step, no clock change, modules only | `{ from, to }` | `world.entity_moved` |
+| `needs.track` | needs | `{ entity, mode }` — modules only | `{ mode }` | — |
+| `needs.integrate` | needs | `{ entity, segments[{activity, minutes, location?}] }` — abstract entities; segments must cover exactly the time since last update | null | `needs.state_changed` |
 | `flags.set` | flags | `{ flag, value }` — caller must be the flag's declared owner or `system` | `{ changed }` | `world.flag_changed { flag, from, to }` |
 
 ## Queries
@@ -40,6 +43,11 @@
 | `weather.here { entity? }` | the same plus the location's `environment` |
 | `weather.exposure { entity }` | per-hour need changes from weather and temperature at the entity's location (empty indoors or when the rule is off) |
 | `weather.leg_multiplier { from, to }` | walking-time multiplier for a leg |
+| `needs.mode { entity }` / `needs.last_update { entity }` | tracking mode / minute of last update |
+| `weather.exposure_at { location }` | exposure for anyone standing there now |
+| `npcs.at { location }` | NPCs present: `{ id, epithet_key, description_key, activity{id, doing_key}, level }` — never names |
+| `npcs.state { npc }` | `{ level, blockKey, itinerary, location, activity }` |
+| `npcs.levels` | count of NPCs per level |
 | `activities.current { entity }` | `{ activityId, startedAt }` or null |
 | `activities.available { entity? }` | activities possible at this location: `{ id, name_key, durations, anyDuration, untilFull, available, reason }` — impossible-here activities are omitted, not-now ones carry a reason |
 

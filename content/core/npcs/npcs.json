@@ -1,0 +1,135 @@
+{
+  "type": "npc",
+  "definitions": [
+    {
+      "id": "npc.maren_tallow",
+      "name_key": "npc.maren_tallow.name",
+      "epithet_key": "npc.maren_tallow.epithet",
+      "description_key": "npc.maren_tallow.desc",
+      "age": 46,
+      "adult": true,
+      "importance": "ordinary",
+      "home": "location.lowmere.net_lane",
+      "schedule": "schedule.gate_porter_day",
+      "tags": [
+        "staff"
+      ]
+    },
+    {
+      "id": "npc.hollis_brann",
+      "name_key": "npc.hollis_brann.name",
+      "epithet_key": "npc.hollis_brann.epithet",
+      "description_key": "npc.hollis_brann.desc",
+      "age": 58,
+      "adult": true,
+      "importance": "ordinary",
+      "home": "location.aetherion.porters_cottages",
+      "schedule": "schedule.gate_porter_night",
+      "tags": [
+        "staff"
+      ]
+    },
+    {
+      "id": "npc.ysolde_varrick",
+      "name_key": "npc.ysolde_varrick.name",
+      "epithet_key": "npc.ysolde_varrick.epithet",
+      "description_key": "npc.ysolde_varrick.desc",
+      "age": 61,
+      "adult": true,
+      "importance": "important",
+      "home": "location.aetherion.wren_house",
+      "schedule": "schedule.housemistress",
+      "tags": [
+        "staff",
+        "wren_house"
+      ]
+    },
+    {
+      "id": "npc.tamsin_orrel",
+      "name_key": "npc.tamsin_orrel.name",
+      "epithet_key": "npc.tamsin_orrel.epithet",
+      "description_key": "npc.tamsin_orrel.desc",
+      "age": 39,
+      "adult": true,
+      "importance": "ordinary",
+      "home": "location.aetherion.porters_cottages",
+      "schedule": "schedule.refectory_cook",
+      "tags": [
+        "staff"
+      ]
+    },
+    {
+      "id": "npc.peregrine_lusk",
+      "name_key": "npc.peregrine_lusk.name",
+      "epithet_key": "npc.peregrine_lusk.epithet",
+      "description_key": "npc.peregrine_lusk.desc",
+      "age": 72,
+      "adult": true,
+      "importance": "ordinary",
+      "home": "location.aetherion.vellum_library",
+      "schedule": "schedule.archivist",
+      "tags": [
+        "staff",
+        "scholar"
+      ]
+    },
+    {
+      "id": "npc.ines_calloway",
+      "name_key": "npc.ines_calloway.name",
+      "epithet_key": "npc.ines_calloway.epithet",
+      "description_key": "npc.ines_calloway.desc",
+      "age": 44,
+      "adult": true,
+      "importance": "ordinary",
+      "home": "location.lowmere.drowned_lantern",
+      "schedule": "schedule.tavern_keeper",
+      "tags": [
+        "town"
+      ]
+    },
+    {
+      "id": "npc.bram_kettering",
+      "name_key": "npc.bram_kettering.name",
+      "epithet_key": "npc.bram_kettering.epithet",
+      "description_key": "npc.bram_kettering.desc",
+      "age": 33,
+      "adult": true,
+      "importance": "ordinary",
+      "home": "location.lowmere.net_lane",
+      "schedule": "schedule.fishmonger",
+      "tags": [
+        "town"
+      ]
+    },
+    {
+      "id": "npc.liesl_amaranth",
+      "name_key": "npc.liesl_amaranth.name",
+      "epithet_key": "npc.liesl_amaranth.epithet",
+      "description_key": "npc.liesl_amaranth.desc",
+      "age": 19,
+      "adult": true,
+      "importance": "important",
+      "home": "location.aetherion.wren_house",
+      "schedule": "schedule.student_prefect",
+      "tags": [
+        "student",
+        "wren_house"
+      ]
+    },
+    {
+      "id": "npc.joss_wendell",
+      "name_key": "npc.joss_wendell.name",
+      "epithet_key": "npc.joss_wendell.epithet",
+      "description_key": "npc.joss_wendell.desc",
+      "age": 18,
+      "adult": true,
+      "importance": "ordinary",
+      "home": "location.aetherion.wren_house",
+      "schedule": "schedule.student_first_year",
+      "tags": [
+        "student",
+        "wren_house"
+      ]
+    }
+  ]
+}

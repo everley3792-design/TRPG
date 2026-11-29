@@ -230,6 +230,51 @@
         "campus",
         "plants"
       ]
+    },
+    {
+      "id": "location.aetherion.porters_cottages",
+      "region": "region.aetherion",
+      "name_key": "location.aetherion.porters_cottages.name",
+      "description_key": "location.aetherion.porters_cottages.desc",
+      "kind": "building",
+      "environment": "indoor",
+      "map": {
+        "x": 68,
+        "y": 95
+      },
+      "connections": [
+        {
+          "to": "location.aetherion.lantern_gate",
+          "minutes": 3
+        }
+      ],
+      "tags": [
+        "campus",
+        "housing"
+      ]
+    },
+    {
+      "id": "location.aetherion.gatehouse",
+      "region": "region.aetherion",
+      "parent": "location.aetherion.lantern_gate",
+      "name_key": "location.aetherion.gatehouse.name",
+      "description_key": "location.aetherion.gatehouse.desc",
+      "kind": "room",
+      "environment": "indoor",
+      "map": {
+        "x": 38,
+        "y": 84
+      },
+      "connections": [
+        {
+          "to": "location.aetherion.lantern_gate",
+          "minutes": 1
+        }
+      ],
+      "tags": [
+        "campus",
+        "staff"
+      ]
     }
   ]
 }

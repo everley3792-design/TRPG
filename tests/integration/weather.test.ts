@@ -21,7 +21,7 @@ function weatherControl(opts: { stormOnFirstStep?: boolean } = {}): GameModule {
       api.command({ type: 'sky.set', owner: 'sky', schema: z.strictObject({ region: z.string(), weather: z.string() }), execute: (ctx, p) => ctx.dispatch('weather.set', p) });
       if (opts.stormOnFirstStep) {
         let fired = false;
-        api.on('world.entity_moved', (ctx) => { if (!fired) { fired = true; ctx.dispatch('weather.set', { region: AETH, weather: 'weather.storm' }); } });
+        api.on('world.entity_moved', (ctx, ev) => { if (!fired && (ev.payload as { entity: string }).entity === 'player') { fired = true; ctx.dispatch('weather.set', { region: AETH, weather: 'weather.storm' }); } });
       }
     },
   };

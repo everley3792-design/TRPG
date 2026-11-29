@@ -219,3 +219,12 @@ h3 { font-size: var(--fs-lg); }
 .weather.magical { color: var(--arcane); }
 .weather-prose { color: var(--text-muted); font-style: italic; font-size: var(--fs-sm); }
 .hint .slowed { color: var(--brass); }
+
+/* ── People ────────────────────────────────────────── */
+.people details { display: grid; gap: var(--space-2); }
+.people summary { cursor: pointer; list-style: none; min-height: 32px; display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 var(--space-1); }
+.people summary::-webkit-details-marker { display: none; }
+.people summary:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+.people .person { font-family: var(--font-display); font-size: var(--fs-lg); }
+.people .doing { color: var(--text-muted); font-size: var(--fs-sm); }
+.people details[open] .person { color: var(--brass); }

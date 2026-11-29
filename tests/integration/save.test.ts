@@ -16,17 +16,18 @@ describe('save and load', () => {
     ok(await engine.dispatch('clock.advance', advance(600)));
     await engine.save('slot_a');
     const before = await engine.query<{ minuteOfEpoch: number }>('clock.now');
-    ok(await engine.dispatch('clock.advance', advance(5000)));
+    for (const m of [1440, 1440, 1440, 680]) ok(await engine.dispatch('clock.advance', advance(m)));
 
     const { snapshot, report } = await engine.load('slot_a');
     expect(snapshot.clock.minuteOfEpoch).toBe(before.minuteOfEpoch);
     expect(report.problems).toEqual([]);
     expect(report.migration.applied).toEqual([]);
     expect(report.content).toEqual({ missing: [], changed: [], added: [] });
-    // New actions continue the id sequence instead of colliding with old ones:
-    // act_1 new game, act_2 advance (saved), act_3 the post-load upgrade action.
+    // New actions continue the id sequence instead of colliding with old ones.
+    const seq = (id: string) => Number(id.split('_')[1]);
+    const highest = Math.max(...(await engine.diagnostics()).session!.recentActions.map((a) => seq(a.action_id)));
     const out = await engine.dispatch('clock.advance', advance(1));
-    expect(out.ok && out.actionId).toBe('act_4');
+    expect(out.ok && seq(out.actionId)).toBeGreaterThan(highest);
   });
 
   it('keeps the previous generation as a backup and survives a damaged main file', async () => {

@@ -15,4 +15,7 @@
 | K12 | Critical needs only warn | No health loss, check penalties or collapse yet | Health and D20 modifiers in Phase 2 |
 | K13 | Aether glimmer has no mechanical effect yet | Flavour only until the magic system exists | Phase 2+ |
 | K14 | Species temperature tolerance is not modelled (one human-like band table) | All characters feel cold and heat alike | Species system, Phase 2 |
+| K15 | NPCs cannot be spoken to; names are hidden until introductions exist | Presence only | Dialogue (Phase 4), relationships and first meetings (Phase 3) |
+| K16 | NPC schedules are fixed: no reaction to weather, needs or events | Porters work in the Gatehouse even on fine days | Utility AI (Phase 3) |
+| K17 | Level-3/4 NPC needs ignore walking and weather (integrated from the schedule) | Small, bounded error (≤ 1 day) | Documented approximation (ADR-0008) |
 | K8 | `debug` APK only; no release signing configuration | Not distributable to stores | Release keystore handling when distribution is planned |

@@ -22,6 +22,11 @@ for (const locale of Strings.locales(registry)) {
     console.log(`ERROR   strings/${locale}: ${missing.length} keys missing: ${missing.slice(0, 10).join(', ')}${missing.length > 10 ? ', …' : ''}`);
   }
 }
+const unresolved = Strings.unresolvedReferences(registry);
+if (unresolved.length) {
+  errors += unresolved.length;
+  for (const u of unresolved) console.log(`ERROR   ${u.type} "${u.id}" references string "${u.key}", which has no English text`);
+}
 for (const p of registry.packs) console.log(`ok      ${p.manifest.mod_id}@${p.manifest.version} — ${p.definitionCount} definitions (${p.hash})`);
 console.log(errors ? `\n${errors} error(s).` : '\nContent valid.');
 process.exit(errors ? 1 : 0);
