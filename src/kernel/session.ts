@@ -80,6 +80,8 @@ export class GameSession {
       const migration = migrate(db, MIGRATIONS, deps.logs.logger('migrate'));
       const s = GameSession.build(db, deps);
       const content = diffContent(db, deps.content.lock());
+      const upgrade = s.runtime.dispatch('kernel.after_load', {}, { actor: 'system', source: 'system' });
+      if (!upgrade.ok) throw new GameError(upgrade.error.code, `Post-load upgrade failed: ${upgrade.error.message}`, upgrade.error.details);
       db.transaction(() => sessionMaintenance.recordContentLock(db, deps.content.lock(), s.runtime.worldMinute()));
       const problems = s.runtime.verify();
       const meta = readMeta(db);

@@ -1,7 +1,8 @@
 # Architecture
 
-Status: **Phase 0 complete** (foundation). This document describes what is
-implemented. Planned structure is marked *(planned)*.
+Status: **Phase 1 in progress** — Phase 0 foundation complete; Phase 1.1
+(locations and travel) complete. This document describes what is implemented.
+Planned structure is marked *(planned)*.
 
 ## 1. Phase 0 audit (2026-11-29)
 
@@ -24,7 +25,8 @@ chosen fresh (ADR-0001).
 | Kernel-in-Web-Worker + UI client | Implemented |
 | Clock + calendar module | Implemented (Phase 1 groundwork) |
 | World flags module | Implemented (Phase 1 groundwork) |
-| UI shell (title, harness, saves, diagnostics) | Implemented; harness is developer-facing |
+| World module: regions, locations, travel graph, positions, knowledge (Phase 1.1) | Implemented |
+| UI shell (title, location view with region map, saves, diagnostics) | Implemented |
 | Android packaging (Capacitor 8, SDK 36, min SDK 24) | APK builds; **not yet installed on a device** |
 | CI (GitHub Actions: verify + APK artifact) | Written; first run happens on push |
 | Every gameplay system in GDD Parts 4–18 | Planned |
@@ -42,7 +44,7 @@ chosen fresh (ADR-0001).
 │ host/worker.ts → GameEngine (serialised request queue)    │
 │   GameSession = SqlDb + GameRuntime + modules             │
 │     GameRuntime: command bus · query bus · event bus      │
-│     modules/: session · clock · flags · (future modules)  │
+│     modules/: session · clock · flags · world · (future)  │
 │   ContentRegistry (static definitions, immutable)         │
 │   SaveService → ByteStorage (proxied to the UI thread)    │
 └───────────────────────────────────────────────────────────┘
@@ -66,6 +68,8 @@ Rules (enforced by `tests/architecture/boundaries.test.ts`):
 | Content packs a save was built with | `session` | `content_lock` |
 | World time | `clock` | `world_clock` |
 | World flag values | `flags` | `world_flags` |
+| Where every entity is | `world` | `entity_locations` |
+| What each entity knows about places (discovery, visits) | `world` | `location_knowledge` |
 | RNG stream state, id counters, action log, event log | kernel runtime | `rng_streams`, `id_counters`, `action_log`, `event_log` |
 | Schema version | migrator | `schema_migrations` |
 | Static definitions (calendar, flags, strings, presets…) | content packs | not in the save — loaded from packs every launch |
@@ -85,7 +89,7 @@ schema, optional `validate`, `execute`). `GameRuntime.dispatch`:
    owner's tables, may emit events and may dispatch nested commands (each nested
    command runs in its own savepoint and gets its own `action_log` row linked
    by `parent_action`).
-4. Drains the event queue: each event is delivered to subscribers in ascending
+4. Drains the event queue (also after every nested command — see ADR-0007): each event is delivered to subscribers in ascending
    `order`; **each subscriber runs in its own savepoint**. A subscriber that
    throws is rolled back alone (its writes, its emitted events and its RNG
    draws), the event is marked `partial`, and the failure is returned in
@@ -103,6 +107,14 @@ convert into a refused action rather than a hang.
 **Events** with a `dedupeKey` are one-shot facts (`day:37`, `world.created`).
 A second emission with the same key is dropped. Pruning keeps dedupe rows, so
 the guard survives log rotation.
+
+**Nested commands are synchronous** (ADR-0007): when `ctx.dispatch()`
+returns, the nested command's events and all reactions have been delivered.
+Travel relies on this — each leg's `clock.advance` runs every time-driven
+system while the traveller is still at the previous stop.
+
+**Post-load upgrades**: after migrations, the `kernel.after_load` action calls
+each module's `onLoad(ctx)` for upgrades that need content.
 
 **Simulation pipeline (Part 3.3).** Phase 0 provides its spine:
 `clock.advance` emits `time.advanced` and per-boundary
@@ -136,6 +148,6 @@ duplicate/override checks, reference checks, fingerprinting). See
 | R5 | **Snapshot save size/latency** (whole DB exported per save) | Medium | Saves are async off the UI thread; logs pruned before export | Measure at Phase 3 scale; incremental/native SQLite driver behind the same `SqlDb` interface if needed (ADR-0002) |
 | R6 | **Android WebView variance** (module workers, WASM) | Medium | Standard APIs only; min SDK 24 | Unverified on device — first device test is the top Phase 1 task |
 | R7 | **Mod isolation** | Medium | Declarative JSON only; zod validation; override permission; `entry_points` reserved | Script sandbox design (Phase 9) |
-| R8 | **Migration mistakes** | Medium | Contiguity check; failing migration leaves last good version; tests | A fixture save from each released version should be kept and loaded in CI (start at first public build) |
+| R8 | **Migration mistakes** | Medium | Contiguity check; failing migration leaves last good version; content-aware `onLoad` upgrades; **a real save from every version (`tests/fixtures/saves/`) is loaded, verified and played in CI** | Keep adding a fixture per release |
 | R9 | **Content scale** (thousands of events) | Medium | Typed definitions + validator CLI + CI gate | Editors and narrative-graph checks (Phase 4/9) |
 | R10 | Toolchain is very new (TS 7, Vite 8, Preact 11) | Low | Exact versions pinned; full suite green | Watch upstream regressions |

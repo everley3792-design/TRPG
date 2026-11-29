@@ -36,7 +36,17 @@ followed the Fracture; world minute 0 is midnight at the start of 1 Kindling,
 1247 MS. A four-year academic programme spans 480 days.
 
 **Opening preset** (`world_preset.aetherion_first_term`): the world begins at
-06:00 on Lumenday, 1 Kindling 1247 MS.
+06:00 on Lumenday, 1 Kindling 1247 MS, at the Lantern Gate.
+
+**Geography (Phase 1.1).** Aetherion Academy crowns the Spindle, a basalt
+headland above Lake Veyra; the lake town of Lowmere lies at its foot, joined
+to the academy by the 412-step Cliff Stair.
+
+| Region | Locations (walking minutes between neighbours) |
+|---|---|
+| Aetherion Grounds | Lantern Gate —6— The Concourse; the Concourse links Hall of Convocation (4), Meridian Lecture Wing (5), The Long Refectory (5), The Vellum Library (6), The Warding Yard (7), Wren House (8); Library —9— Lecture Wing —6— The Glass Gardens; Refectory —5— Wren House —1— Wren House Common Room |
+| Lowmere | The Cliff Stair —10— Tidewell Square; the Square links Market Row (4), The Drowned Lantern (3), Veyra Lakeshore (9) |
+| Between | Lantern Gate —20— The Cliff Stair |
 
 ## Realised systems
 
@@ -44,4 +54,5 @@ followed the Fracture; world minute 0 is midnight at the start of 1 Kindling,
 |---|---|
 | World time & calendar | Implemented (authoritative clock, boundary events) |
 | World flags | Implemented (declared, typed, owned) |
+| Locations & travel | Implemented: 2 regions, 15 locations, walking travel along the cheapest known route, hidden places, visit history, region map |
 | Everything else in Parts 4–18 | Planned — see ROADMAP.md |

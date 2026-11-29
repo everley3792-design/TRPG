@@ -19,7 +19,7 @@ describe('content registry', () => {
     expect(r.issues).toEqual([]);
     expect(r.packs.map((p) => p.manifest.mod_id)).toEqual(['core']);
     expect(r.get('calendar', 'calendar.elyndra_mended_sky')).toBeDefined();
-    expect(r.lock()[0]).toMatchObject({ pack_id: 'core', version: '0.1.0' });
+    expect(r.lock()[0]).toMatchObject({ pack_id: 'core', version: GAME_VERSION });
   });
 
   it('has a complete zh-Hant translation of every en key', () => {
@@ -65,7 +65,7 @@ describe('content registry', () => {
     ], GAME_VERSION);
     const e = errors(r).join('\n');
     expect(e).toMatch(/needs_ghost: .*Missing dependency "ghost"/);
-    expect(e).toMatch(/needs_new_core: .*Dependency "core" is 0.1.0, requires \^2.0.0/);
+    expect(e).toMatch(/needs_new_core: .*Dependency "core" is \d+\.\d+\.\d+, requires \^2.0.0/);
     expect(e).toMatch(/needs_needs: .*Missing dependency "needs_ghost"/);
     expect(r.packs.map((p) => p.manifest.mod_id).sort()).toEqual(['core', 'optional_ok']);
   });
@@ -100,8 +100,9 @@ describe('content registry', () => {
   });
 
   it('checks cross-references', () => {
-    const r = ContentRegistry.load([...core(), pack('pp', {}, [{ path: 'w.json', data: { type: 'world_preset', definitions: [{ id: 'world_preset.lost', name_key: 'a.b', calendar: 'calendar.nowhere', start_minute: 0 }] } }])], GAME_VERSION);
+    const r = ContentRegistry.load([...core(), pack('pp', {}, [{ path: 'w.json', data: { type: 'world_preset', definitions: [{ id: 'world_preset.lost', name_key: 'a.b', calendar: 'calendar.nowhere', start_location: 'location.nowhere', start_minute: 0 }] } }])], GAME_VERSION);
     expect(errors(r).join()).toMatch(/references missing calendar "calendar.nowhere"/);
+    expect(errors(r).join()).toMatch(/references missing location "location.nowhere"/);
   });
 
   it('can disable packs', () => {
@@ -119,5 +120,33 @@ describe('content registry', () => {
     const a = ContentRegistry.load([...core(), pack('pa', {}, [flagFile(['H_FLAG'])])], GAME_VERSION).lock();
     const b = ContentRegistry.load([...core(), pack('pa', {}, [flagFile(['H_FLAG', 'H_FLAG_TWO'])])], GAME_VERSION).lock();
     expect(a.find((p) => p.pack_id === 'pa')!.hash).not.toBe(b.find((p) => p.pack_id === 'pa')!.hash);
+  });
+});
+
+describe('content registry: world graph checks', () => {
+  const loc = (id: string, extra: Record<string, unknown> = {}) => ({ id: `location.t.${id}`, region: 'region.aetherion', name_key: 'a.b', description_key: 'a.b', kind: 'room', environment: 'indoor', map: { x: 1, y: 1 }, ...extra });
+  const withLocs = (defs: unknown[]) => ContentRegistry.load([...core(), pack('pw', {}, [{ path: 'l.json', data: { type: 'location', definitions: defs } }])], GAME_VERSION);
+
+  it('rejects parent cycles', () => {
+    const r = withLocs([loc('a', { parent: 'location.t.b', connections: [{ to: 'location.aetherion.concourse', minutes: 1 }] }), loc('b', { parent: 'location.t.a' })]);
+    expect(errors(r).join()).toMatch(/parent cycle/);
+  });
+
+  it('rejects self-loops, edges declared twice, and children outside their parent region', () => {
+    const r = withLocs([
+      loc('a', { connections: [{ to: 'location.t.a', minutes: 1 }, { to: 'location.aetherion.concourse', minutes: 2 }] }),
+      loc('b', { parent: 'location.lowmere.square', connections: [{ to: 'location.aetherion.concourse', minutes: 3 }] }),
+    ]);
+    const issues = errors(r).join('\n');
+    expect(issues).toMatch(/connects to itself/);
+    expect(issues).toMatch(/its parent "location.lowmere.square" is in "region.lowmere"/);
+    const dup = withLocs([loc('c', { connections: [{ to: 'location.aetherion.concourse', minutes: 1 }] }), loc('d', { connections: [{ to: 'location.t.c', minutes: 2 }, { to: 'location.t.c', minutes: 3, bidirectional: false }] })]);
+    expect(errors(dup).join()).toMatch(/declared by both/);
+  });
+
+  it('warns about known locations that cannot be reached from any start', () => {
+    const r = withLocs([loc('island')]);
+    expect(errors(r)).toEqual([]);
+    expect(r.issues.find((i) => i.severity === 'warning')?.message).toMatch(/location.t.island" cannot be reached/);
   });
 });

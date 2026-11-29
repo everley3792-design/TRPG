@@ -77,10 +77,54 @@ export const worldPresetSchema = z.strictObject({
   id: z.string().regex(DEF_ID),
   name_key: z.string().regex(STRING_KEY),
   calendar: z.string().regex(DEF_ID),
+  /** Where the player stands when a world begins. */
+  start_location: z.string().regex(DEF_ID),
   /** World minute at which a new game starts. */
   start_minute: z.number().int().min(0),
 });
 export type WorldPresetDef = z.infer<typeof worldPresetSchema>;
+
+const mapPoint = z.strictObject({ x: z.number().min(0).max(100), y: z.number().min(0).max(100) });
+
+export const regionSchema = z.strictObject({
+  id: z.string().regex(DEF_ID),
+  name_key: z.string().regex(STRING_KEY),
+  description_key: z.string().regex(STRING_KEY),
+  /** Position on the world map (0–100 on each axis). */
+  map: mapPoint,
+});
+export type RegionDef = z.infer<typeof regionSchema>;
+
+export const TRAVEL_MODES = ['walk'] as const;
+export const LOCATION_KINDS = ['district', 'building', 'room', 'outdoor', 'landmark', 'wilderness'] as const;
+
+export const locationSchema = z.strictObject({
+  id: z.string().regex(DEF_ID),
+  region: z.string().regex(DEF_ID),
+  /** Enclosing location (a room's building, a building's district). */
+  parent: z.string().regex(DEF_ID).optional(),
+  name_key: z.string().regex(STRING_KEY),
+  description_key: z.string().regex(STRING_KEY),
+  kind: z.enum(LOCATION_KINDS),
+  /** Whether weather reaches this place (used by Weather and NPC behaviour). */
+  environment: z.enum(['indoor', 'outdoor', 'covered']),
+  /** Position on the region map (0–100 on each axis). */
+  map: mapPoint,
+  /** Hidden locations must be discovered before anyone can travel there. */
+  known_by_default: z.boolean().default(true),
+  /**
+   * Travel edges. Declare each edge once; `bidirectional` (default) adds the
+   * reverse direction with the same cost. Declaring both directions is an error.
+   */
+  connections: z.array(z.strictObject({
+    to: z.string().regex(DEF_ID),
+    minutes: z.number().int().min(1).max(60 * 24 * 7),
+    mode: z.enum(TRAVEL_MODES).default('walk'),
+    bidirectional: z.boolean().default(true),
+  })).default([]),
+  tags: z.array(z.string().regex(/^[a-z][a-z0-9_]*$/)).default([]),
+});
+export type LocationDef = z.infer<typeof locationSchema>;
 
 /**
  * Registry of definition types. Adding a type = adding a schema here plus a
@@ -91,6 +135,8 @@ export const CONTENT_TYPES = {
   flag: flagSchema,
   strings: stringsSchema,
   world_preset: worldPresetSchema,
+  region: regionSchema,
+  location: locationSchema,
 } as const;
 
 export type ContentType = keyof typeof CONTENT_TYPES;
@@ -99,6 +145,8 @@ export type ContentDefMap = {
   flag: FlagDef;
   strings: StringsDef;
   world_preset: WorldPresetDef;
+  region: RegionDef;
+  location: LocationDef;
 };
 
 /** References each definition makes to other definitions, checked after all packs load. */
@@ -106,7 +154,16 @@ export const REFERENCES: { [K in ContentType]: (def: ContentDefMap[K]) => { type
   calendar: () => [],
   flag: () => [],
   strings: () => [],
-  world_preset: (d) => [{ type: 'calendar', id: d.calendar, field: 'calendar' }],
+  world_preset: (d) => [
+    { type: 'calendar', id: d.calendar, field: 'calendar' },
+    { type: 'location', id: d.start_location, field: 'start_location' },
+  ],
+  region: () => [],
+  location: (d) => [
+    { type: 'region', id: d.region, field: 'region' },
+    ...(d.parent ? [{ type: 'location' as const, id: d.parent, field: 'parent' }] : []),
+    ...d.connections.map((c, i) => ({ type: 'location' as const, id: c.to, field: `connections.${i}.to` })),
+  ],
 };
 
 /** A content file: one type, many definitions. */

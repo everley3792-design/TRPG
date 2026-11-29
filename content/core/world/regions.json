@@ -1,0 +1,23 @@
+{
+  "type": "region",
+  "definitions": [
+    {
+      "id": "region.aetherion",
+      "name_key": "region.aetherion.name",
+      "description_key": "region.aetherion.desc",
+      "map": {
+        "x": 48,
+        "y": 40
+      }
+    },
+    {
+      "id": "region.lowmere",
+      "name_key": "region.lowmere.name",
+      "description_key": "region.lowmere.desc",
+      "map": {
+        "x": 52,
+        "y": 47
+      }
+    }
+  ]
+}

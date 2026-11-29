@@ -23,9 +23,10 @@ describe('save and load', () => {
     expect(report.problems).toEqual([]);
     expect(report.migration.applied).toEqual([]);
     expect(report.content).toEqual({ missing: [], changed: [], added: [] });
-    // New actions continue the id sequence instead of colliding with old ones.
+    // New actions continue the id sequence instead of colliding with old ones:
+    // act_1 new game, act_2 advance (saved), act_3 the post-load upgrade action.
     const out = await engine.dispatch('clock.advance', advance(1));
-    expect(out.ok && out.actionId).toBe('act_3');
+    expect(out.ok && out.actionId).toBe('act_4');
   });
 
   it('keeps the previous generation as a backup and survives a damaged main file', async () => {
@@ -156,7 +157,7 @@ describe('schema migrations', () => {
     const db = SqlJsDb.open(SQL);
     migrate(db, MIGRATIONS);
     const broken: Migration = { version: MIGRATIONS.length + 1, name: 'broken', up: 'CREATE TABLE half (x INTEGER); INSERT INTO nope VALUES (1);' };
-    expect(() => migrate(db, [...MIGRATIONS, broken])).toThrow(/Migration 2 \(broken\) failed/);
+    expect(() => migrate(db, [...MIGRATIONS, broken])).toThrow(`Migration ${MIGRATIONS.length + 1} (broken) failed`);
     expect(db.get("SELECT 1 AS x FROM sqlite_master WHERE name = 'half'")).toBeUndefined();
     expect(db.get<{ v: number }>('SELECT max(version) AS v FROM schema_migrations')?.v).toBe(MIGRATIONS.length);
   });

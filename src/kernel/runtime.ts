@@ -80,6 +80,11 @@ export interface GameModule {
   install(api: ModuleApi): void;
   /** Seed initial state inside the new-game action. */
   initialize?(ctx: CommandContext, setup: NewGameSetup): void;
+  /**
+   * Runs inside the post-load action, after schema migrations. Use it for
+   * upgrades that need content (e.g. place an entity added by a new module).
+   */
+  onLoad?(ctx: CommandContext): void;
   /** Check invariants after a load. Return problem descriptions (empty = healthy). */
   verify?(ctx: QueryContext): string[];
 }
@@ -110,6 +115,7 @@ export interface DispatchOptions {
 // ───────────────────────────── implementation ─────────────────────────────
 
 interface Subscriber { module: string; order: number; seq: number; handler: EventHandler }
+interface ScopeMark { q: number; e: number; f: number; c: number }
 
 const KERNEL = 'kernel';
 
@@ -117,13 +123,21 @@ class ActionScope {
   readonly queue: DomainEvent[] = [];
   readonly emitted: DomainEvent[] = [];
   readonly failures: SubscriberFailure[] = [];
-  readonly partialEvents = new Set<string>();
   readonly rngCache = new Map<string, Rng>();
+  /** Index of the next queued event to deliver. */
+  cursor = 0;
   nestedCommands = 0;
   constructor(readonly rootActionId: string, readonly actor: string) {}
 
-  mark(): { q: number; e: number } { return { q: this.queue.length, e: this.emitted.length }; }
-  truncate(m: { q: number; e: number }): void { this.queue.length = m.q; this.emitted.length = m.e; }
+  mark(): ScopeMark { return { q: this.queue.length, e: this.emitted.length, f: this.failures.length, c: this.cursor }; }
+  /** Forget everything recorded after `m` — used when the work since `m` was rolled back. */
+  truncate(m: ScopeMark): void {
+    this.queue.length = m.q;
+    this.emitted.length = m.e;
+    this.failures.length = m.f;
+    this.cursor = Math.min(this.cursor, m.c);
+  }
+  partialEventIds(): Set<string> { return new Set(this.failures.map((f) => f.eventId)); }
   snapshotRng(): Map<string, RngState> { return new Map([...this.rngCache].map(([k, r]) => [k, r.state()])); }
   restoreRng(s: Map<string, RngState>): void {
     for (const k of [...this.rngCache.keys()]) if (!s.has(k)) this.rngCache.delete(k);
@@ -174,6 +188,23 @@ export class GameRuntime {
         for (const m of this.modules.values()) m.initialize?.(this.commandContext(scope, ctx.actionId, m.id, m.id), setup);
         ctx.emit({ type: 'world.created', payload: { seed: setup.seed, presetId: setup.presetId }, dedupeKey: 'world.created' });
         return { presetId: setup.presetId };
+      },
+    } as CommandDef<unknown, unknown>);
+
+    this.commands.set('kernel.after_load', {
+      type: 'kernel.after_load',
+      owner: KERNEL,
+      schema: z.strictObject({}),
+      validate: (ctx) => (ctx.source === 'system' ? null : 'Only the system may run post-load upgrades'),
+      execute: (ctx) => {
+        const scope = this.scope!;
+        const ran: string[] = [];
+        for (const m of this.modules.values()) {
+          if (!m.onLoad) continue;
+          m.onLoad(this.commandContext(scope, ctx.actionId, m.id, m.id));
+          ran.push(m.id);
+        }
+        return { modules: ran };
       },
     } as CommandDef<unknown, unknown>);
   }
@@ -265,7 +296,7 @@ export class GameRuntime {
         const r = this.runCommand(def, parsed.data, actionId, null, opts.source ?? 'player');
         this.drain(scope);
         this.flushRng(scope);
-        for (const evId of scope.partialEvents) this.db.run("UPDATE event_log SET status = 'partial' WHERE event_id = ?", [evId]);
+        for (const evId of scope.partialEventIds()) this.db.run("UPDATE event_log SET status = 'partial' WHERE event_id = ?", [evId]);
         if (scope.failures.length && !def.unlogged) this.db.run("UPDATE action_log SET status = 'partial' WHERE action_id = ?", [actionId]);
         return r;
       });
@@ -327,7 +358,14 @@ export class GameRuntime {
     if (!parsed.success) throw new GameError('VALIDATION', `Invalid payload for "${type}"`, { issues: parsed.error.issues.map((i) => i.message) });
     const mark = scope.mark();
     try {
-      return this.db.transaction(() => this.runCommand(def, parsed.data, this.allocId('act'), parent, source)) as R;
+      // Synchronous semantics: when ctx.dispatch() returns, the nested command's
+      // events — and every reaction to them — have been processed. A traveller's
+      // clock.advance therefore runs all time-driven systems before the next hop.
+      return this.db.transaction(() => {
+        const r = this.runCommand(def, parsed.data, this.allocId('act'), parent, source);
+        this.drain(scope);
+        return r;
+      }) as R;
     } catch (err) {
       scope.truncate(mark); // events from the rolled-back command no longer exist
       throw err;
@@ -363,9 +401,10 @@ export class GameRuntime {
     return ev;
   }
 
+  /** Deliver every queued, not-yet-delivered event (including ones emitted while delivering). */
   private drain(scope: ActionScope): void {
-    for (let i = 0; i < scope.queue.length; i++) {
-      const ev = scope.queue[i]!;
+    while (scope.cursor < scope.queue.length) {
+      const ev = scope.queue[scope.cursor++]!;
       for (const sub of this.subscribers.get(ev.type) ?? []) {
         const mark = scope.mark();
         const rngSnap = scope.snapshotRng();
@@ -376,7 +415,6 @@ export class GameRuntime {
           if (err instanceof GameError && err.code === 'LIMIT') throw err; // runaway cascade: abort the action
           scope.truncate(mark);
           scope.restoreRng(rngSnap);
-          scope.partialEvents.add(ev.id);
           scope.failures.push({ eventId: ev.id, eventType: ev.type, module: sub.module, error: serializeError(err) });
         }
       }

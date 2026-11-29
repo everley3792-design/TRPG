@@ -8,7 +8,7 @@ import type { GameModule, NewGameSetup } from '../src/kernel/runtime';
 import { MemoryStorage } from '../src/kernel/save/storage';
 import { GameSession } from '../src/kernel/session';
 
-export const GAME_VERSION = '0.1.0';
+export const GAME_VERSION = '0.2.0';
 let sqlPromise: Promise<SqlJsStatic> | null = null;
 export const getSQL = () => (sqlPromise ??= initSqlJs());
 
@@ -17,7 +17,7 @@ export const SETUP: NewGameSetup = { seed: 'test-seed', presetId: 'world_preset.
 /** A pack used only by tests: declares flags owned by the `probe` test module. */
 export const testPack: RawPack = {
   origin: 'test:probe',
-  manifest: { mod_id: 'probe', name: 'Probe', version: '1.0.0', author: 'tests', game_version: '*', dependencies: [{ mod_id: 'core', version: '^0.1.0' }] },
+  manifest: { mod_id: 'probe', name: 'Probe', version: '1.0.0', author: 'tests', game_version: '*', dependencies: [{ mod_id: 'core', version: '>=0.1.0' }] },
   files: [
     {
       path: 'flags/probe.json',

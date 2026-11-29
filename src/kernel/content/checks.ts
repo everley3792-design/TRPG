@@ -1,0 +1,74 @@
+/**
+ * Whole-registry consistency checks that a single schema cannot express.
+ * They run after references resolve; each returns issues attributed to the
+ * pack and file that defined the offending definition.
+ */
+import type { ContentIssue, ContentRegistry } from './registry';
+
+type Check = (r: ContentRegistry) => ContentIssue[];
+
+const at = (r: ContentRegistry, type: 'location', id: string, severity: ContentIssue['severity'], message: string): ContentIssue => {
+  const e = r.entry(type, id);
+  return { severity, pack: e?.pack ?? '?', path: e?.path ?? '?', message };
+};
+
+/** No location may be its own ancestor. */
+const parentCycles: Check = (r) => {
+  const out: ContentIssue[] = [];
+  for (const loc of r.list('location')) {
+    const seen = new Set<string>([loc.id]);
+    let cur = loc.parent;
+    while (cur) {
+      if (seen.has(cur)) { out.push(at(r, 'location', loc.id, 'error', `location "${loc.id}" has a parent cycle through "${cur}"`)); break; }
+      seen.add(cur);
+      cur = r.get('location', cur)?.parent;
+    }
+  }
+  return out;
+};
+
+/** Each travel edge is declared once, never to itself, and a child sits in its parent's region. */
+const travelEdges: Check = (r) => {
+  const out: ContentIssue[] = [];
+  const declared = new Map<string, string>(); // "a→b" → declaring location
+  for (const loc of r.list('location')) {
+    for (const c of loc.connections) {
+      if (c.to === loc.id) { out.push(at(r, 'location', loc.id, 'error', `location "${loc.id}" connects to itself`)); continue; }
+      const dirs = c.bidirectional ? [`${loc.id}→${c.to}`, `${c.to}→${loc.id}`] : [`${loc.id}→${c.to}`];
+      for (const d of dirs) {
+        const prev = declared.get(d);
+        if (prev) out.push(at(r, 'location', loc.id, 'error', `travel edge ${d} is declared by both "${prev}" and "${loc.id}"; declare it once`));
+        else declared.set(d, loc.id);
+      }
+    }
+    const parent = loc.parent ? r.get('location', loc.parent) : undefined;
+    if (parent && parent.region !== loc.region) {
+      out.push(at(r, 'location', loc.id, 'error', `location "${loc.id}" is in region "${loc.region}" but its parent "${parent.id}" is in "${parent.region}"`));
+    }
+  }
+  return out;
+};
+
+/** A known-by-default location nobody can reach is almost always a content mistake. */
+const reachability: Check = (r) => {
+  const presets = r.list('world_preset');
+  if (!presets.length) return [];
+  const adj = new Map<string, string[]>();
+  const add = (a: string, b: string) => adj.set(a, [...(adj.get(a) ?? []), b]);
+  for (const loc of r.list('location')) for (const c of loc.connections) { add(loc.id, c.to); if (c.bidirectional) add(c.to, loc.id); }
+  const reached = new Set<string>();
+  for (const p of presets) {
+    const stack = [p.start_location];
+    while (stack.length) {
+      const cur = stack.pop()!;
+      if (reached.has(cur)) continue;
+      reached.add(cur);
+      for (const n of adj.get(cur) ?? []) stack.push(n);
+    }
+  }
+  return r.list('location')
+    .filter((l) => l.known_by_default && !reached.has(l.id))
+    .map((l) => at(r, 'location', l.id, 'warning', `location "${l.id}" cannot be reached from any world preset's start location`));
+};
+
+export const REGISTRY_CHECKS: readonly Check[] = [parentCycles, travelEdges, reachability];

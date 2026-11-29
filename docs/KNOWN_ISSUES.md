@@ -5,8 +5,10 @@
 | K1 | APK has not been installed on any device or emulator (no KVM in the build container) | Android runtime behaviour (module worker, WASM, Filesystem, back button, lifecycle autosave) is **unverified on device** | TODO #1 |
 | K2 | Save-list labels use a locale-neutral form (`Y1247 S1 D2 06:00`) | Cosmetic | Format from `worldMinute` with the calendar in the UI |
 | K3 | Export/import exist in the engine API but have no UI | Players cannot yet move saves between devices | TODO #8 |
-| K4 | The only gameplay screen is the developer-facing Foundation Harness | Intentional for Phase 0 | Replaced in Phase 1 |
+| K4 | ~~Developer harness was the only gameplay screen~~ | Resolved in 0.2.0 (location view) | — |
 | K5 | No settings screen (text size, reduced motion and language follow system preferences only) | Accessibility options limited | TODO #7 |
 | K6 | Display fonts fall back to system serifs (no bundled font files) | Typography varies by device | Bundle a licensed OFL serif with Chinese coverage in Phase 10 (size budget) |
 | K7 | App icon and splash are Capacitor defaults | Cosmetic | Original icon set before first shared build |
+| K9 | Only walking exists; travel cannot be interrupted mid-route | Journeys always complete | Travel modes (Part 16.4) and interruption with encounters |
+| K10 | The map shows only the current region | Other regions are reachable via exits but not browsable | Region switcher (TODO #10) |
 | K8 | `debug` APK only; no release signing configuration | Not distributable to stores | Release keystore handling when distribution is planned |

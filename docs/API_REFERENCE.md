@@ -1,4 +1,4 @@
-# API Reference (kernel, Phase 0)
+# API Reference (kernel)
 
 ## Commands
 
@@ -6,6 +6,10 @@
 |---|---|---|---|---|
 | `kernel.new_game` | kernel | `{ seed, presetId, rules }` — `source` must be `system` | `{ presetId }` | `world.created` (dedupe) |
 | `clock.advance` | clock | `{ minutes: 1…43200, reason }` | `{ from, to }` | `time.advanced`, `time.day_started` (dedupe `day:N`), `time.season_started` (dedupe), `time.year_started` (dedupe) |
+| `kernel.after_load` | kernel | `{}` — `source` must be `system`; runs automatically on every load | `{ modules }` | — |
+| `world.travel` | world | `{ to, entity='player' }` — the player may only move themself; destination and route must be known | `{ from, to, minutes, path }` | per leg: `time.*` (via `clock.advance`), `world.entity_moved`, `world.location_first_visit` (dedupe); then `world.travel_completed` |
+| `world.place` | world | `{ entity, location }` — modules/system only | `{ from, to }` | `world.entity_moved` (mode `placed`) |
+| `world.discover` | world | `{ entity='player', location }` — modules/system only | `{ discovered }` | `world.location_discovered` (dedupe) |
 | `flags.set` | flags | `{ flag, value }` — caller must be the flag's declared owner or `system` | `{ changed }` | `world.flag_changed { flag, from, to }` |
 
 ## Queries
@@ -18,6 +22,12 @@
 | `flags.all` | `Record<flag, value>` for every declared flag |
 | `session.info` | `{ worldSeed, presetId, rules, createdAt, createdWithVersion, playtimeSeconds }` |
 | `session.content_lock` | packs this world has used |
+| `world.location_of { entity }` | `{ locationId, sinceMinute }` or null |
+| `world.here { entity? }` | `HereView`: location, region, parent, sinceMinute, visitCount, known exits with minutes, other occupants |
+| `world.map { region?, entity? }` | `MapView`: known nodes (visited/current), edges inside the region, links to other regions |
+| `world.route { to, entity? }` | `{ ok: true, from, hops, minutes }` or `{ ok: false, reason }` |
+| `world.occupants { location }` | entity ids at a location |
+| `world.regions` | all region definitions |
 
 ## Writing a module
 
@@ -39,7 +49,11 @@ export const weatherModule: GameModule = {
 
 `CommandContext`: `db`, `content`, `query`, `worldMinute()`, `actionId`,
 `actor`, `source`, `log`, `rng(stream)`, `nextId(prefix)`, `emit(spec)`,
-`dispatch(type, payload)`.
+`dispatch(type, payload)` — synchronous: the nested command's events and their
+reactions are delivered before it returns.
+
+Optional module hook `onLoad(ctx)` runs inside `kernel.after_load` for
+content-aware save upgrades.
 
 Rules: commands and queries must be namespaced `<module>.*`; write only your
 own tables; never use `Math.random`/wall-clock time; transactions are

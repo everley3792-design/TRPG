@@ -7,11 +7,11 @@ import type { SlotSummary } from '../kernel/save/save-service';
 import { I18n, type Translate } from './i18n';
 import { Services, type AppServices, type Notice } from './kernel-context';
 import { DiagnosticsScreen } from './screens/diagnostics';
-import { HarnessScreen } from './screens/harness';
+import { LocationScreen } from './screens/location';
 import { SavesScreen } from './screens/saves';
 import { TitleScreen } from './screens/title';
 
-type Screen = { name: 'title' } | { name: 'saves' } | { name: 'diagnostics'; from: Screen } | { name: 'harness'; snapshot: SessionSnapshot };
+type Screen = { name: 'title' } | { name: 'saves' } | { name: 'diagnostics'; from: Screen } | { name: 'world'; snapshot: SessionSnapshot };
 
 function newSeed(): string {
   const b = new Uint8Array(6);
@@ -51,7 +51,7 @@ export function App(props: { kernel: KernelClient; t: Translate; locale: string 
     // Android lifecycle: autosave when backgrounded (the OS may kill us without warning).
     const subs: Promise<{ remove: () => Promise<void> }>[] = [];
     subs.push(CapApp.addListener('appStateChange', ({ isActive }) => {
-      if (!isActive && screenRef.current.name === 'harness') {
+      if (!isActive && screenRef.current.name === 'world') {
         kernel.api.autosave('background').catch((e) => console.error('autosave failed', e));
       }
     }));
@@ -59,10 +59,10 @@ export function App(props: { kernel: KernelClient; t: Translate; locale: string 
       const s = screenRef.current;
       if (s.name === 'title') void CapApp.minimizeApp();
       else if (s.name === 'diagnostics') setScreen(s.from);
-      else if (s.name === 'harness') void exitToTitle();
+      else if (s.name === 'world') void exitToTitle();
       else setScreen({ name: 'title' });
     }));
-    const onHide = () => { if (document.visibilityState === 'hidden' && screenRef.current.name === 'harness') kernel.api.autosave('hidden').catch(() => undefined); };
+    const onHide = () => { if (document.visibilityState === 'hidden' && screenRef.current.name === 'world') kernel.api.autosave('hidden').catch(() => undefined); };
     document.addEventListener('visibilitychange', onHide);
     return () => {
       offLog();
@@ -79,7 +79,7 @@ export function App(props: { kernel: KernelClient; t: Translate; locale: string 
 
   const startNew = () => run(async () => {
     const snapshot = await kernel.api.newGame({ seed: newSeed(), presetId: 'world_preset.aetherion_first_term', rules: {} });
-    setScreen({ name: 'harness', snapshot });
+    setScreen({ name: 'world', snapshot });
   });
 
   const load = (slot: string) => run(async () => {
@@ -88,7 +88,7 @@ export function App(props: { kernel: KernelClient; t: Translate; locale: string 
     if (res.report.content.missing.length) notify('warn', t('ui.load.content_missing', { packs: res.report.content.missing.map((p) => p.pack_id).join(', ') }));
     else if (res.report.content.changed.length) notify('info', t('ui.load.content_changed', { packs: res.report.content.changed.map((p) => p.pack_id).join(', ') }));
     for (const p of res.report.problems) console.warn('invariant', p);
-    setScreen({ name: 'harness', snapshot: res.snapshot });
+    setScreen({ name: 'world', snapshot: res.snapshot });
   });
 
   const exitToTitle = async () => {
@@ -112,8 +112,8 @@ export function App(props: { kernel: KernelClient; t: Translate; locale: string 
     case 'diagnostics':
       body = <DiagnosticsScreen log={log} onBack={() => setScreen(screen.from)} />;
       break;
-    case 'harness':
-      body = <HarnessScreen key={screen.snapshot.seed + screen.snapshot.clock.minuteOfEpoch} initial={screen.snapshot} onExit={() => void exitToTitle()} />;
+    case 'world':
+      body = <LocationScreen key={screen.snapshot.seed + screen.snapshot.clock.minuteOfEpoch} initial={screen.snapshot} onExit={() => void exitToTitle()} onDiagnostics={() => setScreen({ name: 'diagnostics', from: screen })} />;
       break;
   }
 

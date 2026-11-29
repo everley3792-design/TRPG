@@ -165,3 +165,27 @@ h3 { font-size: var(--fs-lg); }
 .dialog-backdrop { position: fixed; inset: 0; background: rgba(10, 10, 14, 0.72); display: grid; place-items: end center; padding: var(--space-4); padding-bottom: calc(var(--space-4) + var(--safe-bottom)); z-index: 20; animation: fade var(--dur-panel) var(--ease); }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 .dialog { width: 100%; max-width: 560px; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); padding: var(--space-5); display: grid; gap: var(--space-4); }
+
+/* ── Location ──────────────────────────────────────── */
+.topbar .clock.compact .time { font-size: var(--fs-xl); }
+.topbar .clock.compact .date { font-size: var(--fs-sm); }
+.place { display: grid; gap: var(--space-3); }
+.place h2 { font-size: calc(2.1rem * var(--text-scale)); }
+.prose { margin: 0; font-size: calc(1.05rem * var(--text-scale)); line-height: 1.7; color: var(--text); }
+.narration { margin: 0; font-style: italic; color: var(--brass); font-size: var(--fs-sm); }
+.place .tag { justify-self: start; }
+
+.region-map { width: 100%; height: auto; display: block; touch-action: manipulation; }
+.region-map .edge { stroke: var(--slate); stroke-width: 0.5; }
+.region-map .stub line { stroke: var(--arcane); stroke-width: 0.5; stroke-dasharray: 1.2 1.2; }
+.region-map .stub text { fill: var(--arcane); font-family: var(--font-ui); font-size: 2.8px; letter-spacing: 0.04em; }
+.region-map .node { cursor: pointer; }
+.region-map .node .hit { fill: transparent; }
+.region-map .node .dot { fill: var(--ink); stroke: var(--text-faint); stroke-width: 0.5; transition: fill var(--dur-menu) var(--ease); }
+.region-map .node.visited .dot { stroke: var(--parchment); }
+.region-map .node.current .dot { fill: var(--brass); stroke: var(--brass); }
+.region-map .node text { fill: var(--text-muted); font-family: var(--font-ui); font-size: 3px; pointer-events: none; }
+.region-map .node.current text { fill: var(--brass); }
+.region-map .node:hover .dot, .region-map .node:focus-visible .dot { fill: var(--plum); stroke: var(--brass); }
+.region-map .node:focus-visible { outline: none; }
+.region-map .node:focus-visible text { fill: var(--brass); }

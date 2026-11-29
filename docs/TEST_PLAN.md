@@ -2,7 +2,7 @@
 
 Run everything: `npm run check` (typecheck + tests + content validation).
 
-## Current suite — 85 tests, all passing (2026-11-29)
+## Current suite — 106 tests, all passing (2026-11-29, v0.2.0)
 
 | File | Layer | Covers |
 |---|---|---|
@@ -10,13 +10,23 @@ Run everything: `npm run check` (typecheck + tests + content validation).
 | `tests/unit/semver.test.ts` | unit | parsing, comparison, range matching |
 | `tests/unit/calendar.test.ts` | unit | design calendar, boundaries, 480-day programme, round-trip, minutesUntil |
 | `tests/unit/envelope.test.ts` | unit | round-trip, truncation, tampering, foreign files, newer format |
-| `tests/unit/content.test.ts` | unit | core pack clean, zh-Hant completeness, name keys exist, duplicates, overrides, dependencies (missing/version/cascade/optional/order/cycle), bad manifests, invalid definitions, references, disabling, string merge, fingerprints |
-| `tests/integration/runtime.test.ts` | integration | atomic commands, full rollback incl. nested + RNG, validation, subscriber isolation, nested failure, dedupe, cascade limit, read-only queries, action log, determinism, re-entrancy guard, install-time checks, flag ownership/types/transitions/events |
+| `tests/unit/content.test.ts` | unit | location graph checks (parent cycles, self-loops, duplicate edges, cross-region parents, reachability warning), core pack clean, zh-Hant completeness, name keys exist, duplicates, overrides, dependencies (missing/version/cascade/optional/order/cycle), bad manifests, invalid definitions, references, disabling, string merge, fingerprints |
+| `tests/integration/runtime.test.ts` | integration | synchronous nested dispatch, rollback discarding nested warnings, atomic commands, full rollback incl. nested + RNG, validation, subscriber isolation, nested failure, dedupe, cascade limit, read-only queries, action log, determinism, re-entrancy guard, install-time checks, flag ownership/types/transitions/events |
 | `tests/integration/save.test.ts` | integration + DB | round-trip, backup recovery, failed write, interrupted rotation, corrupt/empty slots, non-DB payload, autosave rotation, export/import, missing content warning, request serialisation, migrations (upgrade, failure, newer refused, contiguity), pragma persistence after export |
+| `tests/integration/world.test.ts` | integration + simulation | start position, adjacent and multi-leg travel, position correct during each leg's time, cross-region, refusals, hidden places & discovery, long journeys chunked by day, atomic rollback mid-journey, region map, save/load, **real 0.1.0 save upgrade**, entities at removed locations, 400-journey random walk conserving time and visits |
+| `tests/integration/fixtures.test.ts` | compatibility | every save in `tests/fixtures/saves/` loads, verifies, plays and re-saves |
 | `tests/simulation/clock-long-run.test.ts` | simulation | one simulated year with irregular steps (each boundary once), step limit, 2,000-action perf budget, pruning keeps dedupe guards |
 | `tests/architecture/boundaries.test.ts` | architecture | table ownership, schema coverage, module import rules, kernel/UI separation, no nondeterminism in modules |
 
-## Manual / scripted checks performed for Phase 0
+## Manual / scripted checks
+
+0.2.0: production build in headless Chromium (en and zh-TW): new world at
+Lantern Gate → exit to the Concourse (06:06) → tap the Glass Gardens on the
+map → route confirmation (11 min via Meridian Lecture Wing) → arrive 06:17 →
+save → exit → page reload → Continue → Glass Gardens 06:17. Zero console
+errors.
+
+### Phase 0
 
 * Production web build driven in headless Chromium (390×844): new world →
   advance across a day boundary → manual save → exit (autosave) → **page
@@ -30,8 +40,6 @@ Run everything: `npm run check` (typecheck + tests + content validation).
 * Install and run on a physical Android device or emulator (no KVM in the
   build container). **Top priority.**
 * UI component tests; Android back-button and backgrounding on device.
-* Fixture saves from each released version loaded in CI (starts with the first
-  shared build).
 
 ## Simulation test expansion plan
 

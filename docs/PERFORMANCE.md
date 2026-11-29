@@ -11,6 +11,8 @@ numbers appear below.
 | 2026-11-29 | Node 22 | one simulated year, irregular steps | ~150 ms |
 | 2026-11-29 | Vite production build | UI JS (gzip) / kernel worker JS / SQLite WASM (gzip) | 15.5 kB / 207 kB / 341 kB |
 | 2026-11-29 | Debug APK | size | 4.7 MB |
+| 2026-11-29 (0.2.0) | Node 22 | 400 random journeys, 1,109 legs (each leg: nested clock.advance + events + position + knowledge) | 423 ms, **1.06 ms/journey** |
+| 2026-11-29 (0.2.0) | Node 22 | 2,000 × `clock.advance`, re-measured | 333 ms, 0.17 ms/action |
 
 No Android device measurements yet.
 

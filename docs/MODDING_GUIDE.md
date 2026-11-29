@@ -1,4 +1,4 @@
-# Modding Guide (Phase 0 — declarative content only)
+# Modding Guide (declarative content)
 
 The base game is itself a content pack (`content/core`). Mods use the same
 format and the same loader. What works today: manifests, dependencies, load
@@ -44,7 +44,8 @@ Version ranges: `1.2.3`, `>=`, `>`, `<=`, `<`, `^`, `~`, `*`, space = AND,
 { "type": "flag", "definitions": [ { "id": "MY_FLAG", "owner": "my_module", "type": "boolean", "default": false } ] }
 ```
 
-Types available now: `calendar`, `flag`, `world_preset`, `strings`. Their
+Types available now: `calendar`, `flag`, `world_preset`, `strings`, `region`,
+`location`. Their
 fields are defined in `src/kernel/content/schema.ts` and documented in
 [DATA_SCHEMA.md](DATA_SCHEMA.md).
 
@@ -60,6 +61,25 @@ fields are defined in `src/kernel/content/schema.ts` and documented in
 * Cross-references (e.g. a preset's calendar) must resolve.
 * String tables for a locale merge in load order — this is how translation
   mods work.
+* Locations: no parent cycles; a child must be in its parent's region; no
+  self-connections; each travel edge declared once (bidirectional edges count
+  both ways); a known location unreachable from every world start is reported
+  as a warning.
+
+## Example: adding a place to the core map
+
+```json
+{ "type": "location", "definitions": [{
+  "id": "location.my_pack.boathouse", "region": "region.lowmere",
+  "name_key": "location.my_pack.boathouse.name", "description_key": "location.my_pack.boathouse.desc",
+  "kind": "building", "environment": "indoor", "map": { "x": 80, "y": 90 },
+  "connections": [{ "to": "location.lowmere.lakeshore", "minutes": 4 }]
+}] }
+```
+
+Declare the edge in your own pack (never by editing core). Set
+`"known_by_default": false` for a secret place; something must then reveal it
+with `world.discover`.
 
 ## Validate
 

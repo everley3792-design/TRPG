@@ -9,6 +9,7 @@
  *     if its manifest grants `permissions.override` for that ID.
  *  5. Check cross-references (e.g. a world preset's calendar exists).
  *  6. Fingerprint each pack so saves can record exactly what they were built with.
+ *  7. Run whole-registry checks (content/checks.ts): graph cycles, duplicate edges, reachability.
  *
  * Errors are collected rather than thrown one at a time so a mod author sees
  * every problem in one report. A pack with errors is rejected as a whole.
@@ -16,6 +17,7 @@
 import type { z } from 'zod';
 import { canonicalJson, fastHash } from '../core/hash';
 import { satisfies } from '../core/semver';
+import { REGISTRY_CHECKS } from './checks';
 import { CONTENT_TYPES, REFERENCES, contentFileSchema, packManifestSchema, type ContentDefMap, type ContentType, type PackManifest } from './schema';
 
 export interface RawPack {
@@ -186,7 +188,10 @@ export class ContentRegistry {
         }
       }
     }
-    return new ContentRegistry(defs, packs, issues);
+    // 6. Whole-registry checks (graph shape, cycles…) — only meaningful once references resolve.
+    const registry = new ContentRegistry(defs, packs, issues);
+    if (!issues.some((i) => i.severity === 'error')) for (const check of REGISTRY_CHECKS) issues.push(...check(registry));
+    return registry;
   }
 }
 

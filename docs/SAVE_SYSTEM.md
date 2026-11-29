@@ -51,10 +51,18 @@ injected truncation, write and rename failures
 1. Read and verify (magic, header bounds, size, SHA-256).
 2. Refuse newer `format` / newer schema with `INCOMPATIBLE_SAVE`.
 3. Open the DB image; run pending migrations (each in its own transaction).
-4. Diff the content lock against installed packs → `missing / changed / added`
+4. Run `kernel.after_load`: each module's `onLoad` performs content-aware
+   upgrades (e.g. 0.1.0 saves get the player placed at the preset start).
+5. Diff the content lock against installed packs → `missing / changed / added`
    (shown to the player; loading continues).
-5. Run every module's `verify()` invariants → `problems` (logged and shown in
+6. Run every module's `verify()` invariants → `problems` (logged and shown in
    Diagnostics).
+
+## Backward-compatibility fixtures
+
+`tests/fixtures/saves/v<version>.arc` holds a real save from each released
+version (`vite-node scripts/make-save-fixture.ts`). CI loads every fixture,
+runs migrations and upgrades, checks invariants, plays a step, and re-saves.
 
 ## Autosave triggers (current)
 

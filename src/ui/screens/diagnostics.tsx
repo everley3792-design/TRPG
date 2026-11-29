@@ -45,6 +45,16 @@ export function DiagnosticsScreen(props: { onBack: () => void; log: LogEntry[] }
               </ul>
             </section>
           )}
+          {d.session && (
+            <section class="panel">
+              <p class="eyebrow">{t('ui.harness.events')}</p>
+              {d.session.recentEvents.length === 0 ? <p class="faint" style={{ margin: 0 }}>{t('ui.harness.no_events')}</p> : (
+                <ul class="list">
+                  {d.session.recentEvents.map((e) => <li key={e.event_id}><span class="event-type">{e.type}</span><span class="mono faint">{e.event_id} · {e.action_id} · minute {e.world_minute}{e.status !== 'delivered' ? ` · ${e.status}` : ''}</span></li>)}
+                </ul>
+              )}
+            </section>
+          )}
           <section class="panel">
             <p class="eyebrow">{t('ui.diag.log')}</p>
             {props.log.length === 0 ? <p class="faint mono" style={{ margin: 0 }}>no warnings or errors</p> : (

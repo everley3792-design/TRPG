@@ -217,3 +217,52 @@ describe('flags module', () => {
     expect(b.ok && b.events).toEqual([]);
   });
 });
+
+describe('runtime: synchronous nested dispatch', () => {
+  const sync: GameModule = {
+    id: 'sync', ownsTables: ['sync_seen'],
+    install(api) {
+      api.command({ type: 'sync.child', owner: 'sync', schema: z.strictObject({ fail: z.boolean().default(false) }), execute(ctx, p) {
+        ctx.emit({ type: 'sync.child_done', payload: {} });
+        ctx.emit({ type: 'sync.child_flaky', payload: {} });
+        if (p.fail) {
+          // fail only after reactions would have run, to prove they are undone too
+          ctx.db.run('CREATE TABLE IF NOT EXISTS sync_seen (n INTEGER)');
+        }
+        return null;
+      } });
+      api.command({ type: 'sync.parent', owner: 'sync', schema: z.strictObject({}), execute(ctx) {
+        ctx.db.run('CREATE TABLE IF NOT EXISTS sync_seen (n INTEGER)');
+        ctx.dispatch('sync.child', {});
+        const seenAfterChild = ctx.db.get<{ n: number }>('SELECT count(*) AS n FROM sync_seen')!.n;
+        return { seenAfterChild };
+      } });
+      api.command({ type: 'sync.parent_tolerant', owner: 'sync', schema: z.strictObject({}), execute(ctx) {
+        try { ctx.dispatch('sync.grandchild_that_fails', {}); } catch { /* tolerated */ }
+        return null;
+      } });
+      api.command({ type: 'sync.grandchild_that_fails', owner: 'sync', schema: z.strictObject({}), execute(ctx) {
+        ctx.emit({ type: 'sync.child_flaky', payload: {} });
+        ctx.dispatch('sync.child', {}); // drains → flaky subscriber fails → warning recorded…
+        throw new Error('…then this command fails, so that warning must disappear');
+      } });
+      api.on('sync.child_done', (ctx) => { ctx.db.run('CREATE TABLE IF NOT EXISTS sync_seen (n INTEGER)'); ctx.db.run('INSERT INTO sync_seen VALUES (1)'); });
+      api.on('sync.child_flaky', () => { throw new Error('flaky subscriber'); });
+    },
+  };
+
+  it('delivers a nested command’s events before ctx.dispatch returns', async () => {
+    const { session } = await newSession({ extraModules: [sync] });
+    const out = session.dispatch('sync.parent', {});
+    expect(out).toMatchObject({ ok: true, result: { seenAfterChild: 1 } });
+    if (out.ok) expect(out.warnings).toHaveLength(1); // the flaky subscriber, isolated
+  });
+
+  it('drops warnings that belong to a nested command which was rolled back', async () => {
+    const { session } = await newSession({ extraModules: [sync] });
+    const out = session.dispatch('sync.parent_tolerant', {});
+    expect(out.ok).toBe(true);
+    if (out.ok) { expect(out.warnings).toEqual([]); expect(out.events).toEqual([]); }
+    expect(session.db.get("SELECT 1 AS x FROM sqlite_master WHERE name = 'sync_seen'")).toBeUndefined();
+  });
+});

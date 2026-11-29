@@ -5,7 +5,8 @@
       "id": "world_preset.aetherion_first_term",
       "name_key": "world_preset.aetherion_first_term.name",
       "calendar": "calendar.elyndra_mended_sky",
-      "start_minute": 360
+      "start_minute": 360,
+      "start_location": "location.aetherion.lantern_gate"
     }
   ]
 }
