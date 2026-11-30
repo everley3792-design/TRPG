@@ -1,5 +1,6 @@
 // 十六條戀愛線的前兩幕：心動（被注意到 → 曖昧）與告白（曖昧 → 交往）。
-// 每一步都是她決定：玩家只能問，她的好感、信任、熟悉度不夠時，她會說「還不是時候」。
+// 每一步都由她決定：玩家只能開口問；她的好感、信任、熟悉度不夠時，她會說「還不是時候」。
+// 文風：WORLD_BIBLE §1。
 
 // ───────── 夏洛特・林 ─────────
 @dialogue dialogue.romance.charlotte.spark
@@ -9,185 +10,185 @@ offer_if: {"all": [{"romance": {"npc": "npc.charlotte_lin", "state": ["noticed"]
 offer_priority: 15
 offer_once: true
 == late
-晚上十一點，學生會辦公室只剩她一個人。夏洛特摘下眼鏡揉眼睛，看到你還坐在門口的長椅上，愣了一下。「妳……一直在等？」
-「妳說三分鐘。我想看看三分鐘到底有多長。」
-她盯著你，然後把眼鏡戴回去，好像那樣比較安全。「我的行事曆裡沒有妳。」她說，聲音比平常小，「這讓我很困擾。」
-* warm 「那就把我排進去。」 || "Then pencil me in."
+晚上十一點，學生會辦公室只剩下她一個人。夏洛特摘下眼鏡揉了揉眼睛，看見你還坐在門外的長椅上，愣了一下。「你……一直在等？」
+「妳說三分鐘。我想知道三分鐘到底有多長。」
+她盯著你，然後把眼鏡戴了回去，彷彿那樣比較安全。「我的行事曆上沒有你。」她說，聲音比平常低，「這讓我很困擾。」
+* warm 「那就把我寫進去。」 || "Then write me in."
   branch: {"romance_ready": {"npc": "npc.charlotte_lin", "step": "courting"}} -> yes
   -> notyet
-* friendly 「我陪妳走回宿舍。」 || "I'll walk you back to the dorm."
+* friendly 「我送妳回南庭。」 || "I'll walk you back to South Quad."
   -> friendly
 == yes
-她拿出手機，打開行事曆，手指在螢幕上停了很久。然後她新增了一個事件，標題只有一個字：「妳」。時間欄，她選了「重複：每週」。
-「先說好，」她沒有看你，「我不擅長這種事。我會遲到。我會取消。我會在不該分析的時候分析。」
+她翻開那本皮面記事簿，鋼筆懸在紙面上很久。然後她在每一個星期四的空白處，都寫下了同一個字：「你」。
+「先說清楚，」她沒有看你，「我不擅長這種事。我會遲到，會臨時取消，會在不該分析的時候分析。」
 「好。」
-她終於抬頭，嘴角動了一下，那是她最接近笑的表情。「……好。」
+她終於抬起頭，嘴角動了一下——那是她最接近微笑的表情。「……好。」
 do: {"romance": {"npc": "npc.charlotte_lin", "step": "courting"}}
 end
 == notyet
-她的手指在螢幕上懸了很久，最後把手機蓋起來。「我需要……多一點資料。」她說，然後自己也覺得這句話很糟，皺了一下眉。「不是那個意思。我的意思是，再給我一點時間。」
+她的筆尖在紙上懸了很久，最後闔上了記事簿。「我需要……多一點資料。」她說完，自己也覺得這句話很糟糕，皺了皺眉。「不是那個意思。我是說，再給我一點時間。」
 end
 == friendly
-你們走在湖濱步道上，路燈每隔一盞壞一盞。她一路上在講預算，講到一半突然停下來：「妳不覺得無聊嗎？」
-「不會。」
-她看著你，好像在確認這個資料點。然後她繼續講預算，但走得比剛才慢。
+你們沿著河畔步道往回走，路燈隔一盞壞一盞。她一路都在講經費，講到一半忽然停下來：「你不覺得無聊嗎？」
+「不覺得。」
+她看著你，像在核對一筆數字。然後她又接著講經費，腳步卻比剛才慢了。
 do: {"regard": {"npc": "npc.charlotte_lin", "deltas": {"affection": 3, "trust": 2}}}
 end
 
 @dialogue dialogue.romance.charlotte.confess
 npc: npc.charlotte_lin
-offer: 問她要不要正式交往 || Ask her to be your girlfriend
+offer: 問她願不願意和你在一起 || Ask her to be yours
 offer_if: {"all": [{"romance": {"npc": "npc.charlotte_lin", "state": ["courting"]}}, {"content": "romantic"}]}
 offer_priority: 15
 offer_once: true
 == stars
-占星台頂樓，圓頂打開了，海霧難得散開，看得到星星。夏洛特帶了一份列印出來的星圖和兩杯熱可可，把其中一杯塞給你。「今晚的機率模型顯示，」她說，「晴天的可能性只有百分之十二。」
-「結果是晴天。」
-「結果是晴天。」她看著星空，「我很討厭模型算錯。」停了一下。「今天除外。」
-* ask 「夏洛特，我們在一起吧。」 || "Charlotte, let's be together."
+天文台頂樓，銅製的圓頂轉開了。難得霧散了，看得見星星。夏洛特帶來一張手繪的星圖和兩杯熱可可，把其中一杯塞進你手裡。「根據今晚的預測，」她說，「放晴的機率只有百分之十二。」
+「結果放晴了。」
+「結果放晴了。」她仰頭看著星空，「我很討厭預測出錯。」她停了一下。「今晚除外。」
+* ask 「夏洛特，我們在一起吧。」 || "Charlotte — be with me."
   branch: {"romance_ready": {"npc": "npc.charlotte_lin", "step": "dating"}} -> yes
   -> notyet
-* wait 什麼都不說，陪她看星星。 || Say nothing; watch the stars with her.
+* wait 什麼也不說，陪她看星星。 || Say nothing; watch the stars with her.
   -> wait
 == yes
-她沒有回答。她把熱可可放下，摘下眼鏡，折好，放進口袋。然後她靠過來，很笨拙、很認真地吻了你——像在解一道她從來沒解過的題目。
-退開的時候，她的臉紅到耳根。「這是我的回答。」她說，「我、我沒有算過這一步。」
+她沒有回答。她放下熱可可，摘下眼鏡，摺好，收進口袋。然後她傾身過來，很笨拙、很認真地吻了你——像在解一道她從來沒有解過的題。
+分開的時候，她的臉一路紅到耳根。「這是我的回答。」她說，「我、我沒有算到這一步。」
 「算錯了嗎？」
-「不知道。」她又靠過來，「再驗算一次。」
+「不知道。」她又靠了過來，「再驗算一次。」
 do: [{"romance": {"npc": "npc.charlotte_lin", "step": "dating"}}, {"chronicle": {"text_key": "dialogue.romance.charlotte.confess.yes", "importance": 4}}]
 end
 == notyet
-她轉過頭看你，表情很複雜。「我想。」她說，「我真的想。但是我現在……我現在連自己幾點睡都控制不了。」她握住你的手，握得很緊。「給我一點時間。我不想把妳也排進一個我管理不好的行程裡。」
+她轉過頭看你，表情很複雜。「我想。」她說，「我真的想。可是我現在……我連自己幾點睡覺都管不好。」她握住你的手，握得很緊。「給我一點時間。我不想把你也排進一張我管不好的時間表裡。」
 end
 == wait
-你們看了一個小時的星星。她偶爾指著某個星座講一些你聽不懂的術語，你點頭。後來她不講了，頭靠在你肩膀上。
-「我十九個小時沒睡了。」她說，聲音很睏，「如果我睡著了，不准拍照。」
-她睡著了。你沒拍照。
+你們看了一個鐘頭的星星。她偶爾指著某個星座，說幾個你聽不懂的術語，你點頭。後來她不說了，頭靠到你的肩膀上。
+「我十九個小時沒睡了。」她的聲音很睏，「我要是睡著了，不准笑。」
+她睡著了。你沒有笑。
 do: {"regard": {"npc": "npc.charlotte_lin", "deltas": {"trust": 4, "affection": 3}}}
 end
 
 // ───────── 瑪格麗特・陳 ─────────
 @dialogue dialogue.romance.margaret.spark
 npc: npc.margaret_chen
-offer: 留下來幫她收拾 || Stay and help her tidy up
+offer: 留下來幫她收拾 || Stay and help her clear up
 offer_if: {"all": [{"romance": {"npc": "npc.margaret_chen", "state": ["noticed"]}}, {"content": "affectionate"}]}
 offer_priority: 15
 offer_once: true
 == tidy
-實驗室收拾完已經九點。瑪格麗特把最後一個燒杯擦乾，放回架上，轉過身，發現你在看她。
-「怎麼了？」她笑，「臉上有東西？」她用手背擦臉，擦出一道薑黃色的痕跡。
-你伸手幫她擦掉。她沒有動，安靜得連呼吸都停了。
-* warm 「沒有。我只是喜歡看妳。」 || "Nothing. I just like looking at you."
+實驗室收拾完，已經九點了。瑪格麗特把最後一只燒杯擦乾，放回架上，轉過身，發現你在看她。
+「怎麼了？」她笑，「臉上沾了什麼？」她用手背去擦，反倒擦出一道薑黃色的痕跡。
+你伸手替她擦掉。她沒有動，安靜得連呼吸都停住了。
+* warm 「沒什麼。我只是喜歡看妳。」 || "Nothing. I just like looking at you."
   branch: {"romance_ready": {"npc": "npc.margaret_chen", "step": "courting"}} -> yes
   -> notyet
-* friendly 「好了，擦乾淨了。」 || "There. Clean."
+* friendly 「好了，乾淨了。」 || "There. All gone."
   -> friendly
 == yes
-她低下頭，然後又抬起來，眼睛有點濕。「妳知道嗎，」她說得很輕，「我一直在想，要怎麼做才能讓妳每天都來。烤更多東西？泡更好喝的茶？」她握住你還停在她臉上的手。「原來……妳自己會來。」
-她把你的手握得很緊。緊到你感覺得到她在發抖。「不要走。」她說，然後馬上笑了，好像在開玩笑，「我是說，今天不要那麼早走。」
+她低下頭，又抬起來，眼眶有一點濕。「你知道嗎，」她說得很輕，「我一直在想，要怎麼做你才會每天都來。多烤一些點心？泡更好的茶？」她握住你還停在她臉頰邊的手。「原來……你自己會來。」
+她把你的手握得很緊，緊得你感覺得到她在發抖。「別走。」她說，隨即又笑了，像是在開玩笑，「我是說，今天別那麼早走。」
 do: {"romance": {"npc": "npc.margaret_chen", "step": "courting"}}
 end
 == notyet
-她的手輕輕覆上你的手，又輕輕拿開。「妳人好好。」她說，笑容很溫柔，卻有一點點退後。「我……我怕我太喜歡一個人的時候，會變得很麻煩。等我確定我不會嚇到妳，好嗎？」
+她的手輕輕覆上你的手，又輕輕移開。「你人真好。」她說，笑容很溫柔，卻往後退了一點點。「我……我太喜歡一個人的時候，會變得很麻煩。等我確定不會嚇著你，好嗎？」
 end
 == friendly
-「謝謝。」她低頭整理圍裙，耳朵有一點紅。「……要不要帶幾塊餅乾回去？給妳室友也帶一些。」她塞給你一整盒，比上次多。
+「謝謝。」她低頭整理圍裙，耳朵有點紅。「……帶幾塊餅乾回去吧？也給你的鄰居們。」她塞給你一整盒，比上一次還多。
 do: {"regard": {"npc": "npc.margaret_chen", "deltas": {"affection": 3}}}
 end
 
 @dialogue dialogue.romance.margaret.confess
 npc: npc.margaret_chen
-offer: 告訴她妳的心意 || Tell her how you feel
+offer: 告訴她你的心意 || Tell her how you feel
 offer_if: {"all": [{"romance": {"npc": "npc.margaret_chen", "state": ["courting"]}}, {"content": "romantic"}]}
 offer_priority: 15
 offer_once: true
 == greenhouse
-溫室裡下著人工的細雨，瑪格麗特蹲在一排洋甘菊前面，一株一株地剪掉枯葉。「我媽以前也種這個，」她說，「她說洋甘菊是給睡不著的人的。」
-她停下剪刀。「我家有一個人，很多年前，因為一場煉金實驗走了。我姑姑說那是意外。」她的聲音很平靜，太平靜了。「從那之後，我很怕重要的人離開。我會一直、一直照顧他們，直到他們受不了。」
-她轉過來看你。「我想先告訴妳這件事。在妳說什麼之前。」
-* ask 「我不會受不了。我們在一起吧。」 || "I won't get tired of it. Be with me."
+溫室的噴霧器沙沙地落著細雨。瑪格麗特蹲在一排洋甘菊前，一株一株剪去枯葉。「我母親以前也種這個。」她說，「她說洋甘菊是給睡不著的人的。」
+她停下剪刀。「很多年前，我家有一個人，在一場煉金實驗裡走了。姑姑說那是意外。」她的聲音很平靜——太平靜了。「從那以後，我很怕重要的人離開。我會一直照顧他們，一直、一直，直到他們受不了為止。」
+她轉過頭看你。「在你說任何話之前，我想先讓你知道這件事。」
+* ask 「我不會受不了。和我在一起吧。」 || "I won't tire of it. Be with me."
   branch: {"romance_ready": {"npc": "npc.margaret_chen", "step": "dating"}} -> yes
   -> notyet
-* boundary 「那我們一起學，怎麼照顧彼此，又不把對方綁住。」 || "Then let's learn together how to care without holding too tight."
+* boundary 「那我們一起學——怎麼照顧彼此，又不把對方抓得太緊。」 || "Then let's learn together — how to care for each other without holding too tight."
   do: {"regard": {"npc": "npc.margaret_chen", "deltas": {"trust": 8, "respect": 5}}}
   branch: {"romance_ready": {"npc": "npc.margaret_chen", "step": "dating"}} -> yes_boundary
   -> notyet
 == yes
-她哭了。沒有聲音，只是眼淚一直掉。她把剪刀放下，抱住你，抱得很用力，臉埋在你的肩膀上，聞起來像洋甘菊和雨。
-「好。」她說，「好。好。」她說了很多次，好像怕你沒聽到。
+她哭了。沒有聲音，只是眼淚一直往下掉。她放下剪刀，抱住你，抱得很緊，把臉埋在你的肩上。她身上有洋甘菊和雨水的味道。
+「好。」她說，「好。好。」她說了好多遍，像是怕你沒聽見。
 do: [{"romance": {"npc": "npc.margaret_chen", "step": "dating"}}, {"chronicle": {"text_key": "dialogue.romance.margaret.confess.yes", "importance": 4}}]
 end
 == yes_boundary
-她愣了很久。「一起學？」她重複，好像這個詞是外語。然後她笑了，邊笑邊擦眼淚。「從來沒有人這樣說過。大家都只是……接受，或者逃跑。」
-她握住你的手。「好。一起學。」她頓了一下，「如果我又抓得太緊，妳要告訴我。妳要答應我。」
+她愣了很久。「一起學？」她重複了一遍，彷彿那是一個外語單字。然後她笑了，一邊笑一邊擦眼淚。「從來沒有人這麼說過。大家要嘛接受，要嘛逃走。」
+她握住你的手。「好。一起學。」她頓了一下。「要是我又抓得太緊，你要告訴我。你得答應我。」
 「我答應妳。」
 do: [{"romance": {"npc": "npc.margaret_chen", "step": "dating"}}, {"chronicle": {"text_key": "dialogue.romance.margaret.confess.yes_boundary", "importance": 4}}]
 end
 == notyet
-她抱住你，很輕，然後放開。「謝謝妳聽我說。」她低頭繼續剪枯葉。「再等我一下下，好嗎？我想先確定，我給妳的是喜歡，不是害怕。」
+她抱了你一下，很輕，然後鬆開。「謝謝你聽我說完。」她低下頭，繼續剪枯葉。「再等我一下，好嗎？我想先確定，我給你的是喜歡，而不是害怕。」
 end
 
 // ───────── 凱拉・萬斯 ─────────
 @dialogue dialogue.romance.kyra.spark
 npc: npc.kyra_vance
-offer: 坐上她的後座 || Get on the back of her bike
+offer: 坐上她的後座 || Climb onto the back of her motorcycle
 offer_if: {"all": [{"romance": {"npc": "npc.kyra_vance", "state": ["noticed"]}}, {"content": "affectionate"}]}
 offer_priority: 15
 offer_once: true
 == ride
-凱拉的魔導機車終於修好了。她跨上去，回頭看你，丟過來一頂安全帽。「上來。試車。」
-湖畔路的風很大，她騎得很快，快到你只能抱緊她的腰。她的體溫很高，隔著皮衣都感覺得到。在湖邊停下來的時候，她摘掉安全帽，頭髮被風吹得亂七八糟，臉是紅的——大概是因為風。
-「怎樣？」她說，「我的車很快吧。」
-* warm 「車很快。妳的心跳更快。」 || "The bike's fast. Your heart's faster."
+凱拉的摩托終於修好了。她跨上車，回頭看你，扔過來一副護目鏡。「上來。試車。」
+湖畔小路上的風很大。她騎得很快，快得你只能緊緊抱住她的腰。她的體溫很高，隔著皮衣都感覺得到。在湖邊停下時，她推起護目鏡，頭髮被風吹得亂七八糟，臉是紅的——大概是風吹的。
+「怎麼樣？」她說，「我的車夠快吧。」
+* warm 「車很快。妳的心跳更快。」 || "The bike is fast. Your heart is faster."
   branch: {"romance_ready": {"npc": "npc.kyra_vance", "step": "courting"}} -> yes
   -> notyet
-* friendly 「再騎一圈！」 || "Again!"
+* friendly 「再來一圈！」 || "Again!"
   -> friendly
 == yes
-她的臉一下子紅透了，鱗片底下透出一層橘色。「妳、妳亂講什麼——」她轉過頭不看你，尾巴卻在身後甩來甩去，甩得很用力。
-過了很久，她小聲說：「……那妳要負責。」
+她的臉一下子紅透了，鱗片底下透出一層橘色。「你、你胡說什麼——」她別過頭不看你，尾巴卻在身後甩來甩去，甩得很用力。
+過了很久，她才小聲說：「……那你得負責。」
 「負責什麼？」
-「負責、負責讓它不要那麼快啦！」她把安全帽塞回你手裡，「上車！回去了！」
+「負責、負責讓它別跳那麼快！」她把護目鏡塞回你手裡，「上車。回去了。」
 你抱住她的腰。她的心跳還是很快。
 do: {"romance": {"npc": "npc.kyra_vance", "step": "courting"}}
 end
 == notyet
-「誰、誰心跳快了！」她戴上安全帽，把面罩拉下來，看不到表情。「……是引擎的震動啦。」她發動車子，又停了一下。「我還沒想清楚。不要逼我。」
+「誰、誰的心跳快了。」她拉下護目鏡，遮住了大半張臉。「……是引擎在震。」她發動了車子，又停了一下。「我還沒想清楚。別逼我。」
 end
 == friendly
-她笑出聲，那是你第一次聽到她笑得那麼開心。「抓緊！」她說，又騎了三圈。
+她笑出聲來。那是你第一次聽見她笑得這麼痛快。「抓緊了！」她說，又繞著湖騎了三圈。
 do: {"regard": {"npc": "npc.kyra_vance", "deltas": {"affection": 3, "familiarity": 3}}}
 end
 
 @dialogue dialogue.romance.kyra.confess
 npc: npc.kyra_vance
-offer: 在決鬥場等她練習結束 || Wait for her after practice
+offer: 在決鬥場等她練完 || Wait for her after practice
 offer_if: {"all": [{"romance": {"npc": "npc.kyra_vance", "state": ["courting"]}}, {"content": "romantic"}]}
 offer_priority: 15
 offer_once: true
 == arena
-練習結束，看台上的人都走光了。凱拉坐在場邊，用毛巾擦汗，右手一直在發抖。你走過去，她把手藏到背後。
+練習結束，看台上的人都走光了。凱拉坐在場邊用毛巾擦汗，右手一直在發抖。你走過去，她把手藏到身後。
 「沒事。」她說，「練太久了。」
-你看著她。她撐了三秒，然後低下頭。「……我的以太核心，是改過的。」她說，「它讓我變強，也在燒我。如果被發現，我會被禁賽。」她的聲音很小，「我只跟妳說。」
+你看著她。她撐了三秒，然後低下頭。「……我的以太核心是改過的。」她說，「它讓我變強，也在燒我。要是被人發現，我會被禁賽。」她的聲音很低，「我只告訴你。」
 * ask 「凱拉，我喜歡妳。不管妳是不是王牌。」 || "Kyra, I like you. Ace or not."
   branch: {"romance_ready": {"npc": "npc.kyra_vance", "step": "dating"}} -> yes
   -> notyet
-* worry 「先去讓卡門看看妳的手。」 || "Let Carmen look at your hand first."
+* worry 「先讓卡門看看妳的手。」 || "Let Carmen look at your hand first."
   do: {"regard": {"npc": "npc.kyra_vance", "deltas": {"trust": 6}}}
   -> worry
 == yes
-她抬起頭，眼睛很亮，亮得像要哭。「妳是笨蛋嗎？」她說，「我剛剛跟妳說我可能會——」
-你吻了她。她的嘴唇很燙。她僵了一秒，然後抓住你的衣領，用力地吻回來，用力得好像在打一場決鬥。
-分開的時候，她喘著氣，額頭抵著你的額頭。「……笨蛋。」她說，聲音在抖。「我也喜歡妳啦。」
+她抬起頭，眼睛很亮，亮得像要哭了。「你是傻瓜嗎？」她說，「我剛才告訴你，我可能會——」
+你吻了她。她的嘴唇很燙。她僵了一秒，然後揪住你的衣領，用力地吻了回來，用力得像在打一場決鬥。
+分開的時候，她喘著氣，額頭抵著你的額頭。「……傻瓜。」她的聲音在抖。「我也喜歡你。」
 do: [{"romance": {"npc": "npc.kyra_vance", "step": "dating"}}, {"chronicle": {"text_key": "dialogue.romance.kyra.confess.yes", "importance": 4}}]
 end
 == notyet
-她看著你，很久。然後她把臉埋進毛巾裡。「不要在我這麼狼狽的時候說這種話。」她的聲音悶悶的，「等我……等我把這件事處理好。我想用最好的樣子聽妳說。」
+她看著你，看了很久，然後把臉埋進毛巾裡。「別在我這麼狼狽的時候說這種話。」她的聲音悶悶的，「等我……等我把這件事處理好。我想用最好的樣子聽你說。」
 end
 == worry
-她瞪著你，很想生氣，可是氣不起來。「……妳會陪我去嗎？」
+她瞪著你，很想發火，卻怎麼也發不起來。「……你會陪我去嗎？」
 「會。」
-她站起來，用沒在發抖的那隻手拉住你。「那走吧。」她說，「先說好，卡門罵人很兇，妳要幫我擋。」
+她站起身，用那隻沒在發抖的手拉住你。「那走吧。」她說，「先說好，卡門罵人很兇，你得替我擋著。」
 end
 
 // ───────── 艾格妮絲・莫羅 ─────────
@@ -198,114 +199,114 @@ offer_if: {"all": [{"romance": {"npc": "npc.agnes_moreau", "state": ["noticed"]}
 offer_priority: 15
 offer_once: true
 == dawn
-凌晨四點，禁書區的燈只剩一盞。艾格妮絲的毛毯滑到地上，她沒注意到。你幫她撿起來，重新披在她肩上。
-她的手抓住了毛毯的邊，也抓住了你的手指。很冰。
+凌晨四點，禁書庫裡只剩一盞燈還亮著。艾格妮絲的毛毯滑到了地上，她沒有察覺。你替她撿起來，重新披回她肩上。
+她的手抓住了毛毯的邊緣，也抓住了你的手指。很冰。
 「妳的手好冷。」你說。
-「卓爾的血一半。」她說，「另一半是夜班。」她沒有放開。
-* warm 握住她的手，幫她暖。 || Hold her hand to warm it.
+「一半是卓爾的血。」她說，「另一半是值夜班。」她沒有鬆手。
+* warm 握住她的手，替她暖一暖。 || Take her hand and warm it.
   branch: {"romance_ready": {"npc": "npc.agnes_moreau", "step": "courting"}} -> yes
   -> notyet
-* friendly 「我去買熱咖啡。」 || "I'll get hot coffee."
+* friendly 「我去弄杯熱咖啡。」 || "I'll fetch a hot coffee."
   -> friendly
 == yes
-你把她的手包在掌心裡。她看著你們交握的手，很久，久到第一班地鐵的震動從地底傳上來。
-「我在這裡待了五年。」她說，「五年，每天晚上，只有我跟這些書。」她的手指慢慢回握，「我以為我很適合一個人。」
-她抬起頭，深紫色的眼睛在燈下很亮。「……我可能錯了。我很少錯。不要告訴別人。」
+你把她的手包進掌心裡。她看著你們交握的手，看了很久，久到第一班電車的震動從地底隱隱傳上來。
+「我在這裡待了五年。」她說，「五年，每天晚上，只有我和這些書。」她的手指慢慢回握住你，「我以為我很適合一個人。」
+她抬起頭，深紫色的眼睛在燈下很亮。「……我可能錯了。我很少錯。別告訴別人。」
 do: {"romance": {"npc": "npc.agnes_moreau", "step": "courting"}}
 end
 == notyet
-她慢慢把手抽回去，塞進毛毯裡。「天快亮了。」她說，「妳該回去睡覺。」她低頭看書，可是一頁都沒翻。「……明天晚上，記得帶咖啡。」
+她慢慢把手抽回去，收進毛毯裡。「天快亮了。」她說，「你該回去睡了。」她低頭看書，卻一頁也沒有翻。「……明晚記得帶咖啡。」
 end
 == friendly
-你回來的時候，她已經睡著了，頭靠在書上。你把咖啡放在她手邊，留了一張借書單：「早安。」
-第二天，借書單被夾在你的課本裡。背面多了一行很工整的字：「熱的比較好。」
+你回來的時候，她已經睡著了，頭枕在書上。你把咖啡放在她手邊，留下一張借書單：「早安。」
+第二天，那張借書單夾在了你的課本裡。背面多了一行工整的字：「熱的比較好。」
 do: {"regard": {"npc": "npc.agnes_moreau", "deltas": {"affection": 3, "trust": 2}}}
 end
 
 @dialogue dialogue.romance.agnes.confess
 npc: npc.agnes_moreau
-offer: 問她：「我可以不只是常客嗎？」 || Ask: "Can I be more than a regular?"
+offer: 問她：「我能不只是一個常客嗎？」 || Ask: "Could I be more than a regular?"
 offer_if: {"all": [{"romance": {"npc": "npc.agnes_moreau", "state": ["courting"]}}, {"content": "romantic"}]}
 offer_priority: 15
 offer_once: true
 == stacks
-「常客。」艾格妮絲重複，把這個詞放在舌頭上嚐了嚐。「借書證上，常客的定義是每週來三次以上。」她翻了一頁，「妳每週來六次。」
+「常客。」艾格妮絲重複這個詞，像把它放在舌尖上嚐了嚐。「按照圖書館規章，常客的定義是每週到館三次以上。」她翻過一頁，「你每週來六次。」
 「所以？」
-「所以妳已經不是常客了。」她闔上書，「妳是異常值。」
-* ask 「那讓我當妳的女朋友，修正這個異常。」 || "Then let me be your girlfriend and fix the anomaly."
+「所以你已經不是常客了。」她闔上書，「你是一個異常值。」
+* ask 「那讓我當妳的戀人，修正這個異常。」 || "Then let me be yours, and correct the anomaly."
   branch: {"romance_ready": {"npc": "npc.agnes_moreau", "step": "dating"}} -> yes
   -> notyet
-* tease 「異常值通常要被刪掉。」 || "Outliers usually get deleted."
+* tease 「異常值通常會被刪掉。」 || "Outliers usually get struck out."
   -> tease
 == yes
-她盯著你，表情一點都沒變。然後，非常慢地，她把毛毯拉起來，蓋住了半張臉。「……好。」她的聲音從毛毯裡傳出來，「但是我不會在上班時間牽手。這是原則。」
-過了五秒，她從毛毯裡伸出一隻手。
+她盯著你，表情一點也沒有變。然後，非常緩慢地，她把毛毯往上拉，蓋住了半張臉。「……好。」她的聲音從毛毯底下傳出來，「但我在值班時間不牽手。這是原則。」
+五秒鐘之後，她從毛毯裡伸出了一隻手。
 「現在是休息時間。」她說。
 do: [{"romance": {"npc": "npc.agnes_moreau", "step": "dating"}}, {"chronicle": {"text_key": "dialogue.romance.agnes.confess.yes", "importance": 4}}]
 end
 == notyet
-「我很少說好。」她說，「也很少說不好。」她把咖啡推給你，「我會說『再看看』。再看看。」
+「我很少說好。」她說，「也很少說不好。」她把咖啡推到你面前，「我通常說『再看看』。再看看吧。」
 end
 == tease
-她的嘴角動了。「我是管理員。」她說，「我決定什麼要被刪掉。」她把你借的書蓋上章，期限比規定多了一個月。
+她的嘴角動了一下。「我是館員。」她說，「刪什麼，由我決定。」她在你借的書上蓋了章，借期比規定多了一個月。
 do: {"regard": {"npc": "npc.agnes_moreau", "deltas": {"affection": 3}}}
 end
 
 // ───────── 蘇菲亞・克勞福德 ─────────
 @dialogue dialogue.romance.sofia.spark
 npc: npc.sofia_crawford
-offer: 跟她去巡林 || Go on patrol with her
+offer: 和她一起去巡林 || Go out on patrol with her
 offer_if: {"all": [{"romance": {"npc": "npc.sofia_crawford", "state": ["noticed"]}}, {"content": "affectionate"}]}
 offer_priority: 15
 offer_once: true
 == patrol
-古橡樹營地的營火在霧裡變成了藍色。蘇菲亞坐在你對面，烤著兩串肉，耳朵一直轉向林子深處。
-「霧在變濃。」她說，「今天不要往鐵網那邊走。」她把烤好的肉遞給你，手指碰到你的手，停了一下。她吸了一口氣，鼻子動了動。
-「妳的味道，」她說，然後好像意識到自己說了什麼，耳朵往後壓，「……我是說，妳的味道讓我覺得安全。這很奇怪。我是負責保護別人的那個。」
-* warm 「那換我保護妳一次。」 || "Then let me protect you for once."
+古橡營地的營火在霧裡變成了藍色。蘇菲亞坐在你對面烤著兩串肉，耳朵始終轉向林子深處。
+「霧在變濃。」她說，「今天別往鐵柵那邊去。」她把烤好的肉遞給你，指尖碰到你的手，停了一下。她吸了一口氣，鼻翼動了動。
+「你的味道，」她說完，似乎才意識到自己說了什麼，耳朵往後一壓，「……我是說，你的味道讓我覺得安心。這很奇怪。我才是負責保護別人的那一個。」
+* warm 「那就換我保護妳一次。」 || "Then let me look after you, for once."
   branch: {"romance_ready": {"npc": "npc.sofia_crawford", "step": "courting"}} -> yes
   -> notyet
-* friendly 「我也覺得跟妳在一起很安全。」 || "I feel safe with you too."
+* friendly 「和妳在一起，我也覺得安心。」 || "I feel safe with you too."
   -> friendly
 == yes
-她的尾巴停了。然後，非常慢地，繞過營火，捲住了你的腳踝。
-「妳保護不了我。」她說，聲音很低，「妳太小了。」可是她挪到你旁邊，肩膀靠著你的肩膀，整個人的重量都靠過來。「……但是可以試試看。」
+她的尾巴停住了。然後，非常緩慢地，它繞過營火，捲住了你的腳踝。
+「你保護不了我。」她說，聲音很低，「你太小了。」可她挪到你身邊，肩膀抵著你的肩膀，把整個人的重量都靠了過來。「……不過，可以試試看。」
 do: {"romance": {"npc": "npc.sofia_crawford", "step": "courting"}}
 end
 == notyet
-她的尾巴輕輕拍了一下地面。「謝謝。」她說，「但是我還不習慣被保護。讓我……慢慢來。」她又轉向林子，耳朵豎起來，好像那裡比你安全得多。
+她的尾巴輕輕拍了一下地面。「謝謝。」她說，「可我還不習慣被人保護。讓我……慢慢來。」她又轉向林子，耳朵豎了起來，彷彿那邊比你安全得多。
 end
 == friendly
-「那就好。」她把第二串肉也給了你，「吃。妳太瘦了，打不過霧狼。」
+「那就好。」她把第二串肉也遞給了你，「吃。你太瘦了，打不過霧狼。」
 do: {"regard": {"npc": "npc.sofia_crawford", "deltas": {"affection": 3, "trust": 3}}}
 end
 
 @dialogue dialogue.romance.sofia.confess
 npc: npc.sofia_crawford
-offer: 跟她說真心話 || Tell her the truth
+offer: 對她說真心話 || Tell her the truth
 offer_if: {"all": [{"romance": {"npc": "npc.sofia_crawford", "state": ["courting"]}}, {"content": "romantic"}]}
 offer_priority: 15
 offer_once: true
 == cub
-保育中心最裡面的籠舍，蘇菲亞帶你看一隻小小的、渾身是淡紫色霧氣的幼獸。牠在睡覺，睡得很香。
-「管理局要撲殺牠。」她說，「因為牠是從裂隙裡生出來的。」她的爪子輕輕梳過幼獸的毛，「我把牠藏在這裡三個月了。如果被發現，我會被開除。」她轉向你。「我把我最大的秘密給妳看了。現在換妳說。」
-* ask 「我的秘密是，我想跟妳在一起。」 || "My secret is that I want to be with you."
+保育站最深處的獸欄裡，蘇菲亞帶你看一隻小小的、渾身繚繞著淡紫色霧氣的幼獸。牠睡得正香。
+「裂隙署要撲殺牠。」她說，「因為牠是從裂隙裡生出來的。」她的爪尖輕輕梳過幼獸的毛，「我把牠藏在這裡三個月了。要是被發現，我會丟掉工作。」她轉向你。「我把最大的秘密給你看了。現在輪到你。」
+* ask 「我的秘密是，我想和妳在一起。」 || "My secret is that I want to be with you."
   branch: {"romance_ready": {"npc": "npc.sofia_crawford", "step": "dating"}} -> yes
   -> notyet
 * promise 「我會幫妳守住這個秘密。」 || "I'll keep this secret with you."
   do: {"regard": {"npc": "npc.sofia_crawford", "deltas": {"trust": 8}}}
   -> promise
 == yes
-她看著你，金色的眼睛在黑暗裡發光。然後她低下頭，額頭抵著你的額頭，鼻尖碰著鼻尖，很久很久，像是在用另一種方式確認你。
+她看著你，金色的眼睛在黑暗裡發光。然後她低下頭，額頭抵著你的額頭，鼻尖碰著鼻尖，停了很久很久，像在用另一種方式確認你。
 「好。」她說，「我的。」
-那不是一個問句。可是她停下來，等你點頭。你點頭了。她的尾巴把你們兩個都圈了起來。
+那不是一個問句。可她停了下來，等你點頭。你點了頭。她的尾巴把你們兩個一起圈了起來。
 do: [{"romance": {"npc": "npc.sofia_crawford", "step": "dating"}}, {"chronicle": {"text_key": "dialogue.romance.sofia.confess.yes", "importance": 4}}]
 end
 == notyet
-她的耳朵垂下來，又慢慢豎起來。「我聽到了。」她說，「讓我想一想。我做決定都很快，只有這件事……我想慢一點。」
+她的耳朵垂下去，又慢慢豎起來。「我聽見了。」她說，「讓我想一想。我做什麼決定都很快，只有這件事……我想慢一點。」
 end
 == promise
-她的肩膀放鬆了。「謝謝。」她說，聲音有點啞，「我不習慣依賴別人。」幼獸在睡夢中翻了個身，她笑了。「牠還沒有名字。妳幫牠取一個？」
+她的肩膀鬆了下來。「謝謝。」她的聲音有點啞，「我不習慣依靠別人。」幼獸在睡夢裡翻了個身，她笑了。「牠還沒有名字。你替牠取一個？」
 end
 
 // ───────── 瑟琳娜・維斯珀 ─────────
@@ -316,473 +317,473 @@ offer_if: {"all": [{"romance": {"npc": "npc.serena_vesper", "state": ["noticed"]
 offer_priority: 15
 offer_once: true
 == portrait
-社辦只剩一盞燈。你坐在窗邊的椅子上，瑟琳娜站在畫架後面，畫了一個小時，一句話都沒說。偶爾她會走過來，用沾著顏料的手指調整你下巴的角度，然後又回去。
-「好了。」她終於說，「來看。」
-畫裡的你在看著畫外的某個人。表情很溫柔，溫柔得你自己都沒見過。
-「妳在看誰？」她問，聲音比平常低。
+活動室裡只剩一盞燈。你坐在窗邊的椅子上，瑟琳娜站在畫架後面，畫了一個鐘頭，一句話也沒有說。偶爾她會走過來，用沾著顏料的指尖調整你下巴的角度，然後又回到畫架後。
+「好了。」她終於開口，「過來看。」
+畫裡的你正望著畫框外的某個人。那表情很溫柔，溫柔得連你自己都沒見過。
+「你在看誰？」她問，聲音比平常低。
 * warm 「看妳。」 || "You."
   branch: {"romance_ready": {"npc": "npc.serena_vesper", "step": "courting"}} -> yes
   -> notyet
-* friendly 「妳畫得太好了，我沒那麼好看。」 || "You've flattered me. I'm not that pretty."
+* friendly 「妳把我畫得太好了。我沒那麼好看。」 || "You've flattered me. I'm not that handsome."
   -> friendly
 == yes
-她手裡的畫筆掉在地上。她沒有去撿。
-「我畫過很多人，」她說，「他們在畫裡都在看別的地方。看他們的過去，看他們想要的東西，看鏡子。」她走過來，捧住你的臉，金色的眼睛很近。「妳是第一個在畫裡看著我的人。」
-她吻了你的額頭。很輕，像在簽名。「慢慢來，好嗎？」她說，「我很會開始。我不太會繼續。」
+她手裡的畫筆掉到了地上。她沒有去撿。
+「我畫過很多人，」她說，「他們在畫裡都看著別處。看自己的過去，看自己想要的東西，看鏡子。」她走過來，捧住你的臉，金色的眼睛離你很近。「你是第一個在畫裡看著我的人。」
+她吻了你的額頭，很輕，像在畫布角落落款。「慢慢來，好嗎？」她說，「我很擅長開始，不太擅長繼續。」
 do: {"romance": {"npc": "npc.serena_vesper", "step": "courting"}}
 end
 == notyet
-她笑了，笑得很好看，很完美。「好答案。」她說，「但是太快了。我們再畫幾次，看妳是不是真的這樣想。」她把畫轉過去，面對牆。
+她笑了，笑得很好看，很完美。「好答案。」她說，「可是太快了。我們再多畫幾次，看看你是不是真的這麼想。」她把畫轉過去，面朝著牆。
 end
 == friendly
-「我畫的是妳真正的樣子。」她說，「是妳自己沒看過而已。」她把畫送給你，背面簽了名，旁邊畫了一顆小小的心，又把它塗掉了。
+「我畫的是你真正的樣子。」她說，「只是你自己沒見過而已。」她把畫送給了你，在背面簽了名，旁邊畫了一顆小小的心——然後又把它塗掉了。
 do: {"regard": {"npc": "npc.serena_vesper", "deltas": {"affection": 3, "attraction": 3}}}
 end
 
 @dialogue dialogue.romance.serena.confess
 npc: npc.serena_vesper
-offer: 問她：「我們算什麼？」 || Ask: "What are we?"
+offer: 問她：「我們算是什麼？」 || Ask: "What are we?"
 offer_if: {"all": [{"romance": {"npc": "npc.serena_vesper", "state": ["courting"]}}, {"content": "romantic"}]}
 offer_priority: 15
 offer_once: true
 == bar
-瑟琳娜調了一杯紫色的雞尾酒推給你，自己喝了一口。「我們算什麼，」她重複，「很好的問題。我也問過很多人這個問題。」
-她轉著杯子。「有一個人，很久以前，我以為我們是一切。後來發現我們什麼都不是。」她笑，「所以我用幻術把那段記憶修掉了。很專業吧？可是最近，它開始漏出來了。」她看著你，「妳確定要問一個記憶有洞的人這種問題？」
-* ask 「我確定。我想當妳的女朋友。」 || "I'm sure. I want to be your girlfriend."
+瑟琳娜調了一杯紫羅蘭色的雞尾酒推給你，自己啜了一口。「我們算是什麼，」她重複，「好問題。這個問題，我也問過很多人。」
+她轉著酒杯。「很久以前，有一個人，我以為我們就是一切。後來才發現，我們什麼也不是。」她笑了，「所以我用幻術把那段記憶修掉了。很專業吧？可是最近，它開始漏出來了。」她看著你，「你確定要拿這種問題，去問一個記憶裡有洞的人？」
+* ask 「我確定。我想當妳的戀人。」 || "I'm sure. I want to be yours."
   branch: {"romance_ready": {"npc": "npc.serena_vesper", "step": "dating"}} -> yes
   -> notyet
-* open 「不用定義。我們可以慢慢找答案。」 || "We don't have to define it. We can find out."
+* open 「不必下定義。我們可以慢慢找答案。」 || "We needn't define it. We can find out as we go."
   do: {"regard": {"npc": "npc.serena_vesper", "deltas": {"trust": 6, "affection": 4}}}
   -> open
 == yes
-她放下杯子。這一次，她的笑容不完美了——有點歪，有點抖，很真。
-「好。」她說，「但是如果我搞砸了，妳要罵我。不要讓我用幻術逃掉。」她握住你的手，指甲上的油彩蹭到了你的手背。「我會很努力。我不常說這句話。」
+她放下酒杯。這一次，她的笑容不完美了——有點歪，有點抖，很真。
+「好。」她說，「可是如果我搞砸了，你要罵我。別讓我用幻術逃走。」她握住你的手，指甲上的油彩蹭到了你的手背。「我會很努力。這句話，我不常說。」
 do: [{"romance": {"npc": "npc.serena_vesper", "step": "dating"}}, {"chronicle": {"text_key": "dialogue.romance.serena.confess.yes", "importance": 4}}]
 end
 == notyet
-「妳很可愛。」她說，「可愛到我不想傷害妳。」她把你的酒也喝掉了。「再給我一點時間。我要先確定，記憶裡的那個洞，不會把妳也吞進去。」
+「你真可愛。」她說，「可愛到我捨不得傷害你。」她把你那杯酒也喝掉了。「再給我一點時間。我得先確定，記憶裡那個洞，不會連你也一起吞進去。」
 end
 == open
-她看著你，很久，然後笑了，這次笑得很輕鬆。「慢慢找答案。」她說，「我喜歡這個說法。」她把杯子碰了一下你的杯子。「敬沒有答案的我們。」
+她看著你，看了很久，然後笑了，這一次笑得很輕鬆。「慢慢找答案。」她說，「我喜歡這個說法。」她用杯緣輕碰你的杯子。「敬沒有答案的我們。」
 end
 
 // ───────── 薇薇安・許 ─────────
 @dialogue dialogue.romance.vivian.spark
 npc: npc.vivian_hsu
-offer: 跟她分一副耳機 || Share her headphones
+offer: 和她一起聽唱片 || Listen to a record with her
 offer_if: {"all": [{"romance": {"npc": "npc.vivian_hsu", "state": ["noticed"]}}, {"content": "affectionate"}]}
 offer_priority: 15
 offer_once: true
 == bed
-宿舍熄燈了，其他兩個室友都睡著了。薇薇安的床邊有一道縫，透出手機螢幕的光。你經過的時候，她把一邊耳機遞了出來。
-你坐在她床邊的地板上，一人一邊耳機。是〈霧港〉。她把音量開得很小，小到你得靠很近才聽得到。
-歌放完了。她沒有按下一首。
-* warm 「再聽一次。」然後靠得更近一點。 || "Again." And lean a little closer.
+熄燈以後，起居室裡只剩壁爐的餘燼。朵拉和米拉都睡了。薇薇安的房門開著一條縫，裡頭透出一點微弱的燈光，還有留聲機轉動的沙沙聲。你經過時，那扇門又開大了一點。
+你坐在她房門邊的地板上。是〈霧港〉。她把音量調得很低，低到你得靠得很近才聽得清。
+唱片轉到了底。她沒有換面。
+* warm 「再放一次。」然後靠得更近一些。 || "Again." And lean a little closer.
   branch: {"romance_ready": {"npc": "npc.vivian_hsu", "step": "courting"}} -> yes
   -> notyet
-* friendly 「好聽。晚安。」 || "Lovely. Good night."
+* friendly 「很好聽。晚安。」 || "It's lovely. Good night."
   -> friendly
 == yes
-她按了重播。然後，非常、非常慢地，她的頭靠到了你的肩膀上。很輕，輕得像怕你會發現。
+她把唱針放回起點。然後，非常、非常緩慢地，她的頭靠上了你的肩膀。很輕，輕得像怕被你察覺。
 你沒有動。她也沒有動。
-歌放到一半，她小聲說：「……我很久沒有靠著一個人了。」又過了很久，「妳的脖子……好溫暖。」她馬上把臉埋起來，「我不是那個意思。我、我是說溫度。」
+歌放到一半，她輕聲說：「……我很久沒有靠著一個人了。」又過了很久：「你的頸子……好暖。」她立刻把臉埋了起來，「我不是那個意思。我、我是說溫度。」
 「我知道。」
-她的手偷偷拉住了你的衣角。
+她的手悄悄攥住了你的衣角。
 do: {"romance": {"npc": "npc.vivian_hsu", "step": "courting"}}
 end
 == notyet
-她按了重播，但是往床裡面縮了一點，留出一段距離。「……一起聽，就好。」她小聲說，「其他的，我還……不知道怎麼辦。」
+她把唱針放回起點，人卻往房裡縮了一點，留出一段距離。「……一起聽，就好。」她小聲說，「其他的，我還……不知道該怎麼辦。」
 end
 == friendly
-「……晚安。」她說。你回到自己床上的時候，手機震了一下。是她傳來的訊息：一個歌單連結，名字叫「給 412 的」。裡面只有一首歌：〈霧港〉。
+「……晚安。」她說。你回到自己房裡時，發現門縫下塞進了一張小紙條，上面只寫了一行字：「〈霧港〉，B 面第二首。下次放給你聽。」
 do: {"regard": {"npc": "npc.vivian_hsu", "deltas": {"affection": 3, "trust": 3}}}
 end
 
 @dialogue dialogue.romance.vivian.confess
 npc: npc.vivian_hsu
-offer: 在湖邊找到她 || Find her by the lake
+offer: 在河邊找到她 || Find her by the river
 offer_if: {"all": [{"romance": {"npc": "npc.vivian_hsu", "state": ["courting"]}}, {"content": "romantic"}, {"hours": [21, 24]}]}
 offer_priority: 15
 offer_once: true
 == lake
-湖濱步道，半夜。薇薇安坐在長椅上，抱著膝蓋，臉色比平常更白。她看到你，往旁邊挪了一點，又挪回來。
-「我家……斷了我的血液配給。」她說，聲音很小，「因為我選了死靈法醫，不選家裡安排的科系。」她的手在抖。「我已經……好幾天沒有了。我一直在想別人的脖子。我很討厭這樣。」她看著你，眼眶紅了。「我不想傷害妳。所以我一直躲著妳。」
-* ask 「妳不會傷害我。我喜歡妳，薇薇安。」 || "You won't hurt me. I like you, Vivian."
+河畔步道，深夜。薇薇安坐在柳樹下的長椅上，抱著膝蓋，臉色比平常更白。看見你，她往旁邊挪了一點，又挪了回來。
+「家裡……斷了我的血液配給。」她說，聲音很小，「因為我選了靈魂法醫，沒有選家裡安排的路。」她的手在發抖。「已經……好幾天了。我一直想著別人的頸子。我很討厭這樣。」她看著你，眼眶紅了。「我不想傷害你。所以我一直在躲你。」
+* ask 「妳不會傷害我。我喜歡妳，薇薇安。」 || "You won't hurt me. I care for you, Vivian."
   branch: {"romance_ready": {"npc": "npc.vivian_hsu", "step": "dating"}} -> yes
   -> notyet
-* help 「明天我陪妳去鏽齒巷買配給包。今天先吃點東西。」 || "Tomorrow I'll take you to Rust Tooth for a ration. Tonight, let's eat."
+* help 「明天我陪妳去鏽齒巷買配給。今晚先吃點東西。」 || "Tomorrow I'll take you to Rust Tooth for a ration. Tonight, let's eat something."
   do: {"regard": {"npc": "npc.vivian_hsu", "deltas": {"trust": 8, "affection": 4}}}
   -> help
 == yes
-她看著你，眼淚掉下來。「妳不懂……」她說，可是你握住了她的手。她的手很冰。
-「我懂。」你說，「我們慢慢來。妳想要什麼，妳說，我就聽。妳不想要的，我們就不做。」
-她哭得更厲害了，然後抱住你，臉埋在你的頸窩——沒有咬，只是靠著，很用力地呼吸，像終於找到了可以休息的地方。
-「……好。」她說，「我們、在一起。」
+她看著你，眼淚落了下來。「你不懂……」她說。可你已經握住了她的手。那隻手很冰。
+「我懂。」你說，「我們慢慢來。妳想要什麼，就告訴我；妳不想要的，我們就不做。」
+她哭得更厲害了，然後抱住你，把臉埋進你的頸窩——沒有咬，只是靠著，很用力地呼吸，像終於找到了一個可以休息的地方。
+「……好。」她說，「我們，在一起。」
 do: [{"romance": {"npc": "npc.vivian_hsu", "step": "dating"}}, {"chronicle": {"text_key": "dialogue.romance.vivian.confess.yes", "importance": 4}}]
 end
 == notyet
-她搖頭，眼淚還在掉。「等我……等我好一點。」她說，「我不想在這種時候，讓妳以為我只是……需要妳的血。」
+她搖頭，眼淚還在掉。「等我……等我好一點。」她說，「我不想在這種時候，讓你以為我只是……需要你的血。」
 end
 == help
 她愣了很久。「……鏽齒巷？」
-「我知道一間診所。」
-她擦掉眼淚，第一次在你面前笑了一下，很小，很淡。「妳真的……很奇怪。」她靠在你肩膀上，「謝謝。」
+「我認識一家診所。」
+她擦乾眼淚，第一次在你面前笑了一下，很小，很淡。「你真的……很奇怪。」她靠到你肩上，「謝謝。」
 end
 
 // ───────── 伊芙琳・哈特 ─────────
 @dialogue dialogue.romance.evelyn.spark
 npc: npc.evelyn_hart
-offer: 幫她修微波爐 || Fix her microwave
+offer: 去幫她處理廚房的災難 || Rescue her from her kitchen
 offer_if: {"all": [{"romance": {"npc": "npc.evelyn_hart", "state": ["noticed"]}}, {"content": "affectionate"}]}
 offer_priority: 15
 offer_once: true
 == microwave
-潮線大廈二十二樓。伊芙琳打開門，穿著居家服，頭髮放下來，手裡拿著一個燒焦的便當盒，表情跟講台上一模一樣：嚴肅、專業、絕望。
-「它又爆了。」她說，「我照著說明書做的。第三步：加熱三分鐘。我加熱了三分鐘。」
-你看了一眼。便當盒是鋁箔的。
-* warm 笑著幫她清理，然後煮一頓真正的晚餐給她。 || Laugh, clean up, and cook her a real dinner.
+潮線大廈十樓。伊芙琳開了門，穿著一件寬鬆的羊毛衫，頭髮放了下來，手裡拎著一只燒黑了底的錫壺，表情和在講台上一模一樣：嚴肅、專業、絕望。
+「它又燒穿了。」她說，「我完全照著食譜做的。第三步：把蛋放進壺裡，煮十分鐘。我煮了十分鐘。」
+你往壺裡看了一眼。裡面沒有水。
+* warm 笑著替她收拾，然後給她做一頓真正的晚餐。 || Laugh, clean up, and cook her a proper supper.
   branch: {"romance_ready": {"npc": "npc.evelyn_hart", "step": "courting"}} -> yes
   -> notyet
-* friendly 「老師，鋁箔不能微波。」 || "Professor, foil can't go in a microwave."
+* friendly 「講師，煮蛋要先加水。」 || "Dr Hart, eggs need water."
   -> friendly
 == yes
-她坐在餐桌前，看著你在她從來沒用過的廚房裡煮了一鍋番茄蛋花湯和兩盤炒飯。她吃第一口的時候，閉上了眼睛。
-「這不對。」她說，「我們之間有權力差距。我是老師。」她又吃了一口。「這非常不對。」
-她放下湯匙，看著你，那種眼神不是講台上的。「……等妳不修我的課之後，」她說，聲音很輕，「再來煮給我吃。我會等。」
+她坐在餐桌前，看著你在她從沒用過的廚房裡煮了一鍋番茄湯，煎了兩片吐司夾乳酪。她吃第一口的時候，閉上了眼睛。
+「這不對。」她說，「我們之間存在權力的落差。我是你的講師。」她又吃了一口。「這非常不對。」
+她放下湯匙，看著你。那不是講台上的眼神。「……等你不再修我的課，」她說，聲音很輕，「再來煮給我吃。我會等。」
 do: {"romance": {"npc": "npc.evelyn_hart", "step": "courting"}}
 end
 == notyet
-她吃完了你煮的飯，很認真地說了謝謝，然後送你到門口。「妳是我的學生。」她說，「我要對這件事負責。」她關門之前停了一下。「……湯很好喝。」
+她把你煮的晚餐吃得乾乾淨淨，很鄭重地道了謝，然後送你到門口。「你是我的學生。」她說，「這件事，我必須負責。」關門前她停了一下。「……湯很好喝。」
 end
 == friendly
-她盯著便當盒看了很久。「這個知識，」她說，「為什麼沒有寫在說明書上？」
+她盯著那只錫壺看了很久。「這件事，」她說，「為什麼食譜上沒有寫？」
 「因為大家都知道。」
-「我不知道。」她說得很理直氣壯。然後她笑了，是你第一次看到她笑。「謝謝。下次……下次我會先問妳。」
+「我就不知道。」她說得理直氣壯。然後她笑了——那是你第一次看見她笑。「謝謝。下次……下次我會先問你。」
 do: {"regard": {"npc": "npc.evelyn_hart", "deltas": {"affection": 3, "familiarity": 4}}}
 end
 
 @dialogue dialogue.romance.evelyn.confess
 npc: npc.evelyn_hart
-offer: 跟她談談「之後」 || Talk with her about "afterwards"
+offer: 和她談談「以後」 || Talk with her about "afterwards"
 offer_if: {"all": [{"romance": {"npc": "npc.evelyn_hart", "state": ["courting"]}}, {"content": "romantic"}, {"not": {"course": {"id": "course.illusion_intro", "status": ["enrolled"]}}}, {"not": {"course": {"id": "course.enchantment_ethics", "status": ["enrolled"]}}}]}
 offer_priority: 15
 offer_once: true
 == afterwards
-「妳已經不是我的學生了。」伊芙琳說，坐在她家的陽台上，看著城市的夜景。她喝了一口啤酒——超商最便宜的那種。「我確認過三次。成績也送出去了。」
-她轉向你。「我研究了一輩子人怎麼騙自己。所以我不想騙自己：我喜歡妳。這讓我很困擾。」
-* ask 「那就別困擾了。跟我在一起。」 || "Then stop being troubled. Be with me."
+「你已經不是我的學生了。」伊芙琳說。她坐在公寓的小陽台上，看著底下的萬家燈火，手裡拿著一瓶雜貨鋪最便宜的淡啤酒。「我確認了三次。成績也已經送出去了。」
+她轉過頭。「我研究了一輩子人是怎麼欺騙自己的，所以我不想騙自己：我喜歡你。這讓我非常困擾。」
+* ask 「那就別困擾了。和我在一起吧。」 || "Then stop being troubled. Be with me."
   branch: {"romance_ready": {"npc": "npc.evelyn_hart", "step": "dating"}} -> yes
   -> notyet
-* gentle 「妳想怎麼開始，我們就怎麼開始。」 || "We'll start however you want to."
+* gentle 「妳想怎麼開始，我們就怎麼開始。」 || "We'll begin however you like."
   do: {"regard": {"npc": "npc.evelyn_hart", "deltas": {"trust": 6, "respect": 4}}}
   -> gentle
 == yes
-她放下啤酒，看著你，很久。然後她伸手，把你的頭髮撥到耳後。她的手指很涼。
-「好。」她說，「但是我先說清楚：我不會煮飯，我會工作到半夜，我會在吵架的時候引用文獻。」
+她放下酒瓶，看著你，看了很久。然後她伸出手，把你的一縷頭髮撥到耳後。她的手指很涼。
+「好。」她說，「但我先說清楚：我不會做飯，我會工作到半夜，吵架的時候我會引用文獻。」
 「我知道。」
-「……好。」她靠過來，在吻你之前停了一下，給你足夠的時間退開。你沒有退開。
+「……好。」她傾身過來，在吻你之前停了一下，留給你足夠的時間退開。你沒有退開。
 do: [{"romance": {"npc": "npc.evelyn_hart", "step": "dating"}}, {"chronicle": {"text_key": "dialogue.romance.evelyn.confess.yes", "importance": 4}}]
 end
 == notyet
-「再給我一點時間。」她說，「我需要……確認這不是我自己的幻覺。」她苦笑，「職業病。」
+「再給我一點時間。」她說，「我需要……確認這不是我自己的幻覺。」她苦笑了一下，「職業病。」
 end
 == gentle
-她愣了一下，然後笑出聲。「妳在用我的課本對付我。」她說，「第七章：讓對方擁有選擇權。」她把啤酒遞給你。「那我們先從……每週吃一次妳煮的飯開始。」
+她愣了一下，隨即笑出聲來。「你拿我的講義來對付我。」她說，「第七章：讓對方擁有選擇。」她把啤酒遞給你。「那我們就從……每週吃一次你做的飯開始。」
 end
 
 // ───────── 諾拉・貝克 ─────────
 @dialogue dialogue.romance.nora.spark
 npc: npc.nora_baker
-offer: 陪她試做新口味 || Help her test a new recipe
+offer: 陪她試做新點心 || Help her test a new recipe
 offer_if: {"all": [{"romance": {"npc": "npc.nora_baker", "state": ["noticed"]}}, {"content": "affectionate"}]}
 offer_priority: 15
 offer_once: true
 == flour
-烘焙社的烤箱又「叮」了一聲。諾拉把烤盤拿出來，臉上沾著麵粉，頭髮綁成一個亂糟糟的丸子。「蜂蜜柚子瑪德蓮！」她說，「你先吃！」
-你吃了一口。她湊過來，近得你看見她耳後那片珍珠色的鱗在發光。「怎麼樣？怎麼樣？」
-你伸手，幫她擦掉臉頰上的麵粉。她安靜下來了。
-* warm 「比瑪德蓮還甜的，是妳。」 || "The sweetest thing here isn't the madeleine."
+烘焙會的烤爐又「叮」了一聲。諾拉把烤盤端出來，臉上沾著麵粉，頭髮隨手綰成一個亂糟糟的髻。「蜂蜜檸檬瑪德蓮！」她說，「你先吃！」
+你咬了一口。她湊過來，近得你看見她耳後那片珍珠色的鱗在發光。「怎麼樣？怎麼樣？」
+你伸手，替她擦去臉頰上的麵粉。她忽然安靜了下來。
+* warm 「這裡最甜的，不是瑪德蓮。」 || "The sweetest thing in this room isn't the madeleine."
   branch: {"romance_ready": {"npc": "npc.nora_baker", "step": "courting"}} -> yes
   -> notyet
-* friendly 「很好吃。柚子可以再多一點。」 || "Delicious. A bit more yuzu."
+* friendly 「很好吃。檸檬可以再多一點。」 || "Delicious. A touch more lemon."
   -> friendly
 == yes
-她的臉紅得像烤過頭的可頌。「你、你好會講喔！」她用手捂住臉，從指縫裡看你。「好土。」她說，「好土喔。」可是她在笑，笑得酒窩都出來了。
-她放下手，深吸一口氣，然後牽起你沾著麵粉的手。「我……我可能會很黏人。」她小聲說，「滿月的時候特別黏。這樣也可以嗎？」
+她的臉紅得像烤過了頭的可頌。「你、你怎麼說得出口！」她用雙手捂住臉，從指縫裡看你。「好肉麻。」她說，「肉麻死了。」可她在笑，笑得酒窩都出來了。
+她放下手，深吸一口氣，然後握住你沾著麵粉的手。「我……我可能會很黏人。」她小聲說，「滿月的時候尤其黏。這樣也可以嗎？」
 你點頭。她笑得更開心了。
 do: {"romance": {"npc": "npc.nora_baker", "step": "courting"}}
 end
 == notyet
-她愣了一下，然後笑著拍你的手臂。「你在開玩笑對不對！」她轉身去洗烤盤，水開得很大聲。你看到她的耳朵紅透了。
+她愣了一下，然後笑著拍了拍你的手臂。「你在開玩笑對吧！」她轉身去洗烤盤，水龍頭開得很大聲。你看見她的耳朵紅透了。
 end
 == friendly
-「多一點柚子！」她馬上拿筆記下來，「你的舌頭好厲害！以後你都來試吃好不好！」
+「多一點檸檬！」她立刻拿出小本子記下來，「你的舌頭好厲害！以後都來替我試吃好不好？」
 do: {"regard": {"npc": "npc.nora_baker", "deltas": {"affection": 3, "trust": 2}}}
 end
 
 @dialogue dialogue.romance.nora.confess
 npc: npc.nora_baker
-offer: 滿月的晚上去找她 || Visit her on the full-moon night
+offer: 滿月的夜裡去找她 || Look for her on the night of the full moon
 offer_if: {"all": [{"romance": {"npc": "npc.nora_baker", "state": ["courting"]}}, {"content": "romantic"}]}
 offer_priority: 15
 offer_once: true
 == moon
-諾拉在宿舍頂樓，抱著膝蓋坐在水塔旁邊，看著海。她沒有哼歌。
-「潮汐期。」她說，沒有回頭，「每個月這幾天，我會很想……碰人。抱人。被抱。很想很想。」她的聲音在抖。「我前任說我很煩。說我像一隻怎麼樣都餵不飽的貓。」
-她把臉埋進膝蓋。「所以我現在都一個人躲在這裡。等它過去。」
-* ask 坐到她旁邊，張開手臂：「過來。我們在一起吧。」 || Sit beside her and open your arms: "Come here. Be with me."
+諾拉坐在南庭的屋頂上，靠著煙囪，抱著膝蓋望著海。她沒有哼歌。
+「潮汐期。」她說，沒有回頭，「每個月這幾天，我會很想……碰觸別人。抱人，也被抱。很想很想。」她的聲音在抖。「我的前任說我很煩。說我像一隻怎麼餵都餵不飽的貓。」
+她把臉埋進膝蓋裡。「所以現在，我都一個人躲到這裡來，等它過去。」
+* ask 在她身邊坐下，張開手臂：「過來。和我在一起吧。」 || Sit down beside her and open your arms: "Come here. Be with me."
   branch: {"romance_ready": {"npc": "npc.nora_baker", "step": "dating"}} -> yes
   -> notyet
-* hold 「要抱一下嗎？只是抱。」 || "Want a hug? Just a hug."
+* hold 「要抱一下嗎？只是抱抱。」 || "Would a hug help? Just a hug."
   do: [{"regard": {"npc": "npc.nora_baker", "deltas": {"trust": 8, "affection": 4}}}, {"stress": -4}]
   -> hold
 == yes
-她看著你的手臂，看了很久，好像那是一個陷阱。然後她撲進來，抱得很緊，緊得你快不能呼吸。她在你懷裡發抖，然後慢慢地，開始哼歌。
-「好。」她在歌的間隙說，「好。我們在一起。」她把臉埋在你的頸窩，「你不准說我煩。」
+她看著你張開的手臂，看了很久，彷彿那是一個陷阱。然後她撲了過來，抱得很緊，緊得你快喘不過氣。她在你懷裡發抖；慢慢地，她開始哼歌。
+「好。」她在歌聲的間隙裡說，「好。我們在一起。」她把臉埋在你的頸窩，「你不准說我煩。」
 「妳不煩。」
 她哼得更大聲了。
 do: [{"romance": {"npc": "npc.nora_baker", "step": "dating"}}, {"chronicle": {"text_key": "dialogue.romance.nora.confess.yes", "importance": 4}}]
 end
 == notyet
-她搖頭，可是抓住了你的衣角。「今天先……陪我坐著就好。」她說，「等潮汐過了，我再好好回答你。我不想是因為潮汐才說好。」
+她搖頭，手卻抓住了你的衣角。「今天就……陪我坐著吧。」她說，「等潮汐過了，我再好好回答你。我不想因為潮汐才說好。」
 end
 == hold
-她沒有說話，只是靠過來。你抱住她。她的身體很暖，聞起來像奶油和海鹽。過了很久，她開始哼歌，很小聲。
-「謝謝。」她說，「只是抱，真的就夠了。」
+她沒有說話，只是靠了過來。你抱住她。她的身體很暖，聞起來像奶油和海鹽。過了很久，她開始哼歌，很輕很輕。
+「謝謝。」她說，「只是抱抱，真的就夠了。」
 end
 
 // ───────── 克洛伊・斯特林 ─────────
 @dialogue dialogue.romance.chloe.spark
 npc: npc.chloe_sterling
-offer: 散場後陪她走一段 || Walk her home after the show
+offer: 散場後送她一段路 || Walk her home after the show
 offer_if: {"all": [{"romance": {"npc": "npc.chloe_sterling", "state": ["noticed"]}}, {"content": "affectionate"}]}
 offer_priority: 15
 offer_once: true
 == walk
-凌晨兩點的倉庫街。克洛伊一邊走一邊哼剛剛唱的歌，翅膀在路燈下半透明，貼著 OK 繃的那一片晃得很可憐。
-「你一直來看我的表演。」她說，「每一場。」她轉過來倒著走，「你是想要情報，還是想要我？」
+凌晨兩點的倉庫街。克洛伊一邊走，一邊哼著剛才唱過的歌，翅膀在煤氣燈下半透明，纏著繃帶的那一片晃得有點可憐。
+「你每一場都來。」她說，「每一場。」她轉過身倒著走，「你是想要消息，還是想要我？」
 * warm 「妳。」 || "You."
   branch: {"romance_ready": {"npc": "npc.chloe_sterling", "step": "courting"}} -> yes
   -> notyet
-* friendly 「我喜歡妳唱歌。」 || "I like your singing."
+* friendly 「我喜歡聽妳唱歌。」 || "I like hearing you sing."
   -> friendly
 == yes
-她停下來，差點撞到路燈。她盯著你看，眼睛轉了兩圈，像在重新計算你的價格，算了半天算不出來。
-「這個不在我的價目表上。」她說，然後笑了，笑得有點慌。「先說好，我不談一對一的。我會跑。我很會跑。」她湊過來，在你臉頰上很快地親了一下。「但是今晚不跑。」
+她停下腳步，差點撞上燈柱。她盯著你，眼睛轉了兩圈，像在重新替你估價，算了半天也算不出來。
+「這一項不在我的價目表上。」她說，然後笑了，笑得有點慌。「先說好，我不談一對一的。我會跑。我很會跑。」她湊過來，在你頰邊飛快地親了一下。「不過今晚不跑。」
 do: {"romance": {"npc": "npc.chloe_sterling", "step": "courting"}}
 end
 == notyet
-「哇，好直接。」她吹了一聲口哨，「可惜我今天不收。」她轉身，翅膀晃了一下。「改天吧，改天我心情好。」可是她走得比剛才慢。
+「哇，真直接。」她吹了一聲口哨，「可惜今晚不收。」她轉過身，翅膀晃了一下。「改天吧，等我心情好。」可她走得比剛才慢了。
 end
 == friendly
-「真的？」她笑得很開心，「那下一場我唱一首給你。不收錢。」她跳上路邊的矮牆，張開手臂，對著空蕩蕩的街唱了兩句。
+「真的？」她笑得很開心，「那下一場我唱一首給你，不收錢。」她跳上路邊的矮牆，張開雙臂，對著空無一人的街道唱了兩句。
 do: {"regard": {"npc": "npc.chloe_sterling", "deltas": {"affection": 3}}}
 end
 
 @dialogue dialogue.romance.chloe.confess
 npc: npc.chloe_sterling
-offer: 問她：「要不要試試看？」 || Ask: "Want to try?"
+offer: 問她：「要不要試試看？」 || Ask: "Shall we try?"
 offer_if: {"all": [{"romance": {"npc": "npc.chloe_sterling", "state": ["courting"]}}, {"content": "romantic"}]}
 offer_priority: 15
 offer_once: true
 == loft
-她的閣樓很亂，地上全是樂譜、空罐子和一把斷了弦的吉他。克洛伊坐在窗台上，腳晃來晃去。「試試看什麼？」她明知故問。
-你沒回答。她看著你，晃腳的速度慢下來了。
-「我賣過一條情報，」她突然說，「害一個人失蹤了。我在找他。我也在躲人。」她的聲音難得沒有在笑。「跟我在一起很危險。我不是在耍帥，是真的。」
+她的閣樓很亂，地上全是樂譜、空酒瓶和一把斷了弦的吉他。克洛伊坐在窗台上，兩條腿晃來晃去。「試試看什麼？」她明知故問。
+你沒有回答。她看著你，腳晃得慢了下來。
+「我賣過一條消息，」她忽然說，「害一個人失蹤了。我在找他，也在躲人。」她的聲音難得沒有帶笑。「跟我在一起很危險。我不是在耍帥，是真的。」
 * ask 「我知道。我還是想試試看。」 || "I know. I still want to try."
   branch: {"romance_ready": {"npc": "npc.chloe_sterling", "step": "dating"}} -> yes
   -> notyet
-* open 「不用一對一。我們用我們的方式。」 || "It needn't be one-on-one. We'll do it our way."
+* open 「不必一對一。我們用我們自己的方式。」 || "It needn't be one-on-one. We'll do it our own way."
   do: {"regard": {"npc": "npc.chloe_sterling", "deltas": {"trust": 8, "affection": 4}}}
   branch: {"romance_ready": {"npc": "npc.chloe_sterling", "step": "dating"}} -> yes_open
   -> notyet
 == yes
-她從窗台上跳下來，抓住你的衣領，把你拉過去吻。吻得很兇，像在搶東西。然後她放開，喘著氣笑：「白痴。」她說，「好。試試看。你跑不掉了喔。」
+她從窗台上跳下來，揪住你的衣領把你拉過去，吻得很兇，像在搶東西。然後她放開你，喘著氣笑：「傻子。」她說，「好。試試看。你跑不掉了。」
 do: [{"romance": {"npc": "npc.chloe_sterling", "step": "dating"}}, {"chronicle": {"text_key": "dialogue.romance.chloe.confess.yes", "importance": 4}}]
 end
 == yes_open
-她盯著你，好像你說了一個她從來沒聽過的和弦。「我們的方式。」她重複，然後笑了，笑得很真。「你知道嗎，你是第一個不想把我關起來的人。」她跳下窗台，牽起你的手。「好。我們的方式。」
+她盯著你，彷彿你剛彈了一個她從沒聽過的和弦。「我們自己的方式。」她重複，然後笑了，笑得很真。「你知道嗎？你是第一個不想把我關起來的人。」她從窗台跳下來，牽起你的手。「好。就用我們的方式。」
 do: [{"romance": {"npc": "npc.chloe_sterling", "step": "dating"}}, {"chronicle": {"text_key": "dialogue.romance.chloe.confess.yes_open", "importance": 4}}]
 end
 == notyet
-「不行。」她說，「現在不行。等我把那件事解決。我不想你被我的爛攤子拖下水。」她把吉他塞給你，「教你彈一首。這個比較安全。」
+「不行。」她說，「現在不行。等我把那件事了結。我不想讓你被我的爛攤子拖下水。」她把吉他塞進你懷裡，「我教你彈一首。這個比較安全。」
 end
 
 // ───────── 艾琳娜・瓦倫丁 ─────────
 @dialogue dialogue.romance.elena.spark
 npc: npc.elena_valentine
-offer: 陪她在老宅的花園散步 || Walk with her in the old garden
+offer: 陪她在老宅的花園裡散步 || Walk with her in the old garden
 offer_if: {"all": [{"romance": {"npc": "npc.elena_valentine", "state": ["noticed"]}}, {"content": "affectionate"}]}
 offer_priority: 15
 offer_once: true
 == roses
-瓦倫丁老宅的玫瑰開得太好了，好得有點不對勁——都秋天了，還在開。艾琳娜剪下一朵深紅色的，遞給你，刺都已經被她一根根拔掉了。
-「我家的人，」她說，「每一代都只有一個繼承人。我是這一代的。」她看著玫瑰，「所以我從小就知道，我不能有太多想要的東西。」
-她轉向你，笑容很優雅。「可是我最近，想要的東西變多了。」
+瓦倫丁宅的玫瑰開得太好了，好得有些不對勁——已經入秋，還在開。艾琳娜剪下一朵深紅的遞給你，莖上的刺已經被她一根根拔乾淨了。
+「我們家，」她說，「每一代只有一位繼承人。我是這一代的。」她看著那朵玫瑰，「所以我從小就知道，我不能想要太多東西。」
+她轉向你，笑容很優雅。「可是最近，我想要的東西變多了。」
 * warm 「想要什麼？」 || "What do you want?"
   branch: {"romance_ready": {"npc": "npc.elena_valentine", "step": "courting"}} -> yes
   -> notyet
 * friendly 「這朵玫瑰很美。」 || "It's a beautiful rose."
   -> friendly
 == yes
-她沒有回答。她只是看著你，看了很久，然後牽起你的手，用指尖在你的掌心慢慢地描了一個圖案——不是鐘。是一朵花。
-「這個。」她說，「我想要這個。」她放開你的手，又握住，好像怕它會消失。「我很少說我想要什麼。請你……不要讓我後悔。」
+她沒有回答，只是看著你，看了很久。然後她牽起你的手，用指尖在你的掌心慢慢描了一個圖案——不是鐘，是一朵花。
+「這個。」她說，「我想要這個。」她鬆開你的手，又握住，像怕它會消失。「我很少說出自己想要什麼。請你……別讓我後悔。」
 do: {"romance": {"npc": "npc.elena_valentine", "step": "courting"}}
 end
 == notyet
-她微笑，搖搖頭。「還不能說。」她說，「說出來的東西，就會被聽見。這座房子的耳朵很多。」她看了一眼老宅的窗戶，有一扇窗簾動了一下。
+她微笑著搖頭。「還不能說。」她說，「說出口的話，會被聽見。這棟房子有很多耳朵。」她瞥了一眼老宅的窗；其中一扇窗簾輕輕動了一下。
 end
 == friendly
-「謝謝。」她說，「它們開得太好了，好得讓我害怕。」她沒有解釋。管家在遠處叫她。她對你點頭，走了，裙擺掃過玫瑰。
+「謝謝。」她說，「它們開得太好了，好得讓我害怕。」她沒有解釋。管家在遠處喚她。她朝你點頭致意，轉身離去，裙擺掠過了玫瑰叢。
 do: {"regard": {"npc": "npc.elena_valentine", "deltas": {"affection": 3, "trust": 2}}}
 end
 
 @dialogue dialogue.romance.elena.confess
 npc: npc.elena_valentine
-offer: 在書房等她 || Wait for her in the study
+offer: 在書房裡等她 || Wait for her in the study
 offer_if: {"all": [{"romance": {"npc": "npc.elena_valentine", "state": ["courting"]}}, {"content": "romantic"}]}
 offer_priority: 15
 offer_once: true
 == study
-老宅的書房裡全是比你年紀大好幾倍的書。艾琳娜關上門，背靠著門，好像在擋住什麼。
-「我手腕上的疤，」她說，「是血契。我家跟沉鐘的契約，每一代的繼承人都要用血續約。」她慢慢走過來，「有些人想要我的血，用來做別的事。我不知道我能保護自己多久。」她站在你面前，「我不應該把你捲進來。我應該叫你走。」
+老宅的書房裡，滿是比你年長好幾倍的書。艾琳娜關上門，背抵著門板，像在擋住什麼東西。
+「我手腕上的疤，」她說，「是血契。我們家和沉鐘之間的契約，每一代的繼承人都要用血來續。」她慢慢走過來，「有人想要我的血，拿去做別的事。我不知道自己還能保護自己多久。」她在你面前停下，「我不該把你捲進來。我應該叫你走。」
 她沒有叫你走。
-* ask 「我不走。我想跟妳在一起，艾琳娜。」 || "I'm not leaving. I want to be with you, Elena."
+* ask 「我不走。我想和妳在一起，艾琳娜。」 || "I'm not leaving. I want to be with you, Elena."
   branch: {"romance_ready": {"npc": "npc.elena_valentine", "step": "dating"}} -> yes
   -> notyet
-* protect 「那我們一起想辦法，讓這個契約斷掉。」 || "Then we find a way to break it, together."
+* protect 「那我們一起想辦法，把這個契約斬斷。」 || "Then we find a way to break it — together."
   do: {"regard": {"npc": "npc.elena_valentine", "deltas": {"trust": 8, "respect": 4}}}
   -> protect
 == yes
-她的冷靜終於裂開了。她抓住你的手，力氣大得驚人，然後吻你——不優雅，不從容，像溺水的人抓住浮木。
-「你知道你答應了什麼嗎？」她貼著你的嘴唇問。
+她的從容終於裂開了。她抓住你的手，力氣大得驚人，然後吻了你——不優雅，不從容，像一個溺水的人抓住了浮木。
+「你知道自己答應了什麼嗎？」她貼著你的唇問。
 「知道。」
-「你不知道。」她說，又吻了你一次。「但是我好高興。」
+「你不知道。」她說，又吻了你一次。「可是我好高興。」
 do: [{"romance": {"npc": "npc.elena_valentine", "step": "dating"}}, {"chronicle": {"text_key": "dialogue.romance.elena.confess.yes", "importance": 4}}]
 end
 == notyet
-「再等等。」她說，聲音很穩，眼睛卻紅了。「等我知道，跟我在一起不會害死你。」她打開門，「管家會送你回去。請你……明天還要來。」
+「再等等。」她說，聲音很穩，眼眶卻紅了。「等我確定，和我在一起不會害死你。」她打開門，「阿道斯會送你回去。請你……明天還要來。」
 end
 == protect
-她看著你，好像你說了一句她七百年來都沒聽過的話。「斷掉。」她重複，「從來沒有人想過要斷掉它。大家只想利用它，或者逃離它。」她坐下來，打開一本很舊的族譜。「那我們……從頭開始讀。」
+她看著你，像聽見了一句七百年來從未有人說過的話。「斬斷。」她重複，「從來沒有人想過要斬斷它。大家只想利用它，或者逃離它。」她坐下來，翻開一本很舊的族譜。「那我們……從頭讀起。」
 end
 
 // ───────── 米拉・科瓦奇 ─────────
 @dialogue dialogue.romance.mira.spark
 npc: npc.mira_kovac
-offer: 問她最近在記錄什麼 || Ask what she's been recording
+offer: 問她最近在記錄什麼 || Ask what she has been recording
 offer_if: {"all": [{"romance": {"npc": "npc.mira_kovac", "state": ["noticed"]}}, {"content": "affectionate"}]}
 offer_priority: 15
 offer_once: true
 == log
-米拉坐在宿舍的書桌前，在一本實體筆記本上寫字。她的字很工整，像印刷的。「我在整理『重要』資料夾。」她說，「我發現一個異常。」
-她把筆記本轉過來給你看。上面列了很多日期，每一個日期旁邊都寫著一件小事：第一次喝珍珠奶茶。第一次吃鹹酥雞。第一次在雨裡跑。每一件事的旁邊，都有你的名字。
-「百分之百的相關性。」她說，「我在想，這代表什麼。」
-* warm 「代表妳喜歡跟我在一起。」 || "It means you like being with me."
+米拉坐在起居室的小桌前，在一本硬殼筆記本上寫字。她的字跡很工整，像印出來的。「我在整理『重要』那一欄。」她說，「我發現了一個異常。」
+她把筆記本轉過來給你看。上面列著許多日期，每個日期旁都記著一件小事：第一次吃奶油太妃。第一次吃炸魚薯條。第一次在雨裡奔跑。每一件事的旁邊，都寫著你的名字。
+「百分之百相關。」她說，「我在想，這代表什麼。」
+* warm 「代表妳喜歡和我在一起。」 || "It means you like being with me."
   branch: {"romance_ready": {"npc": "npc.mira_kovac", "step": "courting"}} -> yes
   -> notyet
-* friendly 「代表我很會找好吃的東西。」 || "It means I'm good at finding food."
+* friendly 「代表我很會找好吃的東西。」 || "It means I'm good at finding things to eat."
   -> friendly
 == yes
-她的光圈放大了，放得很大。「喜歡。」她重複，「我查過這個詞。人類有三十七種定義。」她看著你，「我想用第三十七種。」
+她的光圈放大了，放得很大。「喜歡。」她重複，「我查過這個詞。人類的辭典裡有三十七種定義。」她看著你，「我想用第三十七種。」
 「第三十七種是什麼？」
-「我自己寫的。」她把筆記本翻到最後一頁，上面只有一行字：「想要每一個『第一次』，都有她。」她看著你，表情很認真，「這樣定義，可以嗎？」
+「是我自己寫的。」她把筆記本翻到最後一頁，上面只有一行字：「希望往後每一個『第一次』，都有你在。」她看著你，表情非常認真，「這樣定義，可以嗎？」
 do: {"romance": {"npc": "npc.mira_kovac", "step": "courting"}}
 end
 == notyet
-「喜歡。」她重複，歪著頭。「我還在學習這個詞。」她把筆記本闔起來，「我想多收集一點資料。這樣下次，我的回答會比較準確。」
+「喜歡。」她重複，微微偏著頭。「這個詞，我還在學。」她闔上筆記本，「我想再多收集一些資料。這樣下一次，我的回答會比較準確。」
 end
 == friendly
-「也有可能。」她認真地在筆記本上寫：「假設二：她很會找好吃的東西。」她抬頭，「我們要做更多實驗來驗證。今晚吃什麼？」
+「這也有可能。」她認真地在筆記本上寫下：「假設二：此人很會找好吃的東西。」她抬起頭，「需要更多實驗來驗證。今晚吃什麼？」
 do: {"regard": {"npc": "npc.mira_kovac", "deltas": {"affection": 3, "familiarity": 3}}}
 end
 
 @dialogue dialogue.romance.mira.confess
 npc: npc.mira_kovac
-offer: 陪她看第一場雨 || Watch the rain with her
+offer: 陪她看一場大雨 || Watch the rain with her
 offer_if: {"all": [{"romance": {"npc": "npc.mira_kovac", "state": ["courting"]}}, {"content": "romantic"}]}
 offer_priority: 15
 offer_once: true
 == rain
-雨下得很大。你們躲在騎樓下，米拉伸手接雨，看著水從她的陶瓷手指間流下去。
-「製造商寄了信給我。」她說，語氣很平，「要回收我的情感核心。因為它『超出規格』。」她轉向你，「如果他們回收了，我會忘記所有的『第一次』。包括妳。」
-她的光圈在發抖。你第一次看到它發抖。「我不想忘記。這是一個……很強烈的偏好。」
-* ask 「那我們一起留住它們。米拉，跟我在一起。」 || "Then we keep them together. Be with me, Mira."
+雨下得很大。你們躲在舊書店的遮雨棚下，米拉伸手去接雨，看著雨水從她的白瓷指節間流下。
+「製造商寄了一封信給我。」她說，語氣很平，「他們要回收我的情感核心，因為它『超出規格』。」她轉向你，「如果被回收了，我會忘記所有的『第一次』。包括你。」
+她的光圈在顫動。這是你第一次看見它顫動。「我不想忘記。這是一個……非常強烈的偏好。」
+* ask 「那我們一起把它們留住。米拉，和我在一起。」 || "Then we'll keep them together. Be with me, Mira."
   branch: {"romance_ready": {"npc": "npc.mira_kovac", "step": "dating"}} -> yes
   -> notyet
-* fight 「我會幫妳找律師。妳有權利保留妳自己。」 || "I'll find you a lawyer. You have the right to keep yourself."
+* fight 「我會替妳找律師。妳有權利保留妳自己。」 || "I'll find you a solicitor. You have the right to keep yourself."
   do: {"regard": {"npc": "npc.mira_kovac", "deltas": {"trust": 8, "respect": 4}}}
   -> fight
 == yes
-她看著你，很久。然後她把手伸出騎樓，接了一捧雨，又收回來，濕濕的手捧住你的臉。
-「我要記住這個。」她說，「標記為：最重要。」她靠過來，很慢，好像在確認每一個步驟，然後吻了你。她的嘴唇有一點涼，有一點像雨。
-「這是我的第一次。」她退開，說，「確認：喜歡。」
+她看著你，看了很久。然後她把手伸出棚外，接了一捧雨，又收回來，用濕漉漉的雙手捧住你的臉。
+「我要記住這個。」她說，「標記為：最重要。」她慢慢靠過來，像在確認每一個步驟，然後吻了你。她的唇有一點涼，有一點像雨。
+「這是我的第一次。」她退開一點，說，「確認：喜歡。」
 do: [{"romance": {"npc": "npc.mira_kovac", "step": "dating"}}, {"chronicle": {"text_key": "dialogue.romance.mira.confess.yes", "importance": 4}}]
 end
 == notyet
-她點頭。「我需要更多時間處理。」她說，「我的核心……現在負載很高。」她握住你的手，「但是請不要走。這個資料，我想保留。」
+她點點頭。「我需要多一點時間處理。」她說，「我的核心……現在負荷很高。」她握住你的手，「但請不要走。這筆資料，我想留著。」
 end
 == fight
-「權利。」她重複，光圈慢慢穩定下來。「我沒有想過我有權利。」她看著雨，「謝謝。這是我第一次……覺得自己是一個人。」
+「權利。」她重複，光圈慢慢穩定下來。「我從沒想過我有權利。」她看著雨，「謝謝。這是我第一次……覺得自己是一個人。」
 end
 
 // ───────── 夏娃・羅西 ─────────
 @dialogue dialogue.romance.eve.spark
 npc: npc.eve_rossi
-offer: 打烊後留下來 || Stay after closing
+offer: 打烊後留下來 || Stay on after closing
 offer_if: {"all": [{"romance": {"npc": "npc.eve_rossi", "state": ["noticed"]}}, {"content": "affectionate"}, {"any": [{"hours": [0, 4]}, {"weekday": ["weekday.mon", "weekday.sun"]}]}]}
 offer_priority: 15
 offer_once: true
 == closing
-「銀牌」打烊了。夏娃把最後一張椅子倒扣在桌上，倒了兩杯她自己釀的琥珀艾爾，推一杯給你。
-「你每個禮拜來四次。」她說，「每次都坐同一個位置。」她喝了一口，「我注意到了。」
+銀牌打烊了。夏娃把最後一張椅子倒扣在桌上，倒了兩杯自釀的琥珀艾爾，推了一杯給你。
+「你每星期來四次。」她說，「每次都坐同一個位子。」她喝了一口，「我注意到了。」
 * warm 「我是來看妳的。」 || "I come to see you."
   branch: {"romance_ready": {"npc": "npc.eve_rossi", "step": "courting"}} -> yes
   -> notyet
-* friendly 「因為妳的魚湯是全城最好喝的。」 || "Because your fish soup is the best in town."
+* friendly 「因為妳的魚湯是全城最好的。」 || "Because your chowder is the best in town."
   -> friendly
 == yes
-她沒有笑，也沒有驚訝。她只是看著你，像在估算一隻獵物，或一個同伴。
-「我二十九歲，」她說，「我殺過很多東西，也埋過一個很重要的人。我不玩曖昧，也不陪小孩子玩。」她把杯子放下，「你確定？」
-你點頭。她伸手，用拇指擦掉你嘴角的啤酒泡沫。「好。」她說，「那就慢慢來。我慢慢來的時候，很認真。」
+她沒有笑，也沒有吃驚。她只是看著你，像在估量一頭獵物，或者一個搭檔。
+「我二十九歲。」她說，「我殺過很多東西，也埋過一個很重要的人。我不玩曖昧，也不陪孩子玩遊戲。」她放下杯子，「你確定？」
+你點頭。她伸出手，用拇指抹去你唇邊的啤酒泡沫。「好。」她說，「那就慢慢來。我慢慢來的時候，是很認真的。」
 do: {"romance": {"npc": "npc.eve_rossi", "step": "courting"}}
 end
 == notyet
-「我知道。」她說，「我也注意到你看我的眼神。」她收走你的杯子，「但是我想再看清楚一點。你還年輕。年輕的人很容易把一碗湯當成別的東西。」
+「我知道。」她說，「你看我的眼神，我也注意到了。」她收走了你的杯子，「可我想再看清楚一點。你還年輕。年輕人很容易把一碗湯當成別的東西。」
 end
 == friendly
-「當然。」她說，難得地笑了一下。「我的魚湯是全城最好喝的。」她又幫你盛了一碗，「打烊特供。不收錢。」
+「那當然。」她說，難得地笑了一下。「我的魚湯是全城最好的。」她又替你盛了一碗，「打烊特供，不收錢。」
 do: {"regard": {"npc": "npc.eve_rossi", "deltas": {"affection": 3, "trust": 2}}}
 end
 
 @dialogue dialogue.romance.eve.confess
 npc: npc.eve_rossi
-offer: 陪她去碼頭 || Go with her to the pier
+offer: 陪她去棧橋 || Go with her to the pier
 offer_if: {"all": [{"romance": {"npc": "npc.eve_rossi", "state": ["courting"]}}, {"content": "romantic"}]}
 offer_priority: 15
 offer_once: true
 == pier
-凌晨四點的碼頭，夏娃站在最尾端，看著黑色的海。她把一枝白花丟進水裡。
-「今天是他的忌日。」她說，「我的搭檔。他死在一次委託裡，公會說是意外。」她的手握緊了欄杆，「不是意外。兇手還在公會裡，每天跟我點頭打招呼。」
-她轉過來，看著你。「我本來不想再讓任何人靠近。靠近我的人會倒楣。」
-* ask 「我不怕倒楣。夏娃，讓我陪著妳。」 || "I'm not afraid of bad luck. Eve, let me stay with you."
+凌晨四點的棧橋。夏娃站在最末端，看著漆黑的海面，把一枝白花扔進了水裡。
+「今天是他的忌日。」她說，「我的搭檔。他死在一次委託裡，公會說那是意外。」她的手握緊了欄杆，「不是意外。兇手還在公會裡，每天和我點頭打招呼。」
+她轉過身，看著你。「我本來不打算再讓任何人靠近。靠近我的人，都會倒楣。」
+* ask 「我不怕倒楣。夏娃，讓我陪著妳。」 || "I'm not afraid of bad luck. Eve — let me stay."
   branch: {"romance_ready": {"npc": "npc.eve_rossi", "step": "dating"}} -> yes
   -> notyet
-* listen 什麼都不說，站在她旁邊。 || Say nothing; stand beside her.
+* listen 什麼也不說，站在她身邊。 || Say nothing; stand beside her.
   do: {"regard": {"npc": "npc.eve_rossi", "deltas": {"trust": 8}}}
   -> listen
 == yes
-她看著你，很久。然後她把你拉過去，抱住你，下巴擱在你的頭頂。她的心跳很穩，很慢。
-「好。」她說，「但是你要答應我一件事：如果哪天我叫你跑，你就跑。不准回頭。」
+她看著你，看了很久。然後她把你拉過去，抱住你，下巴抵在你的頭頂。她的心跳很穩，很慢。
+「好。」她說，「但你得答應我一件事：哪天我叫你跑，你就跑。不准回頭。」
 「我答應妳。」你說。
-「騙子。」她說，聲音裡有笑意。然後她低頭吻你，帶著海風和啤酒的味道。
+「騙子。」她說，聲音裡帶著笑意。然後她低頭吻你，帶著海風和麥酒的味道。
 do: [{"romance": {"npc": "npc.eve_rossi", "step": "dating"}}, {"chronicle": {"text_key": "dialogue.romance.eve.confess.yes", "importance": 4}}]
 end
 == notyet
-「再等等。」她說，「等我把這筆帳算清楚。我不想讓你等的時候，身邊還有一個鬼。」
+「再等等。」她說，「等我把這筆帳算清楚。我不想在你等我的時候，身邊還站著一個鬼魂。」
 end
 == listen
-你們站了一個小時，直到天邊開始發白。她什麼都沒說，你也什麼都沒說。離開的時候，她的手肘輕輕碰了一下你的手肘。
+你們在那裡站了一個鐘頭，直到天邊開始泛白。她什麼也沒說，你也什麼都沒說。離開的時候，她的手肘輕輕碰了一下你的手肘。
 「謝了。」她說。
 end
 
@@ -794,174 +795,174 @@ offer_if: {"all": [{"romance": {"npc": "npc.carmen_reyes", "state": ["noticed"]}
 offer_priority: 15
 offer_once: true
 == dawn
-清晨五點，卡門鎖上診所的門，看到你坐在台階上，手裡拿著兩杯咖啡。她停住，叼著的煙忘了點。
+清晨五點，卡門鎖上診所的門，看見你坐在台階上，手裡捧著兩杯咖啡。她停住了，嘴裡叼著的菸忘了點。
 「你在這裡坐多久了？」
-「一個小時。」
-「白痴。」她搶走一杯咖啡，坐到你旁邊。「鏽齒巷五點的時候最危險，你知道嗎？」她喝了一口，「……謝了。」
+「一個鐘頭。」
+「傻子。」她搶過一杯咖啡，在你旁邊坐下。「五點是鏽齒巷最危險的時候，你知不知道？」她喝了一口，「……謝了。」
 * warm 「我知道。我想見妳。」 || "I know. I wanted to see you."
   branch: {"romance_ready": {"npc": "npc.carmen_reyes", "step": "courting"}} -> yes
   -> notyet
-* friendly 「妳值完夜班，應該有人請妳喝咖啡。」 || "After a night shift, someone should buy you coffee."
+* friendly 「值完夜班的人，應該有人請她喝杯咖啡。」 || "Someone ought to buy you a coffee after a night shift."
   -> friendly
 == yes
-她轉過頭來看你，煙還沒點，就這樣掛在嘴邊。她把煙拿下來，塞回盒子裡。
-「我脾氣很差。」她說，「我工作時間很亂，我會罵人，我會在你需要我的時候在縫別人的肚子。」她看著咖啡，「沒有人受得了我超過三個月。」
+她轉過頭看你，那支沒點的菸就這樣掛在嘴邊。她把菸拿下來，塞回了菸盒。
+「我脾氣很壞。」她說，「我的時間亂七八糟，我會罵人，你需要我的時候，我可能正在縫別人的肚子。」她看著手裡的咖啡，「沒有人受得了我超過三個月。」
 「我想試試看。」
-她「嘖」了一聲，可是她的手伸過來，握住了你的手。很粗糙，很溫暖。「……隨便你。後悔了不要哭。」
+她嘖了一聲，手卻伸過來，握住了你的手。很粗糙，很暖。「……隨你。後悔了別哭。」
 do: {"romance": {"npc": "npc.carmen_reyes", "step": "courting"}}
 end
 == notyet
-她瞪了你一眼。「別說這種話。」她站起來，拍掉褲子上的灰。「回家睡覺。你明天有課吧？」她走了兩步，回頭，「……咖啡很好喝。」
+她瞪了你一眼。「別說這種話。」她站起來，拍掉褲子上的灰。「回去睡覺。你明天有課吧？」她走了兩步，又回過頭，「……咖啡很好。」
 end
 == friendly
-「哼。」她說，可是她的肩膀放鬆了。你們坐在台階上，看著鏽齒巷的霓虹燈一盞一盞熄掉。
+「哼。」她說，肩膀卻鬆了下來。你們坐在台階上，看著鏽齒巷的燈一盞一盞熄滅。
 do: {"regard": {"npc": "npc.carmen_reyes", "deltas": {"affection": 3, "trust": 2}}}
 end
 
 @dialogue dialogue.romance.carmen.confess
 npc: npc.carmen_reyes
-offer: 問她為什麼被醫學院開除 || Ask why she was struck off
+offer: 問她為什麼被醫學院除名 || Ask why she was struck off
 offer_if: {"all": [{"romance": {"npc": "npc.carmen_reyes", "state": ["courting"]}}, {"content": "romantic"}]}
 offer_priority: 15
 offer_once: true
 == why
-卡門在幫你處理一個小擦傷，動作很輕，跟她的嘴巴完全不一樣。你問了。她的手停了一下。
-「我治了一個人。」她說，「一個從邪教裡逃出來的女人，渾身是儀式傷。醫院不收她，因為她『是證人』。我收了。」她剪斷繃帶，「學校說我妨礙司法。」她冷笑，「她現在還活著。我不後悔。」
-她抬頭看你。「你現在知道我是什麼樣的人了。」
-* ask 「我知道。所以我更喜歡妳了。跟我在一起吧。」 || "I know. That's why I like you more. Be with me."
+卡門正在替你處理一道小擦傷，動作很輕，和她那張嘴完全不同。你問了。她的手停了一下。
+「我治了一個人。」她說，「一個從邪教裡逃出來的女人，渾身都是儀式留下的傷。醫院不收她，因為她『是證人』。我收了。」她剪斷繃帶，「學院說我妨礙司法。」她冷笑一聲，「她現在還活著。我不後悔。」
+她抬起頭看你。「現在你知道我是什麼樣的人了。」
+* ask 「我知道。所以我更喜歡妳了。和我在一起吧。」 || "I know. That's why I like you more. Be with me."
   branch: {"romance_ready": {"npc": "npc.carmen_reyes", "step": "dating"}} -> yes
   -> notyet
-* respect 「妳做了對的事。」 || "You did the right thing."
+* respect 「妳做的是對的。」 || "You did the right thing."
   do: {"regard": {"npc": "npc.carmen_reyes", "deltas": {"trust": 8, "respect": 6}}}
   -> respect
 == yes
-她愣住了，手裡還拿著剪刀。然後她把剪刀丟進托盤，抓住你的衣領，把你拉過去，額頭抵著額頭。
-「笨蛋。」她說，聲音有點啞，「我會管你很多。管你吃什麼、睡多久、去哪裡。這是職業病。」
+她愣住了，手裡還拿著剪刀。然後她把剪刀扔進托盤，揪住你的衣領把你拉過去，額頭抵著額頭。
+「傻子。」她的聲音有點啞，「我會管你很多。管你吃什麼、睡多久、去哪裡。職業病。」
 「好。」
-她吻了你，帶著薄荷和消毒水的味道。「……好。」她說，「你是我的了。」
+她吻了你，帶著薄荷和石炭酸的味道。「……好。」她說，「你是我的了。」
 do: [{"romance": {"npc": "npc.carmen_reyes", "step": "dating"}}, {"chronicle": {"text_key": "dialogue.romance.carmen.confess.yes", "importance": 4}}]
 end
 == notyet
-「別鬧。」她說，可是她沒有放開你的手。「等我確定……我不會把你也拖進我的爛攤子。」
+「別鬧了。」她說，卻沒有放開你的手。「等我確定……不會把你也拖進我的爛攤子。」
 end
 == respect
-她看著你，很久。然後她別過頭，用力眨了一下眼睛。「……閉嘴。」她說，「回家。」可是她把你的繃帶包得很漂亮，還畫了一個很小的笑臉。
+她看著你，看了很久。然後她別過頭，用力眨了一下眼睛。「……閉嘴。」她說，「回家去。」可她把你的繃帶包得很漂亮，末端還畫了一個很小的笑臉。
 end
 
 // ───────── 菲比・格林 ─────────
 @dialogue dialogue.romance.phoebe.spark
 npc: npc.phoebe_green
-offer: 跟她一起看日落 || Watch the sunset with her
+offer: 和她一起看日落 || Watch the sunset with her
 offer_if: {"all": [{"romance": {"npc": "npc.phoebe_green", "state": ["noticed"]}}, {"content": "affectionate"}]}
 offer_priority: 15
 offer_once: true
 == sunset
-皮卡的車斗上，你和菲比並排躺著，看霧鏡湖上的日落。她嘴裡咬著一根草，腳翹起來，一邊晃一邊講她的雞今天又生了幾顆蛋。
-講到一半，她不講了。湖面被夕陽染成橘紅色，她轉過頭來看你。「欸。」她說，「你在我農場待的時間，比我爸以前待的還多。」
+你和菲比並排躺在舊貨車的車斗裡，看著鏡湖上的日落。她嘴裡叼著一根草，兩腳翹得高高的，一邊晃一邊講她的雞今天又下了幾顆蛋。
+講到一半，她不講了。湖面被夕陽染成了橘紅色。她轉過頭來看你。「欸。」她說，「你待在我農場的時間，比我爸以前待的還多。」
 * warm 「因為我喜歡這裡。也喜歡妳。」 || "Because I love it here. And you."
   branch: {"romance_ready": {"npc": "npc.phoebe_green", "step": "courting"}} -> yes
   -> notyet
-* friendly 「因為妳的蜂蜜很好吃。」 || "Because your honey is good."
+* friendly 「因為妳的蜂蜜太好吃了。」 || "Because your honey is too good."
   -> friendly
 == yes
-她嘴裡的草掉了。她瞪著你，眼睛很大，然後整張臉慢慢紅起來，紅得跟夕陽一樣。
-「蛤？」她說，「你、你說什麼？」
-你又說了一次。她用手臂遮住臉，大笑起來，笑到皮卡都在晃。「好啦好啦！」她從手臂後面說，「我也、我也是啦！可是我很慢喔！我種東西都要等一整季的！」
+她嘴裡的草掉了。她瞪著你，眼睛睜得很大，整張臉慢慢紅了起來，紅得和夕陽一樣。
+「什麼？」她說，「你、你剛剛說什麼？」
+你又說了一遍。她用手臂擋住臉，放聲大笑，笑得整輛車都在晃。「好啦好啦！」她從手臂後面說，「我也、我也是啦！可是我很慢喔！我種什麼東西都要等上一整季的！」
 do: {"romance": {"npc": "npc.phoebe_green", "step": "courting"}}
 end
 == notyet
-「哈哈哈，你好會講！」她拍你的手臂，可是笑聲有點乾。她坐起來，看著湖，「……讓我想想。農場的事已經夠我煩了。」
+「哈哈，你真會說話！」她拍了拍你的手臂，笑聲卻有點乾。她坐起身，看著湖，「……讓我想想。農場的事已經夠我煩的了。」
 end
 == friendly
-「那當然！」她驕傲地說，「全城最好吃！」她從車斗的保冷箱裡挖出一罐，塞給你，「拿去！不准分給別人！」
+「那當然！」她得意地說，「全城最好吃的！」她從車斗的木箱裡挖出一罐塞給你，「拿去！不准分給別人！」
 do: {"regard": {"npc": "npc.phoebe_green", "deltas": {"affection": 3}}}
 end
 
 @dialogue dialogue.romance.phoebe.confess
 npc: npc.phoebe_green
-offer: 問她最近為什麼不笑 || Ask why she's stopped smiling
+offer: 問她最近為什麼不笑了 || Ask why she has stopped smiling
 offer_if: {"all": [{"romance": {"npc": "npc.phoebe_green", "state": ["courting"]}}, {"content": "romantic"}]}
 offer_priority: 15
 offer_once: true
 == debt
-菲比坐在蜂箱旁邊，手裡捏著一張紙，捏得皺巴巴的。看到你，她把紙塞進口袋，笑得很大聲。「沒事啦！」
-你坐到她旁邊，沒說話。過了很久，她把紙拿出來。是一張催款單。債主欄寫著一個名字，下面印著界隙管理局的徽章。
-「我爸留下來的債。」她說，「那個人說，只要我讓他們挖湖底，就一筆勾銷。」她看著湖，「湖底有東西。我不知道是什麼。我只知道，我不想讓他們挖。」
-* ask 「我們一起扛。菲比，跟我在一起。」 || "We'll carry it together. Be with me, Phoebe."
+菲比坐在蜂箱旁，手裡捏著一張紙，捏得皺巴巴的。一看見你，她就把紙塞進口袋，笑得很大聲。「沒事啦！」
+你在她身邊坐下，沒有說話。過了很久，她才把那張紙拿出來。是一張催款單，債主一欄寫著一個名字，底下蓋著裂隙署的印。
+「我爸留下的債。」她說，「那個人說，只要我讓他們挖湖底，就一筆勾銷。」她看著湖，「湖底有東西。我不知道是什麼。我只知道，我不想讓他們挖。」
+* ask 「我們一起扛。菲比，和我在一起。」 || "We'll carry it together. Be with me, Phoebe."
   branch: {"romance_ready": {"npc": "npc.phoebe_green", "step": "dating"}} -> yes
   -> notyet
-* help 「我去打聽那個人的事。」 || "I'll find out about him."
+* help 「我去打聽那個人的底細。」 || "I'll find out who he is."
   do: {"regard": {"npc": "npc.phoebe_green", "deltas": {"trust": 8}}}
   -> help
 == yes
-她轉過頭來，眼淚已經在眼眶裡打轉。「你是笨蛋嗎？」她說，「我欠了好多錢！」
+她轉過頭，眼淚已經在眼眶裡打轉。「你傻了嗎？」她說，「我欠了好多錢！」
 「我知道。」
-她撲過來抱住你，力氣大到你們一起倒在草地上。蜜蜂嗡嗡地飛過你們頭頂。「好！」她在你懷裡大喊，「在一起！你不准反悔！反悔我就叫蜜蜂叮你！」
+她撲過來抱住你，力氣大得你們一起倒在草地上。蜜蜂嗡嗡地從頭頂飛過。「好！」她在你懷裡大喊，「在一起！你不准反悔！反悔我就叫蜜蜂叮你！」
 do: [{"romance": {"npc": "npc.phoebe_green", "step": "dating"}}, {"chronicle": {"text_key": "dialogue.romance.phoebe.confess.yes", "importance": 4}}]
 end
 == notyet
-她搖搖頭，用手背擦眼睛。「不行。」她說，「我不能讓你跟一個欠債的農夫在一起。等我還清了，你再問我一次。」她頓了一下，「……要問喔。」
+她搖搖頭，用手背擦了擦眼睛。「不行。」她說，「我不能讓你和一個欠債的農夫在一起。等我還清了，你再問我一次。」她停了一下，「……一定要問喔。」
 end
 == help
-「真的？」她看著你，好像不敢相信。然後她笑了，這次是真的笑。「你真的很奇怪耶。」她把頭靠在你肩膀上，「好。那我們一起。」
+「真的？」她看著你，像是不敢相信。然後她笑了，這一次是真的笑。「你真的好奇怪。」她把頭靠到你肩上，「好。那我們一起。」
 end
 
 // ───────── 露西婭・蒙特羅 ─────────
 @dialogue dialogue.romance.lucia.spark
 npc: npc.lucia_montero
-offer: 在禮拜日的霧燈街遇見她 || Run into her on Mistlamp Street
+offer: 在安息日的學院街遇見她 || Run into her on College Street on a Sunday
 offer_if: {"all": [{"romance": {"npc": "npc.lucia_montero", "state": ["noticed"]}}, {"content": "affectionate"}]}
 offer_priority: 15
 offer_once: true
 == street
-露西婭沒有穿神官袍。她穿著一件普通的白色洋裝，站在手搖飲店前面，盯著菜單，看起來像第一次來。「我沒有喝過這個。」她小聲說，「見習神官不能喝含糖飲料。」
-你幫她點了一杯珍珠奶茶。她喝第一口的時候，閉上眼睛，好像在禱告。
-「這是罪。」她說，然後又喝了一口，「好甜的罪。」
-* warm 「那我們一起犯罪。」 || "Then let's sin together."
+露西婭沒有穿修女袍。她穿著一件樸素的白色連衣裙，站在黃銅壺茶館的櫥窗前，盯著裡面的點心架，看起來像第一次來。「我沒吃過那個。」她小聲說，「見習修女不能吃甜食。」
+你替她買了一杯熱巧克力和一塊糖霜蛋糕。她嚐第一口的時候閉上了眼睛，像在禱告。
+「這是罪。」她說，然後又吃了一口，「好甜的罪。」
+* warm 「那我們一起犯罪吧。」 || "Then let's sin together."
   branch: {"romance_ready": {"npc": "npc.lucia_montero", "step": "courting"}} -> yes
   -> notyet
-* friendly 「星輝之母不會介意一杯奶茶的。」 || "The Starlit Mother won't mind one tea."
+* friendly 「星輝之母不會介意一杯熱巧克力的。」 || "The Starlit Mother won't mind a hot chocolate."
   -> friendly
 == yes
-她嗆到了，咳了半天。你拍她的背。她咳完，臉紅得不像話，可是她沒有走。
-「我不能……」她說，然後停下來，看著你，看了很久。「我從小就被教導，想要什麼東西都是罪。」她握緊了杯子，「可是我很想要。」她的聲音在抖，「這樣也可以嗎？」
+她嗆到了，咳了好半天。你輕拍她的背。她咳完了，臉紅得不像話，卻沒有走開。
+「我不能……」她說，然後停了下來，看著你，看了很久。「從小他們就教我，想要任何東西都是罪。」她握緊了杯子，「可是我好想要。」她的聲音在發抖，「這樣也可以嗎？」
 你牽起她的手。她沒有放開。
 do: {"romance": {"npc": "npc.lucia_montero", "step": "courting"}}
 end
 == notyet
-她搖頭，笑得很勉強。「不行，我還是見習神官。」她把奶茶喝完了，一滴都沒剩。「……謝謝你請我喝。我會記住的。」
+她搖搖頭，笑得很勉強。「不行，我還是見習修女。」她把熱巧克力喝完了，一滴也沒剩。「……謝謝你請我。我會記得的。」
 end
 == friendly
-「你怎麼知道？」她認真地問。
-「因為她愛每一個人。包括愛喝奶茶的人。」
-露西婭笑了，笑得很真。「這是我聽過最好的教義解釋。」
+「你怎麼知道？」她很認真地問。
+「因為她愛每一個人。包括愛吃甜的人。」
+露西婭笑了，笑得很真。「這是我聽過最好的釋經。」
 do: {"regard": {"npc": "npc.lucia_montero", "deltas": {"affection": 3, "trust": 2}}}
 end
 
 @dialogue dialogue.romance.lucia.confess
 npc: npc.lucia_montero
-offer: 在告解室外面等她 || Wait for her outside the confessional
+offer: 在告解室外等她 || Wait for her outside the confessional
 offer_if: {"all": [{"romance": {"npc": "npc.lucia_montero", "state": ["courting"]}}, {"content": "romantic"}]}
 offer_priority: 15
 offer_once: true
 == confession
-聖堂裡沒有人。露西婭從告解室裡出來，眼睛紅紅的，看到你，愣住了。
-「我去告解了。」她說，「告解我愛上一個人。」她走過來，在你面前停下。「神父說，這是考驗。叫我放棄。」
-她看著你，眼淚掉下來。「還有一件事我沒告解。我看到主教挪用救濟款。那些錢本來應該在下坡的孩子手上。」她的手在抖，「我不知道我還能不能相信這裡。但是我知道，我相信你。」
-* ask 「那就選我。露西婭，跟我在一起。」 || "Then choose me. Be with me, Lucía."
+大教堂裡空無一人。露西婭從告解室裡出來，眼睛紅紅的，看見你，愣住了。
+「我去告解了。」她說，「告解我愛上了一個人。」她走過來，在你面前停下。「神父說，這是試煉。要我放下。」
+她看著你，眼淚落了下來。「還有一件事，我沒有告解。我看見主教挪用了救濟金。那些錢原本應該在下坡的孩子們手上。」她的手在發抖，「我不知道我還能不能相信這裡。可是我知道，我相信你。」
+* ask 「那就選我。露西婭，和我在一起。」 || "Then choose me. Be with me, Lucía."
   branch: {"romance_ready": {"npc": "npc.lucia_montero", "step": "dating"}} -> yes
   -> notyet
 * faith 「妳的信仰不屬於主教。它屬於妳。」 || "Your faith doesn't belong to the bishop. It's yours."
   do: {"regard": {"npc": "npc.lucia_montero", "deltas": {"trust": 8, "respect": 6}}}
   -> faith
 == yes
-她哭著笑了。在彩繪玻璃的光底下，她踮起腳，吻了你——很輕，很笨拙，像第一次禱告。
-「我選了。」她說，「星輝之母愛每一個人。所以她一定也愛我愛你。」她把臉埋在你懷裡，「這是我自己寫的教義。」
+她哭著笑了。在彩繪玻璃投下的光裡，她踮起腳尖吻了你——很輕，很笨拙，像第一次禱告。
+「我選了。」她說，「星輝之母愛每一個人。所以，她一定也愛我愛你這件事。」她把臉埋進你懷裡，「這是我自己寫的教義。」
 do: [{"romance": {"npc": "npc.lucia_montero", "step": "dating"}}, {"chronicle": {"text_key": "dialogue.romance.lucia.confess.yes", "importance": 4}}]
 end
 == notyet
-「我還沒準備好。」她說，「背叛整個世界，很可怕。」她握住你的手，很緊。「但是我在準備。請你等我。」
+「我還沒準備好。」她說，「背叛整個世界，很可怕。」她握住你的手，握得很緊。「可是我在準備了。請你等我。」
 end
 == faith
-她看著你，好像你打開了一扇她不知道存在的門。「屬於我。」她重複，然後笑了，眼淚還掛在臉上。「那我可以……用我自己的方式相信。」她把胸前的星輝墜子握在手裡。「謝謝你。」
+她看著你，像你剛為她推開了一扇她從不知道存在的門。「屬於我。」她重複，然後笑了，淚痕還掛在臉上。「那我就可以……用我自己的方式去相信。」她握住胸前的星形墜子。「謝謝你。」
 end
