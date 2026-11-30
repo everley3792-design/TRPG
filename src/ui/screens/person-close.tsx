@@ -82,15 +82,15 @@ export function PersonClose(props: { npc: string; here: boolean; awake: boolean;
             <p class="faint">{t(v.unavailable)}</p>
           ) : (
             <>
-              <p class="faint" style={{ margin: 0, fontSize: 'var(--fs-sm)' }}>
+              <p class="faint small m0">
                 <span class={`tag ${STATE_TONE[v.state] ?? ''}`}>{t(`ui.romance.state.${v.state}`)}</span>
                 {v.next && v.state !== 'declined' && <> · {t(`ui.romance.warmth.${v.warmth}`)}</>}
                 {v.coolingOff && <> · {t('ui.romance.resting')}</>}
               </p>
               {v.boundaries.length > 0 && (
-                <p class="faint" style={{ margin: 0, fontSize: 'var(--fs-sm)' }}>{t('ui.romance.boundaries', { list: v.boundaries.map((b) => t(`ui.romance.boundary.${b}`)).join(t('ui.common.list_sep')) })}</p>
+                <p class="faint small m0">{t('ui.romance.boundaries', { list: v.boundaries.map((b) => t(`ui.romance.boundary.${b}`)).join(t('ui.common.list_sep')) })}</p>
               )}
-              {v.exclusive && seeing && <p class="faint" style={{ margin: 0, fontSize: 'var(--fs-sm)' }}>{t('ui.romance.exclusive')}</p>}
+              {v.exclusive && seeing && <p class="faint small m0">{t('ui.romance.exclusive')}</p>}
               {v.invited && canAct && (
                 <div class="panel inset">
                   <p class="narration">{t('ui.romance.invited')}</p>
@@ -110,7 +110,7 @@ export function PersonClose(props: { npc: string; here: boolean; awake: boolean;
               )}
               {canAct && seeing && !v.datedToday && (
                 <>
-                  <p class="faint" style={{ margin: 0, fontSize: 'var(--fs-sm)' }}>{t('ui.romance.date')}</p>
+                  <p class="faint small m0">{t('ui.romance.date')}</p>
                   <div class="row wrap">
                     {DATE_KINDS.map((k) => (
                       <button key={k} class="btn compact" disabled={busy} onClick={() => act('romance.date', { kind: k }, (r: { check: CheckOutcome; loved: boolean; first: boolean }) => ({ check: r.check, skill: 'skill.insight.name', line: t(r.first ? 'ui.romance.date_first' : r.loved ? 'ui.romance.date_loved' : 'ui.romance.date_done') }))}>{t(`ui.romance.date.${k}`)}</button>
@@ -143,8 +143,8 @@ export function PersonClose(props: { npc: string; here: boolean; awake: boolean;
             ))}
             {lives && <button class="btn compact danger" disabled={busy} onClick={() => act('housing.ask_to_leave', {}, () => ({ line: t('ui.home.asked_to_leave') }))}>{t('ui.home.ask_to_leave')}</button>}
           </div>
-          {inParty && <p class="faint" style={{ fontSize: 'var(--fs-sm)' }}>{t('ui.party.with_you')}</p>}
-          {lives && <p class="faint" style={{ fontSize: 'var(--fs-sm)' }}>{t('ui.home.lives_with_you')}</p>}
+          {inParty && <p class="faint small">{t('ui.party.with_you')}</p>}
+          {lives && <p class="faint small">{t('ui.home.lives_with_you')}</p>}
         </section>
       )}
 

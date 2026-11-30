@@ -3,6 +3,60 @@
 All notable changes. Versions follow semantic versioning; the save schema
 version is tracked separately (docs/DATA_SCHEMA.md).
 
+## [0.17.0] — 2026-11-30
+
+The visual overhaul (docs/UI_AUDIT.md, ADR-0018). No gameplay, kernel or
+save-schema changes (schema stays 14); fixture v0.17.0 added.
+
+### Added
+- Design system: a semantic colour layer over the nine palette tokens
+  (background, surface, text, border, accent, success/warning/danger/info,
+  disabled) so every theme — including mod themes — gets every role; type,
+  radius, elevation, z-index and motion scales.
+- Icon set: 53 original line icons (inline SVG, 24 px grid, 1.5 px stroke);
+  the interface no longer uses emoji.
+- Components: Button (busy state, double-submit guard, haptic tap),
+  IconButton, Tabs (arrow keys), Chips, Chip, Badge, bottom Sheet (Escape,
+  scrim, Android back, focus return), Meter (value always written out),
+  EmptyState, Loading skeleton, SearchField.
+- HUD on the world screen: time, date, weather icon and temperature, money,
+  health, mana and stress; needs and conditions appear only when they need
+  attention. Full or minimal mode.
+- Bottom navigation: World · Character · Journal · People · Bag · More.
+  Switching replaces the screen (back always leads to the world).
+- More sheet: academy, spellbook, recipes, world rules, settings (now
+  reachable in a world), notice history, quick save and three slots,
+  developer tools behind a disclosure, leaving the world behind a
+  confirmation.
+- Notice history for the session, with an unread badge; a "important only"
+  setting keeps routine notices out of pop-ups.
+- Haptics (Android `VIBRATE`): taps, saves, dice landing (firmer on a natural
+  20 or 1), being hit; off under reduced motion; a setting to turn it off.
+- Dialogue: scene bar with a text-size control and a full-history sheet;
+  only the last four lines stay inline.
+- Settings grouped into Display, Reading, Accessibility, Feedback and
+  Interface; theme cards with previews; a smaller text size; relaxed line
+  spacing.
+
+### Changed
+- World screen: the place first, then Here / Map tabs; shops open as a
+  focused sheet with your purse; saving and navigation left the page.
+  "Back to title" is no longer the main screen's top-right control.
+- Character: Overview / Skills / Record tabs; meters for every pool;
+  attribute cards; untrained skills folded away.
+- Bag: purse and weight meter, equipment slots as cards, categories with
+  counts, sort by name / weight / value, search (more than six items), one
+  item in focus with its actions; discarding asks first.
+- People: search, filters (here / close / seeing), presence dot, attitude
+  badges; a person has Talk / About tabs; likes shown with icons.
+- Journal: Active (main story first) / Done / Failed / Chronicle tabs with
+  counts, quest cards, a timeline chronicle.
+- Spellbook: wellspring meter, spells grouped by discipline, filter for
+  what you can cast now.
+- Combat: turn-order strip; health, stamina and mana as meters.
+- Academy: tabs and course cards. Title menu: icons.
+- Inline styles: 66 → 10 (only computed widths and theme previews remain).
+
 ## [0.16.0] — 2026-11-30
 
 The first year.

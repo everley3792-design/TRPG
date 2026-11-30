@@ -30,10 +30,21 @@ import { InspectorScreen } from './screens/inspector';
 import { formatWorldMinute } from './format';
 import type { CalendarDef } from '../kernel/content/schema';
 import { TitleScreen } from './screens/title';
+import { BottomNav, MoreSheet, NoticeHistory, type LoggedNotice, type MoreTarget, type NavTab } from './shell';
+import { backOverlay } from './components';
+import { formatDuration } from './format';
+import { haptic, loadPrefs } from './settings';
 
-type Screen = { name: 'title' } | { name: 'saves' } | { name: 'settings' } | { name: 'mods' } | { name: 'inspector' } | { name: 'newworld' } | { name: 'rules'; from: Screen } | { name: 'sheet'; from: Screen }
+type Screen = { name: 'title' } | { name: 'saves' } | { name: 'settings'; from?: Screen } | { name: 'mods' } | { name: 'inspector' } | { name: 'newworld' } | { name: 'rules'; from: Screen } | { name: 'sheet'; from: Screen }
   | { name: 'create'; rulePreset: string; rules: Record<string, boolean> } | { name: 'letter'; rulePreset: string; rules: Record<string, boolean>; character: CharacterChoice } | { name: 'complete'; snapshot: SessionSnapshot }
   | { name: 'inventory'; from: Screen } | { name: 'people'; from: Screen } | { name: 'journal'; from: Screen } | { name: 'academy'; from: Screen } | { name: 'spellbook'; from: Screen } | { name: 'crafting'; from: Screen } | { name: 'home'; residence: string; from: Screen } | { name: 'dialogue'; from: Screen } | { name: 'person'; npc: string; from: Screen } | { name: 'combat'; from: Screen } | { name: 'dead' } | { name: 'diagnostics'; from: Screen } | { name: 'world'; snapshot: SessionSnapshot };
+
+/** Screens that live inside a world and show the bottom navigation. */
+const NAV_OF: Partial<Record<Screen['name'], NavTab>> = {
+  world: 'world', sheet: 'sheet', journal: 'journal', people: 'people', person: 'people', inventory: 'inventory',
+  academy: 'more', spellbook: 'more', crafting: 'more', home: 'world', rules: 'more', settings: 'more',
+};
+const inGame = (s: Screen) => s.name in NAV_OF && (s.name !== 'settings' || !!s.from);
 
 function newSeed(): string {
   const b = new Uint8Array(6);
@@ -50,11 +61,21 @@ export function App(props: { kernel: KernelClient; t: Translate; locale: string 
   const [log, setLog] = useState<LogEntry[]>([]);
   const [calendar, setCalendar] = useState<CalendarDef | null>(null);
   const noticeSeq = useRef(0);
+  const [noticeLog, setNoticeLog] = useState<LoggedNotice[]>([]);
+  const [seen, setSeen] = useState(0);
+  const [more, setMore] = useState<null | 'menu' | 'history'>(null);
+  const [playtime, setPlaytime] = useState('');
+  const worldRef = useRef<Screen | null>(null);
+  if (screen.name === 'world') worldRef.current = screen;
   const screenRef = useRef(screen);
   screenRef.current = screen;
 
   const notify = useCallback((kind: Notice['kind'], text: string) => {
     const id = ++noticeSeq.current;
+    setNoticeLog((l) => [...l.slice(-99), { id, kind, text, at: Date.now() }]);
+    if (kind !== 'info') haptic('warn');
+    // Quiet mode: routine notices go only to the history; warnings and errors always show.
+    if (kind === 'info' && loadPrefs().notices === 'important') return;
     setNotices((n) => [...n.slice(-2), { id, kind, text }]);
     setTimeout(() => setNotices((n) => n.filter((x) => x.id !== id)), kind === 'error' ? 7000 : 3500);
   }, []);
@@ -80,8 +101,10 @@ export function App(props: { kernel: KernelClient; t: Translate; locale: string 
       }
     }));
     subs.push(CapApp.addListener('backButton', () => {
+      if (backOverlay()) return; // an open sheet or dialog closes first
       const s = screenRef.current;
       if (s.name === 'title') void CapApp.minimizeApp();
+      else if (s.name === 'settings' && s.from) setScreen(s.from);
       else if (s.name === 'diagnostics' || s.name === 'rules' || s.name === 'sheet' || s.name === 'inventory' || s.name === 'people' || s.name === 'person' || s.name === 'journal' || s.name === 'academy' || s.name === 'spellbook' || s.name === 'crafting' || s.name === 'home') setScreen(s.from);
       else if (s.name === 'dialogue') return; // answer the scene; the back button does not skip it
       else if (s.name === 'combat' || s.name === 'dead') return; // no escaping a fight with the back button
@@ -191,7 +214,7 @@ export function App(props: { kernel: KernelClient; t: Translate; locale: string 
     case 'dead':
       body = (
         <main class="screen title">
-          <div class="title-mark"><h1 style={{ fontSize: 'var(--fs-xl)', letterSpacing: '0.2em' }}>{t('ui.dead.title')}</h1><p class="muted">{t('ui.dead')}</p></div>
+          <div class="title-mark"><h1 class="dead-title">{t('ui.dead.title')}</h1><p class="muted">{t('ui.dead')}</p></div>
           <nav class="menu"><button class="btn primary" onClick={() => void exitToTitle()}>{t('ui.harness.to_title')}</button></nav>
         </main>
       );
@@ -203,7 +226,7 @@ export function App(props: { kernel: KernelClient; t: Translate; locale: string 
       body = <RulesScreen onBack={() => setScreen(screen.from)} />;
       break;
     case 'settings':
-      body = <SettingsScreen onBack={() => setScreen({ name: 'title' })} />;
+      body = <SettingsScreen inGame={!!screen.from} onBack={() => setScreen(screen.from ?? { name: 'title' })} />;
       break;
     case 'mods':
       body = <ModsScreen onBack={() => setScreen({ name: 'title' })} onInspect={() => setScreen({ name: 'inspector' })} />;
@@ -218,14 +241,45 @@ export function App(props: { kernel: KernelClient; t: Translate; locale: string 
       body = <DiagnosticsScreen log={log} onBack={() => setScreen(screen.from)} />;
       break;
     case 'world':
-      body = <LocationScreen key={screen.snapshot.seed + screen.snapshot.clock.minuteOfEpoch} initial={screen.snapshot} onExit={() => void exitToTitle()} onDiagnostics={() => setScreen({ name: 'diagnostics', from: screen })} onRules={() => setScreen({ name: 'rules', from: screen })} onCharacter={() => setScreen({ name: 'sheet', from: screen })} onInventory={() => setScreen({ name: 'inventory', from: screen })} onPeople={() => setScreen({ name: 'people', from: screen })} onJournal={() => setScreen({ name: 'journal', from: screen })} onAcademy={() => setScreen({ name: 'academy', from: screen })} onSpellbook={() => setScreen({ name: 'spellbook', from: screen })} onCrafting={() => setScreen({ name: 'crafting', from: screen })} onHome={(residence) => setScreen({ name: 'home', residence, from: screen })} onDialogue={() => setScreen({ name: 'dialogue', from: { ...screen, snapshot: { ...screen.snapshot } } })} onPerson={(npc) => setScreen({ name: 'person', npc, from: { ...screen, snapshot: { ...screen.snapshot } } })} onCombat={() => setScreen({ name: 'combat', from: { ...screen, snapshot: { ...screen.snapshot } } })} />;
+      body = <LocationScreen key={screen.snapshot.seed + screen.snapshot.clock.minuteOfEpoch} initial={screen.snapshot} onCrafting={() => setScreen({ name: 'crafting', from: screen })} onHome={(residence) => setScreen({ name: 'home', residence, from: screen })} onDialogue={() => setScreen({ name: 'dialogue', from: { ...screen, snapshot: { ...screen.snapshot } } })} onPerson={(npc) => setScreen({ name: 'person', npc, from: { ...screen, snapshot: { ...screen.snapshot } } })} onCombat={() => setScreen({ name: 'combat', from: { ...screen, snapshot: { ...screen.snapshot } } })} />;
       break;
   }
+
+  // Bottom navigation: switching replaces the screen (its `from` is always the world), so the
+  // back button from any tab returns to the world, and from the world asks to leave.
+  const world = worldRef.current;
+  const nav = inGame(screen) && world ? NAV_OF[screen.name] ?? null : null;
+  const goTab = (tab: NavTab) => {
+    if (!world) return;
+    if (tab === 'more') { kernel.api.snapshot().then((s) => s && setPlaytime(formatDuration(s.playtimeSeconds)), () => undefined); setMore('menu'); return; }
+    setMore(null);
+    if (tab === 'world') setScreen(world);
+    else setScreen({ name: tab, from: world } as Screen);
+  };
+  const openMore = (target: MoreTarget) => {
+    if (!world) return;
+    setMore(null);
+    setScreen(target === 'settings' ? { name: 'settings', from: world } : { name: target, from: world } as Screen);
+  };
+  const saveTo = async (slot: string, kind: 'quick' | 'manual') => {
+    try {
+      await kernel.api.save(slot, kind, '');
+      haptic('confirm');
+      notify('info', t('ui.notice.saved', { slot: kind === 'quick' ? t('ui.harness.quick_save') : t('ui.more.slot', { n: Number(slot.slice(-1)) }) }));
+    } catch (e) { fail(e); }
+  };
+  const unread = noticeLog.length - seen;
 
   return (
     <I18n.Provider value={t}>
       <Services.Provider value={services}>
-        {body}
+        <div class={nav ? 'with-nav' : ''}>{body}</div>
+        {nav && <BottomNav current={more ? 'more' : nav} onGo={goTab} badges={{ more: unread > 0 ? unread : 0 }} />}
+        {more === 'menu' && world && (
+          <MoreSheet onClose={() => setMore(null)} onOpen={openMore} onSave={saveTo} onExit={() => { setMore(null); void exitToTitle(); }}
+            onHistory={() => { setSeen(noticeLog.length); setMore('history'); }} playtime={playtime} seed={world.name === 'world' ? world.snapshot.seed : ''} unread={unread} />
+        )}
+        {more === 'history' && <NoticeHistory notices={noticeLog} onClose={() => setMore(null)} />}
         <Cinematics />
         <div class="toast-stack" aria-live="assertive">
           {notices.map((n) => <div key={n.id} class={`toast ${n.kind}`}>{n.text}</div>)}

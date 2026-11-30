@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
+import { Icon } from '../icons';
 import type { SpellView } from '../../kernel/modules/magic/magic.module';
 import type { CombatView, LogEntry } from '../../kernel/modules/combat/combat.module';
 import type { InventoryView } from '../../kernel/modules/inventory/inventory.module';
-import { TopBar } from '../components';
+import { Meter, TopBar } from '../components';
+import { haptic } from '../settings';
 import { useT, type Translate } from '../i18n';
 import { useServices } from '../kernel-context';
 import { formatMoney, useCurrencies } from '../money';
@@ -51,6 +53,7 @@ export function CombatScreen(props: { onDone: () => void }) {
       if (e.actor === 'player' && e.check?.natural === 1) banner = banner ?? 'fumble';
     }
     setFx({ hit, heal, screen, banner });
+    if (banner === 'crit' || banner === 'fumble') haptic('crit'); else if (hit.has('player')) haptic('hit');
     setTimeout(() => setFx({ hit: new Set(), heal: new Set(), screen: null, banner: null }), 700);
   };
   const load = async () => {
@@ -89,6 +92,13 @@ export function CombatScreen(props: { onDone: () => void }) {
     <main class={`screen combat ${fx.screen ? `fx-${fx.screen}` : ''}`}>
       {fx.banner && <div class={`combat-banner ${fx.banner}`} aria-hidden="true">{t(fx.banner === 'crit' ? 'ui.combat.crit' : 'ui.combat.fumble')}</div>}
       <TopBar eyebrow={t('combat.round', { n: st.round })} title={t('combat.title')} />
+      <ol class="turn-strip" aria-label={t('combat.order')}>
+        {st.order.map((id, i) => {
+          const c = st.combatants.find((x) => x.id === id);
+          if (!c || c.out !== 'no') return null;
+          return <li key={id} class={`turn ${i === st.turn ? 'now' : ''} ${c.side}`} aria-current={i === st.turn ? 'step' : undefined}>{c.id === 'player' ? t('combat.you') : t(c.name_key)}</li>;
+        })}
+      </ol>
       <section class="foes">
         {foes.map((f) => (
           <div key={f.id} class={`foe ${f.out !== 'no' ? 'out' : ''} ${fx.hit.has(f.id) ? 'struck' : ''}`}>
@@ -100,10 +110,11 @@ export function CombatScreen(props: { onDone: () => void }) {
         ))}
       </section>
       <section class={`me ${fx.hit.has('player') ? 'struck' : ''} ${fx.heal.has('player') ? 'mended' : ''}`}>
-        <dl class="kv">
-          <dt>{t('ui.sheet.hp')}</dt><dd class="mono">{me.hp} / {me.maxHp}</dd>
-          <dt>{t('ui.sheet.sp')}</dt><dd class="mono">{me.sp} / {me.maxSp}</dd>
-        </dl>
+        <div class="stat-grid">
+          <Meter tone={me.hp <= me.maxHp * 0.35 ? 'bad' : 'hp'} icon="heart" label={t('ui.sheet.hp')} value={me.hp} max={me.maxHp} />
+          <Meter tone="xp" icon="stress" label={t('ui.sheet.sp')} value={me.sp} max={me.maxSp} />
+          {magic && magic.maxMp > 0 && <Meter tone="mana" icon="mana" label={t('ui.hud.mana')} value={magic.mp} max={magic.maxMp} />}
+        </div>
         {me.conditions.length > 0 && <span class="tag warn">{me.conditions.map((c) => t(`${c.id}.name`)).join(t('ui.common.list_sep'))}</span>}
       </section>
       {allies.length > 0 && (
@@ -144,7 +155,7 @@ export function CombatScreen(props: { onDone: () => void }) {
           {combatSpells.map((sp) => (
             <button key={sp.id} class="btn" disabled={busy || sp.combat !== null} onClick={() => castSpell(sp)}>
               <span>{sp.discipline.sigil} {t(sp.name_key)}</span>
-              <span class="hint">{sp.mana} ◇ · {sp.combat ? t(sp.combat) : [sp.effects.damage && `${sp.effects.damage}`, sp.effects.heal && `+${sp.effects.heal}`, sp.effects.condition && t(`${sp.effects.condition}.name`), sp.effects.summon && t(`${sp.effects.summon}.name`)].filter(Boolean).join(' · ')}</span>
+              <span class="hint"><Icon name="mana" size={12} />{sp.mana} · {sp.combat ? t(sp.combat) : [sp.effects.damage && `${sp.effects.damage}`, sp.effects.heal && `+${sp.effects.heal}`, sp.effects.condition && t(`${sp.effects.condition}.name`), sp.effects.summon && t(`${sp.effects.summon}.name`)].filter(Boolean).join(' · ')}</span>
             </button>
           ))}
           <button class="btn compact" onClick={() => setMode('main')}>{t('ui.common.back')}</button>

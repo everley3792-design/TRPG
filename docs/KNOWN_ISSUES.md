@@ -52,4 +52,6 @@
 | K48 | Content volume is far from Degrees of Lewdity: 25 chance happenings, 15 romance routes of 4 scenes plus one intimate scene each, the first day, three side quests, Acts I–II | The world repeats sooner than intended | A content batch every release (season + place packs) |
 | K49 | Name lists for character creation live in the interface (not content): mods cannot add names yet | | Move to content |
 | K50 | Stress has no dedicated relief activities beyond sleep, rest, company, dates, baths and passing exams; no therapy, hobbies or club-based relief yet | | Clubs and hobbies as relief |
-
+| K51 | Haptics, the hardware back button closing an open sheet, and the sticky HUD under a real status bar were verified in headless Chromium only, not on a device | Feel and edge cases on Android unknown | TODO #1 |
+| K52 | Bag and people search need the on-screen keyboard (the only text entry left); they appear only for lists longer than six | | By design |
+| K53 | The HUD shows money only in full mode; in minimal mode money is on the Bag tab | One extra tap | Setting |

@@ -89,19 +89,19 @@ export function LifePanel(props: {
     <li key={`job-${j.id}`}><span class="slot-head"><span>{t(j.name_key)}</span><span class="mono faint">{t('ui.life.wage', { n: j.wage })}</span></span>
       {j.employed ? (j.shift && !j.workedToday && j.shift.left >= 30
         ? <div class="row"><button class="btn compact primary" disabled={props.busy} onClick={() => props.run('work.shift', { job: j.id }, (r) => [t('ui.life.paid', { n: Number(r['pay']) }), ...minutes(r), ...(r['dismissed'] ? [t('ui.life.dismissed')] : [])])}>{t('ui.life.work_shift')}</button></div>
-        : <span class="faint" style={{ fontSize: 'var(--fs-sm)' }}>{t(j.workedToday ? 'work.worked_today' : 'work.no_shift_now')}</span>)
-        : j.blocked ? <span class="faint" style={{ fontSize: 'var(--fs-sm)' }}>{t(j.blocked)}</span>
+        : <span class="faint small">{t(j.workedToday ? 'work.worked_today' : 'work.no_shift_now')}</span>)
+        : j.blocked ? <span class="faint small">{t(j.blocked)}</span>
           : <div class="row"><button class="btn compact" disabled={props.busy} onClick={() => props.run('work.apply', { job: j.id }, () => [t('ui.life.hired')])}>{t('ui.life.apply')}</button></div>}</li>);
   for (const g of gather) sections.push(
     <li key={`g-${g.id}`}><span class="slot-head"><span>{t(g.name_key)}</span><span class="mono faint">{formatMinutes(t, g.minutes)}</span></span>
-      {g.blocked ? <span class="faint" style={{ fontSize: 'var(--fs-sm)' }}>{t(g.blocked)}</span>
+      {g.blocked ? <span class="faint small">{t(g.blocked)}</span>
         : <div class="row"><button class="btn compact primary" disabled={props.busy} onClick={() => props.run('gathering.go', { table: g.id }, (r) => [...found(r), ...minutes(r)])}>{t('ui.life.go')}</button></div>}</li>);
   for (const p of plots) sections.push(
     <li key={p.plot_id}><span class="slot-head"><span>{t('ui.life.plot', { n: p.plot_id.split('#')[1] ?? '' })}{p.crop_name_key ? ` · ${t(p.crop_name_key)}` : ''}</span>
       <span class={`tag ${p.status === 'ready' ? 'warn' : p.status === 'withered' ? 'bad' : ''}`}>{t(`ui.life.plot_${p.status}`)}{p.status === 'growing' && p.days ? ` ${p.growth}/${p.days}` : ''}</span></span>
       <div class="row wrap">
         {p.status === 'empty' && seeds.map((c) => <button key={c.id} class="btn compact" disabled={props.busy} onClick={() => props.run('farming.plant', { plot: p.plot_id, crop: c.id }, () => [t('ui.life.planted', { crop: t(c.name_key) })])}>{t('ui.life.plant', { crop: t(c.name_key) })}</button>)}
-        {p.status === 'empty' && seeds.length === 0 && <span class="faint" style={{ fontSize: 'var(--fs-sm)' }}>{t('ui.life.no_seeds')}</span>}
+        {p.status === 'empty' && seeds.length === 0 && <span class="faint small">{t('ui.life.no_seeds')}</span>}
         {p.status === 'growing' && <button class={`btn compact ${p.thirsty ? 'primary' : ''}`} disabled={props.busy} onClick={() => props.run('farming.water', { plot: p.plot_id }, () => [t('ui.life.watered')])}>{t('ui.life.water')}</button>}
         {p.status === 'ready' && <button class="btn compact primary" disabled={props.busy} onClick={() => props.run('farming.harvest', { plot: p.plot_id }, (r) => [t('ui.life.harvested', { items: `${item(String(r['item']))} ×${Number(r['quantity'])}` })])}>{t('ui.life.harvest')}</button>}
         {p.status === 'withered' && <button class="btn compact" disabled={props.busy} onClick={() => props.run('farming.clear', { plot: p.plot_id }, () => [])}>{t('ui.life.clear')}</button>}
@@ -110,7 +110,7 @@ export function LifePanel(props: {
     <li key={`home-${h.id}`}><span class="slot-head"><span>{t(h.name_key)}</span>
       {h.status === 'active' ? <span class="tag warn">{t(h.owned ? 'ui.life.owned_home' : 'ui.life.your_home')}</span>
         : <span class="mono faint">{[h.rent_per_week > 0 ? t('ui.life.rent', { n: h.rent_per_week }) : null, h.price ? t('ui.life.price', { n: h.price }) : null].filter(Boolean).join(' · ')}</span>}</span>
-      {h.household.length > 0 && <p class="faint" style={{ margin: 0, fontSize: 'var(--fs-sm)' }}>{t('ui.life.household', { n: h.household.length })}</p>}
+      {h.household.length > 0 && <p class="faint small m0">{t('ui.life.household', { n: h.household.length })}</p>}
       <div class="row wrap">
         {h.status === 'active' && <button class="btn compact" disabled={props.busy} onClick={() => props.onHome(h.id)}>{t('ui.life.storage', { used: h.stored_kg, cap: h.storage_kg })}</button>}
         {h.status !== 'active' && h.rent_per_week > 0 && <button class="btn compact primary" disabled={props.busy} onClick={() => props.run('housing.rent', { residence: h.id }, () => [t('ui.life.moved_in')])}>{t('ui.life.rent_it')}</button>}

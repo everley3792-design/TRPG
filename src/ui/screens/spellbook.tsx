@@ -2,7 +2,8 @@ import { useEffect, useState } from 'preact/hooks';
 import type { CheckOutcome } from '../../kernel/modules/dice/dice.module';
 import type { SpellView } from '../../kernel/modules/magic/magic.module';
 import { DiceCard } from '../components/dice';
-import { TopBar } from '../components';
+import { Badge, Chips, EmptyState, Loading, Meter, TopBar } from '../components';
+import { Icon } from '../icons';
 import { useT, type Translate } from '../i18n';
 import { useServices } from '../kernel-context';
 
@@ -38,6 +39,7 @@ export function SpellbookScreen(props: { onBack: () => void; onDialogue: () => v
   const [result, setResult] = useState<{ check: CheckOutcome; line: string; skill: string } | null>(null);
   const [open, setOpen] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [filter, setFilter] = useState<string>('all');
 
   const load = async () => {
     const [st, b, items] = await Promise.all([kernel.api.query<MagicState | null>('magic.state'), kernel.api.query<Book[]>('magic.books'), kernel.api.query<{ id: string; name_key: string }[]>('inventory.item_names')]);
@@ -56,55 +58,71 @@ export function SpellbookScreen(props: { onBack: () => void; onDialogue: () => v
     } catch (e) { fail(e); } finally { setBusy(false); }
   };
 
-  if (!m) return <main class="screen"><TopBar title={t('ui.magic.title')} onBack={props.onBack} /><p class="faint">{t('ui.common.loading')}</p></main>;
-  const disciplineOf = (s: SpellView) => `${s.discipline.sigil} ${t(s.discipline.name_key)}`;
+  if (!m) return <main class="screen"><TopBar title={t('ui.magic.title')} onBack={props.onBack} /><Loading /></main>;
+  const castableNow = (s: SpellView) => s.use !== 'combat' && s.world === null && s.mana <= m.mp;
+  const disciplines = [...new Map(m.known.map((s) => [s.discipline.id, s.discipline])).values()];
+  const shown = m.known.filter((s) => filter === 'all' || (filter === 'now' ? castableNow(s) : s.discipline.id === filter));
+  const groups = disciplines.map((d) => ({ d, spells: shown.filter((s) => s.discipline.id === d.id) })).filter((g) => g.spells.length);
   return (
     <main class="screen spellbook">
       <TopBar title={t('ui.magic.title')} onBack={props.onBack} />
-      <section class="panel">
-        <p class="eyebrow">{t('ui.magic.wellspring')}</p>
-        <div class="mana-bar" role="meter" aria-valuemin={0} aria-valuemax={m.maxMp} aria-valuenow={m.mp} aria-label={t('ui.magic.wellspring')}>
-          <span style={{ width: `${m.maxMp ? (100 * m.mp) / m.maxMp : 0}%` }} />
-        </div>
-        <p class="mono faint" style={{ margin: 0 }}>{t('ui.magic.mana', { mp: m.mp, max: m.maxMp })}{m.corruption > 0 ? ` · ${t('ui.magic.corruption', { n: m.corruption })}` : ''}</p>
-        <p class="faint" style={{ margin: 0, fontSize: 'var(--fs-xs)' }}>{t('ui.magic.refill')}</p>
+      <section class="summary-card">
+        <Meter tone="mana" icon="mana" label={t('ui.magic.wellspring')} value={m.mp} max={m.maxMp} />
+        {m.corruption > 0 && <Badge tone="bad">{t('ui.magic.corruption', { n: m.corruption })}</Badge>}
+        <p class="meta m0">{t('ui.magic.refill')}</p>
       </section>
 
       {result && (
-        <section class="panel" aria-live="polite">
+        <section class="result-card reveal" aria-live="polite">
           <DiceCard check={result.check} skillName={result.skill} />
           <p class="narration result-line">{result.line}</p>
         </section>
       )}
 
-      <section class="panel">
+      <section class="stack">
         <p class="eyebrow">{t('ui.magic.known', { n: m.known.length })}</p>
-        {m.known.length === 0 && <p class="faint">{t('ui.magic.none')}</p>}
-        <ul class="list">
-          {m.known.map((s) => (
-            <li key={s.id}>
-              <button class="btn ghost mod-row" aria-expanded={open === s.id} onClick={() => setOpen(open === s.id ? null : s.id)}>
-                <span>{t(s.name_key)} <span class="faint">· {disciplineOf(s)} {t('ui.magic.level', { n: s.level })}</span></span>
-                <span class="mono faint">{s.mana} ◇</span>
-              </button>
-              {open === s.id && (
-                <div class="panel inset">
-                  <p class="prose muted">{t(s.description_key)}</p>
-                  <ul class="list spell-facts">{spellFacts(t, s, itemName).map((f, i) => <li key={i}>{f}</li>)}</ul>
-                  {s.use !== 'combat' && (
-                    <button class="btn compact primary" disabled={busy || s.world !== null}
-                      onClick={() => run('magic.cast', { spell: s.id }, (r) => ({ check: r['check'] as CheckOutcome, skill: t(s.name_key),
-                        line: t(Number(r['strength']) >= 1 ? 'ui.magic.cast_ok' : Number(r['strength']) > 0 ? 'ui.magic.cast_weak' : r['backlash'] ? 'ui.magic.cast_backlash' : 'ui.magic.cast_failed', { spell: t(s.name_key) }) }))}>
-                      {t('ui.magic.cast')}
-                    </button>
-                  )}
-                  {s.world && s.use !== 'combat' && <p class="faint" style={{ margin: 0 }}>{t(s.world)}</p>}
-                  {s.use === 'combat' && <p class="faint" style={{ margin: 0 }}>{t('ui.magic.in_fights')}</p>}
-                </div>
-              )}
-            </li>
-          ))}
-        </ul>
+        {m.known.length === 0 ? <EmptyState icon="spellbook" title={t('ui.magic.none')} hint={t('ui.magic.none_hint')} /> : (
+          <>
+            <Chips label={t('ui.magic.filter')} value={filter} onChange={setFilter} options={[
+              { id: 'all', label: t('ui.magic.filter.all'), count: m.known.length },
+              { id: 'now', label: t('ui.magic.filter.now'), count: m.known.filter(castableNow).length },
+              ...disciplines.map((d) => ({ id: d.id, label: `${d.sigil} ${t(d.name_key)}` })),
+            ]} />
+            {groups.length === 0 && <EmptyState icon="mana" title={t('ui.magic.none_now')} />}
+            {groups.map(({ d, spells }) => (
+              <div key={d.id} class="stack tight">
+                <p class="meta m0 discipline-head"><span aria-hidden="true">{d.sigil}</span> {t(d.name_key)}</p>
+                <ul class="item-list">
+                  {spells.map((s) => (
+                    <li key={s.id} class={`item ${open === s.id ? 'open' : ''}`}>
+                      <button class="item-head" aria-expanded={open === s.id} onClick={() => setOpen(open === s.id ? null : s.id)}>
+                        <span class="item-name">{t(s.name_key)} <span class="meta">{t('ui.magic.level', { n: s.level })}</span></span>
+                        {s.use === 'combat' && <Badge>{t('ui.magic.combat_only')}</Badge>}
+                        <span class={`spell-cost ${s.mana > m.mp ? 'short' : ''}`}><Icon name="mana" size={14} label={t('ui.hud.mana')} />{s.mana}</span>
+                        <Icon name={open === s.id ? 'chevronDown' : 'chevron'} size={16} />
+                      </button>
+                      {open === s.id && (
+                        <div class="item-body reveal">
+                          <p class="prose muted small">{t(s.description_key)}</p>
+                          <ul class="list spell-facts">{spellFacts(t, s, itemName).map((f, i) => <li key={i}>{f}</li>)}</ul>
+                          {s.use !== 'combat' && (
+                            <button class="btn compact primary" disabled={busy || s.world !== null}
+                              onClick={() => run('magic.cast', { spell: s.id }, (r) => ({ check: r['check'] as CheckOutcome, skill: t(s.name_key),
+                                line: t(Number(r['strength']) >= 1 ? 'ui.magic.cast_ok' : Number(r['strength']) > 0 ? 'ui.magic.cast_weak' : r['backlash'] ? 'ui.magic.cast_backlash' : 'ui.magic.cast_failed', { spell: t(s.name_key) }) }))}>
+                              {t('ui.magic.cast')}
+                            </button>
+                          )}
+                          {s.world && s.use !== 'combat' && <p class="faint small m0">{t(s.world)}</p>}
+                          {s.use === 'combat' && <p class="faint small m0">{t('ui.magic.in_fights')}</p>}
+                        </div>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </>
+        )}
       </section>
 
       {books.length > 0 && (

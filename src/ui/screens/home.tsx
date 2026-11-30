@@ -26,7 +26,7 @@ export function HomeScreen(props: { residence: string; onBack: () => void }) {
   return (
     <main class="screen">
       <TopBar title={home ? t(home.name_key) : ''} onBack={props.onBack} />
-      {home && <p class="mono faint" style={{ margin: 0 }}>{t('ui.home.capacity', { used: home.stored_kg, cap: home.storage_kg })}</p>}
+      {home && <p class="mono faint m0">{t('ui.home.capacity', { used: home.stored_kg, cap: home.storage_kg })}</p>}
       <section class="panel">
         <p class="eyebrow">{t('ui.home.stored')}</p>
         {stored && stored.items.length === 0 && <p class="faint">{t('ui.home.empty')}</p>}

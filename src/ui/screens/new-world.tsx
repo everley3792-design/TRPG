@@ -36,14 +36,14 @@ export function NewWorldScreen(props: { busy: boolean; onBack: () => void; onBeg
           </button>
         ))}
       </div>
-      <p class="faint" style={{ margin: 0, fontSize: 'var(--fs-sm)' }}>{t('ui.newworld.later')}</p>
+      <p class="faint small m0">{t('ui.newworld.later')}</p>
       {locked.length > 0 && (
         <section class="panel">
           <p class="eyebrow">{t('ui.newworld.locked_rules')}</p>
           {locked.map((r) => (
             <label key={r.id} class="check">
               <input type="checkbox" checked={!!choices[r.id]} onChange={(e) => setChoices({ ...choices, [r.id]: (e.target as HTMLInputElement).checked })} />
-              <span>{t(r.name_key)}<br /><span class="faint" style={{ fontSize: 'var(--fs-xs)' }}>{t(r.description_key)}</span></span>
+              <span>{t(r.name_key)}<br /><span class="faint meta">{t(r.description_key)}</span></span>
             </label>
           ))}
         </section>

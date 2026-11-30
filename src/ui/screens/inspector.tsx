@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'preact/hooks';
+import { Icon } from '../icons';
 import type { DialogueFlow, InspectView } from '../../kernel/engine';
 import { TopBar } from '../components';
 import { useT } from '../i18n';
@@ -29,7 +30,7 @@ export function InspectorScreen(props: { onBack: () => void }) {
         <p class="eyebrow">{t('ui.inspector.packs')}</p>
         <ul class="list">{v.packs.map((p) => (
           <li key={p.id}><div class="slot-head"><span>{p.name} <span class="faint mono">{p.id} {p.version}</span></span></div>
-            <span class="mono faint" style={{ fontSize: 'var(--fs-xs)' }}>{Object.entries(p.types).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} ${n}`).join(' · ')}</span></li>))}</ul>
+            <span class="mono faint meta">{Object.entries(p.types).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} ${n}`).join(' · ')}</span></li>))}</ul>
       </section>
       <section class="panel">
         <p class="eyebrow">{t('ui.inspector.findings', { n: v.findings.length + v.issues.length })}</p>
@@ -63,13 +64,13 @@ function FlowView(props: { flow: DialogueFlow; onBack: () => void }) {
           <li key={n.id} id={`node-${n.id}`} class={`flow-node ${n.id === f.start ? 'start' : ''}`}>
             <p class="mono eyebrow">{n.id}{n.id === f.start ? ` · ${t('ui.inspector.start')}` : ''}{n.end ? ` · ${t('ui.inspector.end')}` : ''}</p>
             <p class="prose">{t(n.text_key)}</p>
-            {n.effects.length > 0 && <p class="mono faint flow-fx">⚙ {n.effects.join(' ')}</p>}
+            {n.effects.length > 0 && <p class="mono faint flow-fx"><Icon name="settings" size={12} /> {n.effects.join(' ')}</p>}
             {n.next && <button class="btn compact ghost" onClick={() => go(n.next)}>→ {n.next}</button>}
             {n.choices.length > 0 && <ul class="list">{n.choices.map((c) => (
               <li key={c.id} class="flow-choice">
                 <span>{t(c.text_key)} <span class="mono faint">{c.id}</span></span>
                 {c.conditions && <span class="mono faint flow-fx">if {c.conditions}</span>}
-                {c.effects.length > 0 && <span class="mono faint flow-fx">⚙ {c.effects.join(' ')}</span>}
+                {c.effects.length > 0 && <span class="mono faint flow-fx"><Icon name="settings" size={12} /> {c.effects.join(' ')}</span>}
                 <span class="row wrap">
                   {c.check && <><span class="tag">{c.check.label}</span><button class="btn compact ghost" onClick={() => go(c.check!.success)}>✓ {c.check.success}</button><button class="btn compact ghost" onClick={() => go(c.check!.failure)}>✗ {c.check.failure}</button></>}
                   {c.branches.map((b, i) => <button key={i} class="btn compact ghost" title={b.if} onClick={() => go(b.next)}>⑂ {b.next}</button>)}

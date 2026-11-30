@@ -46,9 +46,9 @@ export function CraftingScreen(props: { onBack: () => void }) {
               return (
                 <li key={r.id}>
                   <span class="slot-head"><span>{t(r.name_key)}</span><span class="mono faint">{formatMinutes(t, r.minutes)} · {t('ui.story.dc', { dc: r.dc })}</span></span>
-                  <span class="faint" style={{ fontSize: 'var(--fs-sm)' }}>{r.inputs.map((i) => `${t(names[i.item] ?? i.item)} ${counts[i.item] ?? 0}/${i.quantity}`).join(t('ui.common.list_sep'))} → {r.outputs.map((o) => `${t(names[o.item] ?? o.item)} ×${o.quantity}`).join(t('ui.common.list_sep'))}</span>
+                  <span class="faint small">{r.inputs.map((i) => `${t(names[i.item] ?? i.item)} ${counts[i.item] ?? 0}/${i.quantity}`).join(t('ui.common.list_sep'))} → {r.outputs.map((o) => `${t(names[o.item] ?? o.item)} ×${o.quantity}`).join(t('ui.common.list_sep'))}</span>
                   {can ? <div class="row">{[1, 2, 3].filter((n) => n <= max).map((n) => <button key={n} class="btn compact" disabled={busy} onClick={() => make(r, n)}>{t('ui.craft.make', { n })}</button>)}</div>
-                    : <span class="faint" style={{ fontSize: 'var(--fs-xs)' }}>{!r.here ? t('crafting.no_station') : !r.skilled ? t('crafting.needs_skill') : t('crafting.missing_inputs')}</span>}
+                    : <span class="faint meta">{!r.here ? t('crafting.no_station') : !r.skilled ? t('crafting.needs_skill') : t('crafting.missing_inputs')}</span>}
                 </li>
               );
             })}

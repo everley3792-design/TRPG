@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'preact/hooks';
+import { Icon } from '../icons';
 import { useT } from '../i18n';
 import { reducedMotion } from '../settings';
 
@@ -10,7 +11,7 @@ export function LetterScreen(props: { name: string; busy: boolean; onContinue: (
   return (
     <main class="screen letter-screen" onClick={() => setStage('open')}>
       <div class={`envelope ${stage}`} aria-hidden={stage === 'open'}>
-        <div class="seal">✦</div>
+        <div class="seal"><Icon name="sparkle" size={24} /></div>
       </div>
       {stage === 'open' && (
         <article class="letter" aria-live="polite">

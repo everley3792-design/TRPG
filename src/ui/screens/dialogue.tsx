@@ -4,11 +4,14 @@ import type { ConversationView } from '../../kernel/modules/story/story.module';
 import { DiceCard } from '../components/dice';
 import { useT } from '../i18n';
 import { useServices } from '../kernel-context';
-import { reducedMotion } from '../settings';
+import { loadPrefs, reducedMotion, savePrefs, TEXT_SCALES } from '../settings';
+import { IconButton, Sheet } from '../components';
 import { speakerName } from '../story-text';
 
 const ATTR: Record<string, string> = { str: 'attr.str.short', dex: 'attr.dex.short', con: 'attr.con.short', int: 'attr.int.short', wis: 'attr.wis.short', cha: 'attr.cha.short' };
 const sign = (n: number) => (n >= 0 ? `+${n}` : `${n}`);
+/** Past lines shown above the current one; the rest are a tap away in the history. */
+const INLINE_PAST = 4;
 
 /** A conversation or scene: what has been said, what is being said, and what you can answer. */
 export function DialogueScreen(props: { onDone: (next: 'world' | 'combat') => void }) {
@@ -17,6 +20,8 @@ export function DialogueScreen(props: { onDone: (next: 'world' | 'combat') => vo
   const [v, setV] = useState<ConversationView | null>(null);
   const [skills, setSkills] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
+  const [history, setHistory] = useState(false);
+  const [scale, setScale] = useState(loadPrefs().textScale);
   const bottom = useRef<HTMLDivElement>(null);
 
   const load = async () => {
@@ -43,11 +48,23 @@ export function DialogueScreen(props: { onDone: (next: 'world' | 'combat') => vo
   if (!v) return <main class="screen dialogue"><p class="faint">{t('ui.common.loading')}</p></main>;
   const name = (s: ConversationView['node']['speaker']) => speakerName(t, s, v.params['player'] ?? '');
   const speaker = name(v.node.speaker);
+  const cycleSize = () => {
+    const next = TEXT_SCALES[(TEXT_SCALES.indexOf(scale as (typeof TEXT_SCALES)[number]) + 1) % TEXT_SCALES.length]!;
+    setScale(next); savePrefs({ ...loadPrefs(), textScale: next });
+  };
+  const hidden = Math.max(0, v.transcript.length - INLINE_PAST);
   return (
     <main class="screen dialogue">
-      {v.npc && v.npc.kind === 'npc' && <p class="eyebrow">{v.npc.name_key ? t(v.npc.name_key) : t(v.npc.epithet_key)}</p>}
+      <header class="scene-bar">
+        <p class="eyebrow m0">{v.npc && v.npc.kind === 'npc' ? (v.npc.name_key ? t(v.npc.name_key) : t(v.npc.epithet_key)) : t('ui.story.scene')}</p>
+        <div class="row">
+          <IconButton icon="text" label={t('ui.story.text_size')} onClick={cycleSize} />
+          <IconButton icon="history" label={t('ui.story.history')} onClick={() => setHistory(true)} disabled={v.transcript.length === 0} />
+        </div>
+      </header>
+      {hidden > 0 && <button class="link-btn earlier" onClick={() => setHistory(true)}>{t('ui.story.earlier', { n: hidden })}</button>}
       <ol class="transcript" aria-label={t('ui.story.transcript')}>
-        {v.transcript.map((l, i) => (
+        {v.transcript.slice(hidden).map((l, i) => (
           <li key={i} class={`line ${l.speaker.kind} past ${l.choice ? 'said' : ''}`}>
             {name(l.speaker) && <span class="who">{name(l.speaker)}</span>}
             <span class="what">{t(l.text_key, v.params)}</span>
@@ -69,8 +86,20 @@ export function DialogueScreen(props: { onDone: (next: 'world' | 'combat') => vo
         ))}
         {v.canContinue && <button class="btn primary" disabled={busy} onClick={() => act('story.continue')}>{t('ui.story.continue')}</button>}
         {v.ended && <button class="btn primary" disabled={busy} onClick={() => act('story.leave')}>{t('ui.story.end')}</button>}
-        {!v.ended && v.canLeave && <button class="btn compact" disabled={busy} onClick={() => act('story.leave')}>{t('ui.story.walk_away')}</button>}
+        {!v.ended && v.canLeave && <button class="btn compact ghost" disabled={busy} onClick={() => act('story.leave')}>{t('ui.story.walk_away')}</button>}
       </div>
+      {history && (
+        <Sheet title={t('ui.story.history')} onClose={() => setHistory(false)}>
+          <ol class="transcript history">
+            {v.transcript.map((l, i) => (
+              <li key={i} class={`line ${l.speaker.kind} ${l.choice ? 'said' : ''}`}>
+                {name(l.speaker) && <span class="who">{name(l.speaker)}</span>}
+                <span class="what">{t(l.text_key, v.params)}</span>
+              </li>
+            ))}
+          </ol>
+        </Sheet>
+      )}
     </main>
   );
 }

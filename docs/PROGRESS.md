@@ -2,8 +2,8 @@
 
 Read this first when resuming work, then verify against the repository.
 
-* **Current phase:** Phases 0–10 delivered (0.15.0). Open: device verification (TODO #1), Act III, year levels (KNOWN_ISSUES)
-* **Version:** 0.16.0 · **Save schema:** 14 · **Save format:** 1
+* **Current phase:** Phases 0–10 delivered; first year (0.16.0); visual overhaul (0.17.0). Open: device verification (TODO #1), Act III, year levels (KNOWN_ISSUES)
+* **Version:** 0.17.0 · **Save schema:** 14 · **Save format:** 1
 * **Last updated:** 2026-11-30
 
 ## Completed modules
@@ -16,7 +16,7 @@ four simulation levels, need integration), `character` (incl. vitals and levels)
 `conditions`, `combat`, `knowledge`, `memory`, `relationships`, `social`
 (NPC free will in `npcs`), `story` (dialogue, events, quests, chronicle), `factions`, `ecosystem`, `academy`, `work`, `housing`, `crafting`, `farming`, `gathering`, `party`, `romance`, `hooks`, `magic` (spellbook, combat casting), `wellbeing` (stress), tuition, housemates, scene compiler, random events, letter and title cards, mod manager (`mods/`), mods/inspector screens, themes, content analysis, mod tools, person "Between you" panel, allies in combat, academy/recipes/home screens, region tabs, person, people, dialogue, journal and settings screens, save export/import, character creation and sheet, inventory, combat
 and death screens, dice card, location screen with region map, needs and
-actions, new-world (preset) and World Rules screens, save fixtures for 0.1.0–0.16.0, UI
+actions, new-world (preset) and World Rules screens, save fixtures for 0.1.0–0.17.0, design system (semantic tokens, icon set, components), HUD, bottom navigation and More sheet, notice history, haptics, UI
 shell, Capacitor storage, Android project, CI.
 
 ## Partially completed

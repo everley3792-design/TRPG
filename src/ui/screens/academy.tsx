@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'preact/hooks';
-import { TopBar } from '../components';
+import { EmptyState, Tabs, TopBar } from '../components';
 import { useT, type Translate } from '../i18n';
 import { useServices } from '../kernel-context';
 
@@ -48,26 +48,24 @@ export function AcademyScreen(props: { onBack: () => void }) {
   return (
     <main class="screen academy">
       <TopBar title={t('ui.academy.title')} onBack={props.onBack} />
-      {term && <p class="faint" style={{ margin: 0 }}>{t('ui.academy.term', { day: term.day, days: term.days, from: term.examsFrom })} · {t('ui.academy.credits', { n: term.credits, max: term.maxCredits })}{term.inExams ? ` · ${t('ui.academy.exam_days')}` : ''}</p>}
-      <p class="faint" style={{ margin: 0 }}>{t('ui.sheet.year', { n: year })}</p>
+      {term && <p class="faint m0">{t('ui.academy.term', { day: term.day, days: term.days, from: term.examsFrom })} · {t('ui.academy.credits', { n: term.credits, max: term.maxCredits })}{term.inExams ? ` · ${t('ui.academy.exam_days')}` : ''}</p>}
+      <p class="faint m0">{t('ui.sheet.year', { n: year })}</p>
       {fees && (
         <section class={`panel ${fees.blocked ? 'notice' : ''}`}>
           <p class="eyebrow">{t('ui.academy.fees')}</p>
-          <p style={{ margin: 0 }}>{fees.scholarship ? t(`ui.academy.fees_scholarship.${fees.scholarship}`) : t('ui.academy.fees_due', { due: fees.due, owed: fees.owed })}</p>
-          {fees.owed > 0 && <p class={fees.blocked ? 'bad-text' : 'faint'} style={{ margin: 0, fontSize: 'var(--fs-sm)' }}>{fees.blocked ? t('academy.tuition_owed') : t('ui.academy.fees_grace', { n: fees.graceDays })}</p>}
+          <p class="m0">{fees.scholarship ? t(`ui.academy.fees_scholarship.${fees.scholarship}`) : t('ui.academy.fees_due', { due: fees.due, owed: fees.owed })}</p>
+          {fees.owed > 0 && <p class={`small m0 ${fees.blocked ? 'bad-text' : 'faint'}`}>{fees.blocked ? t('academy.tuition_owed') : t('ui.academy.fees_grace', { n: fees.graceDays })}</p>}
           {fees.owed > 0 && <div class="row"><button class="btn compact primary" disabled={busy} onClick={() => act('academy.pay_tuition', {}, 'ui.academy.paid')}>{t('ui.academy.pay')} ({fees.owed})</button></div>}
         </section>
       )}
-      <div class="row wrap" role="tablist">
-        {(['courses', 'record', 'clubs', 'research'] as const).map((x) => <button key={x} role="tab" aria-selected={tab === x} class={`btn compact ${tab === x ? 'primary' : ''}`} onClick={() => setTab(x)}>{t(`ui.academy.tab.${x}`)}</button>)}
-      </div>
+      <Tabs label={t('ui.academy.title')} value={tab} onChange={setTab} tabs={(['courses', 'record', 'clubs', 'research'] as const).map((x) => ({ id: x, label: t(`ui.academy.tab.${x}`) }))} />
       {tab === 'courses' && (
-        <ul class="list">
+        <ul class="card-list">
           {courses.map((c) => (
             <li key={c.id} class="card">
               <span class="slot-head"><span class="person">{t(c.name_key)}</span><span class="mono faint">{t('ui.academy.cr', { n: c.credits })}</span></span>
-              <span class="faint" style={{ fontSize: 'var(--fs-xs)' }}>{c.department_key ? t(c.department_key) : ''} · {t(c.instructor_key)}</span>
-              <span class="muted" style={{ fontSize: 'var(--fs-sm)' }}>{t(c.description_key)}</span>
+              <span class="faint meta">{c.department_key ? t(c.department_key) : ''} · {t(c.instructor_key)}</span>
+              <span class="muted small">{t(c.description_key)}</span>
               <span class="mono faint">{slots(t, c.sessions)} · {name(c.location)} · {name(c.skill)}</span>
               {c.status === 'enrolled' && <span class="tag warn">{t('ui.academy.enrolled', { n: c.attended, of: c.expected })}</span>}
               {(c.status === 'passed' || c.status === 'failed') && <span class={`tag ${c.status === 'failed' ? 'bad' : ''}`}>{t(`ui.academy.${c.status}`, { grade: c.grade ?? '' })}</span>}
@@ -82,17 +80,17 @@ export function AcademyScreen(props: { onBack: () => void }) {
       {tab === 'record' && rec && (
         <section class="panel">
           <dl class="kv"><dt>{t('ui.academy.gpa')}</dt><dd class="mono">{rec.gpa ?? '—'}</dd><dt>{t('ui.academy.earned')}</dt><dd class="mono">{rec.creditsEarned}</dd></dl>
-          {rec.entries.length === 0 ? <p class="faint">{t('ui.academy.no_record')}</p> : (
+          {rec.entries.length === 0 ? <EmptyState icon="academy" title={t('ui.academy.no_record')} /> : (
             <ul class="list">{rec.entries.map((e) => <li key={`${e.course_id}-${e.term}`}><span class="slot-head"><span>{t(e.name_key)}</span><span class="mono">{e.grade ?? t('ui.academy.in_progress')}</span></span></li>)}</ul>
           )}
         </section>
       )}
       {tab === 'clubs' && (
-        <ul class="list">
+        <ul class="card-list">
           {clubs.map((c) => (
             <li key={c.id} class="card">
               <span class="slot-head"><span class="person">{t(c.name_key)}</span>{c.member && <span class="tag warn">{t('ui.academy.member', { n: c.meetings })}</span>}</span>
-              <span class="muted" style={{ fontSize: 'var(--fs-sm)' }}>{t(c.description_key)}</span>
+              <span class="muted small">{t(c.description_key)}</span>
               <span class="mono faint">{slots(t, c.meets)} · {name(c.location)}{c.dues ? ` · ${t('ui.academy.dues', { n: c.dues })}` : ''}</span>
               <div class="row">{c.member
                 ? <button class="btn compact danger" disabled={busy} onClick={() => act('academy.leave_club', { club: c.id }, 'ui.academy.done_leave')}>{t('ui.academy.leave')}</button>
@@ -102,14 +100,14 @@ export function AcademyScreen(props: { onBack: () => void }) {
         </ul>
       )}
       {tab === 'research' && (
-        <ul class="list">
+        <ul class="card-list">
           {projects.map((p) => (
             <li key={p.id} class="card">
               <span class="slot-head"><span class="person">{t(p.name_key)}</span><span class="mono faint">{p.status ? `${Math.floor(p.progress)}/${p.hours} h` : t('ui.academy.hours', { n: p.hours })}</span></span>
-              <span class="muted" style={{ fontSize: 'var(--fs-sm)' }}>{t(p.description_key)}</span>
-              <span class="faint" style={{ fontSize: 'var(--fs-xs)' }}>{name(p.skill)}{p.level ? ` ≥ ${t(`proficiency.${['untrained', 'beginner', 'familiar', 'proficient', 'expert', 'master'][p.level]}`)}` : ''}</span>
+              <span class="muted small">{t(p.description_key)}</span>
+              <span class="faint meta">{name(p.skill)}{p.level ? ` ≥ ${t(`proficiency.${['untrained', 'beginner', 'familiar', 'proficient', 'expert', 'master'][p.level]}`)}` : ''}</span>
               {p.status === 'completed' ? <span class="tag warn">{t('ui.academy.research_done')}</span>
-                : p.status === 'active' ? <span class="faint" style={{ fontSize: 'var(--fs-sm)' }}>{t('ui.academy.research_where')}</span>
+                : p.status === 'active' ? <span class="faint small">{t('ui.academy.research_where')}</span>
                   : <div class="row"><button class="btn compact" disabled={busy} onClick={() => act('academy.start_research', { research: p.id }, 'ui.academy.done_start')}>{t('ui.academy.begin')}</button></div>}
             </li>
           ))}

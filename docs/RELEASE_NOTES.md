@@ -1,5 +1,19 @@
 # Release Notes
 
+## 0.17.0 — A new face (2026-11-30, internal)
+
+* The whole game has been redrawn. Your time, the weather, your purse, your
+  health, mana and stress now sit at the top of the world — and hunger or
+  tiredness only show up when they matter.
+* Everything is one thumb away: World, Character, Journal, People, Bag and
+  More live along the bottom of the screen.
+* Your bag has shelves now — supplies, gear, books, materials — and you can
+  sort and search it. Shops open on their own page with your purse in view.
+* Scenes keep the page clean: tap the clock icon to read everything that
+  was said, or change the text size without leaving.
+* Settings are reachable mid-game: theme, text size, line spacing, motion,
+  vibration, how chatty notices are, and a minimal status bar.
+
 ## 0.16.0 — The first year (2026-11-30, internal)
 
 * Your letter arrives. The bells ring. Three hundred new students light their

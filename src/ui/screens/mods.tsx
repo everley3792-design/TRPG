@@ -127,7 +127,7 @@ function ModDetails(props: { t: Translate; m: ModEntry; busy: boolean; onToggle:
         {m.orderOverridden && <button class="btn compact" disabled={props.busy} onClick={props.onResetOrder}>{t('ui.mods.reset_order')}</button>}
         <button class="btn compact danger" disabled={props.busy} onClick={props.onRemove}>{t('ui.mods.uninstall')}</button>
       </div>
-      <p class="faint" style={{ fontSize: 'var(--fs-xs)', margin: 0 }}>{t('ui.mods.saves_note')}</p>
+      <p class="faint meta m0">{t('ui.mods.saves_note')}</p>
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
+import { Icon } from '../icons';
 import type { AttributePresetDef } from '../../kernel/content/schema';
 import { checkPointBuy, NAME_RE, POINT_BUY, pointBuyCost } from '../../kernel/core/character-rules';
 import { ATTRIBUTES, modifier, type Attribute } from '../../kernel/core/d20';
@@ -77,7 +78,7 @@ export function CreateCharacterScreen(props: { busy: boolean; onBack: () => void
             <button key={s.id} role="radio" aria-checked={species === s.id} class={`choice ${species === s.id ? 'selected' : ''}`} onClick={() => setSpecies(s.id)}>
               <span class="choice-head"><span class="choice-title">{t(s.name_key)}</span><span class="tag">{t('ui.create.lifespan', { years: s.lifespan })}</span></span>
               <span class="muted">{t(s.description_key)}</span>
-              {species === s.id && <span class="prose" style={{ fontSize: 'var(--fs-sm)' }}>{t(s.biology_key)}</span>}
+              {species === s.id && <span class="prose small">{t(s.biology_key)}</span>}
             </button>
           ))}
         </div>
@@ -139,7 +140,7 @@ export function CreateCharacterScreen(props: { busy: boolean; onBack: () => void
                 if (++n < 8) setTimeout(spin, 60); else setRolling(false);
               };
               spin();
-            }}>🎲 {t('ui.create.name_roll')}</button>
+            }}><Icon name="dice" size={18} /> {t('ui.create.name_roll')}</button>
           </div>
           <label class="field">
             <span class="eyebrow">{t('ui.create.age')}</span>
@@ -148,7 +149,7 @@ export function CreateCharacterScreen(props: { busy: boolean; onBack: () => void
               <span class="mono">{age}</span>
               <button class="btn compact" disabled={age >= sp.max_player_age} onClick={() => setAge(age + 1)}>+</button>
             </span>
-            <span class="faint" style={{ fontSize: 'var(--fs-xs)' }}>{t('ui.create.age_range', { min: sp.min_player_age, max: sp.max_player_age })}</span>
+            <span class="faint meta">{t('ui.create.age_range', { min: sp.min_player_age, max: sp.max_player_age })}</span>
           </label>
           <label class="check">
             <input type="checkbox" checked={adult} onChange={(e) => setAdult((e.target as HTMLInputElement).checked)} />
@@ -161,7 +162,7 @@ export function CreateCharacterScreen(props: { busy: boolean; onBack: () => void
       {key === 'review' && (
         <section class="panel">
           <h3>{trimmed}</h3>
-          <p class="muted" style={{ margin: 0 }}>{t(sp.name_key)} · {t(bg.name_key)} · {t('ui.sheet.age', { age })}</p>
+          <p class="muted m0">{t(sp.name_key)} · {t(bg.name_key)} · {t('ui.sheet.age', { age })}</p>
           <dl class="kv">
             {ATTRIBUTES.map((a) => { const f = Math.max(1, Math.min(20, scores[a] + (sp.attribute_modifiers[a] ?? 0))); return <><dt>{t(`attr.${a}`)}</dt><dd class="mono">{f} ({sign(modifier(f))})</dd></>; })}
           </dl>

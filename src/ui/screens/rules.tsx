@@ -52,7 +52,7 @@ export function RulesScreen(props: { onBack: () => void }) {
                     </select>
                   )}
                 </div>
-                <span class="muted" style={{ fontSize: 'var(--fs-sm)' }}>{t(def.description_key)}</span>
+                <span class="muted small">{t(def.description_key)}</span>
                 {locked && <span class="tag">{t('ui.rules.locked')}</span>}
               </li>
             ))}

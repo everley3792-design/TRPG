@@ -34,7 +34,7 @@ export function DiagnosticsScreen(props: { onBack: () => void; log: LogEntry[] }
               {d.packs.map((p) => <li key={p.id}><span>{p.id} <span class="faint">{p.version}</span></span><span class="mono faint">{p.definitions} definitions · {p.hash}</span></li>)}
             </ul>
             <p class="eyebrow">{t('ui.diag.issues')}</p>
-            {d.contentIssues.length === 0 ? <p class="faint mono" style={{ margin: 0 }}>none</p> : (
+            {d.contentIssues.length === 0 ? <p class="faint mono m0">none</p> : (
               <ul class="list">{d.contentIssues.map((i) => <li><span class={`tag ${i.severity === 'error' ? 'bad' : 'warn'}`}>{i.severity}</span><span class="mono">{i.pack}/{i.path}: {i.message}</span></li>)}</ul>
             )}
           </section>
@@ -49,7 +49,7 @@ export function DiagnosticsScreen(props: { onBack: () => void; log: LogEntry[] }
           {d.session && (
             <section class="panel">
               <p class="eyebrow">{t('ui.harness.events')}</p>
-              {d.session.recentEvents.length === 0 ? <p class="faint" style={{ margin: 0 }}>{t('ui.harness.no_events')}</p> : (
+              {d.session.recentEvents.length === 0 ? <p class="faint m0">{t('ui.harness.no_events')}</p> : (
                 <ul class="list">
                   {d.session.recentEvents.map((e) => <li key={e.event_id}><span class="event-type">{e.type}</span><span class="mono faint">{e.event_id} · {e.action_id} · minute {e.world_minute}{e.status !== 'delivered' ? ` · ${e.status}` : ''}</span></li>)}
                 </ul>
@@ -58,7 +58,7 @@ export function DiagnosticsScreen(props: { onBack: () => void; log: LogEntry[] }
           )}
           <section class="panel">
             <p class="eyebrow">{t('ui.diag.log')}</p>
-            {props.log.length === 0 ? <p class="faint mono" style={{ margin: 0 }}>no warnings or errors</p> : (
+            {props.log.length === 0 ? <p class="faint mono m0">no warnings or errors</p> : (
               <ul class="list">{props.log.slice(-30).reverse().map((e) => <li key={e.seq}><span class={`tag ${e.level === 'error' ? 'bad' : 'warn'}`}>{e.level} · {e.scope}</span><span class="mono">{e.message}{e.data ? ` ${JSON.stringify(e.data)}` : ''}</span></li>)}</ul>
             )}
           </section>

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'preact/hooks';
 import type { CheckOutcome } from '../../kernel/modules/dice/dice.module';
 import { useT } from '../i18n';
 
-import { reducedMotion } from '../settings';
+import { haptic, reducedMotion } from '../settings';
 const sign = (n: number) => (n >= 0 ? `+${n}` : `${n}`);
 
 /** A check, shown in full: the die, every bonus, the DC and the outcome. The roll animates unless motion is reduced. */
@@ -19,6 +19,8 @@ export function DiceCard({ check, skillName }: { check: CheckOutcome; skillName?
     return () => clearInterval(id);
   }, []);
   const settled = face !== null && face > 0;
+  // The roll lands: a firmer pulse for a natural 20 or 1.
+  useEffect(() => { if (settled) haptic(check.natural === 20 || check.natural === 1 ? 'crit' : 'tap'); }, [settled]);
   const shown = face === null ? '·' : Math.abs(face);
   return (
     <section class={`dice-card ${settled ? `settled ${check.outcome}` : 'rolling'}`} aria-live="polite" aria-busy={!settled}>

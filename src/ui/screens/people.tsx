@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useMemo, useState } from 'preact/hooks';
 import type { CheckOutcome } from '../../kernel/modules/dice/dice.module';
 import type { InventoryView } from '../../kernel/modules/inventory/inventory.module';
 import { DiceCard } from '../components/dice';
-import { Confirm, TopBar } from '../components';
+import { Badge, Chips, Confirm, EmptyState, Loading, SearchField, Tabs, TopBar } from '../components';
+import { Icon } from '../icons';
 import { useT, type Translate } from '../i18n';
 import { useServices } from '../kernel-context';
 import { PersonClose } from './person-close';
@@ -18,7 +19,6 @@ interface Person {
 interface KnownPerson { id: string; name_key: string; epithet_key: string; attitude: string; stage: string; here: boolean }
 interface SocialResult { action: string; attitude: string; check?: CheckOutcome; reaction?: string; learned?: string | null; landed?: boolean; diminished?: boolean; heardOf?: string | null }
 
-const ATTITUDE_TONE: Record<string, string> = { hostile: 'bad', cold: 'bad', wary: 'warn', fond: 'warn', friendly: 'warn' };
 
 /** Turn memory params that name content (npc, topic, item) into words. */
 function memoryText(t: Translate, nameOf: (id: string) => string, m: Person['journal'][number]): string {
@@ -27,29 +27,60 @@ function memoryText(t: Translate, nameOf: (id: string) => string, m: Person['jou
   return t(m.text_key, params);
 }
 
-/** Everyone the player has been introduced to. */
+type PeopleFilter = 'all' | 'here' | 'close' | 'heart';
+const CLOSE = ['friendly', 'fond'];
+
+/** Everyone the player has been introduced to: search, and filters for who is here, who is close, and whom you are seeing. */
 export function PeopleScreen(props: { onBack: () => void; onPerson: (id: string) => void }) {
   const t = useT();
   const { kernel, fail } = useServices();
   const [people, setPeople] = useState<KnownPerson[] | null>(null);
-  useEffect(() => { kernel.api.query<KnownPerson[]>('social.people').then(setPeople).catch(fail); }, []);
+  const [romance, setRomance] = useState<Record<string, string>>({});
+  const [filter, setFilter] = useState<PeopleFilter>('all');
+  const [q, setQ] = useState('');
+  useEffect(() => {
+    kernel.api.query<KnownPerson[]>('social.people').then(setPeople).catch(fail);
+    kernel.api.query<{ npc: string; state: string }[]>('romance.all').then((r) => setRomance(Object.fromEntries(r.map((x) => [x.npc, x.state])))).catch(() => undefined);
+  }, []);
+  const seeing = (id: string) => ['courting', 'dating', 'partners'].includes(romance[id] ?? '');
+  const test: Record<PeopleFilter, (p: KnownPerson) => boolean> = { all: () => true, here: (p) => p.here, close: (p) => CLOSE.includes(p.attitude), heart: (p) => seeing(p.id) };
+  const shown = useMemo(() => {
+    const needle = q.trim().toLowerCase();
+    return (people ?? []).filter(test[filter]).filter((p) => !needle || `${t(p.name_key)} ${t(p.epithet_key)}`.toLowerCase().includes(needle))
+      .sort((a, b) => Number(b.here) - Number(a.here) || t(a.name_key).localeCompare(t(b.name_key)));
+  }, [people, filter, q, romance]);
+  if (!people) return <main class="screen"><TopBar title={t('ui.people.known_title')} /><Loading /></main>;
   return (
-    <main class="screen">
-      <TopBar title={t('ui.people.known_title')} onBack={props.onBack} />
-      {people && people.length === 0 && <p class="faint">{t('ui.people.known_none')}</p>}
-      <ul class="list">
-        {people?.map((p) => (
-          <li key={p.id}>
-            <button class="btn" onClick={() => props.onPerson(p.id)}>
-              <span>{t(p.name_key)} <span class="faint">· {t(p.epithet_key)}</span></span>
-              <span class={`tag ${ATTITUDE_TONE[p.attitude] ?? ''}`}>{t(`social.attitude.${p.attitude}`)}{p.here ? ` · ${t('ui.people.here')}` : ''}</span>
-            </button>
-          </li>
-        ))}
-      </ul>
+    <main class="screen people-screen">
+      <TopBar title={t('ui.people.known_title')} />
+      {people.length === 0 ? <EmptyState icon="people" title={t('ui.people.known_none')} hint={t('ui.people.known_none_hint')} /> : (
+        <>
+          {people.length > 6 && <SearchField value={q} onInput={setQ} label={t('ui.people.search')} />}
+          <Chips label={t('ui.people.filter')} value={filter} onChange={setFilter}
+            options={(['all', 'here', 'close', 'heart'] as const).map((f) => ({ id: f, label: t(`ui.people.filter.${f}`), count: people.filter(test[f]).length }))} />
+          {shown.length === 0 ? <EmptyState icon="search" title={t('ui.people.no_match')} /> : (
+            <ul class="person-list">
+              {shown.map((p) => (
+                <li key={p.id}>
+                  <button class="person-row" onClick={() => props.onPerson(p.id)}>
+                    <span class={`presence ${p.here ? 'here' : ''}`} aria-hidden="true" />
+                    <span class="person-main">
+                      <span class="person-name">{t(p.name_key)}{seeing(p.id) && <Icon name="heart" size={14} label={t(`ui.romance.state.${romance[p.id]}`)} class="heart" />}</span>
+                      <span class="meta">{t(p.epithet_key)}{p.here ? ` · ${t('ui.people.here')}` : ''}</span>
+                    </span>
+                    <Badge tone={ATTITUDE_BADGE[p.attitude]}>{t(`social.attitude.${p.attitude}`)}</Badge>
+                    <Icon name="chevron" size={16} />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </>
+      )}
     </main>
   );
 }
+const ATTITUDE_BADGE: Record<string, 'warn' | 'bad' | 'good' | 'info' | undefined> = { hostile: 'bad', cold: 'bad', wary: 'warn', pleasant: 'info', friendly: 'good', fond: 'good' };
 
 /** One person: what you know of them, how they seem to regard you, and what you can say or give. */
 export function PersonScreen(props: { npc: string; onBack: () => void; onDialogue: () => void }) {
@@ -63,6 +94,7 @@ export function PersonScreen(props: { npc: string; onBack: () => void; onDialogu
   const [rude, setRude] = useState(false);
   const [offers, setOffers] = useState<{ dialogue: string; label_key: string }[]>([]);
   const [busy, setBusy] = useState(false);
+  const [tab, setTab] = useState<'talk' | 'about'>('talk');
 
   const load = async () => {
     const [person, inventory, o] = await Promise.all([kernel.api.query<Person | null>('social.person', { npc: props.npc }), kernel.api.query<InventoryView>('inventory.of'), kernel.api.query<{ dialogue: string; label_key: string }[]>('story.offers', { npc: props.npc })]);
@@ -93,7 +125,7 @@ export function PersonScreen(props: { npc: string; onBack: () => void; onDialogu
     } catch (e) { fail(e); } finally { setBusy(false); }
   };
 
-  if (!p) return <main class="screen"><TopBar onBack={props.onBack} /></main>;
+  if (!p) return <main class="screen"><TopBar onBack={props.onBack} /><Loading /></main>;
   const title = p.name_key ? t(p.name_key) : t(p.epithet_key);
   const canTalk = p.here && p.awake;
   const equipped = new Set(Object.values(inv?.equipment ?? {}).map((i) => i.id));
@@ -101,10 +133,14 @@ export function PersonScreen(props: { npc: string; onBack: () => void; onDialogu
   return (
     <main class="screen">
       <TopBar eyebrow={p.name_key ? t(p.epithet_key) : undefined} title={title} onBack={props.onBack} />
-      <p class="prose muted">{t(p.description_key)}</p>
-      <p class={`tag ${ATTITUDE_TONE[p.attitude] ?? ''}`}>{t(`social.attitude.${p.attitude}`)} · {t(`social.stage.${p.stage}`)}</p>
-      {!p.here && <p class="faint">{t('ui.people.not_here')}</p>}
-      {p.here && !p.awake && <p class="faint">{t('social.asleep')}</p>}
+      <div class="row wrap person-status">
+        <Badge tone={ATTITUDE_BADGE[p.attitude]}>{t(`social.attitude.${p.attitude}`)}</Badge>
+        <Badge>{t(`social.stage.${p.stage}`)}</Badge>
+        {!p.here && <span class="meta">{t('ui.people.not_here')}</span>}
+        {p.here && !p.awake && <span class="meta">{t('social.asleep')}</span>}
+      </div>
+      <Tabs label={title} value={tab} onChange={setTab} tabs={[{ id: 'talk', label: t('ui.people.tab_talk'), icon: 'people' }, { id: 'about', label: t('ui.people.tab_about'), icon: 'journal' }]} />
+      {tab === 'about' && <p class="prose muted">{t(p.description_key)}</p>}
 
       {result && (
         <section class="panel" aria-live="polite">
@@ -116,7 +152,8 @@ export function PersonScreen(props: { npc: string; onBack: () => void; onDialogu
         </section>
       )}
 
-      {canTalk && offers.length > 0 && (
+      {tab === 'talk' && !canTalk && !result && <EmptyState icon="location" title={t(p.here ? 'social.asleep' : 'ui.people.not_here')} hint={t('ui.people.find_hint')} />}
+      {tab === 'talk' && canTalk && offers.length > 0 && (
         <section class="panel">
           <p class="eyebrow">{t('ui.people.conversations')}</p>
           <div class="menu">
@@ -125,18 +162,18 @@ export function PersonScreen(props: { npc: string; onBack: () => void; onDialogu
         </section>
       )}
 
-      {canTalk && (
+      {tab === 'talk' && canTalk && (
         <section class="panel">
           <p class="eyebrow">{t('ui.people.actions')}</p>
           {!p.known ? (
             <div class="menu"><button class="btn primary" disabled={busy} onClick={() => act('social.introduce', {})}>{t('ui.people.introduce')}<span class="hint">{t('ui.people.minutes', { minutes: 5 })}</span></button></div>
           ) : (
             <>
-              <p class="faint" style={{ margin: 0, fontSize: 'var(--fs-sm)' }}>{t('ui.people.talk_about')}</p>
+              <p class="faint small m0">{t('ui.people.talk_about')}</p>
               <div class="row wrap">
                 {topics.map((tp) => (
                   <button key={tp.id} class="btn compact" disabled={busy} onClick={() => act('social.chat', { topic: tp.id })}>
-                    {t(tp.name_key)}{p.likes.includes(tp.id) ? ' ♥' : p.dislikes.includes(tp.id) ? ' ✕' : ''}
+                    {t(tp.name_key)}{p.likes.includes(tp.id) ? <Icon name="heart" size={14} label={t('ui.people.likes')} class="heart" /> : p.dislikes.includes(tp.id) ? <Icon name="close" size={14} label={t('ui.people.dislikes')} class="dislike" /> : null}
                   </button>
                 ))}
               </div>
@@ -146,11 +183,11 @@ export function PersonScreen(props: { npc: string; onBack: () => void; onDialogu
               </div>
               {giftable.length > 0 && p.giftsToday < 2 && (
                 <>
-                  <p class="faint" style={{ margin: 0, fontSize: 'var(--fs-sm)' }}>{t('ui.people.give')}</p>
+                  <p class="faint small m0">{t('ui.people.give')}</p>
                   <div class="row wrap">
                     {giftable.map(({ item }) => (
                       <button key={item.id} class="btn compact" disabled={busy} onClick={() => act('social.gift', { item: item.id })}>
-                        {t(item.name_key)}{p.giftLikes.includes(item.id) ? ' ♥' : p.giftDislikes.includes(item.id) ? ' ✕' : ''}
+                        {t(item.name_key)}{p.giftLikes.includes(item.id) ? <Icon name="heart" size={14} label={t('ui.people.gift_likes')} class="heart" /> : p.giftDislikes.includes(item.id) ? <Icon name="close" size={14} label={t('ui.people.dislikes')} class="dislike" /> : null}
                       </button>
                     ))}
                   </div>
@@ -161,9 +198,10 @@ export function PersonScreen(props: { npc: string; onBack: () => void; onDialogu
         </section>
       )}
 
-      {p.known && <PersonClose npc={props.npc} here={p.here} awake={p.awake} onChanged={load} onDialogue={props.onDialogue} />}
+      {tab === 'talk' && p.known && <PersonClose npc={props.npc} here={p.here} awake={p.awake} onChanged={load} onDialogue={props.onDialogue} />}
 
-      {p.known && (p.likes.length > 0 || p.dislikes.length > 0 || p.giftLikes.length > 0) && (
+      {tab === 'about' && !p.known && <EmptyState icon="people" title={t('ui.people.not_introduced')} />}
+      {tab === 'about' && p.known && (p.likes.length > 0 || p.dislikes.length > 0 || p.giftLikes.length > 0) && (
         <section class="panel">
           <p class="eyebrow">{t('ui.people.what_you_know')}</p>
           <dl class="kv">
@@ -174,17 +212,17 @@ export function PersonScreen(props: { npc: string; onBack: () => void; onDialogu
         </section>
       )}
 
-      {p.ties.length > 0 && (
+      {tab === 'about' && p.ties.length > 0 && (
         <section class="panel">
           <p class="eyebrow">{t('ui.people.ties')}</p>
           <ul class="list">{p.ties.map((x) => <li key={x.other + x.type}>{nameOf(x.other)} <span class="faint">· {t(`social.tie.${x.type}`)}</span></li>)}</ul>
         </section>
       )}
 
-      {p.journal.length > 0 && (
+      {tab === 'about' && p.journal.length > 0 && (
         <section class="panel">
           <p class="eyebrow">{t('ui.people.journal')}</p>
-          <ul class="list">{p.journal.map((m) => <li key={m.at + m.text_key} class="muted" style={{ fontSize: 'var(--fs-sm)' }}>{memoryText(t, nameOf, m)}</li>)}</ul>
+          <ul class="list">{p.journal.map((m) => <li key={m.at + m.text_key} class="muted small">{memoryText(t, nameOf, m)}</li>)}</ul>
         </section>
       )}
 
