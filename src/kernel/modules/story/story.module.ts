@@ -123,6 +123,12 @@ function resolver(ctx: QueryContext): Resolver {
     seen: (key) => seenCount(ctx, key),
     sinceSeen: (key) => { const t = lastSeen(ctx, key); return t === null ? null : ctx.worldMinute() - t; },
     minutesPerDay: () => minutesPerDay(ctx),
+    reputation: (f) => (ctx.hasQuery('factions.reputation') ? ctx.query<number>('factions.reputation', { faction: f }) : 0),
+    courseStatus: (c) => (ctx.hasQuery('academy.course_status') ? ctx.query<'enrolled' | 'passed' | 'failed' | null>('academy.course_status', { course: c }) : null),
+    holdsJob: (j) => ctx.hasQuery('work.holds') && ctx.query<boolean>('work.holds', { job: j }),
+    inClub: (c) => ctx.hasQuery('academy.in_club') && ctx.query<boolean>('academy.in_club', { club: c }),
+    researched: (id) => ctx.hasQuery('academy.researched') && ctx.query<boolean>('academy.researched', { id }),
+    population: (id) => (ctx.hasQuery('ecosystem.share') ? ctx.query<number>('ecosystem.share', { id }) : 0),
   };
 }
 const holds = (ctx: QueryContext, c: Condition | undefined) => !c || evaluate(c, resolver(ctx));
@@ -222,6 +228,9 @@ export const storyModule: GameModule = {
         else if ('experience' in e) ctx.dispatch('character.gain_experience', { entity: PLAYER, amount: e.experience, source: 'story' });
         else if ('combat' in e) { end(ctx); ctx.dispatch('combat.start', { encounter: e.combat }); }
         else if ('chronicle' in e) chronicle(ctx, 'note', e.chronicle.text_key, npc ? { npc } : {}, e.chronicle.importance);
+        else if ('reputation' in e) ctx.dispatch('factions.adjust', { faction: e.reputation.faction, delta: e.reputation.delta, reason: 'story' });
+        else if ('discover' in e) ctx.dispatch('world.discover', { entity: PLAYER, location: e.discover });
+        else if ('population' in e) ctx.dispatch('ecosystem.adjust', { population: e.population.id, share: e.population.delta, reason: 'story' });
       }
     }
 
@@ -300,13 +309,13 @@ export const storyModule: GameModule = {
     }
 
     // ── story events ──
-    function fireEvents(ctx: CommandContext, trigger: 'start' | 'arrive' | 'hour', location: string | null): void {
+    function fireEvents(ctx: CommandContext, trigger: 'start' | 'arrive' | 'hour' | 'victory', location: string | null, encounter: string | null = null): void {
       if (conv(ctx) || inCombat(ctx) || isDead(ctx)) return;
       const asleep = activityOf(ctx, PLAYER) === SLEEP;
       const here = where(ctx, PLAYER);
       const day = minutesPerDay(ctx);
       const candidates = api.content.list('story_event')
-        .filter((e) => e.trigger === trigger)
+        .filter((e) => e.trigger === trigger && (trigger !== 'victory' || e.encounter === encounter))
         .filter((e) => !e.location || e.location === (trigger === 'arrive' ? location : here))
         .filter((e) => !(asleep && !e.wakes))
         .filter((e) => !(e.once && seenCount(ctx, e.id) > 0))
@@ -332,6 +341,14 @@ export const storyModule: GameModule = {
       schema: z.strictObject({}),
       validate: (ctx) => (ctx.source === 'player' ? 'Not a player action' : null),
       execute(ctx) { fireEvents(ctx, 'start', where(ctx, PLAYER)); return { active: !!conv(ctx) }; },
+    });
+
+    /** Other modules run content effects (research rewards, job milestones…) through the same executor. */
+    api.command({
+      type: 'story.apply', owner: 'story', unlogged: true,
+      schema: z.strictObject({ effects: z.array(z.unknown()), npc: z.string().optional() }),
+      validate: (ctx) => (ctx.source === 'player' ? 'Not a player action' : null),
+      execute(ctx, p) { applyEffects(ctx, p.effects as Effect[], p.npc ?? null); evaluateQuests(ctx); return null; },
     });
 
     // ── gate ──
@@ -485,9 +502,11 @@ export const storyModule: GameModule = {
       for (const [k, v] of Object.entries(params)) {
         if (typeof v !== 'string') { out[k] = v; continue; }
         const npc = ctx.content.get('npc', v);
-        const item = ctx.content.get('item', v);
-        if (npc) out[`${k}_key`] = ctx.query<boolean>('knowledge.has', { entity: PLAYER, key: `npc.name:${v}` }) ? npc.name_key : npc.epithet_key;
-        else if (item) out[`${k}_key`] = item.name_key;
+        if (npc) { out[`${k}_key`] = ctx.query<boolean>('knowledge.has', { entity: PLAYER, key: `npc.name:${v}` }) ? npc.name_key : npc.epithet_key; continue; }
+        // Any other named content (items, courses, jobs, homes, factions, places…) by its name.
+        const named = (['item', 'course', 'club', 'research', 'job', 'residence', 'faction', 'location', 'population', 'recipe', 'crop'] as const)
+          .map((t) => ctx.content.get(t, v) as { name_key?: string } | undefined).find((d) => d?.name_key);
+        if (named) out[`${k}_key`] = named.name_key!;
         else out[k] = v;
       }
       return out;
@@ -508,6 +527,8 @@ export const storyModule: GameModule = {
     });
 
     api.query('story.seen', (ctx, a: { key: string }) => seenCount(ctx, a.key));
+    /** Evaluate a content condition (for other modules' content: club entry, research prerequisites…). */
+    api.query('story.holds', (ctx, a: { condition: Condition }) => holds(ctx, a.condition));
 
     // ── triggers ──
     api.on('world.travel_completed', (ctx, ev) => {
@@ -524,6 +545,12 @@ export const storyModule: GameModule = {
       if (Math.floor(to / mph) > Math.floor(from / mph)) fireEvents(ctx, 'hour', null);
     }, { order: 90 });
 
+    // Winning a fight can open the next scene (the guardian falls; what it guarded is yours).
+    api.on('combat.ended', (ctx, ev) => {
+      const p = ev.payload as { encounter: string; result: string };
+      if (p.result === 'won') fireEvents(ctx, 'victory', where(ctx, PLAYER), p.encounter);
+    }, { order: 92 });
+
     for (const type of ['inventory.item_acquired', 'inventory.item_used', 'world.flag_changed', 'relationships.stage_changed', 'knowledge.learned', 'character.skill_improved', 'social.interacted', 'combat.ended', 'world.entity_moved']) {
       api.on(type, (ctx, ev) => {
         if (type === 'world.entity_moved' && (ev.payload as { entity: string }).entity !== PLAYER) return;
@@ -533,6 +560,25 @@ export const storyModule: GameModule = {
     }
     // Taking an item away can complete an objective too ("hand it over"): inventory has no "removed" event, but the
     // dialogue that took it always raises story events, which re-evaluate.
+
+    // The life the player builds leaves its mark in the chronicle too.
+    const lifeLines: [string, (p: Record<string, unknown>) => [string, Record<string, string | number>, number] | null][] = [
+      ['academy.exam_taken', (p) => [p['passed'] ? 'chronicle.exam_passed' : 'chronicle.exam_failed', { course: p['course'] as string, grade: p['grade'] as string }, 3]],
+      ['academy.term_ended', (p) => ((p['failed'] as string[]).length ? ['chronicle.exams_missed', { count: (p['failed'] as string[]).length }, 3] : null)],
+      ['academy.research_completed', (p) => ['chronicle.research_done', { research: p['research'] as string }, 4]],
+      ['academy.club_joined', (p) => ['chronicle.club_joined', { club: p['club'] as string }, 2]],
+      ['work.hired', (p) => ['chronicle.hired', { job: p['job'] as string }, 3]],
+      ['work.dismissed', (p) => ['chronicle.dismissed', { job: p['job'] as string }, 4]],
+      ['housing.moved_in', (p) => ['chronicle.moved_in', { home: p['residence'] as string }, 3]],
+      ['housing.evicted', (p) => ['chronicle.evicted', { home: p['residence'] as string }, 4]],
+      ['factions.reputation_changed', (p) => (p['rankChanged'] ? ['chronicle.rank_changed', { faction: p['faction'] as string, rank_key: p['rank'] as string }, 3] : null)],
+      ['ecosystem.collapsed', (p) => ['chronicle.population_collapsed', { population: p['population'] as string }, 3]],
+      ['farming.ripe', (p) => ['chronicle.crop_ripe', { crop: p['crop'] as string }, 1]],
+      ['farming.withered', (p) => ['chronicle.crop_withered', { crop: p['crop'] as string }, 2]],
+    ];
+    for (const [type, line] of lifeLines) {
+      api.on(type, (ctx, ev) => { const l = line(ev.payload as Record<string, unknown>); if (l) chronicle(ctx, type.startsWith('academy.exam') || type.startsWith('work') ? 'note' : 'event', ...l); }, { order: 95 });
+    }
 
     // Ambient life the player witnesses becomes part of their chronicle (briefly).
     api.on('social.npcs_talked', (ctx, ev) => {

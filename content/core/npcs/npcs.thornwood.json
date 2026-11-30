@@ -1,0 +1,45 @@
+{
+  "type": "npc",
+  "definitions": [
+    {
+      "id": "npc.corin_vale",
+      "name_key": "npc.corin_vale.name",
+      "epithet_key": "npc.corin_vale.epithet",
+      "description_key": "npc.corin_vale.desc",
+      "age": 42,
+      "adult": true,
+      "importance": "ordinary",
+      "home": "location.thornwood.hollow_oak",
+      "schedule": "schedule.warden",
+      "tags": [
+        "wardens"
+      ],
+      "personality": {
+        "sociability": -1,
+        "warmth": 0,
+        "curiosity": 1,
+        "discipline": 2,
+        "boldness": 2
+      },
+      "values": [
+        "duty",
+        "patience"
+      ],
+      "interests": [
+        "topic.weather",
+        "topic.travel",
+        "topic.plants"
+      ],
+      "dislikes": [
+        "topic.trade"
+      ],
+      "gift_likes": [
+        "item.wolf_pelt",
+        "item.trout_stew"
+      ],
+      "gift_dislikes": [
+        "category:weapon"
+      ]
+    }
+  ]
+}

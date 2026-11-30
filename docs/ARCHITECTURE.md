@@ -34,6 +34,8 @@ chosen fresh (ADR-0001).
 | Inventory, shops, conditions, combat; vitals and levels (Phase 2.2–2.3) | Implemented |
 | Knowledge, memory, relationships, social modules; NPC free will (Phase 3) | Implemented |
 | Story module: dialogue, story events, quests, chronicle (Phase 4) | Implemented |
+| Academy, work, housing, crafting, farming, gathering (Phases 5–6) | Implemented |
+| Factions, ecosystem, the Thornwood and the First Barrow, main story Act I (Phase 7) | Implemented |
 | UI shell (title, location view with region map, saves, diagnostics) | Implemented |
 | Android packaging (Capacitor 8, SDK 36, min SDK 24) | APK builds; **not yet installed on a device** |
 | CI (GitHub Actions: verify + APK artifact) | Written; first run happens on push |
@@ -55,7 +57,9 @@ chosen fresh (ADR-0001).
 │     modules/: session · clock · flags · world · rules ·   │
 │     needs · activities · weather · npcs · character ·     │
 │     dice · inventory · shops · conditions · combat ·      │
-│     knowledge · memory · relationships · social · story   │
+│     knowledge · memory · relationships · social · story · │
+│     factions · ecosystem · academy · work · housing ·     │
+│     crafting · farming · gathering                        │
 │   ContentRegistry (static definitions, immutable)         │
 │   SaveService → ByteStorage (proxied to the UI thread)    │
 └───────────────────────────────────────────────────────────┘
@@ -96,6 +100,13 @@ Rules (enforced by `tests/architecture/boundaries.test.ts`):
 | Event memories | `memory` | `memories` |
 | Regard between entities; social ties | `relationships` | `relationships`, `social_ties` |
 | Conversations, gifts, NPC social life, gossip | `social` | — (acts through the owners above) |
+| Courses, attendance, clubs, research | `academy` | `enrollments`, `academy_attendance`, `club_members`, `research_projects` |
+| Jobs | `work` | `employment` |
+| Homes and rent | `housing` | `tenancies` (storage: inventory of `storage:<home>`) |
+| Garden plots | `farming` | `plots` |
+| Reputation | `factions` | `reputation` |
+| Wild populations | `ecosystem` | `populations` |
+| Recipes, harvests | `crafting`, `gathering` | — (content, knowledge, inventory, ecosystem) |
 | Dialogue in progress, story history, quests, chronicle | `story` | `story_meta`, `story_conversation`, `story_seen`, `quests`, `quest_objectives`, `chronicle` |
 | RNG stream state, id counters, action log, event log | kernel runtime | `rng_streams`, `id_counters`, `action_log`, `event_log` |
 | Schema version | migrator | `schema_migrations` |
@@ -184,6 +195,7 @@ each module's `onLoad(ctx)` for upgrades that need content.
 | 50 | shops | daily restock |
 | 60 | character | hourly regeneration |
 | 70 | memory | fading memories lose importance every three days |
+| — | ecosystem (25), farming (35), academy (45), housing (55) | on `time.day_started`: populations grow and are eaten; plots grow, wither, ripen; unexamined courses fail at term's end; rent falls due |
 | 90 | story | re-evaluate quests; at hour boundaries fire `hour` story events (also on `world.travel_completed`: `arrive` events) |
 
 **Simulation pipeline (Part 3.3).** Phase 0 provides its spine:

@@ -41,6 +41,13 @@ Migrations are append-only; never edit a shipped migration.
 | `story_seen(key, count, first_at, last_at)` | story | *(schema 9)* `dialogue.x` finished, `dialogue.x:node` reached, `dialogue.x:node:choice` chosen, `story_event.y` fired |
 | `quests(quest_id, status active/completed/failed, stage_id, started_at, updated_at, ended_at)`, `quest_objectives(quest_id, stage_id, objective_id, done_at)` | story | *(schema 9)* A quest runs once |
 | `chronicle(entry_id, at, kind quest/choice/event/ambient/note, text_key, params JSON, location_id, importance 1–5)` | story | *(schema 9)* Ambient entries capped at 300 |
+| `enrollments(course_id, term, status enrolled/dropped/passed/failed, attended, score, grade, enrolled_at, ended_at)` | academy | *(schema 10)* term = year × 4 + season |
+| `academy_attendance(kind class/club, ref_id, day, slot, at)`, `club_members(club_id, joined_at, meetings)`, `research_projects(research_id, status, hours, started_at, completed_at)` | academy | *(schema 10)* |
+| `employment(job_id, status employed/quit/dismissed, hired_at, shifts, earned, performance, last_shift_day)` | work | *(schema 10)* |
+| `tenancies(residence_id, status active/ended, since, paid_until, ended_at)` | housing | *(schema 10)* Storage is the inventory of `storage:<residence>` |
+| `plots(plot_id, location_id, crop_id, planted_at, last_watered, growth, status)` | farming | *(schema 10)* `plot_id` = `<location>#n` |
+| `reputation(faction_id, value −100…100, updated_at)` | factions | *(schema 10)* |
+| `populations(population_id, value ≥ 0, updated_day)` | ecosystem | *(schema 10)* |
 
 Retention: `GameRuntime.prune()` runs before each save and keeps the latest
 5,000 actions and 10,000 non-deduplicated events. Dedupe-keyed events are
@@ -65,10 +72,21 @@ never pruned.
 | `npc` | `name_key`, `epithet_key`, `description_key`, `age`, **`adult` (explicit)**, `importance` (important/ordinary), `home`, `schedule`, `tags`, `personality{sociability, warmth, curiosity, discipline, boldness}` (−3…3), `values[]`, `interests[]`/`dislikes[]` (topics), `gift_likes[]`/`gift_dislikes[]` (item ids or `category:<c>`) | Every place in the schedule reachable from home; topics exist |
 | `topic` | `name_key`, `place_tags[]` (where people interested in it like to spend free time) | |
 | `dialogue` | `npc?`, `offer{label_key, conditions?, priority, once}?`, `start`, `nodes{id: {speaker?, text_key, effects[], next \| choices[{id, text_key, conditions?, show_locked, once, effects[], next \| check{attribute, skill?, dc, label_key, success, failure, partial?, critical_failure?}, chronicle_key?}] \| end}}` | Graph checked on parse (targets exist, all reachable, one way on); `next: "end"` on a choice closes the conversation |
-| `story_event` | `trigger` start/arrive/hour, `location?`, `conditions?`, `chance`, `priority`, `once`, `cooldown_days?`, `wakes`, `dialogue?` or `text_key`, `effects[]` | |
+| `story_event` | `trigger` start/arrive/hour/victory (`encounter`), `location?`, `conditions?`, `chance`, `priority`, `once`, `cooldown_days?`, `wakes`, `dialogue?` or `text_key`, `effects[]` | |
+| `department` | `name_key`, `description_key`, `location` | |
+| `course` | `department`, `name_key`, `description_key`, `instructor_key`, `skill`, `location`, `sessions[{weekday, from, to}]`, `credits` 1–4, `requires{skill, level}`, `xp_per_session`, `exam{attribute, dc, label_key}`, `terms[]` | |
+| `club` | `name_key`, `description_key`, `location`, `meets[]`, `skill`, `xp_per_meeting`, `members[]`, `dues`, `join_conditions` | |
+| `research` | `name_key`, `description_key`, `skill`, `level`, `hours`, `location_tags[]`, `check{attribute, dc, label_key}`, `rewards[effects]`, `completion_key`, `conditions` | |
+| `job` | `name_key`, `description_key`, `employer`, `location`, `shifts[{weekdays[], from, to}]`, `wage`, `skill`, `attribute`, `dc`, `requires{skill, level, regard, reputation}`, `faction` | |
+| `residence` | `name_key`, `description_key`, `location`, `rent_per_week`, `comfort` 0.6–1.6, `storage_kg`, `landlord`, `starting` | |
+| `recipe` | `name_key`, `kind` cooking/crafting/alchemy, `inputs[]`, `outputs[]`, `skill`, `attribute`, `dc`, `minutes`, `station_tags[]`, `level` | Level > 0 needs knowledge `recipe:<id>` |
+| `crop` | `name_key`, `seed`, `days`, `seasons[]`, `water_every`, `harvest{item, min, max}` | |
+| `harvest_table` | `name_key`, `kind` fishing/foraging/mining/trapping, `location_tags[]`, `hours`, `skill`, `attribute`, `dc`, `minutes`, `tool`, `entries[{item, weight, seasons, min_level, population}]` | |
+| `faction` | `name_key`, `description_key`, `ranks[{min, name_key}]`, `members[]`, `initial` | |
+| `population` | `name_key`, `region`, `kind`, `capacity`, `initial`, `growth`, `prey`, `predation` | |
 | `quest` | `name_key`, `summary_key`, `giver?`, `category` main/side/personal, `stages[{id, journal_key, objectives[{id, text_key, condition, optional}], on_complete[], next?}]`, `on_complete[]`, `on_fail[]`, `fail_if?`, `deadline_days?`, `completion_key`, `failure_key?` | Stages and `next` checked |
-| *conditions* | `all`/`any`/`not`, `flag{eq,gte,lte}`, `quest{status,stage}`, `regard{npc,variable,gte,lte,stage}`, `knows`, `item{count}`, `money`, `hours[from,to)`, `weekday[]`, `day{gte,lte}`, `at`, `in_region`, `present`, `visited`, `skill{level}`, `attribute{score}`, `need{gte,lte}`, `seen{count,within_days}` | Unknown `seen` keys and quest stages are load errors |
-| *effects* | `set_flag`, `add_flag`, `regard`, `npc_regard`, `tie`, `meet`, `give`, `take`, `money`, `learn`, `npc_remembers`, `start_quest`, `quest_stage`, `complete_quest`, `fail_quest`, `advance`, `need`, `practice`, `experience`, `combat`, `chronicle` | Flags set by stories must be owned by `story` |
+| *conditions* | `all`/`any`/`not`, `flag{eq,gte,lte}`, `quest{status,stage}`, `regard{npc,variable,gte,lte,stage}`, `knows`, `item{count}`, `money`, `hours[from,to)`, `weekday[]`, `day{gte,lte}`, `at`, `in_region`, `present`, `visited`, `skill{level}`, `attribute{score}`, `need{gte,lte}`, `seen{count,within_days}`, `reputation{faction,gte,lte}`, `course{id,status}`, `job`, `club`, `research`, `population{id,gte,lte}` | Unknown `seen` keys and quest stages are load errors |
+| *effects* | `set_flag`, `add_flag`, `regard`, `npc_regard`, `tie`, `meet`, `give`, `take`, `money`, `learn`, `npc_remembers`, `start_quest`, `quest_stage`, `complete_quest`, `fail_quest`, `advance`, `need`, `practice`, `experience`, `combat`, `chronicle`, `reputation`, `discover`, `population` | Flags set by stories must be owned by `story` |
 | `social_tie` | `a`, `b` (NPCs), `type`, `values{affection, trust, respect, familiarity}`, optional `b_to_a` | Seeded once per world (new worlds and on load) |
 | `skill` | `name_key`, `description_key`, `attribute`, `category` | 36 in core |
 | `species` | `name_key`, `description_key`, `biology_key`, `playable`, `lifespan`, `maturity_age`, `min_player_age` (≥ 18, ≥ maturity), `max_player_age`, `attribute_modifiers`, `need_multipliers`, `temperature_tolerance{cold, heat}` | Modifiers within ±2, total ≤ +2 |
@@ -89,6 +107,5 @@ string keys dotted lowercase with at least one dot.
 
 ## Planned tables (not yet created)
 
-Per GDD Part 20.6: `players`, `faction_memberships`, `properties`,
-`households`, `academic_records`, … Each will arrive with
+Per GDD Part 20.6: `players`, `properties` (owned, not rented), `households`, … Each will arrive with
 its owning module and a new migration.

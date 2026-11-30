@@ -15,7 +15,12 @@ export function CharacterSheetScreen(props: { onBack: () => void }) {
   const { kernel, fail } = useServices();
   const [c, setC] = useState<CharacterSheet | null>(null);
   const [v, setV] = useState<Vitals | null>(null);
-  const load = () => Promise.all([kernel.api.query<CharacterSheet | null>('character.sheet'), kernel.api.query<Vitals | null>('character.vitals')]).then(([a, b]) => { setC(a); setV(b); }, fail);
+  const [standing, setStanding] = useState<{ id: string; name_key: string; value: number; rank_key: string }[]>([]);
+  const [record, setRecord] = useState<{ gpa: number | null; creditsEarned: number } | null>(null);
+  const [jobs, setJobs] = useState<{ id: string; name_key: string; status: string | null; shifts_worked: number; earned: number }[]>([]);
+  const load = () => Promise.all([kernel.api.query<CharacterSheet | null>('character.sheet'), kernel.api.query<Vitals | null>('character.vitals'),
+    kernel.api.query<typeof standing>('factions.all'), kernel.api.query<{ gpa: number | null; creditsEarned: number }>('academy.transcript'), kernel.api.query<typeof jobs>('work.jobs')])
+    .then(([a, b, f, r, j]) => { setC(a); setV(b); setStanding(f); setRecord(r); setJobs(j.filter((x) => x.status === 'employed')); }, fail);
   useEffect(() => { void load(); }, []);
   const raise = async (attribute: string) => { const out = await kernel.api.dispatch('character.raise_attribute', { attribute }); if (out.ok) await load(); };
   if (!c) return <main class="screen"><TopBar title={t('ui.sheet.title')} onBack={props.onBack} /><p class="faint">{t('ui.common.loading')}</p></main>;
@@ -37,6 +42,14 @@ export function CharacterSheetScreen(props: { onBack: () => void }) {
           {v.nextLevel && <p class="mono faint" style={{ margin: 0 }}>{t('ui.sheet.xp_level', { xp: v.experience, next: v.nextLevel })}</p>}
         </section>
       )}
+      <section class="panel">
+        <p class="eyebrow">{t('ui.sheet.standing')}</p>
+        <dl class="kv">
+          {standing.map((f) => <><dt>{t(f.name_key)}</dt><dd>{t(f.rank_key)} <span class="mono faint">{f.value > 0 ? '+' : ''}{Math.round(f.value)}</span></dd></>)}
+          {record && <><dt>{t('ui.academy.gpa')}</dt><dd class="mono">{record.gpa ?? '—'} · {t('ui.academy.cr', { n: record.creditsEarned })}</dd></>}
+          {jobs.map((j) => <><dt>{t(j.name_key)}</dt><dd class="mono faint">{t('ui.sheet.job_line', { n: j.shifts_worked, copper: j.earned })}</dd></>)}
+        </dl>
+      </section>
       <section class="panel">
         <p class="eyebrow">{t('ui.sheet.attributes')}</p>
         {v && v.attributePoints > 0 && <p class="tag warn">{t('ui.sheet.points', { n: v.attributePoints })}</p>}

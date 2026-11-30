@@ -10,6 +10,7 @@
  *
  * Commands  activities.perform { activity, minutes? | untilFull? }   (player)
  *           activities.set { entity, activity } / activities.clear { entity }   (modules)
+ *           activities.spend { activity, minutes }   (modules: classes, shifts, crafting… — time passes doing it, interruptible)
  * Queries   activities.current { entity }   activities.available { entity? }
  * Events    activities.completed { entity, activity, minutes, stoppedEarly }
  *
@@ -89,6 +90,7 @@ function blocker(ctx: QueryContext, entity: string, def: ActivityDef): Available
     const n = needValue(ctx, entity, def.refuse_if_above.need);
     if (n && n.enabled && n.value >= def.refuse_if_above.value) return { key: def.refuse_if_above.reason_key };
   }
+  if (def.requires_home && entity === PLAYER && ctx.hasQuery('housing.may_rest') && !ctx.query<{ allowed: boolean }>('housing.may_rest', { entity }).allowed) return { key: 'housing.not_your_bed' };
   if ((def.check || def.practice) && ctx.hasQuery('character.sheet') && !ctx.query('character.sheet', { entity })) return { key: 'ui.activity.needs_character' };
   return null;
 }
@@ -218,6 +220,31 @@ export const activitiesModule: GameModule = {
         const prev = current(ctx.db, p.entity)?.activity_id ?? null;
         ctx.db.run('INSERT INTO entity_activity (entity_id, activity_id, started_at) VALUES (?, ?, ?) ON CONFLICT(entity_id) DO UPDATE SET activity_id = excluded.activity_id, started_at = excluded.started_at', [p.entity, p.activity, ctx.worldMinute()]);
         return { previous: prev };
+      },
+    });
+
+    /**
+     * For other modules' timed actions (a class, a work shift, a recipe): the player does `activity`
+     * for up to `minutes` — its need rates apply, time passes hour by hour, and a scene or a fight stops it.
+     */
+    api.command({
+      type: 'activities.spend',
+      owner: 'activities',
+      unlogged: true,
+      schema: z.strictObject({ activity: z.string(), minutes: z.number().int().min(1).max(MAX_MINUTES) }),
+      validate: (ctx, p) => (ctx.source === 'player' ? 'Not a player action' : !api.content.get('activity', p.activity) ? `Unknown activity "${p.activity}"` : current(ctx.db, PLAYER) ? 'Already busy' : null),
+      execute(ctx, p) {
+        ctx.db.run('INSERT INTO entity_activity (entity_id, activity_id, started_at) VALUES (?, ?, ?)', [PLAYER, p.activity, ctx.worldMinute()]);
+        let spent = 0;
+        let stoppedEarly = false;
+        for (let left = p.minutes; left > 0; left -= CHUNK_MINUTES) {
+          const step = Math.min(left, CHUNK_MINUTES);
+          ctx.dispatch('clock.advance', { minutes: step, reason: p.activity });
+          spent += step;
+          if (interrupted(ctx) && left > step) { stoppedEarly = true; break; }
+        }
+        ctx.db.run('DELETE FROM entity_activity WHERE entity_id = ?', [PLAYER]);
+        return { minutes: spent, stoppedEarly };
       },
     });
 

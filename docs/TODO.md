@@ -15,7 +15,8 @@
 5e. ~~Phase 3~~ — done in 0.8.0.
 5g. ~~Phase 4~~ — done in 0.9.0.
 5h. ~~Pair sampling; weather in free will; plan-based levels 3–4~~ — done in 0.9.0.
-5i. **Phase 5 — Aetherion Academy: departments, courses, exams, clubs, research** (next).
+5i. ~~Phases 5–7~~ — done in 0.12.0 (see KNOWN_ISSUES K27–K34 for what is partial).
+5j. **Phase 8 — romance routes, NPC–NPC romance, boundaries, mature-content settings** (next).
 5f. ~~Export/import save UI; settings screen~~ — 0.9.0 (Android export unverified).
 5b. Cheaper level-3 NPC handling before the cast grows past a few dozen.
 6. ~~Replace the Foundation Harness with the location view~~ — done in 0.2.0.

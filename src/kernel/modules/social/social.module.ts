@@ -248,7 +248,9 @@ export const socialModule: GameModule = {
         const npc = api.content.get('npc', p.npc)!;
         const c = check(ctx, 10, 'social.check.first_impression');
         const heard = ctx.query<number>('memory.opinion', { owner: npc.id, subject: PLAYER }); // −5…+5, from gossip
-        const affection = Math.round(band(c, 6, 3, 0, -3) + 2 * npc.personality.warmth + 3 * heard);
+        // Their faction's view of you colours the first impression too.
+        const standing = ctx.hasQuery('factions.standing') ? ctx.query<number>('factions.standing', { npc: npc.id }) : 0;
+        const affection = Math.round(band(c, 6, 3, 0, -3) + 2 * npc.personality.warmth + 3 * heard + standing / 10);
         adjust(ctx, npc.id, PLAYER, { familiarity: 8, affection, trust: Math.min(0, Math.round(heard * 2)) }, 'introduce');
         adjust(ctx, PLAYER, npc.id, { familiarity: 8 }, 'introduce');
         ctx.dispatch('knowledge.learn', { entity: PLAYER, key: nameKey(npc.id) });

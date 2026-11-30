@@ -1,0 +1,24 @@
+{
+  "type": "region",
+  "definitions": [
+    {
+      "id": "region.thornwood",
+      "name_key": "region.thornwood.name",
+      "description_key": "region.thornwood.desc",
+      "map": {
+        "x": 30,
+        "y": 62
+      },
+      "climate": "climate.veyra_highlands"
+    },
+    {
+      "id": "region.first_barrow",
+      "name_key": "region.first_barrow.name",
+      "description_key": "region.first_barrow.desc",
+      "map": {
+        "x": 22,
+        "y": 70
+      }
+    }
+  ]
+}

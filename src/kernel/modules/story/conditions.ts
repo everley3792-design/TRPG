@@ -26,6 +26,12 @@ export interface Resolver {
   /** Minutes since it last happened (null if never). */
   sinceSeen(key: string): number | null;
   minutesPerDay(): number;
+  reputation(faction: string): number;
+  courseStatus(course: string): 'enrolled' | 'passed' | 'failed' | null;
+  holdsJob(job: string): boolean;
+  inClub(club: string): boolean;
+  researched(id: string): boolean;
+  population(id: string): number;
 }
 
 const within = (v: number, c: { gte?: number | undefined; lte?: number | undefined }) => (c.gte === undefined || v >= c.gte) && (c.lte === undefined || v <= c.lte);
@@ -68,6 +74,12 @@ export function evaluate(c: Condition, r: Resolver): boolean {
   if ('skill' in c) return r.skill(c.skill) >= c.level;
   if ('attribute' in c) return r.attribute(c.attribute) >= c.score;
   if ('need' in c) { const v = r.need(c.need); return v !== null && within(v, c); }
+  if ('reputation' in c) return within(r.reputation(c.reputation.faction), c.reputation);
+  if ('course' in c) { const s = r.courseStatus(c.course.id); return s !== null && c.course.status.includes(s); }
+  if ('job' in c) return r.holdsJob(c.job);
+  if ('club' in c) return r.inClub(c.club);
+  if ('research' in c) return r.researched(c.research);
+  if ('population' in c) return within(r.population(c.population.id), c.population);
   if ('seen' in c) {
     if (r.seen(c.seen) < (c.count ?? 1)) return false;
     if (c.within_days === undefined) return true;

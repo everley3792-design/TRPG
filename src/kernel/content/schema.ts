@@ -8,6 +8,9 @@
 import { z } from 'zod';
 import { ATTRIBUTES, OUTCOMES } from '../core/d20';
 import { isValidRange, parseSemver } from '../core/semver';
+import { LIFE_REFERENCES, departmentSchema, courseSchema, clubSchema, researchSchema, jobSchema, residenceSchema, recipeSchema, cropSchema, harvestTableSchema, factionSchema, populationSchema, type DepartmentDef, type CourseDef, type ClubDef, type ResearchDef, type JobDef, type ResidenceDef, type RecipeDef, type CropDef, type HarvestTableDef, type FactionDef, type PopulationDef } from './life-schema';
+export type { DepartmentDef, CourseDef, ClubDef, ResearchDef, JobDef, ResidenceDef, RecipeDef, CropDef, HarvestTableDef, FactionDef, PopulationDef } from './life-schema';
+export type { DialogueDef, StoryEventDef, QuestDef } from './story-schema';
 import { dialogueRefs, dialogueSchema, questRefs, questSchema, storyEventRefs, storyEventSchema, type DialogueDef, type QuestDef, type StoryEventDef } from './story-schema';
 
 export const PACK_ID = /^[a-z][a-z0-9_-]{1,63}$/;
@@ -218,6 +221,8 @@ export const activitySchema = z.strictObject({
    * `free` (leisure, socialising) is time the NPC decides how to spend.
    */
   npc_role: z.enum(['obligation', 'routine', 'free']).default('routine'),
+  /** The player may only do this in a home of theirs (housing module): sleeping. */
+  requires_home: z.boolean().default(false),
   /** Doing this starts a fight (e.g. challenging the training construct). */
   starts_encounter: z.string().regex(DEF_ID).optional(),
 }).refine((a) => !a.player_selectable || a.done_key, { message: 'player-selectable activities need a done_key' });
@@ -514,6 +519,8 @@ export const encounterSchema = z.strictObject({
   lethal: z.boolean(),
   /** Ambush on arriving here, within these hours, with this chance per arrival. */
   ambush: z.strictObject({ location: z.string().regex(DEF_ID), hours: z.array(z.strictObject({ from: z.number().int().min(0).max(23), to: z.number().int().min(1).max(24) })), chance: z.number().min(0).max(1) }).optional(),
+  /** The creatures fought belong to this ecosystem population: ambushes grow rarer as it shrinks, and victories shrink it. */
+  population: z.string().regex(DEF_ID).optional(),
   /** On defeat (non-permanent-death rules): where you wake and the story of how. */
   rescue: z.strictObject({ location: z.string().regex(DEF_ID), text_key: z.string().regex(STRING_KEY) }).optional(),
   victory_key: z.string().regex(STRING_KEY),
@@ -577,6 +584,17 @@ export const CONTENT_TYPES = {
   dialogue: dialogueSchema,
   story_event: storyEventSchema,
   quest: questSchema,
+  department: departmentSchema,
+  course: courseSchema,
+  club: clubSchema,
+  research: researchSchema,
+  job: jobSchema,
+  residence: residenceSchema,
+  recipe: recipeSchema,
+  crop: cropSchema,
+  harvest_table: harvestTableSchema,
+  faction: factionSchema,
+  population: populationSchema,
 } as const;
 
 export type ContentType = keyof typeof CONTENT_TYPES;
@@ -611,6 +629,17 @@ export type ContentDefMap = {
   dialogue: DialogueDef;
   story_event: StoryEventDef;
   quest: QuestDef;
+  department: DepartmentDef;
+  course: CourseDef;
+  club: ClubDef;
+  research: ResearchDef;
+  job: JobDef;
+  residence: ResidenceDef;
+  recipe: RecipeDef;
+  crop: CropDef;
+  harvest_table: HarvestTableDef;
+  faction: FactionDef;
+  population: PopulationDef;
 };
 
 /** References each definition makes to other definitions, checked after all packs load. */
@@ -693,6 +722,18 @@ export const REFERENCES: { [K in ContentType]: (def: ContentDefMap[K]) => { type
   dialogue: (d) => dialogueRefs(d) as { type: ContentType; id: string; field: string }[],
   story_event: (d) => storyEventRefs(d) as { type: ContentType; id: string; field: string }[],
   quest: (d) => questRefs(d) as { type: ContentType; id: string; field: string }[],
+  department: (d) => LIFE_REFERENCES.department(d) as { type: ContentType; id: string; field: string }[],
+  course: (d) => LIFE_REFERENCES.course(d) as { type: ContentType; id: string; field: string }[],
+  club: (d) => LIFE_REFERENCES.club(d) as { type: ContentType; id: string; field: string }[],
+  research: (d) => LIFE_REFERENCES.research(d) as { type: ContentType; id: string; field: string }[],
+  job: (d) => LIFE_REFERENCES.job(d) as { type: ContentType; id: string; field: string }[],
+  residence: (d) => LIFE_REFERENCES.residence(d) as { type: ContentType; id: string; field: string }[],
+  recipe: (d) => LIFE_REFERENCES.recipe(d) as { type: ContentType; id: string; field: string }[],
+  crop: (d) => LIFE_REFERENCES.crop(d) as { type: ContentType; id: string; field: string }[],
+  harvest_table: (d) => LIFE_REFERENCES.harvest_table(d) as { type: ContentType; id: string; field: string }[],
+  faction: (d) => LIFE_REFERENCES.faction(d) as { type: ContentType; id: string; field: string }[],
+  population: (d) => LIFE_REFERENCES.population(d) as { type: ContentType; id: string; field: string }[],
+
 };
 
 /** A content file: one type, many definitions. */

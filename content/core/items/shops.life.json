@@ -1,0 +1,49 @@
+{
+  "type": "shop",
+  "definitions": [
+    {
+      "id": "shop.refectory_pantry",
+      "name_key": "shop.refectory_pantry.name",
+      "location": "location.aetherion.refectory",
+      "keeper": "npc.tamsin_orrel",
+      "markup": 1.1,
+      "stock": [
+        {
+          "item": "item.mint_cuttings",
+          "quantity": 8,
+          "restock_per_day": 2
+        },
+        {
+          "item": "item.bean_seeds",
+          "quantity": 8,
+          "restock_per_day": 2
+        },
+        {
+          "item": "item.kale_seeds",
+          "quantity": 8,
+          "restock_per_day": 2
+        },
+        {
+          "item": "item.thornberry_cane",
+          "quantity": 4,
+          "restock_per_day": 1
+        },
+        {
+          "item": "item.flour",
+          "quantity": 6,
+          "restock_per_day": 3
+        },
+        {
+          "item": "item.honeycomb",
+          "quantity": 4,
+          "restock_per_day": 2
+        }
+      ],
+      "buys_at": 0.5,
+      "buys_categories": [
+        "food"
+      ],
+      "funds": 120
+    }
+  ]
+}

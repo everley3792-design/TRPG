@@ -1,0 +1,135 @@
+{
+  "type": "activity",
+  "definitions": [
+    {
+      "id": "activity.class.attend",
+      "name_key": "activity.class.attend.name",
+      "doing_key": "activity.class.attend.doing",
+      "player_selectable": false,
+      "need_rates": {
+        "need.energy": -2,
+        "need.social": 4
+      }
+    },
+    {
+      "id": "activity.exam",
+      "name_key": "activity.exam.name",
+      "doing_key": "activity.exam.doing",
+      "player_selectable": false,
+      "need_rates": {
+        "need.energy": -4,
+        "need.hydration": -1
+      }
+    },
+    {
+      "id": "activity.club.meet",
+      "name_key": "activity.club.meet.name",
+      "doing_key": "activity.club.meet.doing",
+      "player_selectable": false,
+      "need_rates": {
+        "need.social": 10,
+        "need.energy": -1
+      }
+    },
+    {
+      "id": "activity.research.project",
+      "name_key": "activity.research.project.name",
+      "doing_key": "activity.research.project.doing",
+      "player_selectable": false,
+      "need_rates": {
+        "need.energy": -2
+      }
+    },
+    {
+      "id": "activity.work.shift",
+      "name_key": "activity.work.shift.name",
+      "doing_key": "activity.work.shift.doing",
+      "player_selectable": false,
+      "need_rates": {
+        "need.energy": -5,
+        "need.hygiene": -2,
+        "need.social": 3
+      }
+    },
+    {
+      "id": "activity.work.stall",
+      "name_key": "activity.work.stall.name",
+      "doing_key": "activity.work.stall.doing",
+      "player_selectable": false,
+      "need_rates": {
+        "need.energy": -3,
+        "need.social": 6
+      }
+    },
+    {
+      "id": "activity.craft.cooking",
+      "name_key": "activity.craft.cooking.name",
+      "doing_key": "activity.craft.cooking.doing",
+      "player_selectable": false,
+      "need_rates": {
+        "need.energy": -1,
+        "need.hygiene": -1
+      }
+    },
+    {
+      "id": "activity.craft.crafting",
+      "name_key": "activity.craft.crafting.name",
+      "doing_key": "activity.craft.crafting.doing",
+      "player_selectable": false,
+      "need_rates": {
+        "need.energy": -2
+      }
+    },
+    {
+      "id": "activity.craft.alchemy",
+      "name_key": "activity.craft.alchemy.name",
+      "doing_key": "activity.craft.alchemy.doing",
+      "player_selectable": false,
+      "need_rates": {
+        "need.energy": -2,
+        "need.hygiene": -1
+      }
+    },
+    {
+      "id": "activity.gather.fishing",
+      "name_key": "activity.gather.fishing.name",
+      "doing_key": "activity.gather.fishing.doing",
+      "player_selectable": false,
+      "need_rates": {
+        "need.energy": -1,
+        "need.hydration": -2
+      }
+    },
+    {
+      "id": "activity.gather.foraging",
+      "name_key": "activity.gather.foraging.name",
+      "doing_key": "activity.gather.foraging.doing",
+      "player_selectable": false,
+      "need_rates": {
+        "need.energy": -4,
+        "need.hydration": -2,
+        "need.hygiene": -2
+      }
+    },
+    {
+      "id": "activity.gather.mining",
+      "name_key": "activity.gather.mining.name",
+      "doing_key": "activity.gather.mining.doing",
+      "player_selectable": false,
+      "need_rates": {
+        "need.energy": -9,
+        "need.hydration": -4,
+        "need.hygiene": -5
+      }
+    },
+    {
+      "id": "activity.gather.trapping",
+      "name_key": "activity.gather.trapping.name",
+      "doing_key": "activity.gather.trapping.doing",
+      "player_selectable": false,
+      "need_rates": {
+        "need.energy": -3
+      }
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "type": "harvest_table",
+  "definitions": [
+    {
+      "id": "harvest.lake_fishing",
+      "name_key": "harvest.lake_fishing.name",
+      "kind": "fishing",
+      "location_tags": [
+        "fishing"
+      ],
+      "skill": "skill.fishing",
+      "attribute": "wis",
+      "dc": 11,
+      "minutes": 90,
+      "entries": [
+        {
+          "item": "item.lake_perch",
+          "weight": 5,
+          "population": "population.lake_perch"
+        },
+        {
+          "item": "item.lake_trout",
+          "weight": 2,
+          "population": "population.lake_trout",
+          "min_level": 1
+        }
+      ],
+      "tool": "item.fishing_rod",
+      "hours": [
+        5,
+        20
+      ]
+    },
+    {
+      "id": "harvest.night_eels",
+      "name_key": "harvest.night_eels.name",
+      "kind": "fishing",
+      "location_tags": [
+        "fishing"
+      ],
+      "skill": "skill.fishing",
+      "attribute": "wis",
+      "dc": 13,
+      "minutes": 120,
+      "entries": [
+        {
+          "item": "item.silver_eel",
+          "weight": 3,
+          "population": "population.silver_eel"
+        },
+        {
+          "item": "item.lake_perch",
+          "weight": 1,
+          "population": "population.lake_perch"
+        }
+      ],
+      "tool": "item.fishing_rod",
+      "hours": [
+        20,
+        4
+      ]
+    },
+    {
+      "id": "harvest.reeds",
+      "name_key": "harvest.reeds.name",
+      "kind": "foraging",
+      "location_tags": [
+        "reeds"
+      ],
+      "skill": "skill.survival",
+      "attribute": "wis",
+      "dc": 10,
+      "minutes": 60,
+      "entries": [
+        {
+          "item": "item.willow_wand",
+          "weight": 3
+        },
+        {
+          "item": "item.crayfish",
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "id": "harvest.thornwood_forage",
+      "name_key": "harvest.thornwood_forage.name",
+      "kind": "foraging",
+      "location_tags": [
+        "forest"
+      ],
+      "skill": "skill.survival",
+      "attribute": "wis",
+      "dc": 12,
+      "minutes": 90,
+      "entries": [
+        {
+          "item": "item.comfrey",
+          "weight": 3,
+          "population": "population.comfrey"
+        },
+        {
+          "item": "item.wild_garlic",
+          "weight": 2
+        },
+        {
+          "item": "item.thornberry",
+          "weight": 2,
+          "seasons": [
+            "season.highsun",
+            "season.emberfall"
+          ]
+        },
+        {
+          "item": "item.willow_wand",
+          "weight": 1
+        },
+        {
+          "item": "item.glowcap",
+          "weight": 1,
+          "population": "population.glowcap",
+          "min_level": 1
+        }
+      ]
+    },
+    {
+      "id": "harvest.moonwell_herbs",
+      "name_key": "harvest.moonwell_herbs.name",
+      "kind": "foraging",
+      "location_tags": [
+        "herbs"
+      ],
+      "skill": "skill.magical_biology",
+      "attribute": "wis",
+      "dc": 13,
+      "minutes": 60,
+      "entries": [
+        {
+          "item": "item.glowcap",
+          "weight": 3,
+          "population": "population.glowcap"
+        },
+        {
+          "item": "item.mint_sprig",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "harvest.barrow_ore",
+      "name_key": "harvest.barrow_ore.name",
+      "kind": "mining",
+      "location_tags": [
+        "ore"
+      ],
+      "skill": "skill.crafting",
+      "attribute": "str",
+      "dc": 12,
+      "minutes": 120,
+      "entries": [
+        {
+          "item": "item.copper_ore",
+          "weight": 4
+        },
+        {
+          "item": "item.iron_ore",
+          "weight": 2
+        },
+        {
+          "item": "item.aether_mote",
+          "weight": 1,
+          "min_level": 1
+        }
+      ],
+      "tool": "item.prospector_pick"
+    }
+  ]
+}

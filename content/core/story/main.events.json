@@ -1,0 +1,230 @@
+{
+  "type": "story_event",
+  "definitions": [
+    {
+      "id": "story_event.main_hum",
+      "trigger": "arrive",
+      "location": "location.aetherion.vellum_library",
+      "priority": 8,
+      "conditions": {
+        "all": [
+          {
+            "quest": "quest.main.lantern",
+            "status": [
+              "inactive"
+            ]
+          },
+          {
+            "day": {
+              "gte": 2
+            }
+          },
+          {
+            "any": [
+              {
+                "quest": "quest.orientation",
+                "status": [
+                  "completed"
+                ]
+              },
+              {
+                "day": {
+                  "gte": 4
+                }
+              }
+            ]
+          },
+          {
+            "hours": [
+              8,
+              22
+            ]
+          }
+        ]
+      },
+      "dialogue": "dialogue.main.hum"
+    },
+    {
+      "id": "story_event.main_stacks",
+      "trigger": "arrive",
+      "location": "location.aetherion.sealed_stacks",
+      "conditions": {
+        "quest": "quest.main.lantern",
+        "stage": "stacks"
+      },
+      "dialogue": "dialogue.main.stacks"
+    },
+    {
+      "id": "story_event.main_trail",
+      "trigger": "arrive",
+      "location": "location.thornwood.charcoal_road",
+      "once": false,
+      "cooldown_days": 1,
+      "chance": 0.6,
+      "conditions": {
+        "all": [
+          {
+            "quest": "quest.main.lantern",
+            "stage": "wardens"
+          },
+          {
+            "hours": [
+              7,
+              19
+            ]
+          }
+        ]
+      },
+      "dialogue": "dialogue.main.trail"
+    },
+    {
+      "id": "story_event.main_door",
+      "trigger": "arrive",
+      "location": "location.thornwood.barrow_mouth",
+      "once": false,
+      "conditions": {
+        "all": [
+          {
+            "quest": "quest.main.lantern",
+            "stage": "barrow"
+          },
+          {
+            "not": {
+              "seen": "dialogue.main.door:open"
+            }
+          }
+        ]
+      },
+      "dialogue": "dialogue.main.door"
+    },
+    {
+      "id": "story_event.main_wisps",
+      "trigger": "arrive",
+      "location": "location.barrow.antechamber",
+      "conditions": {
+        "quest": "quest.main.lantern",
+        "stage": "barrow"
+      },
+      "dialogue": "dialogue.main.wisps"
+    },
+    {
+      "id": "story_event.main_lanterns",
+      "trigger": "arrive",
+      "location": "location.barrow.hall_of_lanterns",
+      "conditions": {
+        "quest": "quest.main.lantern",
+        "stage": "barrow"
+      },
+      "dialogue": "dialogue.main.lanterns"
+    },
+    {
+      "id": "story_event.main_heart",
+      "trigger": "arrive",
+      "location": "location.barrow.heart",
+      "once": false,
+      "conditions": {
+        "all": [
+          {
+            "quest": "quest.main.lantern",
+            "stage": "barrow"
+          },
+          {
+            "not": {
+              "item": "item.ember_wick"
+            }
+          }
+        ]
+      },
+      "dialogue": "dialogue.main.heart"
+    },
+    {
+      "id": "story_event.main_victory",
+      "trigger": "victory",
+      "encounter": "encounter.hollow_warden",
+      "conditions": {
+        "quest": "quest.main.lantern",
+        "stage": "barrow"
+      },
+      "dialogue": "dialogue.main.wick"
+    },
+    {
+      "id": "story_event.main_return",
+      "trigger": "arrive",
+      "location": "location.thornwood.barrow_mouth",
+      "conditions": {
+        "all": [
+          {
+            "quest": "quest.main.lantern",
+            "stage": "return"
+          },
+          {
+            "item": "item.ember_wick"
+          }
+        ]
+      },
+      "text_key": "story_event.main_return.text"
+    },
+    {
+      "id": "story_event.first_thornwood",
+      "trigger": "arrive",
+      "location": "location.thornwood.woodland_edge",
+      "once": true,
+      "text_key": "story_event.first_thornwood.text"
+    },
+    {
+      "id": "story_event.moonwell_sky",
+      "trigger": "arrive",
+      "location": "location.thornwood.moonwell",
+      "conditions": {
+        "hours": [
+          20,
+          4
+        ]
+      },
+      "once": true,
+      "chance": 0.5,
+      "text_key": "story_event.moonwell_sky.text"
+    },
+    {
+      "id": "story_event.wolves_howl",
+      "trigger": "hour",
+      "conditions": {
+        "all": [
+          {
+            "in_region": "region.thornwood"
+          },
+          {
+            "hours": [
+              19,
+              5
+            ]
+          },
+          {
+            "population": {
+              "id": "population.thornwood_wolves",
+              "gte": 0.5
+            }
+          }
+        ]
+      },
+      "once": false,
+      "cooldown_days": 1,
+      "chance": 0.3,
+      "text_key": "story_event.wolves_howl.text"
+    },
+    {
+      "id": "story_event.lake_fished_out",
+      "trigger": "arrive",
+      "location": "location.lowmere.lakeshore",
+      "conditions": {
+        "population": {
+          "id": "population.lake_perch",
+          "lte": 0.3
+        }
+      },
+      "once": false,
+      "cooldown_days": 5,
+      "text_key": "story_event.lake_fished_out.text"
+    }
+  ]
+}

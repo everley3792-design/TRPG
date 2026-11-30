@@ -37,6 +37,17 @@
 | `story.start` | story | player: `{ dialogue }` — offered, conditions hold, the person present and awake | `{ dialogue }` | `story.dialogue_started`, `story.node_entered` |
 | `story.choose` | story | player: `{ choice }` — visible and available at the current node | `{ ended, check }` | `story.choice_made`, `dice.rolled`, `story.node_entered`, quest events |
 | `story.continue` / `story.leave` | story | player: `{}` — leave only at an end node or from a conversation the player started | | `story.dialogue_ended` |
+| `academy.enroll` / `drop` / `attend` / `take_exam` | academy | player: `{ course }` | attend: `{ check, minutes, counted, practice }`; exam: `{ check, grade, passed, attendanceBonus }` | `academy.*` |
+| `academy.join_club` / `leave_club` / `attend_club` | academy | player: `{ club }` | | `academy.club_*` |
+| `academy.start_research` / `academy.research` | academy | player: `{ research }` / `{ research, hours 1–6 }` | `{ check, progress, hours, completed }` | `academy.research_completed` |
+| `work.apply` / `quit` / `shift` | work | player: `{ job }` | shift: `{ check, minutes, pay, practice, dismissed }` | `work.*` |
+| `work.stall` | work | player: `{ items[{item, quantity}] }` at `market_stalls` 08–13 | `{ check, copper }` | `work.stall_sold` |
+| `housing.rent` / `leave` | housing | player: `{ residence }` | | `housing.moved_in` / `moved_out` / `evicted` / `rent_paid` |
+| `housing.store` / `retrieve` | housing | player: `{ residence, item, quantity }` | | |
+| `crafting.make` | crafting | player: `{ recipe, batches 1–6 }` | `{ check, made, outputs, minutes }` | `crafting.made` |
+| `farming.plant` / `water` / `harvest` / `clear` | farming | player: `{ plot, crop? }` | harvest: `{ item, quantity }` | `farming.*` |
+| `gathering.go` | gathering | player: `{ table }` | `{ check, minutes, items }` | `gathering.found` |
+| `factions.adjust` / `ecosystem.take` / `ecosystem.adjust` / `activities.spend` / `story.apply` | modules | | | |
 | `relationships.tie` | relationships | modules: `{ a, b, type, remove? }` | `{ changed }` | `relationships.tie_changed` |
 | `relationships.adjust` | relationships | modules: `{ from, to, deltas, reason, quiet? }` — clamped to ±100 | relationship | `relationships.changed` (unless quiet), `relationships.stage_changed` |
 | `memory.record` | memory | modules: `{ owner, type, subject?, location?, importance, valence, text_key, params, persistence, source_memory?, source_entity? }` | `{ memory }` | `memory.formed` (importance ≥ 6) |
@@ -81,7 +92,13 @@
 | `story.quests` / `story.quest { id }` | quests with current stage, objectives (live), outcome / one quest's status and stage |
 | `story.chronicle { kinds?, limit? }` / `story.recent { location?, minutes? }` | the record / what just happened here (ambient life, events). Params ending `_key` are display keys |
 | `story.seen { key }` | how often a story step happened |
-| `world.visits { location, entity? }` | arrivals at a place |
+| `world.visits { location, entity? }` / `world.base_minutes { from, to }` | arrivals at a place / memoised base walking time |
+| `academy.term` / `courses` / `transcript` / `clubs` / `projects` / `here` | term day and credits / this term's catalogue with status / grades and GPA / clubs / research / what can be done here now |
+| `work.jobs` / `work.here` / `work.holds { job }` | |
+| `housing.residences` / `housing.storage { residence }` / `housing.may_rest` | |
+| `crafting.recipes { kind? }` / `farming.plots { location? }` / `farming.crops` / `gathering.here` | |
+| `factions.all` / `factions.reputation { faction }` / `factions.standing { npc }` / `ecosystem.share { id }` / `ecosystem.of_region { region }` | |
+| `story.holds { condition }` | evaluate a content condition |
 | `npcs.levels` | count of NPCs per level |
 | `character.sheet { entity? }` | name, species, background, age, attributes {score, modifier}, skills {level, xp, next, capped} — or null |
 | `character.check_bonus { entity, attribute, skill? }` | `{ attributeModifier, skillBonus, level }` |

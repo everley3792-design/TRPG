@@ -1,5 +1,25 @@
 # Release Notes
 
+## 0.12.0 — A life, and a world beyond the walls (2026-11-30, internal)
+
+* Enrol in courses — Foundations of Arcana, History of the Mended Sky,
+  Magical Botany and six more. Go to class; sit your exams in the last three
+  days of term; watch your grades and your standing. Teaching takes you past
+  what you can learn alone.
+* Join the Duelling Society, the Glasshouse Circle, the Night Readers or the
+  Lantern Fiddlers. Take on research: the library is humming, and someone
+  should find out why.
+* Work: the Refectory kitchen, the library, the gate, the tavern, the fish
+  stall, the outfitter's, the warden's rounds. Rent the loft on Net Lane or
+  the room over the Drowned Lantern — if you can keep up the rent.
+* Cook, craft and brew; grow mint, beans, kale and thornberries; fish the
+  lake by day and by lamplight; forage the woods; dig ore. Fish the lake too
+  hard and it will tell you.
+* The Thornwood lies west of the lake. Its warden does not like visitors.
+  Beneath it is a barrow with a lantern on its door.
+* Act I of the main story: *The Unfailing Lantern*.
+* Four factions now remember what you do. Saves from 0.1.0–0.9.0 load.
+
 ## 0.9.0 — The first week (2026-11-29, internal)
 
 * Your arrival is a scene now: Maren at the Lantern Gate, your key, your

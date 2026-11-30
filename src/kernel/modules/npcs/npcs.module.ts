@@ -92,11 +92,11 @@ function writeState(ctx: CommandContext, id: string, level: Level, blockKey: str
   );
 }
 
-/** Travel time from where the NPC stands (Infinity if unreachable). */
+/** Walking time from where the NPC stands (Infinity if unreachable). Base times: a decision, not a journey. */
 function minutesTo(ctx: QueryContext, id: string, to: string): number {
-  if (where(ctx, id) === to) return 0;
-  const r = ctx.query<{ ok: true; hops: { minutes: number }[] } | { ok: false }>('world.route', { entity: id, to });
-  return r.ok ? r.hops.reduce((n, h) => n + h.minutes, 0) : Infinity;
+  const from = where(ctx, id);
+  if (!from) return Infinity;
+  return ctx.query<number>('world.base_minutes', { from, to });
 }
 
 /** How unpleasant it is to spend time at `location` now: rain, wind and cold, in utility points. */

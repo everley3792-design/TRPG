@@ -1,0 +1,122 @@
+{
+  "type": "research",
+  "definitions": [
+    {
+      "id": "research.library_hum",
+      "name_key": "research.library_hum.name",
+      "description_key": "research.library_hum.desc",
+      "skill": "skill.research",
+      "level": 0,
+      "hours": 10,
+      "location_tags": [
+        "study"
+      ],
+      "check": {
+        "attribute": "int",
+        "dc": 12,
+        "label_key": "research.library_hum.check"
+      },
+      "rewards": [
+        {
+          "discover": "location.aetherion.sealed_stacks"
+        },
+        {
+          "quest_stage": {
+            "quest": "quest.main.lantern",
+            "stage": "stacks"
+          }
+        },
+        {
+          "chronicle": {
+            "text_key": "research.library_hum.found",
+            "importance": 4
+          }
+        }
+      ],
+      "completion_key": "research.library_hum.done",
+      "conditions": {
+        "quest": "quest.main.lantern",
+        "stage": "hum"
+      }
+    },
+    {
+      "id": "research.moonpetal",
+      "name_key": "research.moonpetal.name",
+      "description_key": "research.moonpetal.desc",
+      "skill": "skill.magical_biology",
+      "level": 1,
+      "hours": 8,
+      "location_tags": [
+        "garden"
+      ],
+      "check": {
+        "attribute": "wis",
+        "dc": 13,
+        "label_key": "research.moonpetal.check"
+      },
+      "rewards": [
+        {
+          "learn": "recipe:recipe.glowcap_tonic"
+        },
+        {
+          "experience": 40
+        }
+      ],
+      "completion_key": "research.moonpetal.done"
+    },
+    {
+      "id": "research.lake_currents",
+      "name_key": "research.lake_currents.name",
+      "description_key": "research.lake_currents.desc",
+      "skill": "skill.fishing",
+      "level": 1,
+      "hours": 8,
+      "location_tags": [
+        "water"
+      ],
+      "check": {
+        "attribute": "wis",
+        "dc": 12,
+        "label_key": "research.lake_currents.check"
+      },
+      "rewards": [
+        {
+          "reputation": {
+            "faction": "faction.lowmere",
+            "delta": 6
+          }
+        },
+        {
+          "experience": 40
+        }
+      ],
+      "completion_key": "research.lake_currents.done"
+    },
+    {
+      "id": "research.ward_glyphs",
+      "name_key": "research.ward_glyphs.name",
+      "description_key": "research.ward_glyphs.desc",
+      "skill": "skill.rune_magic",
+      "level": 1,
+      "hours": 14,
+      "location_tags": [
+        "study",
+        "alchemy"
+      ],
+      "check": {
+        "attribute": "int",
+        "dc": 14,
+        "label_key": "research.ward_glyphs.check"
+      },
+      "rewards": [
+        {
+          "learn": "recipe:recipe.warding_charm"
+        },
+        {
+          "experience": 60
+        }
+      ],
+      "completion_key": "research.ward_glyphs.done"
+    }
+  ]
+}

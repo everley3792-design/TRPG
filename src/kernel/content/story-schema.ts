@@ -30,7 +30,9 @@ export type Condition =
   | { hours: [number, number] } | { weekday: string[] } | { day: { gte?: number; lte?: number } }
   | { at: string } | { in_region: string } | { present: string } | { visited: string }
   | { skill: string; level: number } | { attribute: (typeof ATTRIBUTES)[number]; score: number }
-  | { need: string; lte?: number; gte?: number } | { seen: string; count?: number; within_days?: number };
+  | { need: string; lte?: number; gte?: number } | { seen: string; count?: number; within_days?: number }
+  | { reputation: { faction: string; gte?: number; lte?: number } } | { course: { id: string; status: ('enrolled' | 'passed' | 'failed')[] } }
+  | { job: string } | { club: string } | { research: string } | { population: { id: string; gte?: number; lte?: number } };
 
 export const conditionSchema: z.ZodType<Condition> = z.lazy(() => z.union([
   z.strictObject({ all: z.array(conditionSchema).min(1) }),
@@ -59,6 +61,15 @@ export const conditionSchema: z.ZodType<Condition> = z.lazy(() => z.union([
   /** Story history: `dialogue.x` (finished), `dialogue.x:node` (reached), `dialogue.x:node:choice` (chosen), `story_event.y` (happened). */
   /** With `within_days`: it happened (most recently) within that many days. */
   z.strictObject({ seen: z.string().min(3).max(200), count: z.number().int().min(1).optional(), within_days: z.number().min(0).max(3650).optional() }),
+  z.strictObject({ reputation: z.strictObject({ faction: id(), gte: z.number().optional(), lte: z.number().optional() }) }),
+  z.strictObject({ course: z.strictObject({ id: id(), status: z.array(z.enum(['enrolled', 'passed', 'failed'])).min(1) }) }),
+  /** The player holds this job. */
+  z.strictObject({ job: id() }),
+  z.strictObject({ club: id() }),
+  /** The player has completed this research. */
+  z.strictObject({ research: id() }),
+  /** An ecosystem population's share of its capacity (0–1). */
+  z.strictObject({ population: z.strictObject({ id: id(), gte: z.number().min(0).max(1).optional(), lte: z.number().min(0).max(1).optional() }) }),
 ]));
 
 // ── Effects ────────────────────────────────────────────────────────────────
@@ -91,6 +102,11 @@ export const effectSchema = z.union([
   z.strictObject({ combat: id() }),
   /** A line in the player's chronicle — the record of what they did and what came of it. */
   z.strictObject({ chronicle: z.strictObject({ text_key: key(), importance: z.number().int().min(1).max(5).default(3) }) }),
+  z.strictObject({ reputation: z.strictObject({ faction: id(), delta: z.number().min(-100).max(100) }) }),
+  /** The player learns of a hidden place (it appears on the map and can be travelled to). */
+  z.strictObject({ discover: id() }),
+  /** Changes an ecosystem population by a share of its capacity (−1…1). */
+  z.strictObject({ population: z.strictObject({ id: id(), delta: z.number().min(-1).max(1) }) }),
 ]);
 export type Effect = z.infer<typeof effectSchema>;
 const effects = () => z.array(effectSchema).default([]);
@@ -159,9 +175,10 @@ export type DialogueChoice = NonNullable<DialogueNode['choices']>[number];
 // ── Story events ───────────────────────────────────────────────────────────
 export const storyEventSchema = z.strictObject({
   id: id(),
-  /** `start`: when a new world begins · `arrive`: the player finishes a journey (at `location` if set) · `hour`: each hour (at `location` if set). */
-  trigger: z.enum(['start', 'arrive', 'hour']),
+  /** `start`: when a new world begins · `arrive`: the player finishes a journey (at `location` if set) · `hour`: each hour (at `location` if set) · `victory`: the player wins `encounter`. */
+  trigger: z.enum(['start', 'arrive', 'hour', 'victory']),
   location: id().optional(),
+  encounter: id().optional(),
   conditions: conditionSchema.optional(),
   chance: z.number().min(0).max(1).default(1),
   priority: z.number().int().default(0),
@@ -173,7 +190,8 @@ export const storyEventSchema = z.strictObject({
   effects: effects(),
   /** For events without a scene: the line shown (and kept in the chronicle). */
   text_key: key().optional(),
-}).refine((e) => e.dialogue || e.text_key, { message: 'a story event needs a `dialogue` or a `text_key`' });
+}).refine((e) => e.dialogue || e.text_key, { message: 'a story event needs a `dialogue` or a `text_key`' })
+  .refine((e) => (e.trigger === 'victory') === !!e.encounter, { message: '`encounter` goes with (and only with) a `victory` trigger' });
 export type StoryEventDef = z.infer<typeof storyEventSchema>;
 
 // ── Quests ─────────────────────────────────────────────────────────────────
@@ -235,7 +253,7 @@ export function storyParts(d: DialogueDef | StoryEventDef | QuestDef): { conditi
 }
 
 // ── References ─────────────────────────────────────────────────────────────
-type Ref = { type: 'flag' | 'quest' | 'npc' | 'item' | 'location' | 'region' | 'skill' | 'need' | 'encounter' | 'dialogue'; id: string; field: string };
+type Ref = { type: 'encounter' | 'flag' | 'quest' | 'npc' | 'item' | 'location' | 'region' | 'skill' | 'need' | 'encounter' | 'dialogue' | 'faction' | 'course' | 'job' | 'club' | 'research' | 'population'; id: string; field: string };
 
 export function conditionRefs(c: Condition | undefined, field: string): Ref[] {
   if (!c) return [];
@@ -252,6 +270,12 @@ export function conditionRefs(c: Condition | undefined, field: string): Ref[] {
   if ('present' in c) return [{ type: 'npc', id: c.present, field }];
   if ('skill' in c) return [{ type: 'skill', id: c.skill, field }];
   if ('need' in c) return [{ type: 'need', id: c.need, field }];
+  if ('reputation' in c) return [{ type: 'faction', id: c.reputation.faction, field }];
+  if ('course' in c) return [{ type: 'course', id: c.course.id, field }];
+  if ('job' in c) return [{ type: 'job', id: c.job, field }];
+  if ('club' in c) return [{ type: 'club', id: c.club, field }];
+  if ('research' in c) return [{ type: 'research', id: c.research, field }];
+  if ('population' in c) return [{ type: 'population', id: c.population.id, field }];
   return [];
 }
 
@@ -274,6 +298,9 @@ export function effectRefs(list: Effect[], field: string): Ref[] {
     if ('need' in e) return [{ type: 'need', id: e.need.need, field: f }];
     if ('practice' in e) return [{ type: 'skill', id: e.practice.skill, field: f }];
     if ('combat' in e) return [{ type: 'encounter', id: e.combat, field: f }];
+    if ('reputation' in e) return [{ type: 'faction', id: e.reputation.faction, field: f }];
+    if ('discover' in e) return [{ type: 'location', id: e.discover, field: f }];
+    if ('population' in e) return [{ type: 'population', id: e.population.id, field: f }];
     return [];
   });
 }
@@ -298,6 +325,7 @@ export function storyEventRefs(e: StoryEventDef): Ref[] {
   return [
     ...(e.location ? [{ type: 'location' as const, id: e.location, field: 'location' }] : []),
     ...(e.dialogue ? [{ type: 'dialogue' as const, id: e.dialogue, field: 'dialogue' }] : []),
+    ...(e.encounter ? [{ type: 'encounter' as const, id: e.encounter, field: 'encounter' }] : []),
     ...conditionRefs(e.conditions, 'conditions'),
     ...effectRefs(e.effects, 'effects'),
   ];

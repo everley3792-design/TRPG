@@ -2,7 +2,7 @@
 
 Run everything: `npm run check` (typecheck + tests + content validation).
 
-## Current suite — 242 tests, all passing (2026-11-29, v0.9.0)
+## Current suite — 260 tests, all passing (2026-11-30, v0.12.0)
 
 | File | Layer | Covers |
 |---|---|---|
@@ -24,16 +24,27 @@ Run everything: `npm run check` (typecheck + tests + content validation).
 | `tests/unit/derived.test.ts` | unit | levels, HP/SP, AC with armour caps, encumbrance, dice parsing and rolling |
 | `tests/integration/items.test.ts` | integration | background kits; using food; equipping, two-handed swaps; encumbrance slows travel; cloak and cold; shops open by keeper schedule, buy/sell, stock and funds, daily restock; weakness from critical hunger shown in checks and lifted by eating; poison damage and saves; levels, attribute increases; regeneration and sleep |
 | `tests/integration/combat.test.ts` | integration + simulation | training construct end to end (gate, rolls shown, time passes, no death); determinism; manual stamina use; ambush interrupts travel; rescue on defeat; permanent death refuses all actions; 200-fight soak |
-| `tests/simulation/combat-balance.test.ts` | balance | level-1 win-rate bands vs construct and lurker (ADR-0010) |
+| `tests/simulation/combat-balance.test.ts` | balance | level-1 win-rate bands vs construct, lurker, wolf, wisps and the Hollow Warden (ADR-0010, ADR-0013) |
 | `tests/unit/utility.test.ts` | unit | NPC free will: obligations kept, critical needs override, loneliness seeks friends, hunger, interests by curiosity vs discipline, travel penalty |
 | `tests/integration/social.test.ts` | integration + simulation | social graph seeded and directed; introductions (presence, once, name shown, both remember, 5 min); conversation likes/dislikes learned, diminishing returns; gifts (preferences, item changes hands, two a day); rudeness → lasting memory → gossip once per listener, weaker per telling, colours opinion; two weeks of autonomous life (familiarity grows, free will chooses, values in bounds, nobody lonely to critical); fading and the 200 cap; needs.adjust on abstract NPCs |
 | `tests/unit/story.test.ts` | unit | every condition kind and combinator; dialogue graph validation (dangling, unreachable, malformed); whole-story checks (unknown history, stages, foreign flags) |
 | `tests/integration/story.test.ts` | integration + simulation | the opening scene blocks other actions and must be answered; regard, knowledge, items, quest start; bound items; *Finding Your Feet* end to end; *Seeds of Trouble* both branches (completion vs failure, lasting memory, chronicle); *Overdue* three ways; *A Coat of Contention* peace removes the rivalry tie; curfew scenes interrupt waiting, three marks → summons; save/load mid-conversation; kitchen once a day; ambient chronicle matches witnessed NPC talk; a week of play with every scene answered |
+| `tests/unit/ecosystem.test.ts` | unit | logistic growth bounded by capacity; predators hold prey down; extinction is final |
+| `tests/integration/academy.test.ts` | integration | prerequisites, credit limit, drop; classes only in session and place, once, teaching past the self-study cap; exams in the last three days with attendance bonus, grade, standing; unexamined courses failed at term's end; clubs; research → Sealed Stacks → main quest |
+| `tests/integration/livelihood.test.ts` | integration | apply and work a shift (pay, time, once a day); market stall; sleep only at home, rent, better bed, eviction returns storage; recipes need station/inputs/knowledge; garden plot ripens when watered, withers when not; fishing depletes and the lake recovers; tools; reputation and scarcity move prices |
+| `tests/integration/main-story.test.ts` | integration + simulation | Act I end to end: Hollis, the Order, wolf culling measured by the ecosystem, the warden, the door's words, wisps, the hall, the heart (words or fight), the wick to Hollis; the academy ending |
 | `tests/integration/fixtures.test.ts` | compatibility | every save in `tests/fixtures/saves/` loads, verifies, plays and re-saves |
 | `tests/simulation/clock-long-run.test.ts` | simulation | one simulated year with irregular steps (each boundary once), step limit, 2,000-action perf budget, pruning keeps dedupe guards |
 | `tests/architecture/boundaries.test.ts` | architecture | table ownership, schema coverage, module import rules, kernel/UI separation, no nondeterminism in modules |
 
 ## Manual / scripted checks
+
+0.12.0: production build in headless Chromium (en, zh-TW): opening scene;
+region tabs (Aetherion, Lowmere, Thornwood) and the Thornwood map; Academy
+term line, enrol in two courses, research list; the Refectory's "Here, now"
+panel (kitchen hand, make something); Recipes screen; standing on the sheet.
+Found and fixed: Chinese weekday and season names in story text that did not
+match the calendar. Zero console errors.
 
 0.9.0: production build in headless Chromium (en, zh-TW): Settings (text
 size applied live, back to standard); new world opens on the Lantern Gate

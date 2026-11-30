@@ -66,7 +66,9 @@
       },
       "tags": [
         "town",
-        "shops"
+        "shops",
+        "market_stalls",
+        "workbench"
       ]
     },
     {
@@ -84,7 +86,8 @@
         "town",
         "tavern",
         "food",
-        "seating"
+        "seating",
+        "kitchen"
       ]
     },
     {
@@ -101,7 +104,8 @@
       "tags": [
         "town",
         "water",
-        "fishing"
+        "fishing",
+        "reeds"
       ]
     },
     {

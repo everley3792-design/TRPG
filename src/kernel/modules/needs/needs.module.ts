@@ -70,6 +70,8 @@ function activityOf(ctx: QueryContext, entity: string): ActivityDef | undefined 
 /** Per-hour need changes from the environment (weather module, if installed). */
 function exposureOf(ctx: QueryContext, entity: string): Record<string, number> {
   const out: Record<string, number> = ctx.hasQuery('weather.exposure') ? { ...ctx.query<Record<string, number>>('weather.exposure', { entity }) } : {};
+  // Where you sleep matters: a better bed restores more (housing).
+  if (ctx.hasQuery('housing.need_rates')) for (const [k, v] of Object.entries(ctx.query<Record<string, number>>('housing.need_rates', { entity }))) out[k] = (out[k] ?? 0) + v;
   // Conditions (e.g. poison) change need rates too; they are environmental from the needs' point of view.
   if (ctx.hasQuery('conditions.effects')) {
     for (const [k, v] of Object.entries(ctx.query<{ need_rates: Record<string, number> }>('conditions.effects', { entity }).need_rates)) out[k] = (out[k] ?? 0) + v;

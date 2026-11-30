@@ -53,4 +53,16 @@ describe('combat balance at level 1', () => {
     expect(armoured).toBeGreaterThan(fighter - 0.05); // armour helps
     expect(scholar).toBeLessThanOrEqual(0.25);
   }, 120000);
+
+  it('the Thornwood and the barrow: a lone wolf is a fair fight for a fighter; the Hollow Warden is a boss', async () => {
+    const wolf = await winRate(DUELIST, ['item.short_sword'], 'encounter.thornwood_wolves');
+    const wolfScholar = await winRate(HERO.attributes, ['item.dagger'], 'encounter.thornwood_wolves');
+    const wisps = await winRate(DUELIST, ['item.short_sword', 'item.padded_jacket'], 'encounter.barrow_wisps');
+    const warden = await winRate(DUELIST, ['item.short_sword', 'item.padded_jacket', 'item.buckler'], 'encounter.hollow_warden', 40);
+    console.info(`[balance] wolf: duelist ${(wolf * 100).toFixed(0)}%, scholar ${(wolfScholar * 100).toFixed(0)}%; wisps (armoured duelist) ${(wisps * 100).toFixed(0)}%; Hollow Warden at level 1 ${(warden * 100).toFixed(0)}%`);
+    expect(wolf).toBeGreaterThanOrEqual(0.45);
+    expect(wolf).toBeGreaterThan(wolfScholar);
+    expect(wisps).toBeGreaterThanOrEqual(0.15);
+    expect(warden).toBeLessThanOrEqual(0.5); // meant for a seasoned adventurer, or for the Order's words
+  }, 240000);
 });

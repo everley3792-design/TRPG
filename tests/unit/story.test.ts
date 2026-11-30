@@ -12,6 +12,7 @@ const world = (over: Partial<Resolver> = {}): Resolver => ({
   hour: () => 23, weekday: () => 'weekday.lumen', day: () => 2, location: () => 'location.here', region: () => 'region.r',
   present: (n) => n === 'npc.x', visits: (l) => (l === 'location.here' ? 2 : 0), skill: () => 2, attribute: () => 14,
   need: (n) => (n === 'need.hunger' ? 40 : null), seen: (k) => (k === 'dialogue.d:n' ? 1 : 0), sinceSeen: (k) => (k === 'dialogue.d:n' ? 600 : null), minutesPerDay: () => 1440,
+  reputation: (f) => (f === 'faction.town' ? 40 : 0), courseStatus: (c) => (c === 'course.a' ? 'passed' : null), holdsJob: (j) => j === 'job.a', inClub: () => false, researched: () => false, population: () => 0.5,
   ...over,
 });
 
@@ -23,14 +24,14 @@ describe('story conditions', () => {
       { quest: 'quest.b', status: ['inactive'] }, { regard: { npc: 'npc.x', gte: 20 } }, { regard: { npc: 'npc.x', variable: 'familiarity', gte: 30, stage: ['acquaintance'] } },
       { knows: 'npc.name:npc.x' }, { item: 'item.key' }, { money: 30 }, { hours: [22, 5] }, { weekday: ['weekday.lumen'] }, { day: { gte: 1, lte: 2 } },
       { at: 'location.here' }, { in_region: 'region.r' }, { present: 'npc.x' }, { visited: 'location.here' }, { skill: 'skill.s', level: 2 },
-      { attribute: 'cha', score: 14 }, { need: 'need.hunger', lte: 50 }, { seen: 'dialogue.d:n' }, { seen: 'dialogue.d:n', within_days: 1 },
+      { attribute: 'cha', score: 14 }, { need: 'need.hunger', lte: 50 }, { reputation: { faction: 'faction.town', gte: 40 } }, { course: { id: 'course.a', status: ['passed'] } }, { job: 'job.a' }, { population: { id: 'population.x', gte: 0.4, lte: 0.6 } }, { seen: 'dialogue.d:n' }, { seen: 'dialogue.d:n', within_days: 1 },
       { all: [{ flag: 'ON' }, { not: { flag: 'OFF' } }] }, { any: [{ flag: 'OFF' }, { money: 1 }] },
     ] as const;
     for (const c of yes) expect(evaluate(c as never, r), JSON.stringify(c)).toBe(true);
     const no = [
       { flag: 'OFF' }, { flag: 'COUNT', lte: 2 }, { quest: 'quest.a', stage: 'one' }, { regard: { npc: 'npc.x', stage: ['friend'] } }, { item: 'item.key', count: 2 },
       { money: 31 }, { hours: [6, 22] }, { day: { gte: 3 } }, { present: 'npc.y' }, { visited: 'location.there' }, { need: 'need.thirst', gte: 0 },
-      { seen: 'dialogue.d:n', count: 2 }, { seen: 'dialogue.d:n', within_days: 0.25 }, { seen: 'story_event.e' }, { not: { flag: 'ON' } },
+      { seen: 'dialogue.d:n', count: 2 }, { club: 'club.x' }, { research: 'research.x' }, { reputation: { faction: 'faction.other', gte: 1 } }, { seen: 'dialogue.d:n', within_days: 0.25 }, { seen: 'story_event.e' }, { not: { flag: 'ON' } },
     ] as const;
     for (const c of no) expect(evaluate(c as never, r), JSON.stringify(c)).toBe(false);
   });

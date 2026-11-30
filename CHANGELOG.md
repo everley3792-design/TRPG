@@ -3,6 +3,57 @@
 All notable changes. Versions follow semantic versioning; the save schema
 version is tracked separately (docs/DATA_SCHEMA.md).
 
+## [0.12.0] — 2026-11-30
+
+Phases 5, 6 and 7 in one release (0.10 and 0.11 were never published).
+
+### Added — Phase 5, the academy
+- `academy` module (save schema 10): terms as seasons, enrolment with
+  prerequisites and an 8-credit limit, classes in weekly slots that teach by
+  instruction (past the self-study cap), exams in the last three days with an
+  attendance bonus and A–F grades, transcript and grade average, missed exams
+  failed at the turn of term; clubs with meetings, practice, company and
+  members' regard; research projects worked in hours at the right places.
+- Content: 4 departments, 9 courses, 4 clubs, 4 research projects; Retort
+  Hall (alchemy).
+### Added — Phase 6, making a living
+- `work` (7 jobs, pay by the check, performance and dismissal, employers'
+  regard, faction standing; a market stall), `housing` (rented homes, weekly
+  rent, eviction, storage, sleep needs a home of yours, bed comfort),
+  `crafting` (12 recipes: cooking, crafting, alchemy; learned recipes),
+  `farming` (plots, 4 crops, watering, rain, seasons), `gathering` (6 harvest
+  tables: fishing day and night, reeds, woods, Moonwell, ore).
+- Shop prices respond to stock and to reputation; the Refectory pantry; 35
+  new items (catch, herbs, seeds, ores, tools, dishes, salves, charms).
+- `activities.spend`: one interruptible timed-action primitive for all of it.
+### Added — Phase 7, the wider world
+- `factions` (4: the academy, Lowmere, the Thornwood Wardens, the Order of
+  the Lamp; ranks; first impressions, prices, story conditions) and
+  `ecosystem` (8 populations with logistic growth and predation; fishing and
+  foraging deplete, victories thin predators, ambushes scale with numbers).
+- The Thornwood (4 places), the First Barrow dungeon (4 hidden rooms
+  discovered through play), the warden Corin Vale, wolves, barrow wisps and
+  the Hollow Warden.
+- Main story Act I, *The Unfailing Lantern*: 13 dialogues, 13 events, one
+  quest of six stages, three endings.
+- Story: `victory` trigger; conditions `reputation`, `course`, `job`,
+  `club`, `research`, `population`; effects `reputation`, `discover`,
+  `population`; `story.apply`, `story.holds`; the chronicle records exams,
+  research, jobs, homes, ranks, crops and collapsing populations.
+- UI: Academy and Recipes screens, home storage, the "Here, now" panel
+  (classes, exams, meetings, research, shifts, gathering, plots, homes,
+  stall), region tabs on the map, standing on the character sheet.
+- 18 new tests (260), 0.12.0 save fixture, ADR-0013.
+
+### Changed
+- NPC free will uses memoised base walking times (faster).
+- Wolves, wisps and the Hollow Warden were retuned after measurement (two
+  wolves and 0 % wisps were unwinnable at level 1).
+
+### Fixed
+- Chinese weekday and season names in story text did not match the calendar
+  (潮曜日 → 潮汐日, 燃夏 → 盛陽, …).
+
 ## [0.9.0] — 2026-11-29
 
 ### Added

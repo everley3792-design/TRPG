@@ -22,6 +22,7 @@ import { formatDate, formatDuration, formatMinutes, formatTime } from '../format
 import { useT, type Translate } from '../i18n';
 import { useServices } from '../kernel-context';
 import { reducedMotion } from '../settings';
+import { LifePanel } from './life-panel';
 
 const MANUAL_SLOTS = ['manual_1', 'manual_2', 'manual_3'];
 
@@ -29,7 +30,7 @@ type RouteInfo = { ok: true; minutes: number; hops: { to: string }[] } | { ok: f
 interface Pending { to: string; name: string; route: RouteInfo }
 
 /** The player's view of where they are: the place, the way on, and the time it costs. */
-export function LocationScreen(props: { initial: SessionSnapshot; onExit: () => void; onDiagnostics: () => void; onRules: () => void; onCharacter: () => void; onInventory: () => void; onCombat: () => void; onPerson: (npc: string) => void; onPeople: () => void; onDialogue: () => void; onJournal: () => void }) {
+export function LocationScreen(props: { initial: SessionSnapshot; onExit: () => void; onDiagnostics: () => void; onRules: () => void; onCharacter: () => void; onInventory: () => void; onCombat: () => void; onPerson: (npc: string) => void; onPeople: () => void; onDialogue: () => void; onJournal: () => void; onAcademy: () => void; onCrafting: () => void; onHome: (residence: string) => void }) {
   const t = useT();
   const { kernel, notify, fail } = useServices();
   const [clock, setClock] = useState<ClockNow>(props.initial.clock);
@@ -44,6 +45,9 @@ export function LocationScreen(props: { initial: SessionSnapshot; onExit: () => 
   const [conds, setConds] = useState<{ def: ConditionDef }[]>([]);
   const [money, setMoney] = useState(0);
   const [recent, setRecent] = useState<ChronicleEntry[]>([]);
+  const [mapRegion, setMapRegion] = useState<string | null>(null);
+  const [otherMap, setOtherMap] = useState<MapView | null>(null);
+  const [knownRegions, setKnownRegions] = useState<string[]>([]);
   const currencies = useCurrencies(kernel);
   const [result, setResult] = useState<{ check: CheckOutcome | null; lines: string[] } | null>(null);
   const [skillNames, setSkillNames] = useState<Record<string, string>>({});
@@ -79,6 +83,10 @@ export function LocationScreen(props: { initial: SessionSnapshot; onExit: () => 
       kernel.api.query<ChronicleEntry[]>('story.recent', { minutes: 90 }),
     ]);
     setPeople(pp); setShops(sh); setConds(cd); setMoney(mn); setRecent(rc);
+    // Regions with places the player knows, for the map's region switcher.
+    const all = await kernel.api.query<RegionDef[]>('world.regions');
+    const maps = await Promise.all(all.map((r) => kernel.api.query<MapView>('world.map', { region: r.id })));
+    setKnownRegions(all.filter((_, i) => maps[i]!.nodes.length > 0).map((r) => r.id));
     if (fight) props.onCombat();
     else if (scene) props.onDialogue();
   };
@@ -138,6 +146,20 @@ export function LocationScreen(props: { initial: SessionSnapshot; onExit: () => 
     setResult(r.check || lines.length ? { check: (r.check as CheckOutcome | null) ?? null, lines } : null);
     showResult();
   });
+
+  /** Timed actions from the life panel (classes, shifts, gathering…): result shown like an activity's. */
+  const runLife = (type: string, payload: Record<string, unknown>, describe: (r: Record<string, unknown>) => string[]) => act(async () => {
+    const out = await kernel.api.dispatch<Record<string, unknown>>(type, payload);
+    if (!out.ok) { notify('warn', t(out.error.message)); return; }
+    setNarration(null);
+    setResult({ check: (out.result?.['check'] as CheckOutcome | undefined) ?? null, lines: describe(out.result ?? {}) });
+    showResult();
+  });
+
+  const pickRegion = async (id: string) => {
+    if (!here || id === here.location.region) { setMapRegion(null); setOtherMap(null); return; }
+    setMapRegion(id); setOtherMap(await kernel.api.query<MapView>('world.map', { region: id }));
+  };
 
   const save = (target: string, kind: 'manual' | 'quick') => act(async () => {
     await kernel.api.save(target, kind, '');
@@ -235,8 +257,16 @@ export function LocationScreen(props: { initial: SessionSnapshot; onExit: () => 
 
       {map && (
         <section class="panel">
-          <p class="eyebrow">{t('ui.world.map')} · {t(map.region.name_key)}</p>
-          <RegionMap map={map} regions={regions} t={t} onPick={ask} />
+          <p class="eyebrow">{t('ui.world.map')} · {t((mapRegion && otherMap ? otherMap : map).region.name_key)}</p>
+          {knownRegions.length > 1 && (
+            <div class="row wrap" role="tablist" aria-label={t('ui.world.regions')}>
+              {knownRegions.map((r) => {
+                const sel = (mapRegion ?? map.region.id) === r;
+                return <button key={r} role="tab" aria-selected={sel} class={`btn compact ${sel ? 'primary' : ''}`} onClick={() => void pickRegion(r)}>{regionName(r)}</button>;
+              })}
+            </div>
+          )}
+          <RegionMap map={mapRegion && otherMap ? otherMap : map} regions={regions} t={t} onPick={ask} />
         </section>
       )}
 
@@ -264,6 +294,8 @@ export function LocationScreen(props: { initial: SessionSnapshot; onExit: () => 
           ))}
         </ul>
       </section>
+
+      {here && <LifePanel stamp={clock.minuteOfEpoch} busy={busy} location={here.location.id} tags={here.location.tags} run={runLife} onCrafting={props.onCrafting} onHome={props.onHome} />}
 
       {shops.map((s) => (
         <section class="panel shop" key={s.shop.id}>
@@ -324,6 +356,8 @@ export function LocationScreen(props: { initial: SessionSnapshot; onExit: () => 
           <button class="btn compact" onClick={props.onInventory}>{t('ui.world.inventory')}</button>
           <button class="btn compact" onClick={props.onPeople}>{t('ui.world.people')}</button>
           <button class="btn compact" onClick={props.onJournal}>{t('ui.world.journal')}</button>
+          <button class="btn compact" onClick={props.onAcademy}>{t('ui.world.academy')}</button>
+          <button class="btn compact" onClick={props.onCrafting}>{t('ui.world.crafting')}</button>
           <button class="btn compact" onClick={props.onRules}>{t('ui.world.rules')}</button>
           <button class="btn compact" onClick={props.onDiagnostics}>{t('ui.world.dev_tools')}</button>
         </div>

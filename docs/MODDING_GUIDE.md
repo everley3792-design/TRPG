@@ -225,6 +225,34 @@ are lower-case words; `seen` keys must name real dialogues, nodes, choices or
 events; text may use `{player}`. Scenes must be answerable to an end: an event
 scene cannot be walked away from.
 
+## Example: a course, a job, a recipe, a fishing spot
+
+```json
+{ "type": "course", "definitions": [{ "id": "course.my_pack.navigation", "department": "department.natural",
+  "name_key": "…", "description_key": "…", "instructor_key": "…", "skill": "skill.navigation",
+  "location": "location.aetherion.lecture_wing", "sessions": [{ "weekday": "weekday.stone", "from": 13, "to": 15 }],
+  "credits": 1, "exam": { "attribute": "wis", "dc": 12, "label_key": "…" } }] }
+```
+
+```json
+{ "type": "job", "definitions": [{ "id": "job.my_pack.ferry_hand", "name_key": "…", "description_key": "…",
+  "employer": "npc.my_pack.ferryman", "location": "location.lowmere.lakeshore",
+  "shifts": [{ "from": 7, "to": 12 }], "wage": 5, "skill": "skill.navigation", "attribute": "wis", "dc": 12, "faction": "faction.lowmere" }] }
+```
+
+```json
+{ "type": "recipe", "definitions": [{ "id": "recipe.my_pack.fish_pie", "name_key": "…", "kind": "cooking",
+  "inputs": [{ "item": "item.lake_perch", "quantity": 2 }, { "item": "item.flour", "quantity": 1 }],
+  "outputs": [{ "item": "item.my_pack.fish_pie", "quantity": 2 }],
+  "skill": "skill.cooking", "attribute": "wis", "dc": 12, "minutes": 50, "station_tags": ["kitchen"] }] }
+```
+
+A harvest entry with a `population` takes from that ecosystem population and
+is found less often as it shrinks; declare the population with a region,
+capacity, growth and (optionally) its prey. Hidden places (`known_by_default:
+false`) are revealed by the story effect `{ "discover": "location.…" }` —
+that is how dungeons open room by room.
+
 ## Validate
 
 ```

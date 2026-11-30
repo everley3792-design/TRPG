@@ -450,7 +450,9 @@ export const combatModule: GameModule = {
       for (const enc of api.content.list('encounter')) {
         const a = enc.ambush;
         if (!a || a.location !== to || !a.hours.some((w) => hour >= w.from && hour < w.to)) continue;
-        if (ctx.rng('encounters').chance(a.chance)) { ctx.dispatch('combat.start', { encounter: enc.id }); return; }
+        // Creatures from a thinned population are met less often.
+        const share = enc.population && ctx.hasQuery('ecosystem.share') ? Math.min(1, ctx.query<number>('ecosystem.share', { id: enc.population })) : 1;
+        if (ctx.rng('encounters').chance(a.chance * share)) { ctx.dispatch('combat.start', { encounter: enc.id }); return; }
       }
     }, { order: 40 });
   },

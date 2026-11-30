@@ -1,0 +1,30 @@
+{
+  "type": "flag",
+  "definitions": [
+    {
+      "id": "STORY_ORDER_KNOWN",
+      "owner": "story",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "id": "STORY_WOLF_CULL",
+      "owner": "story",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "id": "STORY_WICK",
+      "owner": "story",
+      "type": "enum",
+      "default": "none",
+      "values": [
+        "none",
+        "carried",
+        "order",
+        "academy",
+        "kept"
+      ]
+    }
+  ]
+}

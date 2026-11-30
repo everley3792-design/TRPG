@@ -8,7 +8,7 @@ import type { GameModule, NewGameSetup } from '../src/kernel/runtime';
 import { MemoryStorage } from '../src/kernel/save/storage';
 import { GameSession } from '../src/kernel/session';
 
-export const GAME_VERSION = '0.9.0';
+export const GAME_VERSION = '0.12.0';
 let sqlPromise: Promise<SqlJsStatic> | null = null;
 export const getSQL = () => (sqlPromise ??= initSqlJs());
 
@@ -54,13 +54,13 @@ export const calmPack: RawPack = {
  */
 export function quietStoryPack(): RawPack {
   const events = bundledPacks().flatMap((p) => p.files).filter((f) => (f.data as { type: string }).type === 'story_event')
-    .flatMap((f) => (f.data as { definitions: { id: string; trigger: string; dialogue?: string; text_key?: string }[] }).definitions);
+    .flatMap((f) => (f.data as { definitions: { id: string; trigger: string; dialogue?: string; text_key?: string; encounter?: string }[] }).definitions);
   return {
     origin: 'test:quiet-story',
     manifest: { mod_id: 'quiet_story', name: 'Quiet story', version: '1.0.0', author: 'tests', game_version: '*', load_order: 100,
       dependencies: [{ mod_id: 'core', version: '*' }], permissions: { override: events.map((e) => e.id) } },
     files: [{ path: 'events.json', data: { type: 'story_event', definitions: events.map((e) => ({
-      id: e.id, trigger: e.trigger, conditions: { not: { day: { gte: 0 } } }, ...(e.dialogue ? { dialogue: e.dialogue } : {}), ...(e.text_key ? { text_key: e.text_key } : {}),
+      id: e.id, trigger: e.trigger, conditions: { not: { day: { gte: 0 } } }, ...(e.dialogue ? { dialogue: e.dialogue } : {}), ...(e.text_key ? { text_key: e.text_key } : {}), ...(e.encounter ? { encounter: e.encounter } : {}),
     })) } }],
   };
 }

@@ -3,14 +3,17 @@
 An offline-first fantasy RPG, life simulation and autonomous world simulation
 for Android, set in the world of Elyndra around Aetherion Academy.
 
-**Status: 0.9.0 — Phases 0–4 complete.** Engine, saves, content pipeline and
+**Status: 0.12.0 — Phases 0–7 complete.** Engine, saves, content pipeline and
 Android packaging are in place; the world has places, walking travel, world
 rules, needs, context actions, weather, residents who live their own days, character creation,
 D20-driven practice, items and shops, conditions and turn-based combat, and
 NPCs with personalities, free will, memories and relationships who talk,
 quarrel and gossip among themselves; dialogue with checks and branching
 choices, story events, quests and a chronicle of consequences — the first
-week at Aetherion as playable story. Most gameplay systems are still ahead. See [docs/PROGRESS.md](docs/PROGRESS.md).
+week at Aetherion as playable story; academy courses, exams, clubs and
+research; jobs, rented homes, cooking, crafting, alchemy, gardens, fishing,
+foraging and mining; factions and reputation, living ecosystems, the
+Thornwood and its barrow, and Act I of the main story. Most gameplay systems are still ahead. See [docs/PROGRESS.md](docs/PROGRESS.md).
 
 ## Requirements
 
@@ -42,7 +45,9 @@ src/kernel/           engine — no UI or platform imports (runs in a Web Worker
   content/            content schemas and registry
   save/               save envelope, storage interface, save slots
   modules/            gameplay modules (session, clock, flags, world, rules, needs, activities, weather, npcs, character, dice, inventory, shops,
-                      conditions, combat, knowledge, memory, relationships, social, story)
+                      conditions, combat, knowledge, memory, relationships, social, story,
+                      factions, ecosystem, academy, work, housing, crafting,
+                      farming, gathering)
   host/               worker entry, protocol, UI-thread client
   runtime.ts          command/query/event bus
   session.ts          one open world

@@ -55,7 +55,8 @@
         "need.hydration": 2.5
       },
       "doing_key": "activity.sleep.doing",
-      "npc_role": "obligation"
+      "npc_role": "obligation",
+      "requires_home": true
     },
     {
       "id": "activity.rest",

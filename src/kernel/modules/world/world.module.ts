@@ -179,6 +179,22 @@ export const worldModule: GameModule = {
     });
 
     api.query('world.regions', () => api.content.list('region'));
+    /**
+     * Base walking minutes between two places over the public map (hidden places excluded, no weather).
+     * Static for a content set, so memoised: for decisions made often (NPC free will), not for journeys.
+     */
+    const baseCache = new Map<string, number>();
+    api.query('world.base_minutes', (_ctx, args: { from: string; to: string }) => {
+      if (args.from === args.to) return 0;
+      const key = `${args.from}>${args.to}`;
+      let m = baseCache.get(key);
+      if (m === undefined) {
+        const r = graphFor(api.content).route(args.from, args.to, (id) => !!api.content.get('location', id)?.known_by_default);
+        m = r ? r.minutes : Infinity;
+        baseCache.set(key, m);
+      }
+      return m;
+    });
     /** How many times `entity` has arrived at `location` (0 if never). */
     api.query('world.visits', (ctx, args: { location: string; entity?: string }) =>
       ctx.db.get<{ visit_count: number }>('SELECT visit_count FROM location_knowledge WHERE entity_id = ? AND location_id = ?', [args.entity ?? PLAYER, args.location])?.visit_count ?? 0);

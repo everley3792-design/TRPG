@@ -30,6 +30,26 @@ export interface ShopView {
 export const priceToBuy = (shop: ShopDef, item: ItemDef) => Math.max(1, Math.ceil(item.value * shop.markup));
 export const priceToSell = (shop: ShopDef, item: ItemDef) => (!item.bound && shop.buys_at > 0 && shop.buys_categories.includes(item.category) ? Math.floor(item.value * shop.buys_at) : 0);
 
+/**
+ * Prices move with supply and standing: an item the shop is short of costs up
+ * to a quarter more; the keeper's factions charge friends less and those they
+ * distrust more (and pay them accordingly).
+ */
+function standingFactor(ctx: QueryContext, shop: ShopDef): number {
+  if (!ctx.hasQuery('factions.standing')) return 1;
+  const s = ctx.query<number>('factions.standing', { npc: shop.keeper });
+  return s >= 50 ? 0.9 : s >= 25 ? 0.95 : s <= -50 ? 1.3 : s <= -25 ? 1.15 : 1;
+}
+export function buyPrice(ctx: QueryContext, shop: ShopDef, item: ItemDef): number {
+  const declared = shop.stock.find((s) => s.item === item.id)?.quantity ?? 0;
+  const supply = declared ? 1 + 0.25 * (1 - Math.min(1, stockOf(ctx, shop.id, item.id) / declared)) : 1;
+  return Math.max(1, Math.ceil(item.value * shop.markup * supply * standingFactor(ctx, shop)));
+}
+export function sellPrice(ctx: QueryContext, shop: ShopDef, item: ItemDef): number {
+  const base = priceToSell(shop, item);
+  return base ? Math.max(1, Math.floor(base / standingFactor(ctx, shop))) : 0;
+}
+
 const where = (ctx: QueryContext, e: string) => ctx.query<{ locationId: string } | null>('world.location_of', { entity: e })?.locationId ?? null;
 const isOpen = (ctx: QueryContext, shop: ShopDef) => where(ctx, shop.keeper) === shop.location;
 const stockOf = (ctx: QueryContext, shop: string, item: string) => ctx.db.get<{ quantity: number }>('SELECT quantity FROM shop_stock WHERE shop_id = ? AND item_id = ?', [shop, item])?.quantity ?? 0;
@@ -61,9 +81,9 @@ export const shopsModule: GameModule = {
       const out: ShopView[] = [];
       for (const shop of api.content.list('shop').filter((s) => s.location === loc)) {
         const stock = ctx.db.all<{ item_id: string; quantity: number }>('SELECT item_id, quantity FROM shop_stock WHERE shop_id = ? ORDER BY item_id', [shop.id])
-          .flatMap((r) => { const item = api.content.get('item', r.item_id); return item ? [{ item, quantity: r.quantity, price: priceToBuy(shop, item) }] : []; });
+          .flatMap((r) => { const item = api.content.get('item', r.item_id); return item ? [{ item, quantity: r.quantity, price: buyPrice(ctx, shop, item) }] : []; });
         const mine = ctx.query<{ items: { item: ItemDef; quantity: number }[] }>('inventory.of', { entity: PLAYER }).items;
-        const buys = mine.filter((m) => priceToSell(shop, m.item) > 0).map((m) => ({ item: m.item, quantity: m.quantity, price: priceToSell(shop, m.item) }));
+        const buys = mine.filter((m) => sellPrice(ctx, shop, m.item) > 0).map((m) => ({ item: m.item, quantity: m.quantity, price: sellPrice(ctx, shop, m.item) }));
         const keeper = api.content.get('npc', shop.keeper);
         out.push({ shop, open: isOpen(ctx, shop), keeper_epithet_key: keeper?.epithet_key ?? null, stock, buys, funds: fundsOf(ctx, shop.id) });
       }
@@ -78,11 +98,11 @@ export const shopsModule: GameModule = {
         if (typeof shop === 'string') return shop;
         const item = api.content.get('item', p.item);
         if (!item || stockOf(ctx, p.shop, p.item) < p.quantity) return 'shops.out_of_stock';
-        return ctx.query<number>('inventory.money', { entity: PLAYER }) >= priceToBuy(shop, item) * p.quantity ? null : 'shops.cannot_afford';
+        return ctx.query<number>('inventory.money', { entity: PLAYER }) >= buyPrice(ctx, shop, item) * p.quantity ? null : 'shops.cannot_afford';
       },
       execute(ctx, p) {
         const shop = api.content.get('shop', p.shop)!;
-        const cost = priceToBuy(shop, api.content.get('item', p.item)!) * p.quantity;
+        const cost = buyPrice(ctx, shop, api.content.get('item', p.item)!) * p.quantity;
         ctx.dispatch('inventory.adjust_money', { entity: PLAYER, delta: -cost, reason: `buy:${p.item}` });
         ctx.dispatch('inventory.give', { entity: PLAYER, item: p.item, quantity: p.quantity });
         ctx.db.run('UPDATE shop_stock SET quantity = quantity - ? WHERE shop_id = ? AND item_id = ?', [p.quantity, p.shop, p.item]);
@@ -99,13 +119,13 @@ export const shopsModule: GameModule = {
         const shop = canTrade(ctx, p.shop);
         if (typeof shop === 'string') return shop;
         const item = api.content.get('item', p.item);
-        if (!item || priceToSell(shop, item) === 0) return 'shops.not_interested';
+        if (!item || sellPrice(ctx, shop, item) === 0) return 'shops.not_interested';
         if (ctx.query<number>('inventory.count', { entity: PLAYER, item: p.item }) < p.quantity) return 'You do not have that many';
-        return fundsOf(ctx, p.shop) >= priceToSell(shop, item) * p.quantity ? null : 'shops.no_funds';
+        return fundsOf(ctx, p.shop) >= sellPrice(ctx, shop, item) * p.quantity ? null : 'shops.no_funds';
       },
       execute(ctx, p) {
         const shop = api.content.get('shop', p.shop)!;
-        const pay = priceToSell(shop, api.content.get('item', p.item)!) * p.quantity;
+        const pay = sellPrice(ctx, shop, api.content.get('item', p.item)!) * p.quantity;
         ctx.dispatch('inventory.take', { entity: PLAYER, item: p.item, quantity: p.quantity });
         ctx.dispatch('inventory.adjust_money', { entity: PLAYER, delta: pay, reason: `sell:${p.item}` });
         ctx.db.run('INSERT INTO shop_stock (shop_id, item_id, quantity) VALUES (?, ?, ?) ON CONFLICT(shop_id, item_id) DO UPDATE SET quantity = quantity + excluded.quantity', [p.shop, p.item, p.quantity]);

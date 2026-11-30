@@ -73,6 +73,109 @@
           "chance": 0.1
         }
       ]
+    },
+    {
+      "id": "enemy.thornwood_wolf",
+      "name_key": "enemy.thornwood_wolf.name",
+      "description_key": "enemy.thornwood_wolf.desc",
+      "creature_type": "beast",
+      "level": 2,
+      "hp": 9,
+      "ac": 12,
+      "initiative": 3,
+      "attacks": [
+        {
+          "id": "attack.thornwood_wolf.bite",
+          "name_key": "attack.thornwood_wolf.bite",
+          "to_hit": 4,
+          "damage": "1d6",
+          "damage_type": "piercing",
+          "applies": {
+            "condition": "condition.bleeding",
+            "chance": 0.2
+          }
+        }
+      ],
+      "resistances": {},
+      "temperament": "aggressive",
+      "experience": 55,
+      "loot": [
+        {
+          "item": "item.wolf_pelt",
+          "chance": 0.7
+        }
+      ]
+    },
+    {
+      "id": "enemy.barrow_wisp",
+      "name_key": "enemy.barrow_wisp.name",
+      "description_key": "enemy.barrow_wisp.desc",
+      "creature_type": "spirit",
+      "level": 2,
+      "hp": 7,
+      "ac": 12,
+      "initiative": 4,
+      "attacks": [
+        {
+          "id": "attack.barrow_wisp.touch",
+          "name_key": "attack.barrow_wisp.touch",
+          "to_hit": 3,
+          "damage": "1d4+1",
+          "damage_type": "cold"
+        }
+      ],
+      "resistances": {
+        "piercing": 0.5
+      },
+      "temperament": "relentless",
+      "experience": 45,
+      "loot": [
+        {
+          "item": "item.aether_mote",
+          "chance": 0.6
+        }
+      ]
+    },
+    {
+      "id": "enemy.hollow_warden",
+      "name_key": "enemy.hollow_warden.name",
+      "description_key": "enemy.hollow_warden.desc",
+      "creature_type": "construct",
+      "level": 4,
+      "hp": 26,
+      "ac": 13,
+      "initiative": 1,
+      "attacks": [
+        {
+          "id": "attack.hollow_warden.halberd",
+          "name_key": "attack.hollow_warden.halberd",
+          "to_hit": 5,
+          "damage": "1d8+1",
+          "damage_type": "slashing"
+        },
+        {
+          "id": "attack.hollow_warden.flame",
+          "name_key": "attack.hollow_warden.flame",
+          "to_hit": 4,
+          "damage": "1d6",
+          "damage_type": "fire",
+          "applies": {
+            "condition": "condition.burning",
+            "chance": 0.25
+          }
+        }
+      ],
+      "resistances": {
+        "piercing": 0.5
+      },
+      "temperament": "relentless",
+      "experience": 320,
+      "loot": [
+        {
+          "item": "item.aether_mote",
+          "chance": 1.0
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,149 @@
+{
+  "type": "job",
+  "definitions": [
+    {
+      "id": "job.kitchen_hand",
+      "name_key": "job.kitchen_hand.name",
+      "description_key": "job.kitchen_hand.desc",
+      "employer": "npc.tamsin_orrel",
+      "location": "location.aetherion.refectory",
+      "shifts": [
+        {
+          "from": 17,
+          "to": 20
+        }
+      ],
+      "wage": 4,
+      "skill": "skill.cooking",
+      "attribute": "wis",
+      "dc": 11,
+      "faction": "faction.academy"
+    },
+    {
+      "id": "job.library_assistant",
+      "name_key": "job.library_assistant.name",
+      "description_key": "job.library_assistant.desc",
+      "employer": "npc.peregrine_lusk",
+      "location": "location.aetherion.vellum_library",
+      "shifts": [
+        {
+          "weekdays": [
+            "weekday.lumen",
+            "weekday.thorn",
+            "weekday.veil"
+          ],
+          "from": 14,
+          "to": 18
+        }
+      ],
+      "wage": 6,
+      "skill": "skill.research",
+      "attribute": "int",
+      "dc": 12,
+      "faction": "faction.academy",
+      "requires": {
+        "skill": "skill.research",
+        "level": 1
+      }
+    },
+    {
+      "id": "job.gate_runner",
+      "name_key": "job.gate_runner.name",
+      "description_key": "job.gate_runner.desc",
+      "employer": "npc.maren_tallow",
+      "location": "location.aetherion.gatehouse",
+      "shifts": [
+        {
+          "from": 6,
+          "to": 10
+        }
+      ],
+      "wage": 3,
+      "skill": "skill.navigation",
+      "attribute": "wis",
+      "dc": 10,
+      "faction": "faction.academy"
+    },
+    {
+      "id": "job.tavern_server",
+      "name_key": "job.tavern_server.name",
+      "description_key": "job.tavern_server.desc",
+      "employer": "npc.ines_calloway",
+      "location": "location.lowmere.drowned_lantern",
+      "shifts": [
+        {
+          "from": 18,
+          "to": 23
+        }
+      ],
+      "wage": 4,
+      "skill": "skill.performance",
+      "attribute": "cha",
+      "dc": 12,
+      "faction": "faction.lowmere"
+    },
+    {
+      "id": "job.fish_stall",
+      "name_key": "job.fish_stall.name",
+      "description_key": "job.fish_stall.desc",
+      "employer": "npc.bram_kettering",
+      "location": "location.lowmere.market_row",
+      "shifts": [
+        {
+          "from": 6,
+          "to": 11
+        }
+      ],
+      "wage": 4,
+      "skill": "skill.negotiation",
+      "attribute": "cha",
+      "dc": 11,
+      "faction": "faction.lowmere"
+    },
+    {
+      "id": "job.outfitter_apprentice",
+      "name_key": "job.outfitter_apprentice.name",
+      "description_key": "job.outfitter_apprentice.desc",
+      "employer": "npc.odile_fenwick",
+      "location": "location.lowmere.market_row",
+      "shifts": [
+        {
+          "weekdays": [
+            "weekday.tide",
+            "weekday.ember",
+            "weekday.stone"
+          ],
+          "from": 8,
+          "to": 12
+        }
+      ],
+      "wage": 6,
+      "skill": "skill.crafting",
+      "attribute": "dex",
+      "dc": 13,
+      "faction": "faction.lowmere",
+      "requires": {
+        "skill": "skill.crafting",
+        "level": 1
+      }
+    },
+    {
+      "id": "job.warden_runner",
+      "name_key": "job.warden_runner.name",
+      "description_key": "job.warden_runner.desc",
+      "employer": "npc.corin_vale",
+      "location": "location.thornwood.charcoal_road",
+      "shifts": [
+        {
+          "from": 7,
+          "to": 12
+        }
+      ],
+      "wage": 5,
+      "skill": "skill.tracking",
+      "attribute": "wis",
+      "dc": 13,
+      "faction": "faction.wardens"
+    }
+  ]
+}
