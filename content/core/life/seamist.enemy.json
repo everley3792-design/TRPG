@@ -57,15 +57,15 @@
       "description_key": "enemy.mist_wolf.desc",
       "creature_type": "beast",
       "level": 2,
-      "hp": 16,
+      "hp": 9,
       "ac": 12,
-      "initiative": 2,
+      "initiative": 3,
       "attacks": [
         {
           "id": "attack.mist_wolf.bite",
           "name_key": "attack.mist_wolf.bite",
           "to_hit": 4,
-          "damage": "1d6+1",
+          "damage": "1d6",
           "damage_type": "piercing",
           "applies": {
             "condition": "condition.bleeding",
@@ -75,7 +75,7 @@
       ],
       "resistances": {},
       "temperament": "aggressive",
-      "experience": 90,
+      "experience": 55,
       "loot": [
         {
           "item": "item.beast_feather",
@@ -120,22 +120,37 @@
       "name_key": "enemy.drain_lurker.name",
       "description_key": "enemy.drain_lurker.desc",
       "creature_type": "beast",
-      "level": 3,
-      "hp": 22,
+      "level": 2,
+      "hp": 13,
       "ac": 12,
       "initiative": 2,
       "attacks": [
         {
           "id": "attack.drain_lurker.claws",
           "name_key": "attack.drain_lurker.claws",
-          "to_hit": 5,
-          "damage": "1d8+1",
-          "damage_type": "slashing"
+          "to_hit": 4,
+          "damage": "1d6+1",
+          "damage_type": "slashing",
+          "applies": {
+            "condition": "condition.poison",
+            "chance": 0.25
+          }
+        },
+        {
+          "id": "attack.drain_lurker.lash",
+          "name_key": "attack.drain_lurker.lash",
+          "to_hit": 3,
+          "damage": "1d4+1",
+          "damage_type": "piercing",
+          "applies": {
+            "condition": "condition.bleeding",
+            "chance": 0.3
+          }
         }
       ],
       "resistances": {},
       "temperament": "aggressive",
-      "experience": 140,
+      "experience": 90,
       "loot": [
         {
           "item": "item.rust_scrap",
@@ -148,30 +163,28 @@
       "name_key": "enemy.bell_wraith.name",
       "description_key": "enemy.bell_wraith.desc",
       "creature_type": "spirit",
-      "level": 3,
-      "hp": 18,
-      "ac": 13,
-      "initiative": 3,
+      "level": 2,
+      "hp": 7,
+      "ac": 12,
+      "initiative": 4,
       "attacks": [
         {
           "id": "attack.bell_wraith.toll",
           "name_key": "attack.bell_wraith.toll",
-          "to_hit": 5,
-          "damage": "1d8",
+          "to_hit": 3,
+          "damage": "1d4+1",
           "damage_type": "psychic",
           "applies": {
             "condition": "condition.fear",
-            "chance": 0.25
+            "chance": 0.15
           }
         }
       ],
       "resistances": {
-        "piercing": 0.5,
-        "slashing": 0.5,
-        "bludgeoning": 0.5
+        "piercing": 0.5
       },
       "temperament": "relentless",
-      "experience": 160,
+      "experience": 45,
       "loot": [
         {
           "item": "item.aether_shard",
@@ -258,27 +271,27 @@
       "name_key": "enemy.deep_sentinel.name",
       "description_key": "enemy.deep_sentinel.desc",
       "creature_type": "construct",
-      "level": 5,
-      "hp": 40,
-      "ac": 15,
+      "level": 4,
+      "hp": 26,
+      "ac": 13,
       "initiative": 1,
       "attacks": [
         {
           "id": "attack.deep_sentinel.halberd",
           "name_key": "attack.deep_sentinel.halberd",
-          "to_hit": 6,
-          "damage": "1d10+2",
+          "to_hit": 5,
+          "damage": "1d8+1",
           "damage_type": "slashing"
         },
         {
           "id": "attack.deep_sentinel.peal",
           "name_key": "attack.deep_sentinel.peal",
-          "to_hit": 5,
-          "damage": "2d6",
+          "to_hit": 4,
+          "damage": "1d6",
           "damage_type": "thunder",
           "applies": {
             "condition": "condition.fear",
-            "chance": 0.3
+            "chance": 0.25
           }
         }
       ],
@@ -286,7 +299,7 @@
         "piercing": 0.5
       },
       "temperament": "relentless",
-      "experience": 420,
+      "experience": 320,
       "loot": [
         {
           "item": "item.aether_shard",

@@ -24,7 +24,7 @@
               "conditions": {
                 "all": [
                   {
-                    "item": "item.lake_trout"
+                    "item": "item.mist_trout"
                   },
                   {
                     "quest": "quest.lakeside_tales.supper",
@@ -38,7 +38,7 @@
               "effects": [
                 {
                   "take": {
-                    "item": "item.lake_trout",
+                    "item": "item.mist_trout",
                     "quantity": 1
                   }
                 },

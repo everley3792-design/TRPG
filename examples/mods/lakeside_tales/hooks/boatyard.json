@@ -6,7 +6,7 @@
       "on": "world.location_first_visit",
       "match": {
         "entity": "player",
-        "location": "location.lowmere.boatyard"
+        "location": "location.lake.boatyard"
       },
       "once": true,
       "effects": [
@@ -27,7 +27,7 @@
       "effects": [
         {
           "reputation": {
-            "faction": "faction.lowmere",
+            "faction": "faction.seamist",
             "delta": 3
           }
         },

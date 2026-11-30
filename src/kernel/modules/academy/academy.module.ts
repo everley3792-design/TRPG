@@ -30,7 +30,7 @@ import type { CourseDef } from '../../content/schema';
 import type { CommandContext, GameModule, QueryContext } from '../../runtime';
 
 const PLAYER = 'player';
-export const MAX_CREDITS = 8;
+export const MAX_CREDITS = 12;
 export const EXAM_DAYS = 3;
 const ACADEMY_FACTION = 'faction.academy';
 const GRADE_POINTS: Record<string, number> = { A: 4, B: 3, C: 2, D: 1, F: 0 };

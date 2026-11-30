@@ -359,8 +359,8 @@ schedule('lucia_montero', [
 
 # ════════════════ the supporting cast ════════════════
 
-def extra(nid, zh, en, epi_zh, epi_en, desc, age, home, pers, values, interests, likes, sched, tags=(), importance='ordinary', default=('home', 'rest'), combat=None):
-    npc(nid, zh, en, epi_zh, epi_en, desc, age, home, pers, values, interests, [], likes, importance=importance, tags=tags, combat=combat)
+def extra(nid, zh, en, epi_zh, epi_en, desc, age, home, pers, values, interests, likes, sched, tags=(), importance='ordinary', default=('home', 'rest'), combat=None, dislikes=()):
+    npc(nid, zh, en, epi_zh, epi_en, desc, age, home, pers, values, interests, list(dislikes), likes, importance=importance, tags=tags, combat=combat)
     schedule(nid, sched, default)
 
 
@@ -424,7 +424,8 @@ extra('rider_tash', '塔希', 'Tash', '跑跑外送員', 'the courier', '龍裔�
       [('all', 3, 10, 'home', 'sleep'), ('all', 10, 14, U + 'mistlamp_street', 'work'), ('all', 14, 18, CE + 'plaza', 'work'), ('all', 18, 23, PT + 'warehouse_row', 'work'), ('all', 23, 24, U + 'moonlight_mart', 'meal'), ('all', 0, 3, 'home', 'leisure')], tags=['townsfolk'])
 extra('latte_manager', '安娜', 'Anna', '煉金拿鐵的店長', 'the café manager', '圍裙口袋插著溫度計，笑容是公司訓練過的。下班後她會一個人在後門抽菸，那時候的笑容比較真。', 31, CE + 'tower_flats',
       (1, 1, 0, 2, 0), ['order', 'money'], ['food', 'city'], ['item.croissant'],
-      [('all', 0, 6, 'home', 'sleep'), ('all', 6, 7, 'home', 'wash'), ('wks', 7, 16, U + 'latte', 'work'), ('wks', 16, 24, 'home', 'leisure'), ('sun', 7, 24, 'home', 'rest')], tags=['townsfolk'])
+      [('all', 0, 6, 'home', 'sleep'), ('all', 6, 7, 'home', 'wash'), ('wks', 7, 16, U + 'latte', 'work'), ('wks', 16, 24, 'home', 'leisure'), ('sun', 7, 24, 'home', 'rest')], tags=['townsfolk'],
+      dislikes=['fighting'])
 extra('guild_hilde', '希爾妲', 'Hilde', '冒險者公會的矮人櫃台', 'the dwarf at the guild counter', '紅色的辮子，金屬框眼鏡，一枚一枚蓋章的樣子像在打鐵。第一句話永遠是：「保險買了嗎？」', 88, CE + 'tower_flats',
       (0, 1, 0, 3, 1), ['order', 'justice'], ['fighting', 'city', 'money'], ['item.craft_beer'],
       [('all', 0, 7, 'home', 'sleep'), ('wks', 8, 20, CE + 'guild', 'work'), ('wks', 20, 24, PT + 'silver_badge', 'social'), ('sun', 8, 24, 'home', 'rest')], tags=['townsfolk', 'guild'])
@@ -511,7 +512,7 @@ TIES = [
     ('kyra_vance', 'sofia_crawford', 'friend', {'familiarity': 30, 'affection': 15, 'trust': 5}),
     ('kyra_vance', 'prof_duncan', 'mentor', {'familiarity': 50, 'respect': 40, 'affection': 20}),
     ('agnes_moreau', 'elena_valentine', 'colleague', {'familiarity': 45, 'trust': 5, 'respect': 25}),
-    ('sofia_crawford', 'ranger_tobin', 'mentor', {'familiarity': 70, 'respect': 50, 'affection': 40, 'trust': 50}),
+    ('sofia_crawford', 'ranger_tobin', 'mentor', {'familiarity': 70, 'respect': 50, 'affection': 40, 'trust': 50}, {'familiarity': 70, 'respect': 70, 'affection': 50, 'trust': 60}),
     ('sofia_crawford', 'prof_emba', 'colleague', {'familiarity': 60, 'respect': 40, 'affection': 25}),
     ('serena_vesper', 'evelyn_hart', 'mentor', {'familiarity': 60, 'affection': 20, 'trust': -10, 'attraction': 15}),
     ('serena_vesper', 'chloe_sterling', 'friend', {'familiarity': 55, 'affection': 35, 'trust': 25}),
@@ -535,8 +536,8 @@ TIES = [
     ('jay_huang', 'duoduo_bramble', 'friend', {'familiarity': 20, 'affection': 15}),
     ('captain_mara', 'fish_granny', 'friend', {'familiarity': 70, 'affection': 40, 'trust': 50}),
 ]
-for a, b, typ, vals in TIES:
-    P.add('social_tie', {'id': f'tie.{a}.{b}', 'a': f'npc.{a}', 'b': f'npc.{b}', 'type': typ, 'values': vals})
+for a, b, typ, vals, *back in TIES:
+    P.add('social_tie', {'id': f'tie.{a}.{b}', 'a': f'npc.{a}', 'b': f'npc.{b}', 'type': typ, 'values': vals, **({'b_to_a': back[0]} if back else {})})
 
 # ── institutions ──
 def faction(fid, zh, en, desc, members, ranks):
@@ -551,7 +552,8 @@ faction('academy', '聖羅蘭魔大', 'St. Laurent University', '你的學校：
         [(-50, 'expelled', '留校察看', 'on final warning'), (-15, 'probation', '被記點', 'on probation'), (0, 'student', '學生', 'student'),
          (20, 'promising', '有前途', 'promising'), (45, 'distinguished', '風雲人物', 'distinguished'), (75, 'fellow', '傳奇', 'a legend')])
 faction('seamist', '海霧市', 'Seamist City', '這座城對你的印象：鄰居、店家、街坊和網路上的評價。',
-        ['eve_rossi', 'phoebe_green', 'rider_tash', 'latte_manager', 'fish_granny', 'keeper_oriel', 'captain_mara', 'landlord_kuo', 'realtor_dawn', 'mart_unit', 'clerk_names'],
+        ['eve_rossi', 'phoebe_green', 'rider_tash', 'latte_manager', 'fish_granny', 'keeper_oriel', 'captain_mara', 'landlord_kuo', 'realtor_dawn', 'mart_unit', 'clerk_names',
+         'buffet_boss', 'bookseller_tobias', 'barista_kai', 'mall_clerk_ming', 'dock_gus'],
         [(-50, 'notorious', '惡名昭彰', 'notorious'), (-15, 'suspect', '風評不佳', 'talked about'), (0, 'stranger', '陌生人', 'a stranger'),
          (20, 'regular', '熟面孔', 'a regular'), (45, 'local', '在地人', 'a local'), (75, 'beloved', '大家的寶', 'beloved')])
 faction('guild', '冒險者公會', 'Adventurers\' Guild', '合法委託：找貓、護送、討伐、調查。信用是一點一點累積的。', ['guild_hilde', 'eve_rossi'],

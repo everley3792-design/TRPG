@@ -183,7 +183,7 @@
       },
       "requires": {
         "skill": "skill.alchemy",
-        "level": 0
+        "level": 1
       }
     },
     {
@@ -317,7 +317,7 @@
       },
       "requires": {
         "skill": "skill.crafting",
-        "level": 0
+        "level": 1
       }
     },
     {
@@ -372,7 +372,7 @@
       },
       "requires": {
         "skill": "skill.animal_care",
-        "level": 0
+        "level": 1
       }
     },
     {

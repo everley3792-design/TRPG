@@ -1543,7 +1543,9 @@
         "topic.food",
         "topic.city"
       ],
-      "dislikes": [],
+      "dislikes": [
+        "topic.fighting"
+      ],
       "gift_likes": [
         "item.croissant"
       ],

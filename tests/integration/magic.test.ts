@@ -31,7 +31,8 @@ describe('magic: the wellspring', () => {
     expect(conditions(s)).toContain('condition.mana_exhausted');
     advance(s, 60); // awake: 1 an hour
     expect(state(s).mp).toBe(1);
-    travel(s, 'aetherion.wren_house');
+    travel(s, 'campus.north_dorm');
+    sys(s, 'needs.adjust', { entity: 'player', need: 'need.sleep', delta: -50, reason: 'a long day' }); // it is morning in a new world: be tired
     ok(s.dispatch('activities.perform', { activity: 'activity.sleep', minutes: 120 }));
     expect(state(s).mp).toBeGreaterThanOrEqual(7); // asleep: 3 an hour
     expect(conditions(s)).not.toContain('condition.mana_exhausted'); // a quarter full again
@@ -51,38 +52,38 @@ describe('magic: the wellspring', () => {
 describe('magic: learning', () => {
   it('attending the first Foundations class teaches mage-light and arcane bolt (a core hook), once', async () => {
     const s = await session('class');
-    ok(s.dispatch('academy.enroll', { course: 'course.arcane_foundations' }));
+    ok(s.dispatch('academy.enroll', { course: 'course.aether_basics' }));
     const known = () => state(s).known.map((k) => k.id);
     for (let d = 0; d < 8 && !known().includes('spell.arcane_bolt'); d++) {
       until(s, 8);
-      const c = s.query<{ id: string; sessions: { weekday: string; from: number }[] }[]>('academy.courses').find((x) => x.id === 'course.arcane_foundations');
-      travel(s, 'aetherion.lecture_wing');
-      for (let h = 0; h < 10 && !known().includes('spell.arcane_bolt'); h++) { s.dispatch('academy.attend', { course: 'course.arcane_foundations' }); advance(s, 60); }
+      const c = s.query<{ id: string; sessions: { weekday: string; from: number }[] }[]>('academy.courses').find((x) => x.id === 'course.aether_basics');
+      travel(s, 'campus.lecture_hall');
+      for (let h = 0; h < 10 && !known().includes('spell.arcane_bolt'); h++) { s.dispatch('academy.attend', { course: 'course.aether_basics' }); advance(s, 60); }
       expect(c).toBeTruthy();
-      travel(s, 'aetherion.wren_house'); ok(s.dispatch('activities.perform', { activity: 'activity.sleep', untilFull: true }));
+      travel(s, 'campus.north_dorm'); ok(s.dispatch('activities.perform', { activity: 'activity.sleep', untilFull: true }));
     }
     expect(known()).toEqual(expect.arrayContaining(['spell.mage_light', 'spell.arcane_bolt']));
-    expect(s.query<{ text_key: string }[]>('story.chronicle').map((c) => c.text_key)).toContain('hook.core.learn_arcane_foundations');
-    expect(s.query('hooks.state', { hook: 'hook.core.learn_arcane_foundations' })).toMatchObject({ fired: 1 });
+    expect(s.query<{ text_key: string }[]>('story.chronicle').map((c) => c.text_key)).toContain('hook.core.learn_aether_basics');
+    expect(s.query('hooks.state', { hook: 'hook.core.learn_aether_basics' })).toMatchObject({ fired: 1 });
   });
 
   it('a book teaches by study (a check, time, retry); too advanced or missing the basics, it waits', async () => {
     const s = await session('books');
-    sys(s, 'inventory.give', { entity: 'player', item: 'item.primer_of_veils', quantity: 1 });
-    sys(s, 'inventory.give', { entity: 'player', item: 'item.familiars_field_guide', quantity: 1 });
-    sys(s, 'inventory.give', { entity: 'player', item: 'item.advanced_arcana', quantity: 1 });
+    sys(s, 'inventory.give', { entity: 'player', item: 'item.veil_handbook', quantity: 1 });
+    sys(s, 'inventory.give', { entity: 'player', item: 'item.familiar_contracts', quantity: 1 });
+    sys(s, 'inventory.give', { entity: 'player', item: 'item.advanced_aether', quantity: 1 });
     const books = () => Object.fromEntries(s.query<{ item: string; reason: string | null }[]>('magic.books').map((b) => [b.item, b.reason]));
-    expect(books()).toEqual({ 'item.primer_of_veils': null, 'item.familiars_field_guide': 'magic.too_advanced', 'item.advanced_arcana': 'magic.too_advanced' }); // skill first, then the spells it builds on
+    expect(books()).toEqual({ 'item.veil_handbook': null, 'item.familiar_contracts': 'magic.too_advanced', 'item.advanced_aether': 'magic.too_advanced' }); // skill first, then the spells it builds on
     const t0 = s.query<{ minuteOfEpoch: number }>('clock.now').minuteOfEpoch;
     let tries = 0;
-    while (books()['item.primer_of_veils'] === null && tries < 12) { ok(s.dispatch('magic.study', { item: 'item.primer_of_veils' })); tries++; }
+    while (books()['item.veil_handbook'] === null && tries < 12) { ok(s.dispatch('magic.study', { item: 'item.veil_handbook' })); tries++; }
     expect(state(s).known.map((k) => k.id)).toContain('spell.veil');
-    expect(books()['item.primer_of_veils']).toBe('magic.already_known');
+    expect(books()['item.veil_handbook']).toBe('magic.already_known');
     expect(s.query<{ minuteOfEpoch: number }>('clock.now').minuteOfEpoch - t0).toBeGreaterThanOrEqual(90 * tries); // 90 minutes a sitting
     sys(s, 'character.practice', { entity: 'player', skill: 'skill.arcane_theory', xp: 2000, source: 'instruction' }); // skilled enough now
-    expect(books()['item.advanced_arcana']).toBe('magic.needs_basics'); // …but Arcane Volley builds on Arcane Bolt
+    expect(books()['item.advanced_aether']).toBe('magic.needs_basics'); // …but Arcane Volley builds on Arcane Bolt
     learn(s, 'arcane_bolt');
-    expect(books()['item.advanced_arcana']).toBeNull();
+    expect(books()['item.advanced_aether']).toBeNull();
   });
 });
 
@@ -90,7 +91,7 @@ describe('magic in a fight', () => {
   it('cast: the shaping check is shown, mana is spent, a bolt hurts; at an aether place the shaping is helped', async () => {
     const s = await session('bolt');
     learn(s, 'arcane_bolt');
-    travel(s, 'aetherion.glass_gardens');
+    travel(s, 'campus.forbidden_stacks');
     sys(s, 'combat.start', { encounter: 'encounter.yard_construct' });
     const mp0 = state(s).mp;
     for (let guard = 0; guard < 10 && !view(s).playerTurn && s.query('combat.active'); guard++) ok(s.dispatch('combat.act', { action: 'defend' }));
@@ -108,8 +109,8 @@ describe('magic in a fight', () => {
   it('a familiar answers the call (the mote is spent) and fights beside you, then is gone', async () => {
     const s = await session('familiar');
     learn(s, 'call_familiar');
-    sys(s, 'inventory.give', { entity: 'player', item: 'item.aether_mote', quantity: 5 });
-    sys(s, 'combat.start', { encounter: 'encounter.lakeshore_lurker' });
+    sys(s, 'inventory.give', { entity: 'player', item: 'item.aether_shard', quantity: 5 });
+    sys(s, 'combat.start', { encounter: 'encounter.drain_lurker' });
     let summoned = false;
     for (let guard = 0; guard < 6 && !summoned && s.query('combat.active'); guard++) {
       if (!view(s).playerTurn) break;
@@ -118,7 +119,7 @@ describe('magic in a fight', () => {
       summoned = view(s).state.combatants.some((c) => c.summoned);
     }
     expect(summoned).toBe(true);
-    expect(s.query<number>('inventory.count', { entity: 'player', item: 'item.aether_mote' })).toBeLessThan(5);
+    expect(s.query<number>('inventory.count', { entity: 'player', item: 'item.aether_shard' })).toBeLessThan(5);
     play(s);
     const st = view(s).state;
     const fam = st.combatants.find((c) => c.summoned)!;
@@ -133,7 +134,7 @@ describe('magic in a fight', () => {
     for (let fight = 0; fight < 6; fight++) {
       sys(s, 'character.set_vitals', { entity: 'player', hp: 99, sp: 99 });
       sys(s, 'magic.restore', { amount: 50 });
-      sys(s, 'combat.start', { encounter: 'encounter.lakeshore_lurker' });
+      sys(s, 'combat.start', { encounter: 'encounter.drain_lurker' });
       for (let guard = 0; guard < 40 && s.query('combat.active'); guard++) {
         const v = view(s);
         if (!v.playerTurn) break;

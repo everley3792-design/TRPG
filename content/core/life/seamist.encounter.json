@@ -29,6 +29,20 @@
       "rescue": {
         "location": "location.campus.infirmary",
         "text_key": "encounter.alley_mugging.rescue"
+      },
+      "ambush": {
+        "location": "location.rust.alley",
+        "hours": [
+          {
+            "from": 22,
+            "to": 24
+          },
+          {
+            "from": 0,
+            "to": 4
+          }
+        ],
+        "chance": 0.08
       }
     },
     {
@@ -38,7 +52,7 @@
       "enemies": [
         {
           "enemy": "enemy.mist_wolf",
-          "count": 2
+          "count": 1
         }
       ],
       "lethal": true,
@@ -46,6 +60,16 @@
       "rescue": {
         "location": "location.mist.ranger_station",
         "text_key": "encounter.mist_wolves.rescue"
+      },
+      "ambush": {
+        "location": "location.mist.fence",
+        "hours": [
+          {
+            "from": 0,
+            "to": 24
+          }
+        ],
+        "chance": 0.2
       }
     },
     {
@@ -63,6 +87,16 @@
       "rescue": {
         "location": "location.port.pier",
         "text_key": "encounter.rift_leeches.rescue"
+      },
+      "ambush": {
+        "location": "location.sea.reef",
+        "hours": [
+          {
+            "from": 0,
+            "to": 24
+          }
+        ],
+        "chance": 0.15
       }
     },
     {
@@ -80,6 +114,16 @@
       "rescue": {
         "location": "location.port.warehouse_row",
         "text_key": "encounter.drain_lurker.rescue"
+      },
+      "ambush": {
+        "location": "location.ruins.drain_gate",
+        "hours": [
+          {
+            "from": 0,
+            "to": 24
+          }
+        ],
+        "chance": 0.3
       }
     },
     {

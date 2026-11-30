@@ -100,6 +100,12 @@
         "respect": 50,
         "affection": 40,
         "trust": 50
+      },
+      "b_to_a": {
+        "familiarity": 70,
+        "respect": 70,
+        "affection": 50,
+        "trust": 60
       }
     },
     {

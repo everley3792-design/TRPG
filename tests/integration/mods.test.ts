@@ -21,7 +21,7 @@ function readDir(dir: string): { manifest: unknown; files: { path: string; data:
 const example = () => { const d = readDir(EXAMPLE); return writeModPackage(d.manifest, d.files); };
 const manifest = (id: string, extra: Record<string, unknown> = {}) => ({ mod_id: id, name: id, version: '1.0.0', author: 'tests', game_version: '*', dependencies: [{ mod_id: 'core', version: '*' }], ...extra });
 const pack = (id: string, files: { path: string; data: unknown }[], extra: Record<string, unknown> = {}): RawPack => ({ origin: `test:${id}`, manifest: manifest(id, extra), files });
-const item = (id: string, name_key = 'item.lake_perch.name') => ({ path: `items/${id}.json`, data: { type: 'item', definitions: [{ id, name_key, description_key: 'item.lake_perch.desc', category: 'misc', weight: 0.1, value: 1 }] } });
+const item = (id: string, name_key = 'item.mullet.name') => ({ path: `items/${id}.json`, data: { type: 'item', definitions: [{ id, name_key, description_key: 'item.mullet.desc', category: 'misc', weight: 0.1, value: 1 }] } });
 const none: ModState = { enabled: {}, order: {} };
 const bundled = () => [...bundledPacks(), quietStoryPack()];
 const status = (r: ReturnType<typeof loadContent>, id: string) => r.report.mods.find((m) => m.id === id)!;
@@ -67,7 +67,7 @@ describe('loading mods: one broken mod never stops the game', () => {
     const r = loadContent(bundled(), [
       { origin: 'test:nomanifest', manifest: { name: 'x' }, files: [] },
       pack('future', [], { game_version: '>=99.0.0' }),
-      pack('clash', [item('item.lake_perch')]),
+      pack('clash', [item('item.mullet')]),
     ], none, GAME_VERSION);
     expect(r.registry.issues.filter((i) => i.severity === 'error')).toEqual([]);
     expect(status(r, 'future').issues[0]!.message).toMatch(/Requires game version/);
@@ -76,11 +76,11 @@ describe('loading mods: one broken mod never stops the game', () => {
   });
 
   it('overrides with permission are reported both ways; text overrides are counted; order can be changed', () => {
-    const a = pack('a_override', [item('item.lake_perch', 'item.lake_trout.name')], { permissions: { override: ['item.lake_perch'] } });
-    const strings = pack('a_strings', [{ path: 's.json', data: { type: 'strings', definitions: [{ id: 'strings.a_strings.en', locale: 'en', strings: { 'item.lake_perch.name': 'Perch (renamed)', 'a_strings.new': 'x' } }] } }]);
+    const a = pack('a_override', [item('item.mullet', 'item.sea_bass.name')], { permissions: { override: ['item.mullet'] } });
+    const strings = pack('a_strings', [{ path: 's.json', data: { type: 'strings', definitions: [{ id: 'strings.a_strings.en', locale: 'en', strings: { 'item.mullet.name': 'Perch (renamed)', 'a_strings.new': 'x' } }] } }]);
     const r = loadContent(bundled(), [a, strings], none, GAME_VERSION);
-    expect(status(r, 'a_override').overrides).toEqual([{ type: 'item', id: 'item.lake_perch', from: 'core' }]);
-    expect(status(r, 'core').overriddenBy.filter((o) => o.by === 'a_override')).toEqual([{ type: 'item', id: 'item.lake_perch', by: 'a_override' }]);
+    expect(status(r, 'a_override').overrides).toEqual([{ type: 'item', id: 'item.mullet', from: 'core' }]);
+    expect(status(r, 'core').overriddenBy.filter((o) => o.by === 'a_override')).toEqual([{ type: 'item', id: 'item.mullet', by: 'a_override' }]);
     expect(status(r, 'a_strings').stringOverrides).toEqual([{ locale: 'en', from: 'core', count: 1 }]);
     const before = r.report.loadOrder;
     expect(before.indexOf('a_override')).toBeLessThan(before.indexOf('a_strings'));
@@ -113,7 +113,7 @@ describe('the mod manager', () => {
     m = await ModManager.open(storage); // a restart
     expect(m.installed().map((p) => (p.manifest as { mod_id: string }).mod_id)).toEqual(['lakeside_tales']);
     expect(m.settings()).toEqual({ enabled: { lakeside_tales: false }, order: { lakeside_tales: 30 } });
-    expect((await m.install(example(), bundled())).replaced).toBe('1.0.0');
+    expect((await m.install(example(), bundled())).replaced).toBe('2.0.0');
     storage.files.set('mods/state.json', new TextEncoder().encode('{garbage'));
     storage.files.set('mods/junk.arcmod', new TextEncoder().encode('nope'));
     m = await ModManager.open(storage);
@@ -145,13 +145,13 @@ describe('saves and mods (Part 21.7): turning a mod off never deletes what it ma
     const ok = async (type: string, payload: unknown) => { const r = await e.dispatch(type, payload, { actor: 'system', source: 'system' }); if (!r.ok) throw new Error(`${type}: ${r.error.message}`); return r; };
     // Make the mod's things part of the world: its quest, its item, its person, its place.
     await ok('story.apply', { effects: [{ start_quest: 'quest.lakeside_tales.supper' }, { give: { item: 'item.lakeside_tales.carved_float', quantity: 2 } }, { meet: 'npc.lakeside_tales.wynn' }, { regard: { npc: 'npc.lakeside_tales.wynn', deltas: { affection: 20 } } }] });
-    await ok('world.place', { entity: 'player', location: 'location.lowmere.boatyard' });
+    await ok('world.place', { entity: 'player', location: 'location.lake.boatyard' });
     await e.save('s1', 'manual', 'with mod');
     // The player switches it off.
     await e.setModEnabled('lakeside_tales', false);
     e = await engine(storage);
     const saves = await e.listSaves();
-    expect(saves.find((x) => x.slot === 's1')!.compat!.missing).toEqual([{ id: 'lakeside_tales', version: '1.0.0', installed: true }]);
+    expect(saves.find((x) => x.slot === 's1')!.compat!.missing).toEqual([{ id: 'lakeside_tales', version: '2.0.0', installed: true }]);
     const loaded = await e.load('s1');
     expect(loaded.report.content.missing.map((m) => m.pack_id)).toEqual(['lakeside_tales']);
     expect(loaded.report.problems).toEqual([]);
@@ -179,8 +179,8 @@ describe('saves and mods (Part 21.7): turning a mod off never deletes what it ma
     e = await engine(storage);
     await e.newGame({ seed: 'wynn', presetId: 'world_preset.seamist_first_term', rules: {}, character: HERO });
     const sys = (type: string, payload: unknown) => e.dispatch(type, payload, { actor: 'system', source: 'system' });
-    await sys('world.place', { entity: 'player', location: 'location.lowmere.boatyard' });
-    await sys('world.place', { entity: 'npc.lakeside_tales.wynn', location: 'location.lowmere.boatyard' });
+    await sys('world.place', { entity: 'player', location: 'location.lake.boatyard' });
+    await sys('world.place', { entity: 'npc.lakeside_tales.wynn', location: 'location.lake.boatyard' });
     await sys('activities.set', { entity: 'npc.lakeside_tales.wynn', activity: 'activity.npc.work' });
     const offers = await e.query<{ dialogue: string }[]>('story.offers', { npc: 'npc.lakeside_tales.wynn' });
     expect(offers.map((o) => o.dialogue)).toEqual(['dialogue.lakeside_tales.wynn']);
@@ -188,7 +188,7 @@ describe('saves and mods (Part 21.7): turning a mod off never deletes what it ma
     expect((await e.dispatch('story.start', { dialogue: 'dialogue.lakeside_tales.wynn' })).ok).toBe(true);
     await say('offer');
     await e.dispatch('story.leave', {});
-    await sys('inventory.give', { entity: 'player', item: 'item.lake_trout', quantity: 1 });
+    await sys('inventory.give', { entity: 'player', item: 'item.mist_trout', quantity: 1 });
     expect((await e.dispatch('story.start', { dialogue: 'dialogue.lakeside_tales.wynn' })).ok).toBe(true);
     const rep0 = await e.query<number>('factions.reputation', { faction: 'faction.seamist' });
     await say('give');
@@ -210,30 +210,30 @@ describe('hooks: the declarative extension API', () => {
 
   it('match, conditions, once and cooldown; hooks never trigger hooks', async () => {
     const s = await session([
-      { id: 'hook.hooky.daily', on: 'time.day_started', cooldown_days: 3, effects: [chronicle('item.lake_perch.name')] },
-      { id: 'hook.hooky.once', on: 'time.day_started', once: true, effects: [chronicle('item.lake_trout.name')] },
-      { id: 'hook.hooky.rich', on: 'time.day_started', conditions: { money: 100000 }, effects: [chronicle('item.lake_perch.desc')] },
-      { id: 'hook.hooky.trout', on: 'inventory.item_acquired', match: { item: 'item.lake_trout', entity: 'player' }, effects: [{ start_quest: 'quest.main.lantern' }] },
-      { id: 'hook.hooky.chain', on: 'quests.started', effects: [chronicle('item.lake_trout.desc')] },
+      { id: 'hook.hooky.daily', on: 'time.day_started', cooldown_days: 3, effects: [chronicle('item.mullet.name')] },
+      { id: 'hook.hooky.once', on: 'time.day_started', once: true, effects: [chronicle('item.sea_bass.name')] },
+      { id: 'hook.hooky.rich', on: 'time.day_started', conditions: { money: 100000 }, effects: [chronicle('item.mullet.desc')] },
+      { id: 'hook.hooky.trout', on: 'inventory.item_acquired', match: { item: 'item.mist_trout', entity: 'player' }, effects: [{ start_quest: 'quest.main.thirteenth_bell' }] },
+      { id: 'hook.hooky.chain', on: 'quests.started', effects: [chronicle('item.sea_bass.desc')] },
     ]);
     advance(s, 10 * 24 * 60);
-    expect(lines(s, 'item.lake_perch.name')).toBe(4); // days 1, 4, 7, 10
-    expect(lines(s, 'item.lake_trout.name')).toBe(1);
-    expect(lines(s, 'item.lake_perch.desc')).toBe(0); // condition never held
-    play_sys(s, 'inventory.give', { entity: 'player', item: 'item.lake_perch', quantity: 1 });
+    expect(lines(s, 'item.mullet.name')).toBe(4); // days 1, 4, 7, 10
+    expect(lines(s, 'item.sea_bass.name')).toBe(1);
+    expect(lines(s, 'item.mullet.desc')).toBe(0); // condition never held
+    play_sys(s, 'inventory.give', { entity: 'player', item: 'item.mullet', quantity: 1 });
     expect(s.query('hooks.state', { hook: 'hook.hooky.trout' })).toBeNull(); // match on the item
-    play_sys(s, 'inventory.give', { entity: 'player', item: 'item.lake_trout', quantity: 1 });
-    expect(s.query<{ id: string }[]>('story.quests').map((q) => q.id)).toContain('quest.main.lantern');
-    expect(lines(s, 'item.lake_trout.desc')).toBe(0); // the quest a hook started does not fire another hook
-    play_sys(s, 'story.apply', { effects: [{ start_quest: 'quest.main.bell' }] });
-    expect(lines(s, 'item.lake_trout.desc')).toBe(1); // …but a quest started any other way does
+    play_sys(s, 'inventory.give', { entity: 'player', item: 'item.mist_trout', quantity: 1 });
+    expect(s.query<{ id: string }[]>('story.quests').map((q) => q.id)).toContain('quest.main.thirteenth_bell');
+    expect(lines(s, 'item.sea_bass.desc')).toBe(0); // the quest a hook started does not fire another hook
+    play_sys(s, 'story.apply', { effects: [{ start_quest: 'quest.fy.welcome' }] });
+    expect(lines(s, 'item.sea_bass.desc')).toBe(1); // …but a quest started any other way does
     expect(s.runtime.verify()).toEqual([]);
   });
 
   it('refused at load: unknown events, undocumented fields, fights, bad references', () => {
     const r = loadContent(bundled(), [hookPack([
-      { id: 'hook.hooky.a', on: 'npcs.level_changed', effects: [chronicle('item.lake_perch.name')] },
-    ]), pack('hooky2', [{ path: 'h.json', data: { type: 'hook', definitions: [{ id: 'hook.hooky2.b', on: 'combat.ended', match: { secret: 1 }, effects: [chronicle('item.lake_perch.name')] }] } }]),
+      { id: 'hook.hooky.a', on: 'npcs.level_changed', effects: [chronicle('item.mullet.name')] },
+    ]), pack('hooky2', [{ path: 'h.json', data: { type: 'hook', definitions: [{ id: 'hook.hooky2.b', on: 'combat.ended', match: { secret: 1 }, effects: [chronicle('item.mullet.name')] }] } }]),
     pack('hooky3', [{ path: 'h.json', data: { type: 'hook', definitions: [{ id: 'hook.hooky3.c', on: 'combat.ended', effects: [{ combat: 'encounter.yard_construct' }] }] } }]),
     pack('hooky4', [{ path: 'h.json', data: { type: 'hook', definitions: [{ id: 'hook.hooky4.d', on: 'combat.ended', effects: [{ give: { item: 'item.nothing', quantity: 1 } }] }] } }])], none, GAME_VERSION);
     expect(r.registry.issues.filter((i) => i.severity === 'error')).toEqual([]);

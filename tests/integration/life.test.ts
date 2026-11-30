@@ -23,12 +23,12 @@ const available = (s: GameSession) => s.query<AvailableActivity[]>('activities.a
 const hour = (s: GameSession) => s.query<ClockNow>('clock.now').hour;
 /** Find someone awake nearby (trying a few common places) and talk with them. */
 function socialise(s: GameSession): boolean {
-  for (const place of ['aetherion.refectory', 'aetherion.wren_house.common_room', 'aetherion.concourse', 'aetherion.gatehouse']) {
+  for (const place of ['uni.calorie_buffet', 'uni.latte', 'uni.moonlight_mart', 'uni.mistlamp_street']) {
     goto(s, place);
     const awake = s.query<NpcPresence[]>('npcs.at', { location: loc(place) }).filter((p) => p.activity?.id !== 'activity.sleep');
     for (const p of awake) {
       if (!s.query<boolean>('knowledge.has', { entity: 'player', key: `npc.name:${p.id}` }) && !s.dispatch('social.introduce', { npc: p.id }).ok) continue;
-      if (s.dispatch('social.chat', { npc: p.id, topic: 'topic.weather' }).ok) return true;
+      if (s.dispatch('social.chat', { npc: p.id, topic: 'topic.food' }).ok) return true;
     }
   }
   return false;
@@ -128,18 +128,18 @@ describe('activities', () => {
   it('offers only what makes sense here, and explains what cannot be done now', async () => {
     const { session } = await newSession();
     expect(available(session).map((a) => a.id)).toEqual(['activity.wait']);
-    goto(session, 'aetherion.concourse');
+    goto(session, 'uni.moonlight_mart');
     expect(available(session).map((a) => a.id)).toEqual(['activity.wait', 'activity.drink']);
-    goto(session, 'aetherion.refectory');
+    goto(session, 'uni.calorie_buffet');
     expect(available(session).find((a) => a.id === 'activity.meal.refectory')).toMatchObject({ available: true });
-    ok(perform(session, 'wait', { minutes: 180 })); // 06:11 → 09:11, after breakfast
+    ok(perform(session, 'wait', { minutes: 180 })); // 07:45 → 10:45, after breakfast
     expect(available(session).find((a) => a.id === 'activity.meal.refectory')).toMatchObject({ available: false, reason: { key: 'activity.meal.refectory.hours', params: { hours: '06:00–09:00, 11:00–14:00, 17:00–20:00' } } });
     expect(perform(session, 'meal.refectory', { minutes: 30 })).toMatchObject({ ok: false, error: { message: 'activity.meal.refectory.hours' } });
   });
 
   it('applies activity rates while time passes, then returns to idle', async () => {
     const { session } = await newSession();
-    goto(session, 'aetherion.refectory'); // 11 min of walking
+    goto(session, 'uni.calorie_buffet'); // 5 min of walking
     const before = needs(session);
     const out = ok(perform(session, 'meal.refectory', { minutes: 30 }));
     expect(out).toMatchObject({ minutes: 30, done_key: 'activity.meal.refectory.done' });
@@ -151,28 +151,29 @@ describe('activities', () => {
 
   it('walking costs energy and water while travelling', async () => {
     const { session } = await newSession();
-    ok(session.dispatch('world.travel', { to: loc('lowmere.lakeshore') })); // 39 minutes
-    expect(needs(session).energy).toBeCloseTo(90 - (12 * 39) / 60, 4);
-    expect(needs(session).hydration).toBeCloseTo(85 - (9.5 * 39) / 60, 4);
+    ok(session.dispatch('world.travel', { to: loc('port.warehouse_row') })); // 70 minutes on foot (no money for the metro)
+    expect(needs(session).energy).toBeCloseTo(90 - (12 * 70) / 60, 4);
+    expect(needs(session).hydration).toBeCloseTo(85 - (9.5 * 70) / 60, 4);
     expect(session.query('activities.current', { entity: 'player' })).toBeNull();
   });
 
   it('sleeps until rested in 15-minute steps, with hunger slowed during sleep', async () => {
     const { session } = await newSession();
-    goto(session, 'aetherion.wren_house');
+    goto(session, 'campus.north_dorm');
     expect(perform(session, 'sleep', { untilFull: true })).toMatchObject({ ok: false, error: { message: 'activity.sleep.not_tired' } });
-    ok(perform(session, 'wait', { minutes: 12 * 60 }));
+    ok(perform(session, 'wait', { minutes: 10 * 60 }));
     const before = needs(session);
     const out = ok(perform(session, 'sleep', { untilFull: true }));
     expect(out.minutes % 15).toBe(0);
     expect(out.stoppedEarly).toBe(true);
     expect(needs(session).sleep).toBeGreaterThanOrEqual(98);
-    expect(needs(session).hunger).toBeCloseTo(before.hunger - (2.5 * out.minutes) / 60, 4);
+    // North Hall's bunks (comfort 0.9) slow hunger a tenth less than a standard bed: 2.5 → 2.75 an hour net of sleep's relief.
+    expect(needs(session).hunger).toBeCloseTo(before.hunger - (2.75 * out.minutes) / 60, 4);
   });
 
   it('validates durations: fixed choices, free durations for waiting', async () => {
     const { session } = await newSession();
-    goto(session, 'aetherion.concourse');
+    goto(session, 'uni.moonlight_mart');
     expect(perform(session, 'drink', { minutes: 7 })).toMatchObject({ ok: false, error: { message: expect.stringContaining('Duration must be one of 5') } });
     expect(perform(session, 'drink', {})).toMatchObject({ ok: false, error: { message: 'Choose a duration' } });
     ok(perform(session, 'wait', { minutes: 37 }));
@@ -182,7 +183,7 @@ describe('activities', () => {
 
   it('hides "until rested" when fatigue is switched off', async () => {
     const { session } = await newSession();
-    goto(session, 'aetherion.wren_house');
+    goto(session, 'campus.north_dorm');
     ok(session.dispatch('rules.set', { rule: 'rule.needs.fatigue', value: false }));
     expect(available(session).find((a) => a.id === 'activity.sleep')).toMatchObject({ untilFull: null, available: true });
     expect(perform(session, 'sleep', { untilFull: true })).toMatchObject({ ok: false });
@@ -208,13 +209,13 @@ describe.each([
       const mealNow = (h >= 6 && h < 9) || (h >= 11 && h < 14) || (h >= 17 && h < 20);
       // A disciplined routine: eat at mealtimes, sleep at night, nap by day only when exhausted.
       if (n.hunger < 70 && mealNow) {
-        goto(session, 'aetherion.refectory');
+        goto(session, 'uni.calorie_buffet');
         if (perform(session, 'meal.refectory', { minutes: 30 }).ok) continue; // the window may close while walking
       }
-      if (n.sleep < 20 || ((h >= 22 || h < 6) && n.sleep < 85)) { goto(session, 'aetherion.wren_house'); ok(perform(session, 'sleep', { untilFull: true })); continue; }
-      if (n.hydration < 60) { goto(session, 'aetherion.concourse'); ok(perform(session, 'drink', { minutes: 5 })); continue; }
-      if (n.hygiene < 50) { goto(session, 'aetherion.wren_house'); ok(perform(session, 'wash', { minutes: 20 })); continue; }
-      if (n.energy < 40) { goto(session, 'aetherion.wren_house.common_room'); ok(perform(session, 'rest', { minutes: 60 })); continue; }
+      if (n.sleep < 20 || ((h >= 22 || h < 6) && n.sleep < 85)) { goto(session, 'campus.north_dorm'); ok(perform(session, 'sleep', { untilFull: true })); continue; }
+      if (n.hydration < 60) { goto(session, 'uni.moonlight_mart'); ok(perform(session, 'drink', { minutes: 5 })); continue; }
+      if (n.hygiene < 50) { goto(session, 'campus.north_dorm'); ok(perform(session, 'wash', { minutes: 20 })); continue; }
+      if (n.energy < 40) { goto(session, 'uni.latte'); ok(perform(session, 'rest', { minutes: 60 })); continue; }
       if (n.social < 50 && h >= 7 && h < 21 && socialise(session)) continue;
       ok(perform(session, 'wait', { minutes: 60 }));
     }

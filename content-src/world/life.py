@@ -201,7 +201,7 @@ course('soul_intro', 'soul', '靈魂法醫學概論', 'Introduction to Soul Fore
 course('alchemy_intro', 'alchemy', '基礎煉金與藥理', 'Foundations of Alchemy', '陳教授', 'alchemy', C + 'alchemy_hall', [('mon', 9, 11), ('wed', 9, 11)], 3, 'int', 12,
        '秤量、萃取、蒸餾，還有實驗室安全守則第一條：不要喝你做出來的東西，除非老師喝過。')
 course('pharmacology', 'alchemy', '藥理與治療', 'Pharmacology & Healing', '陳教授', 'healing', C + 'alchemy_hall', [('fri', 9, 12)], 2, 'wis', 13,
-       '傷口、毒素、魔力反噬的急救處理。期末實作是幫同學包紮——同學是自願的，大部分。', requires=('alchemy', 0))
+       '傷口、毒素、魔力反噬的急救處理。期末實作是幫同學包紮——同學是自願的，大部分。', requires=('alchemy', 1))
 course('illusion_intro', 'illusion', '幻術與認知', 'Illusion & Cognition', '伊芙琳・哈特副教授', 'illusion', C + 'lecture_hall', [('mon', 15, 17), ('wed', 15, 17)], 3, 'cha', 13,
        '人怎麼看見、怎麼記得、怎麼被騙。哈特老師的考試出了名的難，出了名的公平，出了名的讓人懷疑自己的記憶。')
 course('enchantment_ethics', 'illusion', '魅惑倫理', 'Ethics of Enchantment', '伊芙琳・哈特副教授', 'enchantment', C + 'lecture_hall', [('fri', 9, 11)], 2, 'wis', 12,
@@ -211,11 +211,11 @@ course('divination_intro', 'divination', '星象與機率', 'Stars & Probability
 course('artifice_intro', 'artifice', '魔導機械入門', 'Arcane Engineering I', '鄧肯教授', 'crafting', C + 'forge', [('tue', 9, 11), ('thu', 9, 11)], 3, 'int', 13,
        '以太引擎的拆裝、符文電路、構裝體的基本原理。鄧肯教授會在你裝錯的時候用矮人語罵你，翻譯起來大概是「再來一次」。')
 course('rune_circuits', 'artifice', '符文電路', 'Rune Circuits', '鄧肯教授', 'rune_magic', C + 'forge', [('wed', 15, 17)], 2, 'int', 14,
-       '把咒語刻進金屬裡，讓它自己運作。期末作業是做一個會自己開關的檯燈——比聽起來難多了。', requires=('crafting', 0))
+       '把咒語刻進金屬裡，讓它自己運作。期末作業是做一個會自己開關的檯燈——比聽起來難多了。', requires=('crafting', 1))
 course('beasts_intro', 'beasts', '奇獸生態與保育', 'Beast Ecology', '蘿絲・恩巴教授', 'animal_care', C + 'beast_park', [('mon', 9, 11), ('fri', 13, 15)], 3, 'wis', 12,
        '從家裡的使魔到林帶的獅鷲。助教蘇菲亞會帶實習，請穿你不在乎的衣服。')
 course('summoning', 'beasts', '契約召喚', 'Contract Summoning', '蘿絲・恩巴教授', 'summoning', C + 'beast_park', [('thu', 15, 18)], 2, 'cha', 14,
-       '和異界的小生物簽約。契約要公平，簽錯了牠會記你一輩子。', requires=('animal_care', 0))
+       '和異界的小生物簽約。契約要公平，簽錯了牠會記你一輩子。', requires=('animal_care', 1))
 course('combat_practicum', 'evocation', '實戰演練', 'Combat Practicum', '決鬥場・助教群', 'swordsmanship', C + 'duel_arena', [('wed', 18, 20), ('sat', 10, 12)], 2, 'dex', 12,
        '劍、盾、閃避，還有在法術打過來的時候不要愣住。實戰考核在學期末，地點保密。')
 
@@ -399,40 +399,47 @@ enemy('training_construct', '練習構裝體', 'training construct', '決鬥場�
       [('fist', '黃銅拳', 'brass fist', 2, '1d4', 'bludgeoning', None)], 40, 'relentless')
 enemy('alley_thug', '巷子裡的混混', 'alley thug', '連帽衫、手指虎、一臉沒睡飽。他想要你的手機和錢包，順序不重要。', 'humanoid', 1, 11, 12, 1,
       [('knuckles', '手指虎', 'brass knuckles', 3, '1d4+1', 'bludgeoning', None)], 50, 'cowardly', loot=[('rust_scrap', 0.3)])
-enemy('mist_wolf', '霧狼', 'mist wolf', '毛色像濕掉的灰燼，眼睛是兩點淡紫色。牠們成群出現，從霧裡，也像是從霧本身。', 'beast', 2, 16, 12, 2,
-      [('bite', '撕咬', 'bite', 4, '1d6+1', 'piercing', ('condition.bleeding', 0.2))], 90, 'aggressive', loot=[('beast_feather', 0.1)])
+enemy('mist_wolf', '霧狼', 'mist wolf', '毛色像濕掉的灰燼，眼睛是兩點淡紫色。牠們成群出現，從霧裡，也像是從霧本身。', 'beast', 2, 9, 12, 3,
+      [('bite', '撕咬', 'bite', 4, '1d6', 'piercing', ('condition.bleeding', 0.2))], 55, 'aggressive', loot=[('beast_feather', 0.1)])
 enemy('rift_leech', '裂隙水蛭', 'rift leech', '一條手臂長的半透明水蛭，身體裡流著以太的光。被牠吸過的地方會麻上好幾天。', 'beast', 2, 14, 11, 1,
       [('latch', '吸附', 'latch', 4, '1d6', 'necrotic', ('condition.weakness', 0.25))], 80, 'aggressive', loot=[('aether_shard', 0.3)])
-enemy('drain_lurker', '排水道潛伏者', 'drain lurker', '有太多關節的東西，蜷縮在排水管的陰影裡。牠動起來的時候，你聽見指甲刮過磚牆。', 'beast', 3, 22, 12, 2,
-      [('claws', '利爪', 'claws', 5, '1d8+1', 'slashing', None)], 140, 'aggressive', loot=[('rust_scrap', 0.5)])
-enemy('bell_wraith', '鐘之亡靈', 'bell wraith', '一團人形的霧，胸口的位置有一口小小的、沒有鐘舌的鐘。它靠近的時候，你耳鳴。', 'spirit', 3, 18, 13, 3,
-      [('toll', '無聲之鐘', 'silent toll', 5, '1d8', 'psychic', ('condition.fear', 0.25))], 160, 'relentless', resist={'piercing': 0.5, 'slashing': 0.5, 'bludgeoning': 0.5}, loot=[('aether_shard', 0.6)])
+enemy('drain_lurker', '排水道潛伏者', 'drain lurker', '有太多關節的東西，蜷縮在排水管的陰影裡。牠動起來的時候，你聽見指甲刮過磚牆。', 'beast', 2, 13, 12, 2,
+      [('claws', '利爪', 'claws', 4, '1d6+1', 'slashing', ('condition.poison', 0.25)), ('lash', '鞭刺', 'lash', 3, '1d4+1', 'piercing', ('condition.bleeding', 0.3))], 90, 'aggressive', loot=[('rust_scrap', 0.5)])
+enemy('bell_wraith', '鐘之亡靈', 'bell wraith', '一團人形的霧，胸口的位置有一口小小的、沒有鐘舌的鐘。它靠近的時候，你耳鳴。', 'spirit', 2, 7, 12, 4,
+      [('toll', '無聲之鐘', 'silent toll', 3, '1d4+1', 'psychic', ('condition.fear', 0.15))], 45, 'relentless', resist={'piercing': 0.5}, loot=[('aether_shard', 0.6)])
 enemy('cultist', '潮下之眼的信徒', 'Eye Below cultist', '灰色斗篷，平凡的臉，平凡到你在捷運上一定見過。他念的禱詞讓空氣變得很重。', 'humanoid', 3, 20, 12, 1,
       [('dagger', '儀式匕首', 'ritual dagger', 4, '1d4+2', 'piercing', None), ('hex', '沉鐘詛咒', 'drowned-bell hex', 4, '1d6', 'psychic', ('condition.curse', 0.2))], 150, 'relentless')
 enemy('rogue_construct', '失控構裝體', 'rogue construct', '一台被黑市改裝過頭的工業構裝體，核心燒得發紅，已經分不清誰是主人。', 'construct', 4, 30, 14, 0,
       [('press', '液壓臂', 'hydraulic arm', 5, '1d10+2', 'bludgeoning', None), ('arc', '電弧', 'arc', 4, '1d8', 'lightning', ('condition.paralysis', 0.15))], 260, 'relentless', resist={'poison': 0}, loot=[('engine_part', 0.8)])
-enemy('deep_sentinel', '沉堂守衛', 'Sunken Nave sentinel', '石頭和鐘做成的守衛，比交匯潮汐還老。它守著一扇門，門後面有東西在敲。', 'construct', 5, 40, 15, 1,
-      [('halberd', '鐘斧', 'bell-axe', 6, '1d10+2', 'slashing', None), ('peal', '震鳴', 'peal', 5, '2d6', 'thunder', ('condition.fear', 0.3))], 420, 'relentless', resist={'piercing': 0.5}, loot=[('aether_shard', 1.0)])
+enemy('deep_sentinel', '沉堂守衛', 'Sunken Nave sentinel', '石頭和鐘做成的守衛，比交匯潮汐還老。它守著一扇門，門後面有東西在敲。', 'construct', 4, 26, 13, 1,
+      [('halberd', '鐘斧', 'bell-axe', 5, '1d8+1', 'slashing', None), ('peal', '震鳴', 'peal', 4, '1d6', 'thunder', ('condition.fear', 0.25))], 320, 'relentless', resist={'piercing': 0.5}, loot=[('aether_shard', 1.0)])
 
 
-def encounter(eid, zh, en, intro, foes, lethal, victory, rescue=None):
+def encounter(eid, zh, en, intro, foes, lethal, victory, rescue=None, ambush=None):
     d = {'id': f'encounter.{eid}', 'name_key': s(f'encounter.{eid}.name', zh, en), 'intro_key': s(f'encounter.{eid}.intro', intro),
          'enemies': [{'enemy': f'enemy.{e}', 'count': c} for e, c in foes], 'lethal': lethal, 'victory_key': s(f'encounter.{eid}.victory', victory)}
     if rescue:
         d['rescue'] = {'location': rescue[0], 'text_key': s(f'encounter.{eid}.rescue', rescue[1])}
+    if ambush:
+        loc, a, b, chance = ambush
+        d['ambush'] = {'location': loc, 'hours': [{'from': a, 'to': b}] if a < b else [{'from': a, 'to': 24}, {'from': 0, 'to': b}], 'chance': chance}
     P.add('encounter', d)
 
 
 encounter('yard_construct', '練習構裝體', 'Training construct', '練習構裝體的眼睛亮起綠燈，喇叭用合成音說：「請擺出防禦姿勢。」', [('training_construct', 1)], False,
           '構裝體的燈轉成紅色，喇叭說：「訓練結束，表現：尚可。」你很確定它在嘲笑你。')
 encounter('alley_mugging', '暗巷', 'Mugging', '兩個人從巷子另一頭走過來，一個人把手插在口袋裡，另一個人沒有。「同學，借點錢？」', [('alley_thug', 2)], False,
-          '他們跑了，一個還掉了一隻拖鞋。你的心跳過了很久才慢下來。', ('location.campus.infirmary', '有人報了警。你在醫護中心醒來，錢包少了一半，護理師在幫你包紮。'))
-encounter('mist_wolves', '霧中的狼群', 'Wolves in the mist', '霧裡有兩對淡紫色的眼睛，然後是四對。牠們不叫，只是慢慢地繞著你走。', [('mist_wolf', 2)], True,
-          '狼群退回霧裡，像牠們從來沒出現過。只有地上的爪痕證明不是你的幻覺。', ('location.mist.ranger_station', '巡林員把你從霧裡拖回巡林站。蘇菲亞一邊幫你上藥，一邊罵你為什麼一個人進來。'))
+          '他們跑了，一個還掉了一隻拖鞋。你的心跳過了很久才慢下來。', ('location.campus.infirmary', '有人報了警。你在醫護中心醒來，錢包少了一半，護理師在幫你包紮。'),
+          ambush=(R + 'alley', 22, 4, 0.08))
+encounter('mist_wolves', '霧中的狼', 'A wolf in the mist', '霧裡有一對淡紫色的眼睛。牠不叫，只是慢慢地繞著你走——你很確定，霧的另一邊還有別的。', [('mist_wolf', 1)], True,
+          '狼群退回霧裡，像牠們從來沒出現過。只有地上的爪痕證明不是你的幻覺。', ('location.mist.ranger_station', '巡林員把你從霧裡拖回巡林站。蘇菲亞一邊幫你上藥，一邊罵你為什麼一個人進來。'),
+          ambush=(MB + 'fence', 0, 24, 0.2))
 encounter('rift_leeches', '水裡的東西', 'Something in the water', '水面下有東西在發光，而且在靠近。', [('rift_leech', 2)], True,
-          '水蛭沉回水底，光慢慢暗下去。', ('location.port.pier', '船長把你拉上船，說你運氣很好，牠們通常不會放人回來。'))
+          '水蛭沉回水底，光慢慢暗下去。', ('location.port.pier', '船長把你拉上船，說你運氣很好，牠們通常不會放人回來。'),
+          ambush=('location.sea.reef', 0, 24, 0.15))
 encounter('drain_lurker', '排水道', 'The drains', '手電筒照到的那一瞬間，牠展開了。你數不清牠有幾條腿。', [('drain_lurker', 1)], True,
-          '牠縮回管線深處，留下一道長長的刮痕。', ('location.port.warehouse_row', '你不記得自己怎麼爬出排水道的，醒來時躺在倉庫街的垃圾桶旁，天已經亮了。'))
+          '牠縮回管線深處，留下一道長長的刮痕。', ('location.port.warehouse_row', '你不記得自己怎麼爬出排水道的，醒來時躺在倉庫街的垃圾桶旁，天已經亮了。'),
+          ambush=('location.ruins.drain_gate', 0, 24, 0.3))
 encounter('bell_wraiths', '鐘之亡靈', 'The bell wraiths', '鐘之廳裡的鐘全部同時晃了一下。三團霧從鐘的下面站了起來。', [('bell_wraith', 2)], True,
           '霧散了，鐘停了。安靜得可怕。', ('location.campus.forbidden_stacks', '你在禁書區的地板上醒來，艾格妮絲坐在旁邊看書，頭也不抬：「你欠我一杯咖啡。」'))
 encounter('cultists', '潮下之眼', 'The Eye Below', '灰色斗篷的人們停止念誦，同時轉頭看你。他們的表情很平靜，平靜得像早就在等你。', [('cultist', 2)], True,

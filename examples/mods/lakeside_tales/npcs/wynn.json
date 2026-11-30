@@ -9,7 +9,7 @@
       "age": 63,
       "adult": true,
       "importance": "ordinary",
-      "home": "location.lowmere.net_lane",
+      "home": "location.lake.road",
       "schedule": "schedule.lakeside_tales.wynn",
       "personality": {
         "sociability": 1,
@@ -22,14 +22,14 @@
         "hard_work"
       ],
       "interests": [
-        "topic.crafts",
-        "topic.fishing"
+        "topic.machines",
+        "topic.sea"
       ],
       "dislikes": [
-        "topic.academy_life"
+        "topic.studies"
       ],
       "gift_likes": [
-        "item.lake_trout"
+        "item.mist_trout"
       ],
       "gift_dislikes": []
     }

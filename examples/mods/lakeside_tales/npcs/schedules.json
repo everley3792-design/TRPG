@@ -19,19 +19,19 @@
         {
           "from": 7,
           "to": 12,
-          "location": "location.lowmere.boatyard",
+          "location": "location.lake.boatyard",
           "activity": "activity.npc.work"
         },
         {
           "from": 12,
           "to": 13,
-          "location": "location.lowmere.drowned_lantern",
+          "location": "location.lake.farm",
           "activity": "activity.npc.meal"
         },
         {
           "from": 13,
           "to": 18,
-          "location": "location.lowmere.boatyard",
+          "location": "location.lake.boatyard",
           "activity": "activity.npc.work"
         },
         {

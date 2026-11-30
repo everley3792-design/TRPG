@@ -9,18 +9,18 @@ const L = (id: string) => `location.${id}`;
 const view = (s: GameSession) => s.query<CombatView | null>('combat.view')!;
 const vitals = (s: GameSession) => s.query<Vitals>('character.vitals');
 const fightConstruct = (s: GameSession) => {
-  ok(s.dispatch('world.travel', { to: L('aetherion.practice_yard') }));
+  ok(s.dispatch('world.travel', { to: L('campus.duel_arena') }));
   return ok(s.dispatch<{ combat?: string }>('activities.perform', { activity: 'activity.train.construct' }));
 };
 /** Play a fight to the end with the auto AI (one input per player turn). */
 const autoplay = (s: GameSession) => { for (let i = 0; i < 200 && s.query('combat.active'); i++) ok(s.dispatch('combat.act', { action: 'auto' })); };
 
-/** Make the lakeshore ambush certain, and add one at Tidewell Square (mid-route) for interruption tests. */
+/** Make an ambush certain on Mistlamp Street (on the way from the station to the flats), deadly, with a rescue. */
 const ambushes = (chance = 1): RawPack => ({
-  origin: 'test:ambush', manifest: { mod_id: 'ambush', name: 'A', version: '1.0.0', author: 't', game_version: '*', load_order: 200, dependencies: [{ mod_id: 'core', version: '*' }], permissions: { override: ['encounter.lakeshore_lurker'] } },
+  origin: 'test:ambush', manifest: { mod_id: 'ambush', name: 'A', version: '1.0.0', author: 't', game_version: '*', load_order: 200, dependencies: [{ mod_id: 'core', version: '*' }], permissions: { override: ['encounter.drain_lurker'] } },
   files: [{ path: 'e.json', data: { type: 'encounter', definitions: [
-    { id: 'encounter.lakeshore_lurker', name_key: 'encounter.lakeshore_lurker.name', intro_key: 'encounter.lakeshore_lurker.intro', enemies: [{ enemy: 'enemy.mire_lurker', count: 1 }], lethal: true,
-      ambush: { location: L('lowmere.square'), hours: [{ from: 0, to: 24 }], chance }, rescue: { location: L('lowmere.drowned_lantern'), text_key: 'encounter.lakeshore_lurker.rescue' }, victory_key: 'encounter.lakeshore_lurker.victory' },
+    { id: 'encounter.drain_lurker', name_key: 'encounter.drain_lurker.name', intro_key: 'encounter.drain_lurker.intro', enemies: [{ enemy: 'enemy.drain_lurker', count: 1 }], lethal: true,
+      ambush: { location: L('uni.mistlamp_street'), hours: [{ from: 0, to: 24 }], chance }, rescue: { location: L('uni.latte'), text_key: 'encounter.drain_lurker.rescue' }, victory_key: 'encounter.drain_lurker.victory' },
   ] } }],
 });
 
@@ -30,7 +30,7 @@ describe('combat: the training construct', () => {
     const out = fightConstruct(session);
     expect(out.combat).toBeTruthy();
     expect(session.query('combat.active')).toBe(out.combat);
-    expect(session.dispatch('world.travel', { to: L('aetherion.concourse') })).toMatchObject({ ok: false, error: { message: 'combat.in_progress' } });
+    expect(session.dispatch('world.travel', { to: L('uni.mistlamp_street') })).toMatchObject({ ok: false, error: { message: 'combat.in_progress' } });
     expect(session.dispatch('combat.act', { action: 'attack' })).toMatchObject({ ok: false, error: { message: 'combat.choose_target' } });
     const before = session.query<{ minuteOfEpoch: number }>('clock.now').minuteOfEpoch;
     autoplay(session);
@@ -74,10 +74,10 @@ describe('combat: the training construct', () => {
 describe('combat: ambushes and defeat', () => {
   it('an ambush on the way cuts the journey short at that stop', async () => {
     const { session } = await newSession({ character: HERO, extraPacks: [ambushes()] });
-    const out = ok(session.dispatch<{ to: string; interrupted?: boolean; intended?: string }>('world.travel', { to: L('lowmere.lakeshore') }));
-    expect(out).toMatchObject({ to: L('lowmere.square'), interrupted: true, intended: L('lowmere.lakeshore') });
+    const out = ok(session.dispatch<{ to: string; interrupted?: boolean; intended?: string }>('world.travel', { to: L('uni.flats') }));
+    expect(out).toMatchObject({ to: L('uni.mistlamp_street'), interrupted: true, intended: L('uni.flats') });
     expect(session.query('combat.active')).toBeTruthy();
-    expect(session.query<{ locationId: string }>('world.location_of', { entity: 'player' }).locationId).toBe(L('lowmere.square'));
+    expect(session.query<{ locationId: string }>('world.location_of', { entity: 'player' }).locationId).toBe(L('uni.mistlamp_street'));
   });
 
   it('losing a deadly fight without permanent death: rescued, poorer, battered, hours later', async () => {
@@ -85,14 +85,15 @@ describe('combat: ambushes and defeat', () => {
     let fights = 0;
     // Keep walking into the square until a fight is lost (a weak scholar against a lurker).
     for (let i = 0; i < 30 && view(session)?.status !== 'lost'; i++) {
-      ok(session.dispatch('world.travel', { to: L(i % 2 ? 'lowmere.square' : 'lowmere.cliff_stair') }));
+      const here = session.query<{ locationId: string }>('world.location_of', { entity: 'player' }).locationId;
+      ok(session.dispatch('world.travel', { to: L(here === L('uni.mistlamp_street') ? 'uni.station' : 'uni.mistlamp_street') }));
       if (session.query('combat.active')) { fights++; autoplay(session); }
     }
     expect(fights).toBeGreaterThan(0);
     const v = view(session);
     if (v.status !== 'lost') return; // vanishingly unlikely; the next test covers death explicitly
-    expect(v.result!.rescued).toMatchObject({ location: L('lowmere.drowned_lantern') });
-    expect(session.query<{ locationId: string }>('world.location_of', { entity: 'player' }).locationId).toBe(L('lowmere.drowned_lantern'));
+    expect(v.result!.rescued).toMatchObject({ location: L('uni.latte') });
+    expect(session.query<{ locationId: string }>('world.location_of', { entity: 'player' }).locationId).toBe(L('uni.latte'));
     expect(vitals(session).hp).toBeGreaterThanOrEqual(1);
     expect(session.query<{ def: { id: string } }[]>('conditions.of', { entity: 'player' }).map((c) => c.def.id)).toContain('condition.battered');
     expect(vitals(session).dead).toBe(false);
@@ -102,13 +103,13 @@ describe('combat: ambushes and defeat', () => {
     const { deps } = await newSession({ extraPacks: [ambushes()] });
     const session = GameSession.create(deps, { ...SETUP, rules: { 'rule.combat.permadeath': true }, character: { ...HERO, attributes: { str: 8, dex: 8, con: 8, int: 15, wis: 14, cha: 13 } } });
     for (let i = 0; i < 40 && !vitals(session).dead; i++) {
-      const r = session.dispatch('world.travel', { to: L(i % 2 ? 'lowmere.square' : 'lowmere.cliff_stair') });
+      const r = session.dispatch('world.travel', { to: L(i % 2 ? 'uni.mistlamp_street' : 'uni.station') });
       if (!r.ok) break;
       if (session.query('combat.active')) autoplay(session);
     }
     if (!vitals(session).dead) return; // a lucky scholar; deterministic per seed, so this either always or never runs
     expect(view(session).result).toMatchObject({ died: true });
-    expect(session.dispatch('world.travel', { to: L('lowmere.market_row') })).toMatchObject({ ok: false, error: { message: 'ui.dead' } });
+    expect(session.dispatch('world.travel', { to: L('uni.moonlight_mart') })).toMatchObject({ ok: false, error: { message: 'ui.dead' } });
     expect(session.runtime.verify()).toEqual([]);
   });
 });
@@ -130,10 +131,10 @@ describe('simulation: many fights', () => {
     for (let i = 0; i < 200; i++) {
       const v = vitals(session);
       if (v.hp < v.maxHp / 2) {
-        move(L('lowmere.drowned_lantern'));
+        move(L('uni.latte'));
         for (let h = 0; h < 8 && !session.query('combat.active'); h++) ok(session.dispatch('clock.advance', { minutes: 60, reason: 'rest' }));
       }
-      move(L(i % 2 ? 'lowmere.square' : 'lowmere.market_row'));
+      move(L(i % 2 ? 'uni.mistlamp_street' : 'uni.station'));
     }
     expect(Object.values(results).reduce((a, b) => a + b, 0)).toBeGreaterThan(50);
     expect(session.runtime.verify()).toEqual([]);

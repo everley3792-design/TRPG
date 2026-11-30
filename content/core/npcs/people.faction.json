@@ -73,7 +73,12 @@
         "npc.landlord_kuo",
         "npc.realtor_dawn",
         "npc.mart_unit",
-        "npc.clerk_names"
+        "npc.clerk_names",
+        "npc.buffet_boss",
+        "npc.bookseller_tobias",
+        "npc.barista_kai",
+        "npc.mall_clerk_ming",
+        "npc.dock_gus"
       ],
       "initial": 0,
       "ranks": [
