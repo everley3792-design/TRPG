@@ -18,7 +18,8 @@
     "mod:pack": "vite-node scripts/mod-pack.ts --",
     "mod:check": "vite-node scripts/mod-check.ts --",
     "mod:schema": "vite-node scripts/mod-schema.ts",
-    "scenes": "vite-node scripts/build-scenes.ts"
+    "scenes": "vite-node scripts/build-scenes.ts",
+    "deliver": "bash scripts/package-apk.sh"
   },
   "dependencies": {
     "@capacitor/android": "8.6.3",
