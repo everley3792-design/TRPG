@@ -30,17 +30,112 @@ for i, zh, en, tags in TOPICS:
 NPCS, SCHEDULES = {}, {}
 
 
+import json as _json, os as _os
+_LOC_TAGS = {l['id']: set(l.get('tags', [])) for l in _json.load(open(_os.path.join(_os.path.dirname(__file__), '..', '..', 'content', 'core', 'world', 'city.location.json')))['definitions']}
+ALL_DAYS = WK + WE
+_ROOT = _os.path.join(_os.path.dirname(__file__), '..', '..', 'content', 'core')
+_NEEDS = {n['id']: n['decay_per_hour'] for n in _json.load(open(_os.path.join(_ROOT, 'needs', 'needs.json')))['definitions']}
+_RATES = {}
+for _f in ('activities.json', 'activities.life.json'):
+    for _a in _json.load(open(_os.path.join(_ROOT, 'activities', _f)))['definitions']:
+        _RATES[_a['id']] = _a.get('need_rates', {})
+
+
+def _balance(hours, need):
+    return sum(-_NEEDS[need] + _RATES.get(ACT[a], {}).get(need, 0) for _, a in hours)
+FLEX = {'leisure', 'rest', 'social'}
+
+
+def _normalise(nid, hours):
+    """Make one day liveable (needs: ~8 h sleep, a wash, three meals, some company) by
+    taking free time first, obligations only when there is no free time left."""
+    def run_of(act):
+        return [h for h in range(24) if hours[h][1] == act]
+    # sleep: grow the sleep run (circularly) until 8 hours
+    sleep = run_of('sleep')
+    if not sleep:
+        for h in list(range(23, 24)) + list(range(0, 7)):
+            hours[h] = ('home', 'sleep')
+        sleep = run_of('sleep')
+    for strict in (True, False):
+        while len(run_of('sleep')) < 8:
+            sl = set(run_of('sleep'))
+            cands = sorted({(h - 1) % 24 for h in sl} | {(h + 1) % 24 for h in sl} - sl)
+            cands = [h for h in cands if hours[h][1] not in ('sleep', 'meal', 'wash') and (not strict or hours[h][1] in FLEX)]
+            if not cands:
+                break
+            # prefer the evening side (stay up less), then the morning
+            h = sorted(cands, key=lambda x: (0 if 20 <= x or x < 2 else 1, x))[0]
+            hours[h] = ('home', 'sleep')
+    # a wash
+    if not run_of('wash'):
+        sl = set(run_of('sleep'))
+        after = [(max(sl, key=lambda x: (x - 12) % 24) + i) % 24 for i in range(1, 6)] if sl else [7]
+        for ok_acts in (FLEX, FLEX | {'work', 'study'}):
+            spot = next((h for h in after + list(range(24)) if hours[h][1] in ok_acts), None)
+            if spot is not None:
+                hours[spot] = ('home', 'wash'); break
+    # meals: three, near 8, 13, 19
+    def meal_at(h):
+        loc = hours[h][0]
+        return loc if loc != 'home' and _LOC_TAGS.get(loc, set()) & {'food', 'meal_hall', 'kitchen', 'tavern'} else 'home'
+    for target in (8, 13, 19):
+        if any(hours[h][1] == 'meal' and abs(h - target) <= 2 for h in range(24)):
+            continue
+        order = sorted(range(24), key=lambda h: (min(abs(h - target), 24 - abs(h - target)), h))
+        for ok_acts in (FLEX, FLEX | {'work', 'study'}):
+            spot = next((h for h in order if hours[h][1] in ok_acts), None)
+            if spot is not None:
+                hours[spot] = (meal_at(spot), 'meal'); break
+    # top up: an extra meal while thirst or hunger still loses ground over the day
+    for _ in range(3):
+        if _balance(hours, 'need.hydration') >= 5 and _balance(hours, 'need.hunger') >= 5:
+            break
+        for ok_acts in (FLEX, FLEX | {'work', 'study'}):
+            spot = next((h for h in sorted(range(24), key=lambda x: (abs(x - 16), x)) if hours[h][1] in ok_acts), None)
+            if spot is not None:
+                hours[spot] = (meal_at(spot), 'meal'); break
+    # company: at least two sociable hours a day (meals count once each)
+    social = sum(1 for h in range(24) if hours[h][1] == 'social')
+    for h in sorted(range(24), key=lambda x: (0 if 17 <= x <= 22 else 1, x)):
+        if social >= 2 and _balance(hours, 'need.social') >= 3:
+            break
+        if hours[h][1] in ('leisure', 'rest'):
+            hours[h] = (hours[h][0], 'social'); social += 1
+    return hours
+
+
 def schedule(nid, blocks, default=('home', 'rest')):
+    days = {}
+    for d in ALL_DAYS:
+        hours = [default] * 24
+        for dd, a, b, loc, act in blocks:
+            if DAYS[dd] is None or d in DAYS[dd]:
+                for h in range(a, b):
+                    hours[h % 24] = (loc, act)
+        days[d] = _normalise(nid, list(hours))
+    # Encode as runs; identical runs on several days become one block.
+    runs = {}
+    for d, hours in days.items():
+        h = 0
+        while h < 24:
+            e = h
+            while e < 24 and hours[e] == hours[h]:
+                e += 1
+            if hours[h] != default:
+                runs.setdefault((h, e, hours[h][0], hours[h][1]), []).append(d)
+            h = e
     out = []
-    for days, a, b, loc, act in blocks:
-        d = {'from': a, 'to': b, 'location': loc, 'activity': ACT[act]}
-        if DAYS[days]: d['days'] = DAYS[days]
-        out.append(d)
+    for (a, b, loc, act), ds in sorted(runs.items()):
+        blk = {'from': a, 'to': b, 'location': loc, 'activity': ACT[act]}
+        if len(ds) < 7:
+            blk['days'] = ds
+        out.append(blk)
     SCHEDULES[nid] = P.add('schedule', {'id': f'schedule.{nid}', 'blocks': out, 'default': {'location': default[0], 'activity': ACT[default[1]]}})
 
 
 def npc(nid, zh, en, epi_zh, epi_en, desc, age, home, pers, values, interests, dislikes, likes, gift_dislikes=(),
-        romance=None, importance='important', tags=(), combat=None):
+        romance=None, importance='ordinary', tags=(), combat=None):
     assert age >= 19 or romance is None
     d = {'id': f'npc.{nid}', 'name_key': s(f'npc.{nid}.name', zh, en), 'epithet_key': s(f'npc.{nid}.epithet', epi_zh, epi_en),
          'description_key': s(f'npc.{nid}.desc', desc), 'age': age, 'adult': age >= 18, 'importance': importance,
@@ -289,7 +384,7 @@ extra('duoduo_bramble', '朵朵', 'Duoduo', '很會吃的熊獸人', 'the bear-k
 extra('simon_clay', '賽門・克萊', 'Simon Clay', '完美主義的學生會長', 'the perfectionist student-council president',
       '西裝外套、髮膠、公關笑容。每句話都像寫過三次草稿。你很難想像他睡覺的樣子。', 22, C + 'south_dorm',
       (2, 0, 0, 3, 1), ['order', 'ambition'], ['city', 'studies'], ['item.black_coffee'],
-      STUDENT_WEEK(C + 'student_center', C + 'cafeteria', C + 'admin', 'work'), tags=['student', 'union'], importance='important')
+      STUDENT_WEEK(C + 'student_center', C + 'cafeteria', C + 'admin', 'work'), tags=['student', 'union'])
 extra('roderick_flint', '羅德瑞克・弗林特', 'Roderick Flint', '決鬥社社長', 'the duelling-club captain',
       '龍裔，比凱拉高一個頭，金色的鱗片打磨得發亮。很愛笑，很愛拍人肩膀，也很愛提醒大家誰才是社長。', 22, C + 'south_dorm',
       (2, 1, 0, 1, 3), ['strength', 'ambition'], ['fighting', 'machines'], ['item.energy_drink', 'item.fried_chicken'],
@@ -319,7 +414,8 @@ extra('clerk_ilvan', '伊凡', 'Ilvan', '註冊組的精靈職員', 'the elf at 
       [('all', 0, 7, 'home', 'sleep'), ('wk', 8, 17, C + 'admin', 'work'), ('wk', 17, 24, 'home', 'leisure'), ('we', 8, 24, 'home', 'rest')], tags=['staff'])
 extra('guard_wu', '老吳', 'Old Wu', '正門的警衛', 'the guard at the main gate', '肚子比警棍有存在感，手機永遠在播棒球。看起來在睡，但校園裡沒有一件事能逃過他。', 61, U + 'flats',
       (1, 1, 0, 0, 0), ['order'], ['gossip', 'city'], ['item.bento'],
-      [('all', 22, 24, 'home', 'sleep'), ('all', 0, 6, 'home', 'sleep'), ('all', 6, 7, 'home', 'meal'), ('all', 7, 19, C + 'main_gate', 'work'), ('all', 19, 22, 'home', 'leisure')], tags=['staff'])
+      [('all', 22, 24, 'home', 'sleep'), ('all', 0, 6, 'home', 'sleep'), ('all', 6, 7, 'home', 'meal'), ('all', 7, 12, C + 'main_gate', 'work'),
+       ('all', 12, 13, C + 'cafeteria', 'meal'), ('all', 13, 19, C + 'main_gate', 'work'), ('all', 19, 22, 'home', 'leisure')], tags=['staff'])
 extra('mart_unit', '月光七號', 'Moonlight Seven', '超商的構裝人偶店員', 'the construct clerk at the mart', '制服燙得很平，名牌寫著「七號」。很有禮貌，會跟你推薦今天的促銷，也會在凌晨三點默默遞給你一包衛生紙。', 34, U + 'moonlight_mart',
       (1, 2, 1, 3, 0), ['order', 'care'], ['food', 'machines'], ['item.engine_part'],
       [('all', 0, 24, U + 'moonlight_mart', 'work')], tags=['townsfolk', 'construct'], default=(U + 'moonlight_mart', 'work'))
@@ -337,20 +433,20 @@ extra('broker_moth', '飛蛾', 'Moth', '二號軌的掮客', 'the broker at Trac
       [('all', 8, 15, 'home', 'sleep'), ('all', 15, 24, 'home', 'work'), ('all', 0, 8, 'home', 'work')], tags=['rust_tooth'], default=('home', 'work'))
 extra('old_wrench', '老扳手', 'Old Wrench', '鏽齒的老闆', 'the boss of Rust Tooth', '矮人，一隻眼睛是黃銅義眼，坐在一張用火車座椅改成的王座上。說話很客氣，客氣得讓人發毛。', 160, R + 'track_two',
       (0, -1, 1, 2, 2), ['power', 'loyalty'], ['money', 'machines'], ['item.craft_beer'],
-      [('all', 6, 14, 'home', 'sleep'), ('all', 14, 24, R + 'alley', 'work'), ('all', 0, 6, 'home', 'work')], tags=['rust_tooth'], importance='important')
+      [('all', 6, 14, 'home', 'sleep'), ('all', 14, 24, R + 'alley', 'work'), ('all', 0, 6, 'home', 'work')], tags=['rust_tooth'])
 extra('pit_bookie', '莊家巴茲', 'Baz the Bookie', '地下拳場的莊家', 'the bookie at the Pit', '金牙，花襯衫，計算機按得比誰都快。他記得每一張欠債的臉。', 45, R + 'fight_pit',
       (2, -1, 0, 1, 2), ['money'], ['fighting', 'money'], ['item.craft_beer'],
       [('all', 6, 16, 'home', 'sleep'), ('all', 16, 24, 'home', 'work'), ('all', 0, 6, 'home', 'work')], tags=['rust_tooth'], default=('home', 'work'))
 extra('agent_cohen', '柯恩專員', 'Agent Cohen', '界隙管理局的專員', 'the Rift Authority agent', '深色西裝，識別證掛在胸前，表情像一份蓋了章的公文。他對你很客氣，客氣到你覺得自己被列進了某張表。', 38, CE + 'tower_flats',
       (0, -1, 2, 3, 1), ['order', 'secrecy'], ['rift', 'city'], ['item.black_coffee'],
       [('all', 0, 6, 'home', 'sleep'), ('wk', 7, 9, CE + 'latte', 'meal'), ('wk', 9, 13, CE + 'rift_authority', 'work'), ('mwf', 13, 17, C + 'admin', 'work'),
-       ('tt', 13, 17, MB + 'ranger_station', 'work'), ('wk', 17, 22, CE + 'rift_authority', 'work'), ('we', 9, 24, 'home', 'leisure')], tags=['authority'], importance='important')
+       ('tt', 13, 17, MB + 'ranger_station', 'work'), ('wk', 17, 22, CE + 'rift_authority', 'work'), ('we', 9, 24, 'home', 'leisure')], tags=['authority'])
 extra('clerk_names', '市政廳的戶政員', 'the registry clerk', '市政廳戶政窗口', 'the City Hall registry clerk', '笑容很淡，蓋章很重。如果你說你想改名，她會先問你：「確定嗎？上一個改名的人後悔了三次。」', 44, CE + 'tower_flats',
       (0, 0, 0, 3, 0), ['order'], ['city'], ['item.herb_tea'],
       [('all', 0, 7, 'home', 'sleep'), ('wk', 8, 17, CE + 'city_hall', 'work'), ('wk', 17, 24, 'home', 'leisure'), ('we', 8, 24, 'home', 'rest')], tags=['townsfolk'])
 extra('bishop_vasquez', '瓦斯克斯主教', 'Bishop Vásquez', '星輝聖堂的主教', 'the bishop of Starlight Cathedral', '白髮，金色聖帶，聲音溫和得像熱牛奶。他對每個人都慈祥，對露西婭特別慈祥——慈祥到她不敢看他的眼睛。', 63, ST + 'cathedral',
       (1, 0, 0, 3, 1), ['faith', 'power'], ['faith', 'city'], ['item.beeswax_candle'],
-      [('all', 0, 6, 'home', 'sleep'), ('all', 6, 12, 'home', 'work'), ('all', 12, 13, 'home', 'meal'), ('wk', 13, 17, CE + 'city_hall', 'work'), ('we', 13, 17, 'home', 'work'), ('all', 17, 24, 'home', 'leisure')], tags=['clergy'], importance='important')
+      [('all', 0, 6, 'home', 'sleep'), ('all', 6, 12, 'home', 'work'), ('all', 12, 13, 'home', 'meal'), ('wk', 13, 17, CE + 'city_hall', 'work'), ('we', 13, 17, 'home', 'work'), ('all', 17, 24, 'home', 'leisure')], tags=['clergy'])
 extra('fish_granny', '海妖阿嬤', 'Granny Siren', '漁市場殺魚的海妖', 'the siren who guts fish at the market', '銀白色的頭髮盤成一團，手臂上的鱗片像舊硬幣，一邊殺魚一邊唱歌。她說年輕的時候唱一首歌，能讓整條船轉向。', 81, PT + 'lofts',
       (2, 2, 1, 1, 1), ['family', 'craft'], ['sea', 'food', 'music'], ['item.sea_salt_caramel'],
       [('all', 21, 24, 'home', 'sleep'), ('all', 0, 2, 'home', 'sleep'), ('all', 2, 10, PT + 'fish_market', 'work'), ('all', 10, 14, 'home', 'rest'), ('all', 14, 18, PT + 'pier', 'leisure'), ('all', 18, 21, 'home', 'leisure')], tags=['townsfolk'])
@@ -359,7 +455,7 @@ extra('keeper_oriel', '歐瑞爾', 'Oriel', '舊燈塔的守塔人', 'the keeper
       [('all', 8, 16, 'home', 'sleep'), ('all', 16, 20, PT + 'pier', 'leisure'), ('all', 20, 24, 'home', 'work'), ('all', 0, 8, 'home', 'work')], tags=['townsfolk'], default=('home', 'work'))
 extra('recruiter_ash', '灰先生', 'Mr. Ash', '溫和的讀書會主持人', 'the gentle reading-group host', '灰色毛衣，溫和的聲音，總是記得每個人喜歡什麼口味的茶。他主持的讀書會每週四晚上在總圖的討論室，主題永遠是「被遺忘的故事」。', 47, CE + 'tower_flats',
       (2, 2, 2, 2, 0), ['knowledge', 'faith'], ['legends', 'faith', 'stars'], ['item.herb_tea', 'item.folklore_book'],
-      [('all', 0, 7, 'home', 'sleep'), ('wk', 9, 17, CE + 'latte', 'work'), ('thu', 18, 23, C + 'library', 'social'), ('mwf', 18, 23, 'home', 'leisure'), ('tue', 18, 23, ST + 'cathedral', 'leisure'), ('we', 9, 24, 'home', 'leisure')], tags=['cult'], importance='important')
+      [('all', 0, 7, 'home', 'sleep'), ('wk', 9, 17, CE + 'latte', 'work'), ('thu', 18, 23, C + 'library', 'social'), ('mwf', 18, 23, 'home', 'leisure'), ('tue', 18, 23, ST + 'cathedral', 'leisure'), ('we', 9, 24, 'home', 'leisure')], tags=['cult'])
 extra('grey_dove', '灰鴿', 'Grey Dove', '躲在下坡的女人', 'the woman hiding in Downhill', '剃短的頭髮，外套帽子永遠拉著，左手少了兩根手指。她看每個陌生人的方式，像在估算對方離自己有幾步。', 34, ST + 'downhill',
       (-2, 0, 1, 1, 0), ['survival', 'secrecy'], ['legends', 'rift'], ['item.bento', 'item.herbal_cigarettes'],
       [('all', 6, 13, 'home', 'sleep'), ('all', 13, 15, ST + 'relief', 'meal'), ('all', 15, 24, 'home', 'rest'), ('all', 0, 6, 'home', 'leisure')], tags=['cult', 'defector'])
@@ -389,7 +485,9 @@ extra('realtor_dawn', '黎明', 'Dawn', '房仲', 'the estate agent', '套裝、
       (3, 0, 0, 1, 2), ['money', 'ambition'], ['money', 'city'], ['item.oat_latte'],
       [('all', 0, 7, 'home', 'sleep'), ('wk', 9, 12, CE + 'mall', 'work'), ('wk', 12, 17, LK + 'road', 'work'), ('wk', 17, 24, 'home', 'leisure'), ('we', 9, 24, 'home', 'leisure')], tags=['townsfolk'])
 
-SHOPKEEP = lambda loc, a, b, days='all': [('all', 0, 6, 'home', 'sleep'), ('all', 6, 7, 'home', 'wash'), (days, a, b, loc, 'work')]
+def SHOPKEEP(loc, a, b, days='all'):
+    mid = (a + b) // 2  # a meal at the counter mid-shift
+    return [('all', 0, 6, 'home', 'sleep'), ('all', 6, 7, 'home', 'wash'), (days, a, mid, loc, 'work'), (days, mid, mid + 1, loc, 'meal'), (days, mid + 1, b, loc, 'work')]
 extra('buffet_boss', '阿珠姐', 'Big Sister Zhu', '自助餐的老闆娘', 'the buffet owner', '圍裙、袖套、計算機。夾菜的手比電子秤還準，看到瘦巴巴的學生會偷偷多給一塊肉。', 52, U + 'flats',
       (2, 2, 0, 2, 1), ['family', 'care'], ['food', 'gossip'], ['item.herb_tea'], SHOPKEEP(U + 'calorie_buffet', 10, 21), tags=['townsfolk', 'shopkeeper'])
 extra('bookseller_tobias', '托比亞斯', 'Tobias', '二手書店的老闆', 'the secondhand-book seller', '精靈，戴著半月形的老花眼鏡，在書堆裡像在自己的巢裡。他記得每一本書是誰賣給他的。', 410, U + 'flats',

@@ -95,7 +95,7 @@ describe('the academy: courses, classes and exams', () => {
     const s = await session('club');
     travel(s, 'aetherion.practice_yard');
     ok(s.dispatch('academy.join_club', { club: 'club.duelling' }));
-    while (s.query<{ weekdayId: string }>('clock.now').weekdayId !== 'weekday.thorn') advance(s, 24 * 60);
+    while (s.query<{ weekdayId: string }>('clock.now').weekdayId !== 'weekday.wed') advance(s, 24 * 60);
     until(s, 18);
     travel(s, 'aetherion.practice_yard');
     const social = () => s.query<{ id: string; value: number }[]>('needs.values', { entity: 'player' }).find((n) => n.id === 'need.social')!.value;

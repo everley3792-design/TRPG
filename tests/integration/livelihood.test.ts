@@ -137,11 +137,11 @@ describe('factions and the economy', () => {
     until(s, 9);
     const price = () => s.query<{ shop: { id: string }; stock: { item: { id: string }; price: number }[] }[]>('shops.here').find((x) => x.shop.id === 'shop.odile_outfitter')!.stock.find((x) => x.item.id === 'item.fishing_rod')!.price;
     const p0 = price();
-    sys(s, 'factions.adjust', { faction: 'faction.lowmere', delta: 60, reason: 'test' });
+    sys(s, 'factions.adjust', { faction: 'faction.seamist', delta: 60, reason: 'test' });
     expect(price()).toBeLessThan(p0);
-    expect(s.query<{ id: string; rank_key: string }[]>('factions.all').find((f) => f.id === 'faction.lowmere')!.rank_key).toBe('faction.lowmere.rank.local');
+    expect(s.query<{ id: string; rank_key: string }[]>('factions.all').find((f) => f.id === 'faction.seamist')!.rank_key).toBe('faction.seamist.rank.local');
     // Scarcity raises prices.
-    sys(s, 'factions.adjust', { faction: 'faction.lowmere', delta: -60, reason: 'test' });
+    sys(s, 'factions.adjust', { faction: 'faction.seamist', delta: -60, reason: 'test' });
     sys(s, 'inventory.adjust_money', { entity: 'player', delta: 500, reason: 'test' });
     for (let i = 0; i < 2; i++) ok(s.dispatch('shops.buy', { shop: 'shop.odile_outfitter', item: 'item.fishing_rod', quantity: 1 }));
     expect(price()).toBeGreaterThan(p0);

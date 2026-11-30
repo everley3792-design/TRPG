@@ -9,7 +9,7 @@ const world = (over: Partial<Resolver> = {}): Resolver => ({
   quest: (id) => (id === 'quest.a' ? { status: 'active', stage: 'two' } : { status: 'inactive', stage: null }),
   regard: () => ({ values: { affection: 25, trust: 0, respect: 10, familiarity: 40, attraction: 0 }, stage: 'acquaintance' }),
   knows: (k) => k === 'npc.name:npc.x', itemCount: (i) => (i === 'item.key' ? 1 : 0), money: () => 30,
-  hour: () => 23, weekday: () => 'weekday.lumen', day: () => 2, location: () => 'location.here', region: () => 'region.r',
+  hour: () => 23, weekday: () => 'weekday.mon', day: () => 2, location: () => 'location.here', region: () => 'region.r',
   present: (n) => n === 'npc.x', visits: (l) => (l === 'location.here' ? 2 : 0), skill: () => 2, attribute: () => 14,
   need: (n) => (n === 'need.hunger' ? 40 : null), seen: (k) => (k === 'dialogue.d:n' ? 1 : 0), sinceSeen: (k) => (k === 'dialogue.d:n' ? 600 : null), minutesPerDay: () => 1440,
   reputation: (f) => (f === 'faction.town' ? 40 : 0), courseStatus: (c) => (c === 'course.a' ? 'passed' : null), holdsJob: (j) => j === 'job.a', inClub: () => false, researched: () => false, population: () => 0.5, party: () => [], romanceState: () => 'none', romanceReady: () => false, contentLevel: () => 'romantic', isPrivate: () => true, stress: () => 25,
@@ -22,7 +22,7 @@ describe('story conditions', () => {
     const yes = [
       { flag: 'ON' }, { flag: 'COUNT', gte: 3 }, { flag: 'MOOD', eq: 'calm' }, { quest: 'quest.a', status: ['active'] }, { quest: 'quest.a', stage: 'two' },
       { quest: 'quest.b', status: ['inactive'] }, { regard: { npc: 'npc.x', gte: 20 } }, { regard: { npc: 'npc.x', variable: 'familiarity', gte: 30, stage: ['acquaintance'] } },
-      { knows: 'npc.name:npc.x' }, { item: 'item.key' }, { money: 30 }, { hours: [22, 5] }, { weekday: ['weekday.lumen'] }, { day: { gte: 1, lte: 2 } },
+      { knows: 'npc.name:npc.x' }, { item: 'item.key' }, { money: 30 }, { hours: [22, 5] }, { weekday: ['weekday.mon'] }, { day: { gte: 1, lte: 2 } },
       { at: 'location.here' }, { in_region: 'region.r' }, { present: 'npc.x' }, { visited: 'location.here' }, { skill: 'skill.s', level: 2 },
       { attribute: 'cha', score: 14 }, { need: 'need.hunger', lte: 50 }, { reputation: { faction: 'faction.town', gte: 40 } }, { course: { id: 'course.a', status: ['passed'] } }, { job: 'job.a' }, { population: { id: 'population.x', gte: 0.4, lte: 0.6 } }, { seen: 'dialogue.d:n' }, { seen: 'dialogue.d:n', within_days: 1 },
       { all: [{ flag: 'ON' }, { not: { flag: 'OFF' } }] }, { any: [{ flag: 'OFF' }, { money: 1 }] },
@@ -55,7 +55,7 @@ describe('story content validation', () => {
       origin: 'test:story', manifest: { mod_id: 'bad_story', name: 'B', version: '1.0.0', author: 't', game_version: '*', dependencies: [{ mod_id: 'core', version: '*' }] },
       files: [
         { path: 'f.json', data: { type: 'flag', definitions: [{ id: 'NOT_STORY_FLAG', owner: 'probe', type: 'boolean', default: false }] } },
-        { path: 'd.json', data: { type: 'dialogue', definitions: [{ id: 'dialogue.bad', start: 'a', nodes: { a: { text_key: 'x.y', effects: [{ set_flag: { flag: 'NOT_STORY_FLAG', value: true } }, { quest_stage: { quest: 'quest.orientation', stage: 'nowhere' } }],
+        { path: 'd.json', data: { type: 'dialogue', definitions: [{ id: 'dialogue.bad', start: 'a', nodes: { a: { text_key: 'x.y', effects: [{ set_flag: { flag: 'NOT_STORY_FLAG', value: true } }, { quest_stage: { quest: 'quest.fy.welcome', stage: 'nowhere' } }],
           choices: [{ id: 'c', text_key: 'x.y', next: 'end', conditions: { seen: 'dialogue.missing:node' } }] } } }] } },
       ],
     };

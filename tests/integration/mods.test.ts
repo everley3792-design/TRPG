@@ -160,7 +160,7 @@ describe('saves and mods (Part 21.7): turning a mod off never deletes what it ma
     const inv = await e.query<{ items: { item: { id: string } }[] }>('inventory.of');
     expect(inv.items.map((i) => i.item.id)).not.toContain('item.lakeside_tales.carved_float');
     expect((await e.query<{ id: string }[]>('story.quests')).map((q) => q.id)).not.toContain('quest.lakeside_tales.supper');
-    expect((await e.dispatch('world.travel', { to: 'location.aetherion.concourse' })).ok).toBe(true); // stranded at a missing place: still able to leave
+    expect((await e.dispatch('world.travel', { to: 'location.campus.bell_square' })).ok).toBe(true); // stranded at a missing place: still able to leave
     await e.save('s2', 'manual', 'without mod');
     // Switch it back on: the quest, the floats and Wynn's regard are all still there.
     await e.setModEnabled('lakeside_tales', true);
@@ -190,13 +190,13 @@ describe('saves and mods (Part 21.7): turning a mod off never deletes what it ma
     await e.dispatch('story.leave', {});
     await sys('inventory.give', { entity: 'player', item: 'item.lake_trout', quantity: 1 });
     expect((await e.dispatch('story.start', { dialogue: 'dialogue.lakeside_tales.wynn' })).ok).toBe(true);
-    const rep0 = await e.query<number>('factions.reputation', { faction: 'faction.lowmere' });
+    const rep0 = await e.query<number>('factions.reputation', { faction: 'faction.seamist' });
     await say('give');
     await e.dispatch('story.leave', {});
     expect(await e.query('inventory.count', { entity: 'player', item: 'item.lakeside_tales.carved_float' })).toBe(1);
     expect((await e.query<{ id: string; status: string }[]>('story.quests')).find((q) => q.id === 'quest.lakeside_tales.supper')?.status).toBe('completed');
     // Its hook: finishing the errand spreads the word (reputation, chronicle) — once per completion event.
-    expect(await e.query<number>('factions.reputation', { faction: 'faction.lowmere' })).toBe(rep0 + 3);
+    expect(await e.query<number>('factions.reputation', { faction: 'faction.seamist' })).toBe(rep0 + 3);
     expect((await e.query<{ text_key: string }[]>('story.chronicle')).map((c) => c.text_key)).toContain('hook.lakeside_tales.supper_done');
     expect(await e.query('hooks.state', { hook: 'hook.lakeside_tales.supper_done' })).toMatchObject({ fired: 1 });
   }, 30_000);

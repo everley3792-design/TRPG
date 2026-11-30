@@ -8,7 +8,7 @@ import type { GameModule, NewGameSetup } from '../src/kernel/runtime';
 import { MemoryStorage } from '../src/kernel/save/storage';
 import { GameSession } from '../src/kernel/session';
 
-export const GAME_VERSION = '0.17.0';
+export const GAME_VERSION = '0.18.0';
 let sqlPromise: Promise<SqlJsStatic> | null = null;
 export const getSQL = () => (sqlPromise ??= initSqlJs());
 
@@ -42,9 +42,9 @@ const calmSeason = { temp_mean: 15, temp_range: 0, diurnal: 0, weather: { 'weath
 export const calmPack: RawPack = {
   origin: 'test:calm',
   manifest: { mod_id: 'calm_weather', name: 'Calm', version: '1.0.0', author: 'tests', game_version: '*', load_order: 100,
-    dependencies: [{ mod_id: 'core', version: '*' }], permissions: { override: ['climate.veyra_highlands'] } },
-  files: [{ path: 'climate.json', data: { type: 'climate', definitions: [{ id: 'climate.veyra_highlands', name_key: 'climate.veyra_highlands.name', persistence: 0,
-    seasons: { 'season.kindling': calmSeason, 'season.highsun': calmSeason, 'season.emberfall': calmSeason, 'season.stillfrost': calmSeason } }] } }],
+    dependencies: [{ mod_id: 'core', version: '*' }], permissions: { override: ['climate.seamist_coast', 'climate.mist_belt'] } },
+  files: [{ path: 'climate.json', data: { type: 'climate', definitions: ['climate.seamist_coast', 'climate.mist_belt'].map((id) => ({ id, name_key: `${id}.name`, persistence: 0,
+    seasons: { 'season.autumn': calmSeason, 'season.winter': calmSeason, 'season.spring': calmSeason, 'season.summer': calmSeason } })) } }],
 };
 
 /**
@@ -76,7 +76,7 @@ export function quietLogs(): LogHub { return new LogHub(2000, 'debug'); }
 
 /** A legal default player character for tests that need one. */
 export const HERO = {
-  name: 'Aster Vale', species: 'species.human', background: 'background.scholars_ward', age: 19, adult: true as const,
+  name: 'Claire Carter', species: 'species.human', background: 'background.heretic_scholar', age: 19, adult: true as const,
   attributes: { str: 8, dex: 8, con: 13, int: 15, wis: 14, cha: 8 },
 };
 

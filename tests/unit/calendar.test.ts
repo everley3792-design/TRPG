@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { fromParts, metrics, minutesUntil, toWorldDate } from '../../src/kernel/core/calendar';
 import { loadContent } from '../helpers';
 
-const cal = loadContent().require('calendar', 'calendar.elyndra_mended_sky');
+const cal = loadContent().require('calendar', 'calendar.confluence');
 
 describe('calendar', () => {
   it('matches the design calendar: 24h, 7-day week, 4×30-day seasons, 120-day year', () => {
@@ -11,13 +11,13 @@ describe('calendar', () => {
 
   it('derives the epoch date', () => {
     const d = toWorldDate(cal, 0);
-    expect(d).toMatchObject({ year: 1247, seasonId: 'season.kindling', dayOfSeason: 1, dayOfYear: 1, weekdayId: 'weekday.lumen', hour: 0, minute: 0 });
+    expect(d).toMatchObject({ year: 503, seasonId: 'season.autumn', dayOfSeason: 1, dayOfYear: 1, weekdayId: 'weekday.mon', hour: 0, minute: 0 });
   });
 
   it('crosses season and year boundaries correctly', () => {
     expect(toWorldDate(cal, 30 * 1440 - 1)).toMatchObject({ seasonIndex: 0, dayOfSeason: 30, hour: 23, minute: 59 });
     expect(toWorldDate(cal, 30 * 1440)).toMatchObject({ seasonIndex: 1, dayOfSeason: 1, dayOfYear: 31 });
-    expect(toWorldDate(cal, 120 * 1440)).toMatchObject({ year: 1248, yearIndex: 1, seasonIndex: 0, dayOfSeason: 1 });
+    expect(toWorldDate(cal, 120 * 1440)).toMatchObject({ year: 504, yearIndex: 1, seasonIndex: 0, dayOfSeason: 1 });
     expect(toWorldDate(cal, 7 * 1440).weekdayIndex).toBe(0);
   });
 

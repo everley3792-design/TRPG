@@ -8,7 +8,7 @@
       "description_key": "npc.charlotte_lin.desc",
       "age": 21,
       "adult": true,
-      "importance": "important",
+      "importance": "ordinary",
       "home": "location.campus.south_dorm",
       "schedule": "schedule.charlotte_lin",
       "tags": [
@@ -61,7 +61,7 @@
       "description_key": "npc.margaret_chen.desc",
       "age": 22,
       "adult": true,
-      "importance": "important",
+      "importance": "ordinary",
       "home": "location.uni.flats",
       "schedule": "schedule.margaret_chen",
       "tags": [
@@ -111,7 +111,7 @@
       "description_key": "npc.kyra_vance.desc",
       "age": 20,
       "adult": true,
-      "importance": "important",
+      "importance": "ordinary",
       "home": "location.campus.north_dorm",
       "schedule": "schedule.kyra_vance",
       "tags": [
@@ -184,7 +184,7 @@
       "description_key": "npc.agnes_moreau.desc",
       "age": 27,
       "adult": true,
-      "importance": "important",
+      "importance": "ordinary",
       "home": "location.uni.flats",
       "schedule": "schedule.agnes_moreau",
       "tags": [
@@ -238,7 +238,7 @@
       "description_key": "npc.sofia_crawford.desc",
       "age": 26,
       "adult": true,
-      "importance": "important",
+      "importance": "ordinary",
       "home": "location.campus.grad_apartments",
       "schedule": "schedule.sofia_crawford",
       "tags": [
@@ -313,7 +313,7 @@
       "description_key": "npc.serena_vesper.desc",
       "age": 25,
       "adult": true,
-      "importance": "important",
+      "importance": "ordinary",
       "home": "location.port.lofts",
       "schedule": "schedule.serena_vesper",
       "tags": [
@@ -364,7 +364,7 @@
       "description_key": "npc.vivian_hsu.desc",
       "age": 19,
       "adult": true,
-      "importance": "important",
+      "importance": "ordinary",
       "home": "location.campus.north_dorm",
       "schedule": "schedule.vivian_hsu",
       "tags": [
@@ -419,7 +419,7 @@
       "description_key": "npc.evelyn_hart.desc",
       "age": 29,
       "adult": true,
-      "importance": "important",
+      "importance": "ordinary",
       "home": "location.central.tower_flats",
       "schedule": "schedule.evelyn_hart",
       "tags": [
@@ -471,7 +471,7 @@
       "description_key": "npc.nora_baker.desc",
       "age": 21,
       "adult": true,
-      "importance": "important",
+      "importance": "ordinary",
       "home": "location.campus.south_dorm",
       "schedule": "schedule.nora_baker",
       "tags": [
@@ -521,7 +521,7 @@
       "description_key": "npc.chloe_sterling.desc",
       "age": 22,
       "adult": true,
-      "importance": "important",
+      "importance": "ordinary",
       "home": "location.port.lofts",
       "schedule": "schedule.chloe_sterling",
       "tags": [
@@ -595,7 +595,7 @@
       "description_key": "npc.elena_valentine.desc",
       "age": 23,
       "adult": true,
-      "importance": "important",
+      "importance": "ordinary",
       "home": "location.starlight.valentine_house",
       "schedule": "schedule.elena_valentine",
       "tags": [
@@ -647,7 +647,7 @@
       "description_key": "npc.mira_kovac.desc",
       "age": 21,
       "adult": true,
-      "importance": "important",
+      "importance": "ordinary",
       "home": "location.campus.north_dorm",
       "schedule": "schedule.mira_kovac",
       "tags": [
@@ -694,7 +694,7 @@
       "description_key": "npc.eve_rossi.desc",
       "age": 29,
       "adult": true,
-      "importance": "important",
+      "importance": "ordinary",
       "home": "location.port.silver_badge",
       "schedule": "schedule.eve_rossi",
       "tags": [
@@ -768,7 +768,7 @@
       "description_key": "npc.carmen_reyes.desc",
       "age": 28,
       "adult": true,
-      "importance": "important",
+      "importance": "ordinary",
       "home": "location.rust.clinic",
       "schedule": "schedule.carmen_reyes",
       "tags": [
@@ -820,7 +820,7 @@
       "description_key": "npc.phoebe_green.desc",
       "age": 26,
       "adult": true,
-      "importance": "important",
+      "importance": "ordinary",
       "home": "location.lake.farm",
       "schedule": "schedule.phoebe_green",
       "tags": [
@@ -870,7 +870,7 @@
       "description_key": "npc.lucia_montero.desc",
       "age": 22,
       "adult": true,
-      "importance": "important",
+      "importance": "ordinary",
       "home": "location.starlight.cathedral",
       "schedule": "schedule.lucia_montero",
       "tags": [
@@ -1036,7 +1036,7 @@
       "description_key": "npc.simon_clay.desc",
       "age": 22,
       "adult": true,
-      "importance": "important",
+      "importance": "ordinary",
       "home": "location.campus.south_dorm",
       "schedule": "schedule.simon_clay",
       "tags": [
@@ -1627,7 +1627,7 @@
       "description_key": "npc.old_wrench.desc",
       "age": 160,
       "adult": true,
-      "importance": "important",
+      "importance": "ordinary",
       "home": "location.rust.track_two",
       "schedule": "schedule.old_wrench",
       "tags": [
@@ -1694,7 +1694,7 @@
       "description_key": "npc.agent_cohen.desc",
       "age": 38,
       "adult": true,
-      "importance": "important",
+      "importance": "ordinary",
       "home": "location.central.tower_flats",
       "schedule": "schedule.agent_cohen",
       "tags": [
@@ -1760,7 +1760,7 @@
       "description_key": "npc.bishop_vasquez.desc",
       "age": 63,
       "adult": true,
-      "importance": "important",
+      "importance": "ordinary",
       "home": "location.starlight.cathedral",
       "schedule": "schedule.bishop_vasquez",
       "tags": [
@@ -1863,7 +1863,7 @@
       "description_key": "npc.recruiter_ash.desc",
       "age": 47,
       "adult": true,
-      "importance": "important",
+      "importance": "ordinary",
       "home": "location.central.tower_flats",
       "schedule": "schedule.recruiter_ash",
       "tags": [

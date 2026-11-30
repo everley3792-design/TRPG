@@ -1,10 +1,7 @@
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { z } from 'zod';
 import { describe, expect, it } from 'vitest';
 import type { RawPack } from '../../src/kernel/content/registry';
 import { GameError } from '../../src/kernel/core/errors';
-import { LATEST_SCHEMA_VERSION } from '../../src/kernel/data/migrations';
 import type { DomainEvent } from '../../src/kernel/core/events';
 import { Rng } from '../../src/kernel/core/rng';
 import type { ClockNow } from '../../src/kernel/modules/clock/clock.module';
@@ -15,10 +12,11 @@ import { GameSession } from '../../src/kernel/session';
 import { SETUP, getSQL, loadContent, newEngine, newSession, ok, quietLogs, quietStoryPack, GAME_VERSION } from '../helpers';
 
 const L = (id: string) => `location.${id}`;
-const GATE = L('aetherion.lantern_gate');
-const CONCOURSE = L('aetherion.concourse');
-const GARDENS = L('aetherion.glass_gardens');
-const LAKESHORE = L('lowmere.lakeshore');
+const GATE = L('uni.station'); // where a new world begins, 07:40
+const CONCOURSE = L('uni.mistlamp_street'); // next door, 3 minutes
+const GARDENS = L('campus.library'); // three walks away: gate, square, library
+const LAKESHORE = L('port.warehouse_row'); // another region, a long walk (no fare without money)
+const START = 460;
 const SECRET = L('probe.secret_passage');
 const FAR = L('probe.far_shore');
 
@@ -29,9 +27,9 @@ const worldPack: RawPack = {
   files: [{
     path: 'locations.json',
     data: { type: 'location', definitions: [
-      { id: SECRET, region: 'region.aetherion', name_key: 'probe.secret.name', description_key: 'probe.secret.desc', kind: 'room', environment: 'indoor', map: { x: 60, y: 60 }, known_by_default: false,
+      { id: SECRET, region: 'region.campus', name_key: 'probe.secret.name', description_key: 'probe.secret.desc', kind: 'room', environment: 'indoor', map: { x: 60, y: 60 }, known_by_default: false,
         connections: [{ to: GATE, minutes: 1 }, { to: GARDENS, minutes: 1 }] },
-      { id: FAR, region: 'region.lowmere', name_key: 'probe.far.name', description_key: 'probe.far.desc', kind: 'wilderness', environment: 'outdoor', map: { x: 1, y: 1 },
+      { id: FAR, region: 'region.uni_district', name_key: 'probe.far.name', description_key: 'probe.far.desc', kind: 'wilderness', environment: 'outdoor', map: { x: 1, y: 1 },
         connections: [{ to: LAKESHORE, minutes: 3000 }] },
     ] },
   }],
@@ -60,19 +58,19 @@ describe('world: positions and travel', () => {
     const { session } = await newSession();
     const h = here(session);
     expect(h.location.id).toBe(GATE);
-    expect(h.region.id).toBe('region.aetherion');
+    expect(h.region.id).toBe('region.uni_district');
     expect(h.visitCount).toBe(1);
-    // cheapest first; includes the connection to Lowmere
+    // cheapest first; includes the long walk to the Old Port
     expect(h.exits.map((e) => e.minutes)).toEqual([...h.exits.map((e) => e.minutes)].sort((a, b) => a - b));
-    expect(h.exits.map((e) => [e.to, e.minutes])).toEqual(expect.arrayContaining([[CONCOURSE, 6], [L('lowmere.cliff_stair'), 20]]));
+    expect(h.exits.map((e) => [e.to, e.minutes])).toEqual(expect.arrayContaining([[CONCOURSE, 3], [LAKESHORE, 70]]));
   });
 
   it('travels to an adjacent location: time passes, position and knowledge update, events fire', async () => {
     const { session } = await newSession();
     const out = travel(session, CONCOURSE);
-    expect(ok(out)).toEqual({ from: GATE, to: CONCOURSE, minutes: 6, baseMinutes: 6, path: [CONCOURSE] });
-    expect(minute(session)).toBe(366);
-    expect(here(session)).toMatchObject({ location: { id: CONCOURSE }, sinceMinute: 366, visitCount: 1 });
+    expect(ok(out)).toEqual({ from: GATE, to: CONCOURSE, minutes: 3, baseMinutes: 3, path: [CONCOURSE] });
+    expect(minute(session)).toBe(START + 3);
+    expect(here(session)).toMatchObject({ location: { id: CONCOURSE }, sinceMinute: START + 3, visitCount: 1 });
     const mine = (evs: DomainEvent[]) => evs.filter((e) => e.type.startsWith('time.') || (e.payload as { entity?: string }).entity === 'player').map((e) => e.type);
     if (out.ok) expect(mine(out.events)).toEqual(['time.advanced', 'world.entity_moved', 'world.location_first_visit', 'world.travel_completed']);
     ok(travel(session, GATE));
@@ -83,17 +81,17 @@ describe('world: positions and travel', () => {
   it('follows the cheapest known route hop by hop, with the traveller in the right place at every step', async () => {
     const log: { minute: number; at: string | null }[] = [];
     const { session } = await newSession({ extraModules: [probe(log)] });
-    expect(ok(travel(session, GARDENS))).toMatchObject({ minutes: 17, path: [CONCOURSE, L('aetherion.lecture_wing'), GARDENS] });
+    expect(ok(travel(session, GARDENS))).toMatchObject({ minutes: 11, path: [L('campus.main_gate'), L('campus.bell_square'), GARDENS] });
     // Time subscribers see the traveller still at the previous stop while each leg's time passes.
-    expect(log).toEqual([{ minute: 366, at: GATE }, { minute: 371, at: CONCOURSE }, { minute: 377, at: L('aetherion.lecture_wing') }]);
+    expect(log).toEqual([{ minute: START + 4, at: GATE }, { minute: START + 8, at: L('campus.main_gate') }, { minute: START + 11, at: L('campus.bell_square') }]);
     expect(here(session).location.id).toBe(GARDENS);
     expect(session.db.all("SELECT location_id FROM location_knowledge WHERE entity_id = 'player' AND visit_count > 0").length).toBe(4);
   });
 
   it('crosses regions', async () => {
     const { session } = await newSession();
-    expect(ok(travel(session, LAKESHORE)).minutes).toBe(39);
-    expect(here(session).region.id).toBe('region.lowmere');
+    expect(ok(travel(session, LAKESHORE)).minutes).toBe(70);
+    expect(here(session).region.id).toBe('region.old_port');
   });
 
   it('refuses impossible or illegitimate requests without side effects', async () => {
@@ -104,13 +102,13 @@ describe('world: positions and travel', () => {
     expect(session.dispatch('world.travel', { to: CONCOURSE, entity: 'npc.someone' })).toMatchObject({ ok: false, error: { message: expect.stringContaining('only move themself') } });
     expect(session.dispatch('world.place', { entity: 'player', location: GARDENS })).toMatchObject({ ok: false });
     expect(session.dispatch('world.discover', { location: SECRET })).toMatchObject({ ok: false });
-    expect(minute(session)).toBe(360);
+    expect(minute(session)).toBe(START);
     expect(here(session).location.id).toBe(GATE);
   });
 
   it('routes around hidden locations until they are discovered', async () => {
     const { session } = await newSession({ extraModules: [probe()], extraPacks: [worldPack] });
-    expect(session.query('world.route', { to: GARDENS })).toMatchObject({ ok: true, minutes: 17 });
+    expect(session.query('world.route', { to: GARDENS })).toMatchObject({ ok: true, minutes: 11 });
     expect(ok(session.dispatch('probe.discover', { location: SECRET }))).toEqual({ discovered: true });
     expect(ok(session.dispatch('probe.discover', { location: SECRET }))).toEqual({ discovered: false });
     expect(session.query('world.route', { to: GARDENS })).toMatchObject({ ok: true, minutes: 2, hops: [{ to: SECRET }, { to: GARDENS }] });
@@ -122,12 +120,12 @@ describe('world: positions and travel', () => {
     const days: number[] = [];
     session.runtime.onCommitted((evs: DomainEvent[]) => { for (const e of evs) if (e.type === 'time.day_started') days.push((e.payload as { dayIndex: number }).dayIndex); });
     const out = travel(session, FAR);
-    expect(ok(out).minutes).toBe(3039);
-    expect(minute(session)).toBe(360 + 3039);
+    expect(ok(out).minutes).toBe(3070);
+    expect(minute(session)).toBe(START + 3070);
     expect(days).toEqual([1, 2]);
     const steps = session.db.all<{ payload: string }>("SELECT payload FROM action_log WHERE command = 'clock.advance'").map((r) => JSON.parse(r.payload).minutes as number);
     expect(Math.max(...steps)).toBeLessThanOrEqual(1440);
-    expect(steps.reduce((a, b) => a + b, 0)).toBe(3039);
+    expect(steps.reduce((a, b) => a + b, 0)).toBe(3070);
   });
 
   it('is atomic: if anything during the journey aborts the action, nothing moves and no time passes', async () => {
@@ -135,27 +133,31 @@ describe('world: positions and travel', () => {
       id: 'saboteur', ownsTables: [],
       install(api) {
         api.on('world.entity_moved', (_ctx, e) => {
-          if ((e.payload as { to: string }).to === L('aetherion.lecture_wing')) throw new GameError('LIMIT', 'simulated runaway cascade mid-journey');
+          if ((e.payload as { to: string }).to === L('campus.bell_square')) throw new GameError('LIMIT', 'simulated runaway cascade mid-journey');
         });
       },
     };
     const { session } = await newSession({ extraModules: [saboteur] });
     expect(travel(session, GARDENS)).toMatchObject({ ok: false, error: { code: 'LIMIT' } });
-    expect(minute(session)).toBe(360);
+    expect(minute(session)).toBe(START);
     expect(here(session)).toMatchObject({ location: { id: GATE }, visitCount: 1 });
   });
 
   it('builds a region map of known places, with links to other regions', async () => {
     const { session } = await newSession({ extraModules: [probe()], extraPacks: [worldPack] });
     const map = session.query<MapView>('world.map');
-    expect(map.region.id).toBe('region.aetherion');
-    const known = session.runtime.content.list('location').filter((l) => l.region === 'region.aetherion' && l.known_by_default).length;
-    expect(map.nodes).toHaveLength(known); // the hidden passage is not drawn
+    expect(map.region.id).toBe('region.uni_district');
+    const known = session.runtime.content.list('location').filter((l) => l.region === 'region.uni_district' && l.known_by_default).length;
+    expect(map.nodes).toHaveLength(known);
     expect(map.nodes.find((n) => n.current)?.id).toBe(GATE);
-    expect(map.links).toEqual([{ from: GATE, to: L('lowmere.cliff_stair'), region: 'region.lowmere' }]);
+    expect(map.links).toContainEqual({ from: GATE, to: L('campus.main_gate'), region: 'region.campus' });
+    expect(map.links).toContainEqual({ from: GATE, to: L('central.station'), region: 'region.central' });
+    const campus = session.query<MapView>('world.map', { region: 'region.campus' });
+    const knownCampus = session.runtime.content.list('location').filter((l) => l.region === 'region.campus' && l.known_by_default).length;
+    expect(campus.nodes).toHaveLength(knownCampus); // the hidden passage is not drawn
     expect(map.edges.every((e) => e.a < e.b)).toBe(true);
     ok(session.dispatch('probe.discover', { location: SECRET }));
-    expect(session.query<MapView>('world.map').nodes).toHaveLength(known + 1);
+    expect(session.query<MapView>('world.map', { region: 'region.campus' }).nodes).toHaveLength(knownCampus + 1);
   });
 });
 
@@ -171,21 +173,6 @@ describe('world: persistence and upgrades', () => {
     expect((await engine.query<HereView>('world.here')).location.id).toBe(LAKESHORE);
   });
 
-  it('loads a real 0.1.0 save: migrates to the new schema and places the player', async () => {
-    const bytes = new Uint8Array(readFileSync(join(__dirname, '../fixtures/saves/v0.1.0.arc')));
-    const { engine, logs } = await newEngine(new MemoryStorage());
-    await engine.importSave('old', bytes);
-    const res = await engine.load('old');
-    expect(res.report.migration.from).toBe(1);
-    expect(res.report.migration.to).toBe(LATEST_SCHEMA_VERSION);
-    expect(res.report.migration.applied).toContainEqual({ version: 2, name: 'world_locations' });
-    expect(res.report.problems).toEqual([]);
-    expect(res.report.content.changed.map((c) => c.pack_id)).toEqual(['core']);
-    expect(res.snapshot.clock.minuteOfEpoch).toBe(360 + 45 + 600 + 1440);
-    expect((await engine.query<HereView>('world.here')).location.id).toBe(GATE);
-    expect(logs.recent(50, 'warn').some((e) => e.message.includes('save upgrade'))).toBe(true);
-    ok(await engine.dispatch('world.travel', { to: CONCOURSE })); // and the upgraded world is playable
-  });
 
   it('reports entities standing in locations whose content was removed', async () => {
     const SQL = await getSQL();
@@ -207,8 +194,8 @@ describe('simulation: a long random walk', () => {
   it('conserves time and visits across 400 journeys', async () => {
     const { session } = await newSession();
     const rng = Rng.fromSeed('wanderer');
-    const all = session.query<MapView>('world.map').nodes.map((n) => n.id).concat(session.query<MapView>('world.map', { region: 'region.lowmere' }).nodes.map((n) => n.id));
-    let expectedMinute = 360;
+    const all = session.query<MapView>('world.map').nodes.map((n) => n.id).concat(session.query<MapView>('world.map', { region: 'region.campus' }).nodes.map((n) => n.id));
+    let expectedMinute = START;
     let hops = 0;
     const t0 = performance.now();
     for (let i = 0; i < 400; i++) {

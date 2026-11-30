@@ -24,17 +24,17 @@ P.add('currency', {'id': 'currency.seamist_dollar', 'name_key': s('currency.seam
 
 # ── weather ──
 W = [
-    ('clear', 'none', 1, '晴', 'Clear', '天很藍，海風把霧吹到外海去了。這種日子在海霧市少得要拍照留念。'),
-    ('overcast', 'none', 0, '陰', 'Overcast', '整片天壓著一層灰，像沒洗乾淨的抹布。不冷不熱，就是悶。'),
-    ('sea_fog', 'none', -1, '海霧', 'Sea fog', '霧從港口一路爬上來，十公尺外的路燈只剩一團黃光。全城的人都在抱怨，也都習慣了。'),
-    ('rain', 'rain', -2, '下雨', 'Rain', '雨不大，但沒完沒了。騎樓下擠滿等雨停的人，外送員披著雨衣在車陣裡鑽。'),
-    ('storm', 'rain', -3, '暴雨', 'Storm', '雨橫著打，招牌被吹得哐哐響。手機跳出災防告警：請勿前往海邊與界隙禁區。'),
-    ('snow', 'snow', -5, '飄雪', 'Snow', '海霧市難得下雪。雪落進霧裡，整座城安靜得像被按了靜音。'),
-    ('aether_glimmer', 'none', 0, '以太霧光', 'Aether glimmer', '霧裡浮著細細的光點，是裂隙漏出來的以太。手機訊號變差，施法的人卻覺得手感特別好。'),
+    ('clear', 'none', 1, {}, '晴', 'Clear', '天很藍，海風把霧吹到外海去了。這種日子在海霧市少得要拍照留念。'),
+    ('overcast', 'none', -1, {}, '陰', 'Overcast', '整片天壓著一層灰，像沒洗乾淨的抹布。不冷不熱，就是悶。'),
+    ('sea_fog', 'none', -1, {'max_temp': 26, 'travel_multiplier': 1.25}, '海霧', 'Sea fog', '霧從港口一路爬上來，十公尺外的路燈只剩一團黃光。全城的人都在抱怨，也都習慣了。'),
+    ('rain', 'rain', -2, {'min_temp': 1, 'travel_multiplier': 1.3, 'exposure_rates': {'need.energy': -2}}, '下雨', 'Rain', '雨不大，但沒完沒了。騎樓下擠滿等雨停的人，外送員披著雨衣在車陣裡鑽。'),
+    ('storm', 'rain', -3, {'min_temp': 3, 'travel_multiplier': 1.8, 'exposure_rates': {'need.energy': -6}}, '暴雨', 'Storm', '雨橫著打，招牌被吹得哐哐響。手機跳出災防告警：請勿前往海邊與界隙禁區。'),
+    ('snow', 'snow', -1, {'max_temp': 2, 'travel_multiplier': 1.5, 'exposure_rates': {'need.energy': -3}}, '飄雪', 'Snow', '海霧市難得下雪。雪落進霧裡，整座城安靜得像被按了靜音。'),
+    ('aether_glimmer', 'none', 0, {}, '以太霧光', 'Aether glimmer', '霧裡浮著細細的光點，是裂隙漏出來的以太。手機訊號變差，施法的人卻覺得手感特別好。'),
 ]
-for i, precip, tm, zh, en, desc in W:
+for i, precip, tm, extra, zh, en, desc in W:
     P.add('weather', {'id': f'weather.{i}', 'name_key': s(f'weather.{i}.name', zh, en), 'description_key': s(f'weather.{i}.desc', desc),
-                      'precipitation': precip, 'temp_modifier': tm, **({'magical': True} if i == 'aether_glimmer' else {})})
+                      'precipitation': precip, 'temp_modifier': tm, **extra, **({'magical': True} if i == 'aether_glimmer' else {})})
 for i, zh, en, frm, to, rates in [
     ('freezing', '凍', 'freezing', None, 2, {'need.energy': -5}), ('cold', '冷', 'cold', 2, 12, {'need.energy': -2}),
     ('mild', '舒服', 'mild', 12, 24, {}), ('warm', '熱', 'warm', 24, 30, {'need.hydration': -1.5}),

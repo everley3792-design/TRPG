@@ -9,7 +9,7 @@ import type { GameModule } from '../../src/kernel/runtime';
 import type { GameSession } from '../../src/kernel/session';
 import { newSession, ok } from '../helpers';
 
-const AETH = 'region.aetherion';
+const AETH = 'region.uni_district'; // where a new world begins
 const L = (id: string) => `location.${id}`;
 const sky = (s: GameSession, region = AETH) => s.query<WeatherView>('weather.region', { region });
 
@@ -32,7 +32,7 @@ const cellarPack: RawPack = {
   origin: 'test:cellar', manifest: { mod_id: 'cellar', name: 'C', version: '1.0.0', author: 't', game_version: '*', dependencies: [{ mod_id: 'core', version: '*' }] },
   files: [
     { path: 'r.json', data: { type: 'region', definitions: [{ id: 'region.cellar', name_key: 'a.b', description_key: 'a.b', map: { x: 1, y: 1 } }] } },
-    { path: 'l.json', data: { type: 'location', definitions: [{ id: L('cellar.vault'), region: 'region.cellar', name_key: 'a.b', description_key: 'a.b', kind: 'room', environment: 'indoor', map: { x: 1, y: 1 }, connections: [{ to: L('aetherion.vellum_library'), minutes: 3 }] }] } },
+    { path: 'l.json', data: { type: 'location', definitions: [{ id: L('cellar.vault'), region: 'region.cellar', name_key: 'a.b', description_key: 'a.b', kind: 'room', environment: 'indoor', map: { x: 1, y: 1 }, connections: [{ to: L('campus.library'), minutes: 3 }] }] } },
   ],
 };
 
@@ -61,18 +61,18 @@ describe('weather: simulation', () => {
     expect(await run('a')).not.toBe(await run('b'));
   });
 
-  it('follows the climate across a full year: seasons, day and night, persistence', async () => {
+  it('follows the climate across a full year: seasons, day and night, persistence', { timeout: 120_000 }, async () => {
     const { session } = await newSession({ calm: false, seed: 'climate-year' });
     const { samples, changes, boundaries } = sampleYear(session, 120);
     const by = (season: string) => samples.filter((s) => s.season === season);
     const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
     const share = (season: string, weather: string) => by(season).filter((s) => s.weather === weather).length / by(season).length;
 
-    expect(mean(by('season.highsun').map((s) => s.temp)) - mean(by('season.stillfrost').map((s) => s.temp))).toBeGreaterThan(15);
+    expect(mean(by('season.summer').map((s) => s.temp)) - mean(by('season.winter').map((s) => s.temp))).toBeGreaterThan(12);
     expect(mean(samples.filter((s) => s.hour === 15).map((s) => s.temp))).toBeGreaterThan(mean(samples.filter((s) => s.hour === 3).map((s) => s.temp)) + 4);
-    expect(share('season.stillfrost', 'weather.snow')).toBeGreaterThan(0.1);
-    for (const season of ['season.kindling', 'season.highsun', 'season.emberfall']) expect(share(season, 'weather.snow')).toBe(0);
-    expect(share('season.highsun', 'weather.clear')).toBeGreaterThan(share('season.highsun', 'weather.rain'));
+    for (const season of ['season.autumn', 'season.spring', 'season.summer']) expect(share(season, 'weather.snow')).toBe(0);
+    expect(share('season.winter', 'weather.sea_fog')).toBeGreaterThan(share('season.summer', 'weather.sea_fog')); // foggy winters
+    expect(share('season.summer', 'weather.storm')).toBeGreaterThan(share('season.winter', 'weather.storm')); // typhoon summers
     // No rain in a hard frost, no snow in warm air (rain's modifier is −2, snow's −1).
     expect(samples.filter((s) => s.weather === 'weather.rain' && s.temp < -6)).toEqual([]);
     expect(samples.filter((s) => s.weather === 'weather.snow' && s.temp > 8)).toEqual([]);
@@ -89,33 +89,31 @@ describe('weather: effects', () => {
     ok(session.dispatch('sky.set', { region: AETH, weather: 'weather.storm' }));
     const energyRate = () => session.query<NeedState[]>('needs.of').find((n) => n.id === 'need.energy')!.ratePerHour;
     const exposure = () => session.query<Record<string, number>>('weather.exposure', { entity: 'player' });
-    const band = sky(session).band!;
-    expect(exposure()['need.energy']).toBeCloseTo(-6 + (band.exposure_rates['need.energy'] ?? 0), 6); // Lantern Gate is outdoors
-    ok(session.dispatch('world.travel', { to: L('aetherion.glass_gardens') })); // covered
-    expect(exposure()['need.energy'] ?? 0).toBeCloseTo(sky(session).band!.exposure_rates['need.energy'] ?? 0, 6);
-    ok(session.dispatch('world.travel', { to: L('aetherion.lecture_wing') })); // indoor
+    expect(exposure()['need.energy'] ?? 0).toBeCloseTo(sky(session).band!.exposure_rates['need.energy'] ?? 0, 6); // the station is covered
+    ok(session.dispatch('world.travel', { to: L('uni.mistlamp_street') })); // outdoors
+    expect(exposure()['need.energy']).toBeCloseTo(-6 + (sky(session).band!.exposure_rates['need.energy'] ?? 0), 6);
+    ok(session.dispatch('world.travel', { to: L('uni.moonlight_mart') })); // indoors
     expect(exposure()).toEqual({});
     expect(energyRate()).toBe(-2);
-    ok(session.dispatch('world.travel', { to: L('aetherion.concourse') }));
+    ok(session.dispatch('world.travel', { to: L('uni.mistlamp_street') }));
     ok(session.dispatch('rules.set', { rule: 'rule.weather.exposure', value: false }));
     expect(exposure()).toEqual({});
   });
 
-  it('slows legs that touch outdoor places, never purely indoor ones', async () => {
+  it('slows walking legs that touch outdoor places, never transit', async () => {
     const { session } = await newSession({ calm: false, extraModules: [weatherControl()] });
     ok(session.dispatch('sky.set', { region: AETH, weather: 'weather.storm' }));
-    const here = session.query<{ exits: { to: string; minutes: number; baseMinutes: number }[] }>('world.here');
-    expect(here.exits.find((e) => e.to === L('aetherion.concourse'))).toMatchObject({ baseMinutes: 6, minutes: 11 }); // ⌈6 × 1.8⌉
-    expect(ok(session.dispatch<{ minutes: number; baseMinutes: number }>('world.travel', { to: L('aetherion.concourse') }))).toMatchObject({ minutes: 11, baseMinutes: 6 });
-    ok(session.dispatch('world.travel', { to: L('aetherion.wren_house') }));
-    expect(ok(session.dispatch<{ minutes: number }>('world.travel', { to: L('aetherion.wren_house.common_room') })).minutes).toBe(1);
+    const here = session.query<{ exits: { to: string; minutes: number; baseMinutes: number; mode: string }[] }>('world.here');
+    expect(here.exits.find((e) => e.to === L('uni.mistlamp_street'))).toMatchObject({ baseMinutes: 3, minutes: 6 }); // ⌈3 × 1.8⌉
+    expect(here.exits.find((e) => e.to === L('central.station'))).toMatchObject({ baseMinutes: 9, minutes: 9, mode: 'metro' }); // the train keeps its timetable
+    expect(ok(session.dispatch<{ minutes: number; baseMinutes: number }>('world.travel', { to: L('uni.mistlamp_street') }))).toMatchObject({ minutes: 6, baseMinutes: 3 });
   });
 
   it('prices each leg when it is walked, so weather that turns mid-journey slows the rest of it', async () => {
     const { session } = await newSession({ calm: true, extraModules: [weatherControl({ stormOnFirstStep: true })] });
-    const out = ok(session.dispatch<{ minutes: number; baseMinutes: number }>('world.travel', { to: L('aetherion.glass_gardens') }));
-    // gate→concourse 6 (clear); concourse→lecture wing ⌈5×1.8⌉=9; lecture wing→gardens (covered, not outdoor) 6
-    expect(out).toMatchObject({ baseMinutes: 17, minutes: 6 + 9 + 6 });
+    const out = ok(session.dispatch<{ minutes: number; baseMinutes: number }>('world.travel', { to: L('uni.flats') }));
+    // station→street 3 (clear); street→flats ⌈4×1.8⌉=8 (the storm broke on the first step)
+    expect(out).toMatchObject({ baseMinutes: 7, minutes: 3 + 8 });
   });
 
   it('regions without a climate have no weather; only modules may set it', async () => {

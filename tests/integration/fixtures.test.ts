@@ -13,11 +13,26 @@ import { HERO, newEngine, ok } from '../helpers';
  */
 const DIR = join(__dirname, '../fixtures/saves');
 const fixtures = readdirSync(DIR).filter((f) => f.endsWith('.arc')).sort();
+/** Saves from the old world (before the 0.18.0 reset, WORLD_ERA): refused with a clear reason, never loaded broken. */
+const LEGACY = join(__dirname, '../fixtures/legacy');
+const legacy = readdirSync(LEGACY).filter((f) => f.endsWith('.arc')).sort();
+
+describe('save fixtures from the old world', () => {
+  it.each(legacy)('%s is refused as a legacy world, and listed as such', async (file) => {
+    const bytes = new Uint8Array(readFileSync(join(LEGACY, file)));
+    const { engine } = await newEngine(new MemoryStorage());
+    await engine.importSave('old', bytes);
+    await expect(engine.load('old')).rejects.toMatchObject({ code: 'INCOMPATIBLE_SAVE' });
+    const listed = (await engine.listSaves()).find((s) => s.slot === 'old');
+    expect(listed?.compat?.legacy).toBe(true);
+    expect(await engine.snapshot()).toBeNull(); // nothing was opened
+  });
+});
 
 describe('save fixtures from past releases', () => {
-  it('there is at least one fixture', () => expect(fixtures.length).toBeGreaterThan(0));
+  it('there is at least one fixture', () => expect(fixtures.length + legacy.length).toBeGreaterThan(0));
 
-  it.each(fixtures)('%s loads, verifies and stays playable', async (file) => {
+  it.skipIf(fixtures.length === 0).each(fixtures)('%s loads, verifies and stays playable', async (file) => {
     const bytes = new Uint8Array(readFileSync(join(DIR, file)));
     const { header } = readHeader(bytes);
     const { engine } = await newEngine(new MemoryStorage());
@@ -32,11 +47,11 @@ describe('save fixtures from past releases', () => {
     expect(needs.length).toBeGreaterThan(0);
     const rules = await engine.query<{ def: { id: string } }[]>('rules.all');
     expect(rules.length).toBeGreaterThan(0);
-    expect(await engine.query('weather.region', { region: 'region.aetherion' })).not.toBeNull();
+    expect(await engine.query('weather.region', { region: 'region.campus' })).not.toBeNull();
     const levels = await engine.query<Record<string, number>>('npcs.levels');
     expect(Object.values(levels).reduce((a, b) => a + b, 0)).toBeGreaterThan(0); // the cast exists in upgraded worlds
     // Worlds from before 0.8.0 gain the social graph from content.
-    expect((await engine.query<unknown[]>('relationships.ties', { entity: 'npc.ysolde_varrick' })).length).toBeGreaterThan(0);
+    expect((await engine.query<unknown[]>('relationships.ties', { entity: 'npc.charlotte_lin' })).length).toBeGreaterThan(0);
     // Worlds from before character creation get a character before play continues.
     if (!(await engine.query('character.sheet'))) ok(await engine.dispatch('character.create', HERO));
     expect(await engine.query('character.sheet')).not.toBeNull();

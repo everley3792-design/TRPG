@@ -13,7 +13,7 @@ import { HERO, SETUP, newSession, ok } from '../helpers';
 const sheet = (s: GameSession) => s.query<CharacterSheet | null>('character.sheet');
 const skill = (s: GameSession, id: string) => sheet(s)!.skills.find((k) => k.id === `skill.${id}`)!;
 /** Walk to the Vellum Library and wait for it to open (07:00; the world starts at 06:00). */
-const toLibrary = (s: GameSession) => { ok(s.dispatch('world.travel', { to: 'location.aetherion.vellum_library' })); ok(s.dispatch('clock.advance', { minutes: 60, reason: 'opening' })); };
+const toLibrary = (s: GameSession) => { ok(s.dispatch('world.travel', { to: 'location.campus.library' })); ok(s.dispatch('clock.advance', { minutes: 60, reason: 'opening' })); };
 const study = (s: GameSession, minutes = 60) => s.dispatch<PerformResult>('activities.perform', { activity: 'activity.study.research', minutes });
 
 /** Lets tests grant experience as a teacher (Phase 5) or a module would. */
@@ -24,12 +24,12 @@ const tutor: GameModule = { id: 'tutor', ownsTables: [], install(api) {
 
 describe('character creation', () => {
   it('creates the character with species traits, background skills and stated adulthood', async () => {
-    const { session } = await newSession({ character: { ...HERO, species: 'species.veyl', age: 24 } });
+    const { session } = await newSession({ character: { ...HERO, species: 'species.siren', age: 24 } });
     const c = sheet(session)!;
-    expect(c).toMatchObject({ name: 'Aster Vale', age: 24, species: { id: 'species.veyl' }, background: { id: 'background.scholars_ward' } });
+    expect(c).toMatchObject({ name: 'Claire Carter', age: 24, species: { id: 'species.siren' }, background: { id: 'background.heretic_scholar' } });
     expect(c.attributes).toEqual({
-      str: { score: 7, modifier: -2 }, dex: { score: 8, modifier: -1 }, con: { score: 14, modifier: 2 },
-      int: { score: 15, modifier: 2 }, wis: { score: 15, modifier: 2 }, cha: { score: 8, modifier: -1 },
+      str: { score: 7, modifier: -2 }, dex: { score: 8, modifier: -1 }, con: { score: 13, modifier: 1 },
+      int: { score: 15, modifier: 2 }, wis: { score: 14, modifier: 2 }, cha: { score: 10, modifier: 0 },
     });
     expect(skill(session, 'research')).toMatchObject({ level: 1, xp: XP_THRESHOLDS[1] });
     expect(skill(session, 'archery')).toMatchObject({ level: 0, xp: 0 });
@@ -40,7 +40,7 @@ describe('character creation', () => {
 
   it.each([
     [{ age: 17 }, /Age must be between 18/],
-    [{ species: 'species.aethari', age: 22 }, /between 25/], // biologically mature at 25: an Aethari of 22 cannot be a player character
+    [{ species: 'species.elf', age: 22 }, /between 25/], // biologically mature at 25: an Aethari of 22 cannot be a player character
     [{ adult: false }, /Invalid/],
     [{ attributes: { ...HERO.attributes, cha: 15 } }, /budget is 25/],
     [{ name: '<b>' }, /Choose a name/],
@@ -126,28 +126,28 @@ describe('checks and practice', () => {
 });
 
 describe('species traits in play', () => {
-  it('a Veyl grows thirsty faster than a human', async () => {
+  it('a siren grows thirsty faster than a human', async () => {
     const hyd = async (species: string, age: number) => {
       const { session } = await newSession({ character: { ...HERO, species, age } });
       ok(session.dispatch('clock.advance', { minutes: 60, reason: 't' }));
       return session.query<NeedState[]>('needs.of').find((n) => n.id === 'need.hydration')!.value;
     };
     expect(await hyd('species.human', 19)).toBeCloseTo(85 - 6.5, 6);
-    expect(await hyd('species.veyl', 24)).toBeCloseTo(85 - 6.5 * 1.3, 6);
+    expect(await hyd('species.siren', 24)).toBeCloseTo(85 - 6.5 * 1.3, 6);
   });
 
-  it('cold that tires a human does not trouble a Veyl', async () => {
+  it('cold that tires a human does not trouble a dragonborn', async () => {
     const chilly: RawPack = {
       origin: 'test:chilly', manifest: { mod_id: 'chilly', name: 'C', version: '1.0.0', author: 't', game_version: '*', load_order: 200,
-        dependencies: [{ mod_id: 'core', version: '*' }], permissions: { override: ['climate.veyra_highlands'] } },
-      files: [{ path: 'c.json', data: { type: 'climate', definitions: [{ id: 'climate.veyra_highlands', name_key: 'climate.veyra_highlands.name', persistence: 0,
-        seasons: Object.fromEntries(['kindling', 'highsun', 'emberfall', 'stillfrost'].map((s) => [`season.${s}`, { temp_mean: 3, temp_range: 0, diurnal: 0, weather: { 'weather.overcast': 1 } }])) }] } }],
+        dependencies: [{ mod_id: 'core', version: '*' }], permissions: { override: ['climate.seamist_coast'] } },
+      files: [{ path: 'c.json', data: { type: 'climate', definitions: [{ id: 'climate.seamist_coast', name_key: 'climate.seamist_coast.name', persistence: 0,
+        seasons: Object.fromEntries(['autumn', 'winter', 'spring', 'summer'].map((s) => [`season.${s}`, { temp_mean: 8, temp_range: 0, diurnal: 0, weather: { 'weather.overcast': 1 } }])) }] } }],
     };
     const exposure = async (species: string, age: number) => {
       const { session } = await newSession({ calm: false, extraPacks: [chilly], character: { ...HERO, species, age } });
-      return session.query<Record<string, number>>('weather.exposure', { entity: 'player' }); // at the Lantern Gate, outdoors, 2 °C (3 − 1 overcast)
+      return session.query<Record<string, number>>('weather.exposure', { entity: 'player' }); // at University Station (covered), 8 °C
     };
     expect(await exposure('species.human', 19)).toEqual({ 'need.energy': -2 }); // cold band
-    expect(await exposure('species.veyl', 24)).toEqual({}); // feels 8 °C: mild
+    expect(await exposure('species.dragonborn', 24)).toEqual({}); // feels 14 °C: mild
   });
 });

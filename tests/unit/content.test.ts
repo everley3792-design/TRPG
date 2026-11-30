@@ -18,14 +18,14 @@ describe('content registry', () => {
     const r = ContentRegistry.load(core(), GAME_VERSION);
     expect(r.issues).toEqual([]);
     expect(r.packs.map((p) => p.manifest.mod_id)).toEqual(['core']);
-    expect(r.get('calendar', 'calendar.elyndra_mended_sky')).toBeDefined();
+    expect(r.get('calendar', 'calendar.confluence')).toBeDefined();
     expect(r.lock()[0]).toMatchObject({ pack_id: 'core', version: GAME_VERSION });
   });
 
   it('has a complete zh-Hant translation of every en key', () => {
     const r = ContentRegistry.load(core(), GAME_VERSION);
     expect(Strings.missingKeys(r, 'zh-Hant')).toEqual([]);
-    expect(new Strings(r, 'zh-Hant').t('academy.name')).toBe('以太里昂學院');
+    expect(new Strings(r, 'zh-Hant').t('academy.name')).toBe('國立聖羅蘭魔導與應用科學大學');
     expect(new Strings(r, 'en').t('ui.title.build_note', { version: '9' })).toContain('9');
   });
 
@@ -118,7 +118,7 @@ describe('content registry', () => {
   it('merges string tables across packs in load order', () => {
     const r = ContentRegistry.load([...core(), pack('tr', {}, [{ path: 's.json', data: { type: 'strings', definitions: [{ id: 'strings.tr.en', locale: 'en', strings: { 'academy.name': 'Aetherion College' } }] } }])], GAME_VERSION);
     expect(new Strings(r, 'en').t('academy.name')).toBe('Aetherion College');
-    expect(new Strings(r, 'en').t('world.name')).toBe('Elyndra');
+    expect(new Strings(r, 'en').t('world.name')).toBe('Seamist City');
   });
 
   it('fingerprints change when content changes', () => {
@@ -129,23 +129,23 @@ describe('content registry', () => {
 });
 
 describe('content registry: world graph checks', () => {
-  const loc = (id: string, extra: Record<string, unknown> = {}) => ({ id: `location.t.${id}`, region: 'region.aetherion', name_key: 'a.b', description_key: 'a.b', kind: 'room', environment: 'indoor', map: { x: 1, y: 1 }, ...extra });
+  const loc = (id: string, extra: Record<string, unknown> = {}) => ({ id: `location.t.${id}`, region: 'region.campus', name_key: 'a.b', description_key: 'a.b', kind: 'room', environment: 'indoor', map: { x: 1, y: 1 }, ...extra });
   const withLocs = (defs: unknown[]) => ContentRegistry.load([...core(), pack('pw', {}, [{ path: 'l.json', data: { type: 'location', definitions: defs } }])], GAME_VERSION);
 
   it('rejects parent cycles', () => {
-    const r = withLocs([loc('a', { parent: 'location.t.b', connections: [{ to: 'location.aetherion.concourse', minutes: 1 }] }), loc('b', { parent: 'location.t.a' })]);
+    const r = withLocs([loc('a', { parent: 'location.t.b', connections: [{ to: 'location.campus.bell_square', minutes: 1 }] }), loc('b', { parent: 'location.t.a' })]);
     expect(errors(r).join()).toMatch(/parent cycle/);
   });
 
   it('rejects self-loops, edges declared twice, and children outside their parent region', () => {
     const r = withLocs([
-      loc('a', { connections: [{ to: 'location.t.a', minutes: 1 }, { to: 'location.aetherion.concourse', minutes: 2 }] }),
-      loc('b', { parent: 'location.lowmere.square', connections: [{ to: 'location.aetherion.concourse', minutes: 3 }] }),
+      loc('a', { connections: [{ to: 'location.t.a', minutes: 1 }, { to: 'location.campus.bell_square', minutes: 2 }] }),
+      loc('b', { parent: 'location.uni.mistlamp_street', connections: [{ to: 'location.campus.bell_square', minutes: 3 }] }),
     ]);
     const issues = errors(r).join('\n');
     expect(issues).toMatch(/connects to itself/);
-    expect(issues).toMatch(/its parent "location.lowmere.square" is in "region.lowmere"/);
-    const dup = withLocs([loc('c', { connections: [{ to: 'location.aetherion.concourse', minutes: 1 }] }), loc('d', { connections: [{ to: 'location.t.c', minutes: 2 }, { to: 'location.t.c', minutes: 3, bidirectional: false }] })]);
+    expect(issues).toMatch(/its parent "location.uni.mistlamp_street" is in "region.uni_district"/);
+    const dup = withLocs([loc('c', { connections: [{ to: 'location.campus.bell_square', minutes: 1 }] }), loc('d', { connections: [{ to: 'location.t.c', minutes: 2 }, { to: 'location.t.c', minutes: 3, bidirectional: false }] })]);
     expect(errors(dup).join()).toMatch(/declared by both/);
   });
 

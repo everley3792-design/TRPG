@@ -58,7 +58,7 @@ describe('abstract routine with a plan override', () => {
   it('counts the planned activity for the planned span, the schedule elsewhere, and the same total time', () => {
     const c = ContentRegistry.load(bundledPacks(), '0.9.0');
     const cal = c.list('calendar')[0]!;
-    const npc = c.get('npc', 'npc.bram_kettering')!;
+    const npc = c.get('npc', 'npc.buffet_boss')!;
     const schedule = c.get('schedule', npc.schedule)!;
     const plain = routineSegments(cal, schedule, npc, 0, 1440);
     const over = routineSegments(cal, schedule, npc, 0, 1440, { from: 600, to: 720, activity: 'activity.npc.socialize' });
@@ -66,6 +66,6 @@ describe('abstract routine with a plan override', () => {
     expect(total(plain)).toBe(1440);
     expect(total(over)).toBe(1440);
     expect(over.filter((s) => s.activity === 'activity.npc.socialize').reduce((n, s) => n + s.minutes, 0))
-      .toBe(plain.filter((s) => s.activity === 'activity.npc.socialize').reduce((n, s) => n + s.minutes, 0) + 120); // Bram works 10:00–12:00
+      .toBe(plain.filter((s) => s.activity === 'activity.npc.socialize').reduce((n, s) => n + s.minutes, 0) + 120); // she works 10:00–21:00
   });
 });
