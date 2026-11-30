@@ -77,6 +77,11 @@ export class ContentRegistry {
     return this.defs.get(type)?.get(id) as DefinitionEntry<K> | undefined;
   }
 
+  /** Every definition with where it came from (and whose definition it replaced). */
+  *entries(): Generator<{ type: ContentType; id: string; entry: DefinitionEntry<ContentType> }> {
+    for (const [type, byType] of this.defs) for (const [id, entry] of byType) yield { type, id, entry };
+  }
+
   /** Pack versions and fingerprints, recorded into every save. */
   lock(): { pack_id: string; version: string; hash: string }[] {
     return this.packs.map((p) => ({ pack_id: p.manifest.mod_id, version: p.manifest.version, hash: p.hash }));
@@ -109,6 +114,7 @@ export class ContentRegistry {
         err(m.mod_id, 'mod_manifest.json', `Requires game version ${m.game_version}; this build is ${gameVersion}`);
         continue;
       }
+      if (m.entry_points.length) warn(m.mod_id, 'mod_manifest.json', 'entry_points are ignored: executable mod scripts are not supported (use hooks; ADR-0015)');
       candidates.set(m.mod_id, { manifest: m, raw: r });
     }
 

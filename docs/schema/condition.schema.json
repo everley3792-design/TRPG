@@ -1,0 +1,170 @@
+{
+  "title": "ARCANA content file: condition",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "type": {
+      "type": "string",
+      "const": "condition"
+    },
+    "definitions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+          },
+          "name_key": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)+$"
+          },
+          "description_key": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)+$"
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "combat",
+              "persistent"
+            ]
+          },
+          "rounds": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "minutes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10080
+          },
+          "save": {
+            "type": "object",
+            "properties": {
+              "attribute": {
+                "type": "string",
+                "enum": [
+                  "str",
+                  "dex",
+                  "con",
+                  "int",
+                  "wis",
+                  "cha"
+                ]
+              },
+              "dc": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 30
+              }
+            },
+            "required": [
+              "attribute",
+              "dc"
+            ],
+            "additionalProperties": false
+          },
+          "from_needs": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+            }
+          },
+          "effects": {
+            "default": {
+              "check_modifier": 0,
+              "attack_disadvantage": false,
+              "ac_modifier": 0,
+              "damage_modifier": 0,
+              "skip_turn": false,
+              "need_rates": {},
+              "travel_multiplier": 1
+            },
+            "type": "object",
+            "properties": {
+              "check_modifier": {
+                "default": 0,
+                "type": "integer",
+                "minimum": -10,
+                "maximum": 10
+              },
+              "attack_disadvantage": {
+                "default": false,
+                "type": "boolean"
+              },
+              "ac_modifier": {
+                "default": 0,
+                "type": "integer",
+                "minimum": -10,
+                "maximum": 10
+              },
+              "damage_modifier": {
+                "default": 0,
+                "type": "integer",
+                "minimum": -10,
+                "maximum": 10
+              },
+              "skip_turn": {
+                "default": false,
+                "type": "boolean"
+              },
+              "damage_per_turn": {
+                "type": "string",
+                "pattern": "^\\d{1,2}d(4|6|8|10|12|20)([+-]\\d{1,2})?$"
+              },
+              "damage_type": {
+                "type": "string",
+                "enum": [
+                  "slashing",
+                  "piercing",
+                  "bludgeoning",
+                  "fire",
+                  "cold",
+                  "poison",
+                  "arcane"
+                ]
+              },
+              "need_rates": {
+                "default": {},
+                "type": "object",
+                "propertyNames": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+                },
+                "additionalProperties": {
+                  "type": "number",
+                  "minimum": -100,
+                  "maximum": 100
+                }
+              },
+              "travel_multiplier": {
+                "default": 1,
+                "type": "number",
+                "minimum": 1,
+                "maximum": 3
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "name_key",
+          "description_key",
+          "scope"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "type",
+    "definitions"
+  ],
+  "additionalProperties": false
+}

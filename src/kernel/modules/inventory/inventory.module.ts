@@ -197,9 +197,7 @@ export const inventoryModule: GameModule = {
 
   verify(ctx) {
     const problems: string[] = [];
-    for (const r of ctx.db.all<{ entity_id: string; item_id: string }>('SELECT entity_id, item_id FROM inventory_entries UNION ALL SELECT entity_id, item_id FROM equipment')) {
-      if (!ctx.content.get('item', r.item_id)) problems.push(`${r.entity_id} carries unknown item ${r.item_id} (kept)`);
-    }
+    // Items whose pack is not loaded are dormant (kept, not shown) and come back with it: not a problem (ADR-0015).
     for (const r of ctx.db.all<{ entity_id: string; slot: string; item_id: string }>('SELECT * FROM equipment')) {
       const def = ctx.content.get('item', r.item_id);
       if (def && def.equipment?.slot !== r.slot) problems.push(`${r.entity_id}: ${r.item_id} equipped in the wrong slot ${r.slot}`);

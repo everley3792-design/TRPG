@@ -1,0 +1,71 @@
+{
+  "title": "ARCANA content file: need",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "type": {
+      "type": "string",
+      "const": "need"
+    },
+    "definitions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+          },
+          "name_key": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)+$"
+          },
+          "enabled_by_rule": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+          },
+          "initial": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "decay_per_hour": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "low": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "critical": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "order": {
+            "default": 0,
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "id",
+          "name_key",
+          "initial",
+          "decay_per_hour",
+          "low",
+          "critical"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "type",
+    "definitions"
+  ],
+  "additionalProperties": false
+}

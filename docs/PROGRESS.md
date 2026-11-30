@@ -2,8 +2,8 @@
 
 Read this first when resuming work, then verify against the repository.
 
-* **Current phase:** Phases 0–8 complete (Phase 5–7 gaps closed in 0.13.0); next Phase 9 (mod loader UI)
-* **Version:** 0.13.0 · **Save schema:** 11 · **Save format:** 1
+* **Current phase:** Phases 0–9 complete; Phase 10 (magic, content, polish) in progress
+* **Version:** 0.14.0 · **Save schema:** 12 · **Save format:** 1
 * **Last updated:** 2026-11-30
 
 ## Completed modules
@@ -14,9 +14,9 @@ save service, GameSession, GameEngine, worker host + client, modules
 `rules`, `needs`, `activities`, `weather`, `npcs` (schedules, itineraries,
 four simulation levels, need integration), `character` (incl. vitals and levels), `dice`, `inventory`, `shops`,
 `conditions`, `combat`, `knowledge`, `memory`, `relationships`, `social`
-(NPC free will in `npcs`), `story` (dialogue, events, quests, chronicle), `factions`, `ecosystem`, `academy`, `work`, `housing`, `crafting`, `farming`, `gathering`, `party`, `romance`, person "Between you" panel, allies in combat, academy/recipes/home screens, region tabs, person, people, dialogue, journal and settings screens, save export/import, character creation and sheet, inventory, combat
+(NPC free will in `npcs`), `story` (dialogue, events, quests, chronicle), `factions`, `ecosystem`, `academy`, `work`, `housing`, `crafting`, `farming`, `gathering`, `party`, `romance`, `hooks`, mod manager (`mods/`), mods/inspector screens, themes, content analysis, mod tools, person "Between you" panel, allies in combat, academy/recipes/home screens, region tabs, person, people, dialogue, journal and settings screens, save export/import, character creation and sheet, inventory, combat
 and death screens, dice card, location screen with region map, needs and
-actions, new-world (preset) and World Rules screens, save fixtures for 0.1.0–0.13.0, UI
+actions, new-world (preset) and World Rules screens, save fixtures for 0.1.0–0.14.0, UI
 shell, Capacitor storage, Android project, CI.
 
 ## Partially completed
@@ -25,7 +25,7 @@ shell, Capacitor storage, Android project, CI.
   synchronous within composite commands); no time-driven consumers yet.
 
 ## Test results (2026-11-30)
-`npm run check`: typecheck clean · 280/280 tests passed · content valid.
+`npm run check`: typecheck clean · 294/294 tests passed · content valid. `npm run android:apk` (0.14.0): BUILD SUCCESSFUL.
 0.13.0 headless Chromium (en, zh-TW): the person screen's "Between you" panel (state, warmth, boundaries, flirt refused at work with her stated reason); no console errors.
 Headless Chromium end-to-end (academy, recipes, life panel, region map, standing, opening scene, dialogue, journal, settings, save labels, introductions, conversation, people, combat, shops, inventory, creation, study, NPCs,
 weather, travel, save/reload): passed.

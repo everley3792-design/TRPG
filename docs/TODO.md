@@ -17,7 +17,8 @@
 5h. ~~Pair sampling; weather in free will; plan-based levels 3–4~~ — done in 0.9.0.
 5i. ~~Phases 5–7~~ — done in 0.12.0 (see KNOWN_ISSUES K27–K34 for what is partial).
 5j. ~~Phase 8~~ and the Phase 5–7 gaps — done in 0.13.0 (KNOWN_ISSUES K31, K33, K35–K39 for what remains).
-5k. **Phase 9 — mod loader UI, install from device, mod APIs** (next). Content: Act III, year levels, scenes after partnership.
+5k. ~~Phase 9~~ — done in 0.14.0.
+5l. **Phase 10 — magic, content expansion, polish** (in progress). Content: Act III, year levels, scenes after partnership.
 5f. ~~Export/import save UI; settings screen~~ — 0.9.0 (Android export unverified).
 5b. Cheaper level-3 NPC handling before the cast grows past a few dozen.
 6. ~~Replace the Foundation Harness with the location view~~ — done in 0.2.0.

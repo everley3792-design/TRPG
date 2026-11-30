@@ -1,0 +1,39 @@
+{
+  "type": "quest",
+  "definitions": [
+    {
+      "id": "quest.lakeside_tales.supper",
+      "name_key": "quest.lakeside_tales.supper.name",
+      "summary_key": "quest.lakeside_tales.supper.summary",
+      "giver": "npc.lakeside_tales.wynn",
+      "category": "side",
+      "stages": [
+        {
+          "id": "catch",
+          "journal_key": "quest.lakeside_tales.supper.catch",
+          "objectives": [
+            {
+              "id": "trout",
+              "text_key": "quest.lakeside_tales.supper.o.trout",
+              "condition": {
+                "seen": "dialogue.lakeside_tales.wynn:hello:give"
+              }
+            }
+          ]
+        }
+      ],
+      "on_complete": [
+        {
+          "give": {
+            "item": "item.lakeside_tales.carved_float",
+            "quantity": 1
+          }
+        },
+        {
+          "experience": 40
+        }
+      ],
+      "completion_key": "quest.lakeside_tales.supper.done"
+    }
+  ]
+}

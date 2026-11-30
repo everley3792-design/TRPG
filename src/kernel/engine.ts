@@ -8,6 +8,8 @@
 import type { SqlJsStatic } from 'sql.js';
 import type { ContentRegistry } from './content/registry';
 import { GameError, serializeError } from './core/errors';
+import { canonicalJson, fastHash } from './core/hash';
+import { analyse } from './content/analysis';
 import type { DomainEvent } from './core/events';
 import type { LogHub } from './core/logger';
 import { LATEST_SCHEMA_VERSION } from './data/migrations';
@@ -17,6 +19,8 @@ import { readHeader, type SaveHeader, type SaveKind } from './save/envelope';
 import { SaveService, type SlotSummary } from './save/save-service';
 import type { ByteStorage } from './save/storage';
 import { GameSession, type LoadReport } from './session';
+import type { RawPack } from './content/registry';
+import type { ModManager, ModReport } from './mods/manager';
 
 export const AUTOSAVE_SLOTS = ['auto_1', 'auto_2', 'auto_3'] as const;
 
@@ -27,6 +31,40 @@ export interface EngineDeps {
   storage: ByteStorage;
   gameVersion: string;
   now?: () => Date;
+  /** Installed mods (absent: built-in packs only, e.g. tests and tools). */
+  mods?: { manager: ModManager; bundled: readonly RawPack[]; loaded: ModReport };
+}
+
+/** What a save needs that the current content may not provide. */
+export interface SaveCompat {
+  /** Packs the save was made with that are not loaded now (installed: present but off or failing). */
+  missing: { id: string; version: string; installed: boolean }[];
+  /** Packs loaded at a different version or with different content. */
+  changed: { id: string; from: string; to: string }[];
+  /** Packs loaded now that the save has never seen. */
+  added: { id: string; version: string }[];
+}
+
+export interface InspectView {
+  packs: { id: string; name: string; version: string; types: Record<string, number> }[];
+  issues: import('./content/registry').ContentIssue[];
+  findings: import('./content/analysis').Finding[];
+  dialogues: { id: string; pack: string; npc: string | null; nodes: number }[];
+}
+
+export interface DialogueFlow {
+  id: string; start: string; offer: { label_key: string; conditions: string | null } | null;
+  nodes: { id: string; text_key: string; end: boolean; next: string | null; effects: string[];
+    choices: { id: string; text_key: string; next: string | null; conditions: string | null; effects: string[]; check: { label: string; success: string; failure: string } | null; branches: { if: string; next: string }[] }[] }[];
+}
+
+export interface ModsView {
+  /** What is loaded in this kernel. */
+  loaded: ModReport;
+  /** What would load after a restart with the current settings. */
+  next: ModReport;
+  pendingRestart: boolean;
+  unreadable: { file: string; error: string }[];
 }
 
 export interface SessionSnapshot {
@@ -49,6 +87,8 @@ export interface NewGameOptions {
   skills: import('./content/schema').SkillDef[];
   currencies: import('./content/schema').CurrencyDef[];
   newGameRules: import('./content/schema').RuleDef[];
+  /** Interface themes from the loaded content (core and mods). */
+  themes: import('./content/mod-schema').ThemeDef[];
 }
 
 export interface Diagnostics {
@@ -76,8 +116,11 @@ export class GameEngine {
   private readonly saves: SaveService;
   private readonly eventListeners = new Set<(e: DomainEvent[]) => void>();
 
+  private readonly installedAtStart: string;
+
   constructor(private readonly deps: EngineDeps) {
     this.saves = new SaveService(deps.storage, deps.logs.logger('save'));
+    this.installedAtStart = deps.mods ? installedSignature(deps.mods.manager.installed()) : '';
   }
 
   /** Subscribe to committed domain events of whichever session is open. */
@@ -165,8 +208,99 @@ export class GameEngine {
     });
   }
 
-  listSaves(): Promise<SlotSummary[]> {
-    return this.serial(() => this.saves.list());
+  listSaves(): Promise<(SlotSummary & { compat: SaveCompat | null })[]> {
+    return this.serial(async () => (await this.saves.list()).map((s) => ({ ...s, compat: s.header ? this.compat(s.header.content) : null })));
+  }
+
+  private compat(saved: { pack_id: string; version: string; hash: string }[]): SaveCompat {
+    const now = new Map(this.deps.content.lock().map((p) => [p.pack_id, p]));
+    const was = new Set(saved.map((p) => p.pack_id));
+    const installed = new Set(this.deps.mods?.manager.installed().map((r) => (r.manifest as { mod_id: string }).mod_id) ?? []);
+    return {
+      missing: saved.filter((p) => !now.has(p.pack_id)).map((p) => ({ id: p.pack_id, version: p.version, installed: installed.has(p.pack_id) })),
+      changed: saved.filter((p) => now.has(p.pack_id) && now.get(p.pack_id)!.hash !== p.hash).map((p) => ({ id: p.pack_id, from: p.version, to: now.get(p.pack_id)!.version })),
+      added: [...now.values()].filter((p) => !was.has(p.pack_id)).map((p) => ({ id: p.pack_id, version: p.version })),
+    };
+  }
+
+  // ── content inspector (Part 22): what is loaded, from where, and what looks wrong ──
+  inspect(): Promise<InspectView> {
+    return this.serial(() => {
+      const c = this.deps.content;
+      const byPack = new Map<string, Record<string, number>>();
+      for (const { type, entry } of c.entries()) {
+        const m = byPack.get(entry.pack) ?? {};
+        m[type] = (m[type] ?? 0) + 1;
+        byPack.set(entry.pack, m);
+      }
+      return {
+        packs: c.packs.map((p) => ({ id: p.manifest.mod_id, name: p.manifest.name, version: p.manifest.version, types: byPack.get(p.manifest.mod_id) ?? {} })),
+        issues: [...c.issues],
+        findings: analyse(c),
+        dialogues: c.list('dialogue').map((d) => ({ id: d.id, pack: c.entry('dialogue', d.id)!.pack, npc: d.npc ?? null, nodes: Object.keys(d.nodes).length })).sort((a, b) => a.id.localeCompare(b.id)),
+      };
+    });
+  }
+
+  /** One dialogue as a graph: nodes, where each choice leads, and under what conditions (compact JSON). */
+  dialogueFlow(id: string): Promise<DialogueFlow | null> {
+    return this.serial(() => {
+      const d = this.deps.content.get('dialogue', id);
+      if (!d) return null;
+      const j = (x: unknown) => (x === undefined ? null : JSON.stringify(x));
+      return {
+        id: d.id, start: d.start, offer: d.offer ? { label_key: d.offer.label_key, conditions: j(d.offer.conditions) } : null,
+        nodes: Object.entries(d.nodes).map(([nid, n]) => ({
+          id: nid, text_key: n.text_key, end: !!n.end, next: n.next ?? null, effects: n.effects.map((e) => j(e)!),
+          choices: (n.choices ?? []).map((ch) => ({
+            id: ch.id, text_key: ch.text_key, next: ch.next ?? null, conditions: j(ch.conditions), effects: ch.effects.map((e) => j(e)!),
+            check: ch.check ? { label: `${ch.check.attribute}${ch.check.skill ? `+${ch.check.skill}` : ''} DC ${ch.check.dc}`, success: ch.check.success, failure: ch.check.failure } : null,
+            branches: (ch.branches ?? []).map((b) => ({ if: j(b.if)!, next: b.next })),
+          })),
+        })),
+      };
+    });
+  }
+
+  // ── mods (changes apply when the kernel restarts: content is fixed for its lifetime) ──
+  mods(): Promise<ModsView> {
+    return this.serial(() => this.modsView());
+  }
+
+  installMod(bytes: Uint8Array): Promise<ModsView & { installed: { id: string; replaced: string | null } }> {
+    return this.serial(async () => {
+      const m = this.requireMods();
+      const installed = await m.manager.install(bytes, m.bundled);
+      return { ...this.modsView(), installed };
+    });
+  }
+
+  uninstallMod(id: string): Promise<ModsView> {
+    return this.serial(async () => { await this.requireMods().manager.uninstall(id); return this.modsView(); });
+  }
+
+  setModEnabled(id: string, enabled: boolean): Promise<ModsView> {
+    return this.serial(async () => { await this.requireMods().manager.setEnabled(id, enabled); return this.modsView(); });
+  }
+
+  setModOrder(id: string, order: number | null): Promise<ModsView> {
+    return this.serial(async () => { await this.requireMods().manager.setOrder(id, order); return this.modsView(); });
+  }
+
+  private requireMods() {
+    if (!this.deps.mods) throw new GameError('NOT_FOUND', 'Mods are not available in this host');
+    return this.deps.mods;
+  }
+
+  private modsView(): ModsView {
+    const m = this.deps.mods;
+    if (!m) {
+      const loaded: ModReport = { mods: [], loadOrder: this.deps.content.packs.map((p) => p.manifest.mod_id), coreIssues: [...this.deps.content.issues] };
+      return { loaded, next: loaded, pendingRestart: false, unreadable: [] };
+    }
+    const next = m.manager.preview(m.bundled, this.deps.gameVersion);
+    const sig = (r: ModReport) => JSON.stringify(r.loadOrder.map((id) => [id, r.mods.find((x) => x.id === id)?.manifest?.version]));
+    return { loaded: m.loaded, next, pendingRestart: sig(next) !== sig(m.loaded) || installedSignature(m.manager.installed()) !== this.installedAtStart, unreadable: m.manager.unreadable };
   }
 
   deleteSave(slot: string): Promise<void> {
@@ -208,6 +342,7 @@ export class GameEngine {
         currencies: [...c.list('currency')].sort((a, b) => b.value - a.value),
         newGameRules: c.list('rule').filter((r) => r.new_game_only),
         calendars: c.list('calendar'),
+        themes: [...c.list('theme')].sort((a, b) => a.order - b.order || a.id.localeCompare(b.id)),
       };
     });
   }
@@ -240,4 +375,9 @@ export class GameEngine {
   private sessionDeps() {
     return { SQL: this.deps.SQL, content: this.deps.content, logs: this.deps.logs, gameVersion: this.deps.gameVersion, ...(this.deps.now ? { now: this.deps.now } : {}) };
   }
+}
+
+/** Which packages are installed, by content (a reinstall with changed files counts as a change). */
+function installedSignature(packs: readonly RawPack[]): string {
+  return JSON.stringify(packs.map((p) => [(p.manifest as { mod_id: string }).mod_id, fastHash(canonicalJson(p.files))]).sort());
 }

@@ -41,3 +41,8 @@
 | K28 | Dialogue is systemic in structure (no voice, portraits or animation); NPC lines do not vary by mood | Presentation is text | Phase 10 polish; mood-dependent variants via conditions |
 | K29 | Distant NPCs' activity is refreshed daily, so from afar someone may read as asleep at noon (ADR-0008); the UI never shows it, but tools and tests must travel there to look | | Documented |
 | K8 | `debug` APK only; no release signing configuration | Not distributable to stores | Release keystore handling when distribution is planned |
+| K40 | No form-based in-app editors for NPCs, events, quests or dialogue: authors edit JSON with the generated JSON Schemas (`npm run mod:schema`), `mod:check`, and the in-app inspector (dialogue flow, findings) | Authoring needs a text editor | Revisit if authors ask (ADR-0015) |
+| K41 | Mods cannot run code (by design): systems are extended only through hooks on 22 whitelisted events; a mod cannot add new commands, screens or rules logic | Some "system extension" mods are not possible | Widen the hook whitelist and effect set on request |
+| K42 | Mod changes apply after a restart (content is fixed for a kernel's lifetime) | One extra step | By design |
+| K43 | Installing a mod from a file was verified in headless Chromium (web storage); **the Android file picker and storage for mods are unverified on a device** | | TODO #1 |
+

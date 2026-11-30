@@ -1,0 +1,37 @@
+{
+  "type": "npc",
+  "definitions": [
+    {
+      "id": "npc.lakeside_tales.wynn",
+      "name_key": "npc.lakeside_tales.wynn.name",
+      "epithet_key": "npc.lakeside_tales.wynn.epithet",
+      "description_key": "npc.lakeside_tales.wynn.desc",
+      "age": 63,
+      "adult": true,
+      "importance": "ordinary",
+      "home": "location.lowmere.net_lane",
+      "schedule": "schedule.lakeside_tales.wynn",
+      "personality": {
+        "sociability": 1,
+        "warmth": 2,
+        "curiosity": 1,
+        "discipline": 1,
+        "boldness": 0
+      },
+      "values": [
+        "hard_work"
+      ],
+      "interests": [
+        "topic.crafts",
+        "topic.fishing"
+      ],
+      "dislikes": [
+        "topic.academy_life"
+      ],
+      "gift_likes": [
+        "item.lake_trout"
+      ],
+      "gift_dislikes": []
+    }
+  ]
+}

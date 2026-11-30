@@ -1,0 +1,27 @@
+{
+  "type": "location",
+  "definitions": [
+    {
+      "id": "location.lowmere.boatyard",
+      "region": "region.lowmere",
+      "name_key": "location.lowmere.boatyard.name",
+      "description_key": "location.lowmere.boatyard.desc",
+      "kind": "building",
+      "environment": "covered",
+      "map": {
+        "x": 58,
+        "y": 90
+      },
+      "tags": [
+        "town",
+        "workbench"
+      ],
+      "connections": [
+        {
+          "to": "location.lowmere.lakeshore",
+          "minutes": 4
+        }
+      ]
+    }
+  ]
+}

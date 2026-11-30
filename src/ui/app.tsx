@@ -22,11 +22,13 @@ import { CreateCharacterScreen, type CharacterChoice } from './screens/create-ch
 import { RulesScreen } from './screens/rules';
 import { SavesScreen } from './screens/saves';
 import { SettingsScreen } from './screens/settings';
+import { ModsScreen } from './screens/mods';
+import { InspectorScreen } from './screens/inspector';
 import { formatWorldMinute } from './format';
 import type { CalendarDef } from '../kernel/content/schema';
 import { TitleScreen } from './screens/title';
 
-type Screen = { name: 'title' } | { name: 'saves' } | { name: 'settings' } | { name: 'newworld' } | { name: 'rules'; from: Screen } | { name: 'sheet'; from: Screen }
+type Screen = { name: 'title' } | { name: 'saves' } | { name: 'settings' } | { name: 'mods' } | { name: 'inspector' } | { name: 'newworld' } | { name: 'rules'; from: Screen } | { name: 'sheet'; from: Screen }
   | { name: 'create'; rulePreset: string; rules: Record<string, boolean> } | { name: 'complete'; snapshot: SessionSnapshot }
   | { name: 'inventory'; from: Screen } | { name: 'people'; from: Screen } | { name: 'journal'; from: Screen } | { name: 'academy'; from: Screen } | { name: 'crafting'; from: Screen } | { name: 'home'; residence: string; from: Screen } | { name: 'dialogue'; from: Screen } | { name: 'person'; npc: string; from: Screen } | { name: 'combat'; from: Screen } | { name: 'dead' } | { name: 'diagnostics'; from: Screen } | { name: 'world'; snapshot: SessionSnapshot };
 
@@ -81,6 +83,7 @@ export function App(props: { kernel: KernelClient; t: Translate; locale: string 
       else if (s.name === 'dialogue') return; // answer the scene; the back button does not skip it
       else if (s.name === 'combat' || s.name === 'dead') return; // no escaping a fight with the back button
       else if (s.name === 'create') setScreen({ name: 'newworld' });
+      else if (s.name === 'inspector') setScreen({ name: 'mods' });
       else if (s.name === 'world') void exitToTitle();
       else setScreen({ name: 'title' });
     }));
@@ -129,7 +132,7 @@ export function App(props: { kernel: KernelClient; t: Translate; locale: string 
   let body;
   switch (screen.name) {
     case 'title':
-      body = <TitleScreen latest={latest} busy={busy} onNew={() => setScreen({ name: 'newworld' })} onContinue={() => latest && load(latest.slot)} onSaves={() => setScreen({ name: 'saves' })} onSettings={() => setScreen({ name: 'settings' })} onDiagnostics={() => setScreen({ name: 'diagnostics', from: screen })}
+      body = <TitleScreen latest={latest} busy={busy} onNew={() => setScreen({ name: 'newworld' })} onContinue={() => latest && load(latest.slot)} onSaves={() => setScreen({ name: 'saves' })} onSettings={() => setScreen({ name: 'settings' })} onMods={() => setScreen({ name: 'mods' })} onDiagnostics={() => setScreen({ name: 'diagnostics', from: screen })}
         {...(latest?.header && calendar ? { continueLabel: formatWorldMinute(t, calendar, latest.header.worldMinute) } : {})} />;
       break;
     case 'newworld':
@@ -191,6 +194,12 @@ export function App(props: { kernel: KernelClient; t: Translate; locale: string 
       break;
     case 'settings':
       body = <SettingsScreen onBack={() => setScreen({ name: 'title' })} />;
+      break;
+    case 'mods':
+      body = <ModsScreen onBack={() => setScreen({ name: 'title' })} onInspect={() => setScreen({ name: 'inspector' })} />;
+      break;
+    case 'inspector':
+      body = <InspectorScreen onBack={() => setScreen({ name: 'mods' })} />;
       break;
     case 'saves':
       body = <SavesScreen busy={busy} onBack={() => { void refreshLatest(); setScreen({ name: 'title' }); }} onLoad={load} />;

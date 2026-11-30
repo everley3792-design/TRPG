@@ -1,0 +1,13 @@
+{
+  "type": "item",
+  "definitions": [
+    {
+      "id": "item.lakeside_tales.carved_float",
+      "name_key": "item.lakeside_tales.carved_float.name",
+      "description_key": "item.lakeside_tales.carved_float.desc",
+      "category": "tool",
+      "weight": 0.05,
+      "value": 12
+    }
+  ]
+}

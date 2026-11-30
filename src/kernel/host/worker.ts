@@ -6,7 +6,8 @@
 import initSqlJs from 'sql.js';
 import wasmUrl from 'sql.js/dist/sql-wasm.wasm?url';
 import { bundledPacks } from '../content/bundled';
-import { ContentRegistry } from '../content/registry';
+import type { ContentRegistry } from '../content/registry';
+import { loadContent, ModManager } from '../mods/manager';
 import { serializeError } from '../core/errors';
 import { LogHub } from '../core/logger';
 import { GameEngine } from '../engine';
@@ -44,9 +45,15 @@ logs.addSink((entry) => { if (entry.level === 'warn' || entry.level === 'error')
 
 async function init(): Promise<void> {
   const SQL = await initSqlJs({ locateFile: () => wasmUrl });
-  const content = (registry = ContentRegistry.load(bundledPacks(), __GAME_VERSION__));
+  // Installed mods load with the built-in packs; a failing mod is set aside, never the game (mods/manager.ts).
+  const bundled = bundledPacks();
+  const manager = await ModManager.open(remoteStorage);
+  const { registry: content, report } = loadContent(bundled, manager.installed(), manager.settings(), __GAME_VERSION__);
+  registry = content;
   for (const i of content.issues) logs.write(i.severity === 'error' ? 'error' : 'warn', 'content', `${i.pack}/${i.path}: ${i.message}`);
-  engine = new GameEngine({ SQL, content, logs, storage: remoteStorage, gameVersion: __GAME_VERSION__ });
+  for (const m of report.mods.filter((x) => x.status === 'failed')) logs.write('warn', 'mods', `${m.id} not loaded: ${m.issues[0]?.message ?? 'unknown reason'}`);
+  for (const u of manager.unreadable) logs.write('warn', 'mods', `${u.file}: ${u.error}`);
+  engine = new GameEngine({ SQL, content, logs, storage: remoteStorage, gameVersion: __GAME_VERSION__, mods: { manager, bundled, loaded: report } });
   engine.onEvents((events) => post({ kind: 'events', events }));
 }
 

@@ -20,6 +20,8 @@
   --rule: color-mix(in srgb, var(--brass) 28%, transparent);
   --surface: var(--ink-raised);
   --surface-strong: var(--plum);
+  /* Danger as text: crimson lifted toward the text colour, so it reads on any theme. */
+  --danger-text: color-mix(in srgb, var(--crimson) 70%, var(--parchment));
 
   --font-display: 'Cormorant Garamond', 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Noto Serif TC', 'Songti TC', Georgia, serif;
   --font-body: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Noto Serif TC', 'Songti TC', Georgia, serif;
@@ -117,7 +119,7 @@ h3 { font-size: var(--fs-lg); }
 .btn:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
 .btn[disabled] { opacity: 0.4; cursor: not-allowed; }
 .btn.primary { border-color: var(--brass); color: var(--brass); }
-.btn.danger { border-color: color-mix(in srgb, var(--crimson) 70%, transparent); color: #c98a8d; }
+.btn.danger { border-color: color-mix(in srgb, var(--crimson) 70%, transparent); color: var(--danger-text); }
 .btn.compact { min-height: 40px; padding: var(--space-2) var(--space-3); justify-content: center; text-align: center; }
 .btn .hint { color: var(--text-faint); font-size: var(--fs-xs); }
 .grid-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
@@ -149,7 +151,7 @@ h3 { font-size: var(--fs-lg); }
 .slot-title { font-family: var(--font-display); font-size: var(--fs-lg); }
 .tag { font-family: var(--font-ui); font-size: var(--fs-xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-faint); }
 .tag.warn { color: var(--brass); }
-.tag.bad { color: #c98a8d; }
+.tag.bad { color: var(--danger-text); }
 .explainer { font-size: var(--fs-sm); color: var(--text-muted); margin: 0; }
 
 /* ── Notices ───────────────────────────────────────── */
@@ -200,7 +202,7 @@ h3 { font-size: var(--fs-lg); }
 .need.low .need-bar > span { background: var(--brass); }
 .need.low .need-state { color: var(--brass); }
 .need.critical .need-bar > span { background: var(--crimson); }
-.need.critical .need-state, .need.critical .need-name { color: #c98a8d; }
+.need.critical .need-state, .need.critical .need-name { color: var(--danger-text); }
 
 /* ── Choices, rules ───────────────────────────────── */
 .choices { display: grid; gap: var(--space-2); }
@@ -236,13 +238,13 @@ h3 { font-size: var(--fs-lg); }
 .dice-card.rolling .die { animation: tumble 100ms linear infinite; }
 @keyframes tumble { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
 .die.nat20 { background: var(--brass); color: var(--ink); }
-.die.nat1 { border-color: var(--crimson); color: #c98a8d; }
+.die.nat1 { border-color: var(--crimson); color: var(--danger-text); }
 .dice-card .parts { color: var(--text); }
 .dice-result { margin: 0; display: flex; justify-content: space-between; align-items: baseline; }
 .dice-result .outcome { font-family: var(--font-display); font-size: var(--fs-lg); }
 .dice-card.critical_success .outcome, .dice-card.success .outcome { color: var(--brass); }
 .dice-card.partial .outcome { color: var(--arcane); }
-.dice-card.failure .outcome, .dice-card.critical_failure .outcome { color: #c98a8d; }
+.dice-card.failure .outcome, .dice-card.critical_failure .outcome { color: var(--danger-text); }
 .check-line { font-family: var(--font-ui); font-size: var(--fs-xs); color: var(--text-muted); }
 @media (prefers-reduced-motion: reduce) { .dice-card.rolling .die { animation: none; } }
 
@@ -252,7 +254,7 @@ h3 { font-size: var(--fs-lg); }
 .attr-row { grid-template-columns: 1fr auto auto; align-items: center; display: grid !important; }
 .attr-name { font-family: var(--font-display); font-size: var(--fs-lg); }
 .attr-row .final { min-width: 92px; text-align: right; }
-.bad-text { color: #c98a8d; }
+.bad-text { color: var(--danger-text); }
 .form { display: grid; gap: var(--space-5); }
 .field { display: grid; gap: var(--space-2); }
 .input { min-height: var(--touch); padding: var(--space-2) var(--space-3); background: var(--ink-raised); color: var(--text); border: 1px solid var(--rule); border-radius: var(--radius); font-family: var(--font-body); font-size: var(--fs-lg); }
@@ -298,3 +300,21 @@ h3 { font-size: var(--fs-lg); }
 .journal .objectives li.done { color: var(--text-faint); text-decoration: line-through; }
 .journal .chronicle li { display: grid; gap: 2px; font-size: var(--fs-sm); }
 .recent { list-style: none; margin: 0 0 var(--space-2); padding: 0; display: grid; gap: var(--space-1); }
+
+/* Theme picker: a small sample of each theme's page, text and emphasis. */
+.theme-choice { gap: var(--space-2); }
+.theme-choice .swatch { display: inline-grid; place-items: center; width: 28px; height: 28px; border: 2px solid; border-radius: var(--radius); font-family: var(--font-display); font-size: var(--fs-sm); }
+
+/* Mods and the content inspector */
+.btn.ghost { border-color: transparent; background: transparent; }
+.mod-row { width: 100%; justify-content: space-between; text-align: left; gap: var(--space-3); }
+.panel.inset { border-top: none; border-left: 2px solid var(--rule); padding: 0 0 0 var(--space-3); }
+.panel.notice { border-top: 1px solid var(--brass); }
+.issue-list li { font-size: var(--fs-xs); overflow-wrap: anywhere; }
+.flow { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-4); }
+.flow-node { border-left: 2px solid var(--rule); padding-left: var(--space-3); scroll-margin-top: var(--space-6); }
+.flow-node.start { border-left-color: var(--brass); }
+.flow-choice { display: grid; gap: var(--space-1); }
+.flow-fx { font-size: var(--fs-xs); overflow-wrap: anywhere; margin: 0; }
+.inspector .topbar h2 { font-size: var(--fs-lg); overflow-wrap: anywhere; min-width: 0; }
+.inspector, .mods { overflow-wrap: anywhere; }

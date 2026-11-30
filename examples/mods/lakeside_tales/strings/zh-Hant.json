@@ -1,0 +1,34 @@
+{
+  "type": "strings",
+  "definitions": [
+    {
+      "id": "strings.lakeside_tales.zh_hant",
+      "locale": "zh-Hant",
+      "strings": {
+        "location.lowmere.boatyard.name": "船塢",
+        "location.lowmere.boatyard.desc": "倒扣在架子上的船身、松脂和刨花的氣味，還有一道伸進湖裡的滑道。",
+        "npc.lakeside_tales.wynn.name": "溫恩・哈洛",
+        "npc.lakeside_tales.wynn.epithet": "造船匠",
+        "npc.lakeside_tales.wynn.desc": "灰鬍子，眉毛上沾著木屑，兩邊耳朵上各夾一支鉛筆，以防其中一支用完。",
+        "item.lakeside_tales.carved_float.name": "雕花浮標",
+        "item.lakeside_tales.carved_float.desc": "雕成小鴨子模樣的釣魚浮標。浮在水上時，彷彿很得意似的。",
+        "quest.lakeside_tales.supper.name": "造船匠的晚餐",
+        "quest.lakeside_tales.supper.summary": "溫恩忙著填船縫，沒空釣魚。他願意拿一個浮標換一條鱒魚。",
+        "quest.lakeside_tales.supper.catch": "從湖岸帶一條湖鱒給溫恩。",
+        "quest.lakeside_tales.supper.o.trout": "把一條湖鱒交給溫恩",
+        "quest.lakeside_tales.supper.done": "造船匠的晚餐：溫恩在火盆上用鏟子煎了那條鱒魚，然後送了你一隻鴨子。",
+        "dialogue.lakeside_tales.wynn.offer": "問溫恩在造什麼",
+        "dialogue.lakeside_tales.wynn.hello": "「一艘小舢板，如果這片湖允許的話。」他敲了敲船身。「從天亮到現在什麼都沒吃。你釣魚嗎？」",
+        "dialogue.lakeside_tales.wynn.hello.give": "「拿去——一條鱒魚。」",
+        "dialogue.lakeside_tales.wynn.hello.offer": "「我可以幫你釣一條。」",
+        "dialogue.lakeside_tales.wynn.hello.bye": "「祝你的小舢板順利。」",
+        "dialogue.lakeside_tales.wynn.deal": "「辦到的話，我就雕個值得留著的東西給你。」",
+        "dialogue.lakeside_tales.wynn.thanks": "他已經伸手去拿鏟子了。",
+        "dialogue.lakeside_tales.wynn.bye": "「運氣是給賭徒的。松脂是給船的。」",
+        "hook.lakeside_tales.first_boatyard": "你在湖岸邊找到一座船塢，空氣裡滿是松脂與新木頭的氣味。",
+        "hook.lakeside_tales.supper_done": "洛米爾的人都聽說你餵飽了造船匠。",
+        "theme.lakeside_tales.lake_at_dusk.name": "黃昏湖色"
+      }
+    }
+  ]
+}

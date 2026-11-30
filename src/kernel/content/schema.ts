@@ -8,6 +8,7 @@
 import { z } from 'zod';
 import { ATTRIBUTES, OUTCOMES } from '../core/d20';
 import { isValidRange, parseSemver } from '../core/semver';
+import { hookSchema, themeSchema, MOD_REFERENCES, type HookDef, type ThemeDef } from './mod-schema';
 import { LIFE_REFERENCES, qualificationSchema, type QualificationDef, departmentSchema, courseSchema, clubSchema, researchSchema, jobSchema, residenceSchema, recipeSchema, cropSchema, harvestTableSchema, factionSchema, populationSchema, type DepartmentDef, type CourseDef, type ClubDef, type ResearchDef, type JobDef, type ResidenceDef, type RecipeDef, type CropDef, type HarvestTableDef, type FactionDef, type PopulationDef } from './life-schema';
 export type { QualificationDef, DepartmentDef, CourseDef, ClubDef, ResearchDef, JobDef, ResidenceDef, RecipeDef, CropDef, HarvestTableDef, FactionDef, PopulationDef } from './life-schema';
 export type { DialogueDef, StoryEventDef, QuestDef } from './story-schema';
@@ -39,7 +40,7 @@ export const packManifestSchema = z.strictObject({
     /** Definition IDs (or `type:*`) this pack is allowed to replace. Anything else is a conflict. */
     override: z.array(z.string()).default([]),
   }).default({ override: [] }),
-  /** Reserved for sandboxed scripts (Phase 9). Declarative packs leave it empty. */
+  /** Not supported: executable scripts are never run (a warning is reported). Extend systems with `hook` content. */
   entry_points: z.array(z.string()).default([]),
 });
 export type PackManifest = z.infer<typeof packManifestSchema>;
@@ -615,6 +616,8 @@ export const CONTENT_TYPES = {
   faction: factionSchema,
   population: populationSchema,
   qualification: qualificationSchema,
+  hook: hookSchema,
+  theme: themeSchema,
 } as const;
 
 export type ContentType = keyof typeof CONTENT_TYPES;
@@ -661,6 +664,8 @@ export type ContentDefMap = {
   faction: FactionDef;
   population: PopulationDef;
   qualification: QualificationDef;
+  hook: HookDef;
+  theme: ThemeDef;
 };
 
 /** References each definition makes to other definitions, checked after all packs load. */
@@ -755,6 +760,8 @@ export const REFERENCES: { [K in ContentType]: (def: ContentDefMap[K]) => { type
   faction: (d) => LIFE_REFERENCES.faction(d) as { type: ContentType; id: string; field: string }[],
   population: (d) => LIFE_REFERENCES.population(d) as { type: ContentType; id: string; field: string }[],
   qualification: (d) => LIFE_REFERENCES.qualification(d) as { type: ContentType; id: string; field: string }[],
+  hook: (d) => MOD_REFERENCES.hook(d) as { type: ContentType; id: string; field: string }[],
+  theme: () => [],
 
 };
 

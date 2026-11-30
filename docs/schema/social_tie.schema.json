@@ -1,0 +1,118 @@
+{
+  "title": "ARCANA content file: social_tie",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "type": {
+      "type": "string",
+      "const": "social_tie"
+    },
+    "definitions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+          },
+          "a": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+          },
+          "b": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "family",
+              "friend",
+              "colleague",
+              "mentor",
+              "rival",
+              "neighbour",
+              "partner"
+            ]
+          },
+          "values": {
+            "default": {},
+            "type": "object",
+            "properties": {
+              "affection": {
+                "type": "number",
+                "minimum": -100,
+                "maximum": 100
+              },
+              "trust": {
+                "type": "number",
+                "minimum": -100,
+                "maximum": 100
+              },
+              "respect": {
+                "type": "number",
+                "minimum": -100,
+                "maximum": 100
+              },
+              "familiarity": {
+                "type": "number",
+                "minimum": -100,
+                "maximum": 100
+              },
+              "attraction": {
+                "type": "number",
+                "minimum": -100,
+                "maximum": 100
+              }
+            },
+            "additionalProperties": false
+          },
+          "b_to_a": {
+            "type": "object",
+            "properties": {
+              "affection": {
+                "type": "number",
+                "minimum": -100,
+                "maximum": 100
+              },
+              "trust": {
+                "type": "number",
+                "minimum": -100,
+                "maximum": 100
+              },
+              "respect": {
+                "type": "number",
+                "minimum": -100,
+                "maximum": 100
+              },
+              "familiarity": {
+                "type": "number",
+                "minimum": -100,
+                "maximum": 100
+              },
+              "attraction": {
+                "type": "number",
+                "minimum": -100,
+                "maximum": 100
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "a",
+          "b",
+          "type"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "type",
+    "definitions"
+  ],
+  "additionalProperties": false
+}

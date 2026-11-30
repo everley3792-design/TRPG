@@ -161,6 +161,9 @@ synchronous — no `await` inside `execute` or handlers.
 
 ## Engine (host API, async)
 
+Mods and tools (0.14.0): `mods()` → `{ loaded, next, pendingRestart, unreadable }`; `installMod(bytes)`; `uninstallMod(id)`; `setModEnabled(id, on)`; `setModOrder(id, n | null)` — each returns the same view, changes apply on restart. `listSaves()` adds `compat { missing[{id, version, installed}], changed[], added[] }` per save. `inspect()` → packs with counts by type, load issues, analysis findings, dialogues; `dialogueFlow(id)` → nodes, choices, conditions, checks, branches. `newGameOptions()` adds `themes`. Query `hooks.state { hook }`; event `hooks.fired { hook, on }`.
+
+
 `newGame(setup)`, `load(slot)`, `dispatch(type, payload, opts?)`,
 `query(name, args?)`, `snapshot()`, `save(slot, kind?, label?)`,
 `autosave(reason)`, `listSaves()`, `deleteSave(slot)`, `exportSave(slot)`,

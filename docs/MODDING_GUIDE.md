@@ -1,11 +1,117 @@
-# Modding Guide (declarative content)
+# Modding Guide
 
 The base game is itself a content pack (`content/core`). Mods use the same
-format and the same loader. What works today: manifests, dependencies, load
-order, typed JSON definitions, overrides with explicit permission, validation
-reports, and save-side tracking of which packs a world used. Installing mods
-from the device, a mod manager UI, scripting and editors are planned
-(Phase 9).
+format and the same loader: manifests, dependencies, load order, typed JSON
+definitions, overrides with explicit permission, validation reports, saves
+that record which packs a world used. Players install mods from a file on
+their device (**Mods** on the title screen); authors build and check them
+with three tools. A complete, working example lives in
+[`examples/mods/lakeside_tales`](../examples/mods/lakeside_tales) — a place,
+a person, an item, a conversation, a quest, two hooks, a theme, two
+languages.
+
+**Mods are data, never code.** There is no script runtime: `entry_points` is
+ignored with a warning. Systems are extended with *hooks* (below), which can
+only do what story effects can do. This is the sandbox: a mod has no access
+to the device, files, network or other apps, because nothing in a mod is
+executed.
+
+## Quick start
+
+```
+npm run mod:schema                                   # JSON Schemas → docs/schema/ (editor validation and completion)
+npm run mod:check -- path/to/my_pack                 # load it with the game: errors, conflicts, analysis
+npm run mod:pack  -- path/to/my_pack my_pack.arcmod  # check, then write the installable package
+```
+
+Copy the `.arcmod` file to the device and install it from **Mods → Install
+from file…**. Changes apply on restart (the game offers it).
+
+In VS Code, map the schemas in `.vscode/settings.json`:
+
+```json
+{ "json.schemas": [
+  { "fileMatch": ["**/mod_manifest.json"], "url": "./docs/schema/mod_manifest.schema.json" },
+  { "fileMatch": ["**/npcs/*.json"], "url": "./docs/schema/npc.schema.json" } ] }
+```
+
+The schemas describe shape; references, story rules and the analysis below
+are `mod:check`'s job.
+
+## The package (`.arcmod`)
+
+One UTF-8 JSON file: `{ "format": "arcana-mod/1", "manifest": {…}, "files":
+[{ "path": "npcs/x.json", "data": {…} }] }`. Paths are relative, end in
+`.json`, no `..`; at most 8 MB and 2,000 files. `mod:pack` builds it from a
+folder. A mod may not use a built-in pack's id; installing the same id again
+replaces it (the player's settings for it are kept).
+
+## What the player controls
+
+Install, uninstall, turn on and off, move earlier or later in the load order
+(dependencies always load first), and read each mod's report: problems,
+warnings, what it replaces, whose texts it rewrites, who depends on it.
+
+**One broken mod never stops the game.** A mod with any error is set aside
+(*not loaded*, with its report), together with every mod that needs it; the
+rest load.
+
+## Saves and mods (what happens to a world when a mod goes)
+
+* Every save records the packs (id, version, fingerprint) it was played
+  with. The load screen shows which are missing or changed and asks before
+  loading a world without them.
+* **Nothing is deleted.** A missing mod's people, items, quests,
+  relationships and memories stay in the save, *dormant*: not shown, not
+  simulated. Turn the mod on again and they are back exactly as they were.
+* One fallback: a player standing in a place that no longer exists walks back
+  in at the world's starting place.
+* Updating a mod keeps the save's progress; if an update removes a
+  definition, what referred to it goes dormant in the same way.
+
+## Hooks — extending systems without code
+
+```json
+{ "type": "hook", "definitions": [{
+  "id": "hook.my_pack.first_boatyard",
+  "on": "world.location_first_visit",
+  "match": { "entity": "player", "location": "location.lowmere.boatyard" },
+  "conditions": { "hours": [6, 20] },
+  "effects": [{ "chronicle": { "text_key": "hook.my_pack.first_boatyard", "importance": 2 } }],
+  "once": true } ] }
+```
+
+`on` is one of: `combat.ended` {encounter, result}, `world.location_first_visit`
+{entity, location}, `world.travel_completed` {entity, to},
+`world.location_discovered` {entity, location}, `inventory.item_acquired`
+{entity, item}, `relationships.stage_changed` {from, to, stage},
+`romance.changed` {npc, to}, `quests.started` / `quests.completed` /
+`quests.failed` {quest}, `academy.exam_taken` {course, passed, grade},
+`academy.qualified` {qualification}, `work.shift_worked` {job},
+`crafting.made` {recipe}, `gathering.found` {table}, `farming.harvested`
+{crop}, `factions.reputation_changed` {faction}, `party.joined` {npc},
+`housing.bought` {residence}, `character.level_up` {entity, level},
+`time.day_started`, `time.season_started` {season}. `match` may name only
+those fields. Also: `once`, `cooldown_days`, `chance` (seeded: a world
+replays the same). Effects are story effects, except starting a fight.
+Effects applied by a hook never trigger other hooks.
+
+## Themes and languages
+
+A `theme` recolours the nine palette tokens (`ink`, `ink_raised`, `plum`,
+`slate`, `brass`, `parchment`, `forest`, `arcane`, `crimson`, as `#rrggbb`)
+with a `scheme` (`dark`/`light`); it appears in Settings. A `strings` table
+for a new `locale` (e.g. `ja`) adds that language to Settings, named in its
+own language; untranslated keys fall back to English.
+
+## Author analysis
+
+`mod:check` and the in-app **Inspect content** screen also report content
+that loads but cannot work: a quest nothing starts, a dialogue nothing
+shows, an event in a hidden place nothing reveals, an item a condition
+requires that nothing provides, quests that wait on each other, and text
+missing in a language you ship. The inspector also draws any dialogue as a
+flow (nodes, choices, conditions, checks, branches).
 
 ## Pack layout
 
@@ -44,18 +150,25 @@ Version ranges: `1.2.3`, `>=`, `>`, `<=`, `<`, `^`, `~`, `*`, space = AND,
 { "type": "flag", "definitions": [ { "id": "MY_FLAG", "owner": "my_module", "type": "boolean", "default": false } ] }
 ```
 
-Types available now: `calendar`, `flag`, `world_preset`, `strings`, `region`,
-`location`, `rule`, `rule_preset`, `need`, `activity`, `weather`, `climate`,
-`temperature_band`, `schedule`, `npc`, `skill`, `species`, `background`,
-`attribute_preset`, `currency`, `item`, `shop`, `condition`, `enemy`, `encounter`. Their
-fields are defined in `src/kernel/content/schema.ts` and documented in
-[DATA_SCHEMA.md](DATA_SCHEMA.md).
+Every content type has a JSON Schema in `docs/schema/` (`npm run mod:schema`
+regenerates them); fields are documented in [DATA_SCHEMA.md](DATA_SCHEMA.md)
+and defined in `src/kernel/content/*schema.ts`. Types: world and time
+(`calendar`, `world_preset`, `region`, `location`, `weather`, `climate`,
+`temperature_band`, `rule`, `rule_preset`, `flag`), people (`npc`,
+`schedule`, `social_tie`, `topic`, `species`, `background`,
+`attribute_preset`, `skill`, `need`, `activity`), things (`item`, `currency`,
+`shop`, `recipe`, `crop`, `harvest_table`), conflict (`condition`, `enemy`,
+`encounter`), story (`dialogue`, `story_event`, `quest`), the academy
+(`department`, `course`, `club`, `research`, `qualification`), life (`job`,
+`residence`), the world (`faction`, `population`), and extensions (`hook`,
+`theme`, `strings`).
 
 ## Rules the loader enforces
 
 * Invalid manifest, wrong game version, missing/mismatched required
   dependency or dependency cycle → the pack is rejected (and so are packs
-  that depend on it).
+  that depend on it). Installed mods are rejected alone: the game still
+  starts with everything else.
 * Any invalid definition → the **whole pack** is rejected, with every problem
   listed at once.
 * Redefining an existing id is an error unless your manifest lists it in
@@ -285,12 +398,16 @@ that is how dungeons open room by room.
 ## Validate
 
 ```
-npm run validate:content
+npm run validate:content      # the built-in packs (CI gate)
+npm run mod:check -- <pack>   # a mod, against this build
 ```
+
+A quest objective that is *having* an item completes the moment the item is
+picked up; to make the player hand it over, make the objective "the hand-over
+choice was made" (`{ "seen": "dialogue.x:node:choice" }`) and take the item in
+that choice — as the example mod does.
 
 ## Saves and mods
 
-Every save records the packs and fingerprints it was played with. Loading a
-save whose packs are missing or changed shows a warning; the world still
-loads. Policies for entities created by a removed mod arrive with the first
-module that creates entities (see ROADMAP).
+See *Saves and mods* near the top: nothing a mod made is ever deleted when
+the mod goes; it waits, dormant, for the mod to return.

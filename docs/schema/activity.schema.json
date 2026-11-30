@@ -1,0 +1,272 @@
+{
+  "title": "ARCANA content file: activity",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "type": {
+      "type": "string",
+      "const": "activity"
+    },
+    "definitions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+          },
+          "name_key": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)+$"
+          },
+          "done_key": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)+$"
+          },
+          "doing_key": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)+$"
+          },
+          "player_selectable": {
+            "default": true,
+            "type": "boolean"
+          },
+          "location_tags": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "hours": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "from": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "to": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                }
+              },
+              "required": [
+                "from",
+                "to"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "durations": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1440
+            }
+          },
+          "any_duration": {
+            "default": false,
+            "type": "boolean"
+          },
+          "until_full": {
+            "type": "object",
+            "properties": {
+              "need": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+              },
+              "max_minutes": {
+                "type": "integer",
+                "minimum": 15,
+                "maximum": 1440
+              },
+              "label_key": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)+$"
+              }
+            },
+            "required": [
+              "need",
+              "max_minutes",
+              "label_key"
+            ],
+            "additionalProperties": false
+          },
+          "refuse_if_above": {
+            "type": "object",
+            "properties": {
+              "need": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+              },
+              "value": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "reason_key": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)+$"
+              }
+            },
+            "required": [
+              "need",
+              "value",
+              "reason_key"
+            ],
+            "additionalProperties": false
+          },
+          "need_rates": {
+            "default": {},
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+            },
+            "additionalProperties": {
+              "type": "number",
+              "minimum": -1000,
+              "maximum": 1000
+            }
+          },
+          "hours_key": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)+$"
+          },
+          "practice": {
+            "type": "object",
+            "properties": {
+              "skill": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+              },
+              "xp_per_hour": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              }
+            },
+            "required": [
+              "skill",
+              "xp_per_hour"
+            ],
+            "additionalProperties": false
+          },
+          "check": {
+            "type": "object",
+            "properties": {
+              "attribute": {
+                "type": "string",
+                "enum": [
+                  "str",
+                  "dex",
+                  "con",
+                  "int",
+                  "wis",
+                  "cha"
+                ]
+              },
+              "skill": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+              },
+              "dc": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 40
+              },
+              "label_key": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)+$"
+              }
+            },
+            "required": [
+              "attribute",
+              "dc",
+              "label_key"
+            ],
+            "additionalProperties": false
+          },
+          "mishap": {
+            "type": "object",
+            "properties": {
+              "need_deltas": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+                },
+                "additionalProperties": {
+                  "type": "number",
+                  "minimum": -100,
+                  "maximum": 0
+                }
+              },
+              "text_key": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)+$"
+              }
+            },
+            "required": [
+              "need_deltas",
+              "text_key"
+            ],
+            "additionalProperties": false
+          },
+          "outcome_keys": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "enum": [
+                "critical_failure",
+                "failure",
+                "partial",
+                "success",
+                "critical_success"
+              ]
+            },
+            "additionalProperties": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)+$"
+            }
+          },
+          "npc_role": {
+            "default": "routine",
+            "type": "string",
+            "enum": [
+              "obligation",
+              "routine",
+              "free"
+            ]
+          },
+          "requires_home": {
+            "default": false,
+            "type": "boolean"
+          },
+          "starts_encounter": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+          }
+        },
+        "required": [
+          "id",
+          "name_key"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "type",
+    "definitions"
+  ],
+  "additionalProperties": false
+}

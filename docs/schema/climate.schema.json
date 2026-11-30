@@ -1,0 +1,89 @@
+{
+  "title": "ARCANA content file: climate",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "type": {
+      "type": "string",
+      "const": "climate"
+    },
+    "definitions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+          },
+          "name_key": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)+$"
+          },
+          "persistence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 0.95
+          },
+          "seasons": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+            },
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "temp_mean": {
+                  "type": "number",
+                  "minimum": -60,
+                  "maximum": 60
+                },
+                "temp_range": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 30
+                },
+                "diurnal": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 25
+                },
+                "weather": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+                  },
+                  "additionalProperties": {
+                    "type": "number",
+                    "minimum": 0
+                  }
+                }
+              },
+              "required": [
+                "temp_mean",
+                "temp_range",
+                "diurnal",
+                "weather"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "name_key",
+          "persistence",
+          "seasons"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "type",
+    "definitions"
+  ],
+  "additionalProperties": false
+}

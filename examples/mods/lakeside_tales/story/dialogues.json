@@ -1,0 +1,98 @@
+{
+  "type": "dialogue",
+  "definitions": [
+    {
+      "id": "dialogue.lakeside_tales.wynn",
+      "npc": "npc.lakeside_tales.wynn",
+      "offer": {
+        "label_key": "dialogue.lakeside_tales.wynn.offer"
+      },
+      "start": "hello",
+      "nodes": {
+        "hello": {
+          "speaker": "npc",
+          "text_key": "dialogue.lakeside_tales.wynn.hello",
+          "effects": [
+            {
+              "meet": "npc.lakeside_tales.wynn"
+            }
+          ],
+          "choices": [
+            {
+              "id": "give",
+              "text_key": "dialogue.lakeside_tales.wynn.hello.give",
+              "conditions": {
+                "all": [
+                  {
+                    "item": "item.lake_trout"
+                  },
+                  {
+                    "quest": "quest.lakeside_tales.supper",
+                    "status": [
+                      "active"
+                    ]
+                  }
+                ]
+              },
+              "show_locked": true,
+              "effects": [
+                {
+                  "take": {
+                    "item": "item.lake_trout",
+                    "quantity": 1
+                  }
+                },
+                {
+                  "regard": {
+                    "npc": "npc.lakeside_tales.wynn",
+                    "deltas": {
+                      "affection": 8,
+                      "trust": 4
+                    }
+                  }
+                }
+              ],
+              "next": "thanks"
+            },
+            {
+              "id": "offer",
+              "text_key": "dialogue.lakeside_tales.wynn.hello.offer",
+              "conditions": {
+                "quest": "quest.lakeside_tales.supper",
+                "status": [
+                  "inactive"
+                ]
+              },
+              "effects": [
+                {
+                  "start_quest": "quest.lakeside_tales.supper"
+                }
+              ],
+              "next": "deal"
+            },
+            {
+              "id": "bye",
+              "text_key": "dialogue.lakeside_tales.wynn.hello.bye",
+              "next": "bye"
+            }
+          ]
+        },
+        "deal": {
+          "speaker": "npc",
+          "text_key": "dialogue.lakeside_tales.wynn.deal",
+          "end": true
+        },
+        "thanks": {
+          "speaker": "npc",
+          "text_key": "dialogue.lakeside_tales.wynn.thanks",
+          "end": true
+        },
+        "bye": {
+          "speaker": "npc",
+          "text_key": "dialogue.lakeside_tales.wynn.bye",
+          "end": true
+        }
+      }
+    }
+  ]
+}

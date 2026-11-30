@@ -15,7 +15,7 @@ import type { GameEngine } from '../engine';
 import type { ByteStorage } from '../save/storage';
 
 /** Engine methods callable from the host. */
-export type EngineMethod = 'newGame' | 'load' | 'dispatch' | 'query' | 'snapshot' | 'save' | 'autosave' | 'listSaves' | 'deleteSave' | 'exportSave' | 'importSave' | 'closeSession' | 'diagnostics' | 'newGameOptions';
+export type EngineMethod = 'newGame' | 'load' | 'dispatch' | 'query' | 'snapshot' | 'save' | 'autosave' | 'listSaves' | 'deleteSave' | 'exportSave' | 'importSave' | 'closeSession' | 'diagnostics' | 'newGameOptions' | 'mods' | 'installMod' | 'uninstallMod' | 'setModEnabled' | 'setModOrder' | 'inspect' | 'dialogueFlow';
 
 export type EngineApi = { [K in EngineMethod]: GameEngine[K] };
 

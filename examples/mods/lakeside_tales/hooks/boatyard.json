@@ -1,0 +1,43 @@
+{
+  "type": "hook",
+  "definitions": [
+    {
+      "id": "hook.lakeside_tales.first_boatyard",
+      "on": "world.location_first_visit",
+      "match": {
+        "entity": "player",
+        "location": "location.lowmere.boatyard"
+      },
+      "once": true,
+      "effects": [
+        {
+          "chronicle": {
+            "text_key": "hook.lakeside_tales.first_boatyard",
+            "importance": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "hook.lakeside_tales.supper_done",
+      "on": "quests.completed",
+      "match": {
+        "quest": "quest.lakeside_tales.supper"
+      },
+      "effects": [
+        {
+          "reputation": {
+            "faction": "faction.lowmere",
+            "delta": 3
+          }
+        },
+        {
+          "chronicle": {
+            "text_key": "hook.lakeside_tales.supper_done",
+            "importance": 2
+          }
+        }
+      ]
+    }
+  ]
+}

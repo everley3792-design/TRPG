@@ -13,6 +13,7 @@ export type ErrorCode =
   | 'CORRUPT_SAVE'
   | 'INCOMPATIBLE_SAVE'
   | 'CONTENT'
+  | 'INVALID_MOD' // a mod package that cannot be installed (not a package, unsafe paths, too large, clashes with a built-in pack)
   | 'NO_SESSION';
 
 export class GameError extends Error {

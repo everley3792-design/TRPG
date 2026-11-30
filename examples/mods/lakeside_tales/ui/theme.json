@@ -1,0 +1,22 @@
+{
+  "type": "theme",
+  "definitions": [
+    {
+      "id": "theme.lakeside_tales.lake_at_dusk",
+      "name_key": "theme.lakeside_tales.lake_at_dusk.name",
+      "scheme": "dark",
+      "order": 10,
+      "colors": {
+        "ink": "#121a22",
+        "ink_raised": "#182230",
+        "plum": "#22303f",
+        "slate": "#3e5466",
+        "brass": "#d0a86a",
+        "parchment": "#dfe6ea",
+        "forest": "#7fae9a",
+        "arcane": "#8ea2d6",
+        "crimson": "#c06a6a"
+      }
+    }
+  ]
+}

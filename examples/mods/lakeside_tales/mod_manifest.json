@@ -1,0 +1,30 @@
+{
+  "mod_id": "lakeside_tales",
+  "name": "Lakeside Tales",
+  "version": "1.0.0",
+  "author": "ARCANA examples",
+  "description": "An example mod: a boatyard on Lake Veyra, the boat-builder who keeps it, and a small errand. Shows places, people, items, a conversation, a quest, a hook, a theme and two languages.",
+  "game_version": ">=0.14.0",
+  "load_order": 10,
+  "dependencies": [
+    {
+      "mod_id": "core",
+      "version": ">=0.14.0"
+    }
+  ],
+  "content_types": [
+    "location",
+    "npc",
+    "schedule",
+    "item",
+    "dialogue",
+    "quest",
+    "hook",
+    "theme",
+    "strings"
+  ],
+  "permissions": {
+    "override": []
+  },
+  "entry_points": []
+}

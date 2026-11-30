@@ -1,0 +1,272 @@
+{
+  "title": "ARCANA content file: npc",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "type": {
+      "type": "string",
+      "const": "npc"
+    },
+    "definitions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+          },
+          "name_key": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)+$"
+          },
+          "epithet_key": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)+$"
+          },
+          "description_key": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)+$"
+          },
+          "age": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 5000
+          },
+          "adult": {
+            "type": "boolean"
+          },
+          "importance": {
+            "type": "string",
+            "enum": [
+              "important",
+              "ordinary"
+            ]
+          },
+          "personality": {
+            "default": {
+              "sociability": 0,
+              "warmth": 0,
+              "curiosity": 0,
+              "discipline": 0,
+              "boldness": 0
+            },
+            "type": "object",
+            "properties": {
+              "sociability": {
+                "default": 0,
+                "type": "integer",
+                "minimum": -3,
+                "maximum": 3
+              },
+              "warmth": {
+                "default": 0,
+                "type": "integer",
+                "minimum": -3,
+                "maximum": 3
+              },
+              "curiosity": {
+                "default": 0,
+                "type": "integer",
+                "minimum": -3,
+                "maximum": 3
+              },
+              "discipline": {
+                "default": 0,
+                "type": "integer",
+                "minimum": -3,
+                "maximum": 3
+              },
+              "boldness": {
+                "default": 0,
+                "type": "integer",
+                "minimum": -3,
+                "maximum": 3
+              }
+            },
+            "additionalProperties": false
+          },
+          "values": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$"
+            }
+          },
+          "interests": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+            }
+          },
+          "dislikes": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+            }
+          },
+          "gift_likes": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "gift_dislikes": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "combat": {
+            "type": "object",
+            "properties": {
+              "level": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 20
+              },
+              "hp": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              },
+              "ac": {
+                "type": "integer",
+                "minimum": 5,
+                "maximum": 30
+              },
+              "initiative": {
+                "type": "integer",
+                "minimum": -5,
+                "maximum": 10
+              },
+              "attacks": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+                    },
+                    "name_key": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)+$"
+                    },
+                    "to_hit": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "damage": {
+                      "type": "string"
+                    },
+                    "damage_type": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name_key",
+                    "to_hit",
+                    "damage",
+                    "damage_type"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "level",
+              "hp",
+              "ac",
+              "initiative",
+              "attacks"
+            ],
+            "additionalProperties": false
+          },
+          "romance": {
+            "type": "object",
+            "properties": {
+              "open": {
+                "default": false,
+                "type": "boolean"
+              },
+              "pace": {
+                "default": "steady",
+                "type": "string",
+                "enum": [
+                  "slow",
+                  "steady",
+                  "quick"
+                ]
+              },
+              "exclusive": {
+                "default": true,
+                "type": "boolean"
+              },
+              "boundaries": {
+                "default": [],
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "not_at_work",
+                    "private",
+                    "slow"
+                  ]
+                }
+              },
+              "with_npcs": {
+                "default": true,
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          },
+          "home": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+          },
+          "schedule": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+          },
+          "tags": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "name_key",
+          "epithet_key",
+          "description_key",
+          "age",
+          "adult",
+          "importance",
+          "home",
+          "schedule"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "type",
+    "definitions"
+  ],
+  "additionalProperties": false
+}

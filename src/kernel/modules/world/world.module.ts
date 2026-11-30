@@ -314,7 +314,19 @@ export const worldModule: GameModule = {
 
   /** Saves from before schema 2 have no positions: place the player at the preset's start. */
   onLoad(ctx) {
-    if (positionOf(ctx.db, PLAYER)) return;
+    const at = positionOf(ctx.db, PLAYER);
+    // A place whose pack is no longer loaded (a mod switched off): the player walks back into the world at its
+    // start. Everything else of the missing pack stays dormant in the save (ADR-0015).
+    if (at && !ctx.content.get('location', at.location_id)) {
+      const preset = ctx.content.get('world_preset', ctx.query<{ presetId: string }>('session.info').presetId);
+      if (preset) {
+        ctx.log.warn('player was at a place that is not loaded; moved to the world start', { from: at.location_id, to: preset.start_location });
+        setPosition(ctx, PLAYER, preset.start_location);
+        recordVisit(ctx, PLAYER, preset.start_location);
+      }
+      return;
+    }
+    if (at) return;
     const presetId = ctx.query<{ presetId: string }>('session.info').presetId;
     const preset = ctx.content.get('world_preset', presetId);
     if (!preset) throw new GameError('CONTENT', `Cannot place the player: preset "${presetId}" is not loaded`);
@@ -327,7 +339,9 @@ export const worldModule: GameModule = {
     const problems: string[] = [];
     if (!positionOf(ctx.db, PLAYER)) problems.push('the player has no location');
     for (const r of ctx.db.all<{ entity_id: string; location_id: string }>('SELECT entity_id, location_id FROM entity_locations')) {
-      if (!ctx.content.get('location', r.location_id)) problems.push(`${r.entity_id} is at "${r.location_id}", which is not loaded`);
+      // Someone whose own definition is not loaded is dormant with their pack; only live entities in missing places are wrong.
+      const dormant = r.entity_id.startsWith('npc.') && !ctx.content.get('npc', r.entity_id);
+      if (!dormant && !ctx.content.get('location', r.location_id)) problems.push(`${r.entity_id} is at "${r.location_id}", which is not loaded`);
     }
     return problems;
   },

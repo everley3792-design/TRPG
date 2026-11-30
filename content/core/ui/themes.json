@@ -1,0 +1,56 @@
+{
+  "type": "theme",
+  "definitions": [
+    {
+      "id": "theme.lamplight",
+      "name_key": "theme.lamplight.name",
+      "scheme": "dark",
+      "order": 0,
+      "colors": {
+        "ink": "#171820",
+        "ink_raised": "#1e1f2a",
+        "plum": "#292638",
+        "slate": "#454b59",
+        "brass": "#b39a72",
+        "parchment": "#d9d1c1",
+        "forest": "#758e83",
+        "arcane": "#7f779d",
+        "crimson": "#914e52"
+      }
+    },
+    {
+      "id": "theme.parchment",
+      "name_key": "theme.parchment.name",
+      "scheme": "light",
+      "order": 1,
+      "colors": {
+        "ink": "#f3eee3",
+        "ink_raised": "#fbf8f1",
+        "plum": "#e7e0d1",
+        "slate": "#b9b0a0",
+        "brass": "#7a5c2e",
+        "parchment": "#2a2620",
+        "forest": "#3f6656",
+        "arcane": "#5a4f86",
+        "crimson": "#8c2f36"
+      }
+    },
+    {
+      "id": "theme.high_contrast",
+      "name_key": "theme.high_contrast.name",
+      "scheme": "dark",
+      "order": 2,
+      "colors": {
+        "ink": "#000000",
+        "ink_raised": "#0d0d0d",
+        "plum": "#1a1a1a",
+        "slate": "#8a8a8a",
+        "brass": "#ffd166",
+        "parchment": "#ffffff",
+        "forest": "#6ee7b7",
+        "arcane": "#c4b5fd",
+        "crimson": "#ff6b6b"
+      }
+    }
+  ]
+}

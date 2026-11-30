@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import type { CalendarDef } from '../../kernel/content/schema';
 import { exportFile } from '../../platform/files';
 import type { SlotSummary } from '../../kernel/save/save-service';
+import type { SaveCompat } from '../../kernel/engine';
+type Slot = SlotSummary & { compat: SaveCompat | null };
 import { Confirm, TopBar } from '../components';
 import { formatDuration, formatRealTime, formatWorldMinute } from '../format';
 import { useT } from '../i18n';
@@ -10,7 +12,8 @@ import { useServices } from '../kernel-context';
 export function SavesScreen(props: { onBack: () => void; onLoad: (slot: string) => void; busy: boolean }) {
   const t = useT();
   const { kernel, locale, notify, fail } = useServices();
-  const [slots, setSlots] = useState<SlotSummary[] | null>(null);
+  const [slots, setSlots] = useState<Slot[] | null>(null);
+  const [warnLoad, setWarnLoad] = useState<Slot | null>(null);
   const [toDelete, setToDelete] = useState<string | null>(null);
   const [cal, setCal] = useState<CalendarDef | null>(null);
   const picker = useRef<HTMLInputElement>(null);
@@ -61,14 +64,24 @@ export function SavesScreen(props: { onBack: () => void; onLoad: (slot: string) 
               <span class="mono faint">
                 {s.slot}{s.header ? ` · ${formatRealTime(s.header.savedAt, locale)} · ${formatDuration(s.header.playtimeSeconds)} · v${s.header.gameVersion}` : ''}
               </span>
+              {s.compat && s.compat.missing.length > 0 && (
+                <p class="bad-text" style={{ margin: 0, fontSize: 'var(--fs-sm)' }}>{t('ui.saves.needs_mods', { mods: s.compat.missing.map((m) => `${m.id} ${m.version}${m.installed ? ` (${t('ui.saves.mod_off')})` : ''}`).join(t('ui.common.list_sep')) })}</p>
+              )}
+              {s.compat && s.compat.changed.some((c) => c.id !== 'core') && (
+                <p class="faint" style={{ margin: 0, fontSize: 'var(--fs-sm)' }}>{t('ui.saves.mods_changed', { mods: s.compat.changed.filter((c) => c.id !== 'core').map((c) => `${c.id} ${c.from}→${c.to}`).join(t('ui.common.list_sep')) })}</p>
+              )}
               <div class="row">
-                <button class="btn compact primary" disabled={props.busy || s.status === 'corrupt'} onClick={() => props.onLoad(s.slot)}>{t('ui.saves.load')}</button>
+                <button class="btn compact primary" disabled={props.busy || s.status === 'corrupt'} onClick={() => (s.compat?.missing.length ? setWarnLoad(s) : props.onLoad(s.slot))}>{t('ui.saves.load')}</button>
                 <button class="btn compact" disabled={props.busy || s.status === 'corrupt'} onClick={() => void doExport(s.slot)}>{t('ui.saves.export')}</button>
                 <button class="btn compact danger" disabled={props.busy} onClick={() => setToDelete(s.slot)}>{t('ui.common.delete')}</button>
               </div>
             </li>
           ))}
         </ul>
+      )}
+      {warnLoad && (
+        <Confirm text={t('ui.saves.load_without_mods', { mods: warnLoad.compat!.missing.map((m) => m.id).join(t('ui.common.list_sep')) })}
+          onNo={() => setWarnLoad(null)} onYes={() => { const s = warnLoad; setWarnLoad(null); props.onLoad(s.slot); }} />
       )}
       {toDelete && (
         <Confirm danger text={`${t('ui.common.delete')} “${toDelete}”?`} onNo={() => setToDelete(null)}

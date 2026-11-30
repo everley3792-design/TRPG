@@ -193,11 +193,12 @@ describe('world: persistence and upgrades', () => {
     const { coreModules } = await import('../../src/kernel/modules');
     const withPack = { SQL, content: loadContent([worldPack, quietStoryPack()]), logs: quietLogs(), gameVersion: GAME_VERSION, now, modules: [...coreModules({ gameVersion: GAME_VERSION, now }), probe()] };
     const s = GameSession.create(withPack, SETUP);
-    ok(s.dispatch('probe.place', { entity: 'npc.ferryman', location: FAR }));
+    ok(s.dispatch('probe.place', { entity: 'npc.ferryman', location: FAR })); // an NPC of the missing pack: dormant with it
+    ok(s.dispatch('probe.place', { entity: 'cart.ferry', location: FAR })); // a live entity left in a missing place: a problem
     const payload = s.db.export();
     const { report, session } = GameSession.open({ ...withPack, content: loadContent([quietStoryPack()]) }, payload);
     expect(report.content.missing.map((m) => m.pack_id)).toEqual(['probe_world']);
-    expect(report.problems).toEqual([{ module: 'world', problem: `npc.ferryman is at "${FAR}", which is not loaded` }]);
+    expect(report.problems).toEqual([{ module: 'world', problem: `cart.ferry is at "${FAR}", which is not loaded` }]);
     session.close();
   });
 });

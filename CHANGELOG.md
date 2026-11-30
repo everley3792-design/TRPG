@@ -3,6 +3,39 @@
 All notable changes. Versions follow semantic versioning; the save schema
 version is tracked separately (docs/DATA_SCHEMA.md).
 
+## [0.14.0] — 2026-11-30
+
+Phase 9: the modding platform.
+
+### Added
+- Installable mods: one-file `.arcmod` packages installed from the device,
+  stored beside saves; turn on/off, load order, uninstall, reinstall to
+  update. Changes apply on restart (offered).
+- Resilient loading: a mod with any error is set aside with its report, with
+  every mod that needs it; the game always starts.
+- Reports per mod: status, problems and warnings, definitions it replaces
+  (and whose), texts it rewrites, dependants. Built-in packs listed.
+- Save compatibility: each save lists mods it needs that are missing (or
+  installed but off) and mods that changed; loading without them asks first.
+  Nothing a mod made is deleted when it goes: its people, items, quests and
+  relationships stay dormant and return with it. A player standing in a
+  vanished place is moved to the world's start.
+- Hooks (schema 12): the system-extension API — whitelisted events, payload
+  matching, story conditions and effects, once / cooldown / seeded chance;
+  hooks never trigger hooks. No executable scripts (ADR-0015).
+- Themes as content: Lamplight, Parchment (light), High contrast; mods can
+  add more. Languages come from content: a mod's string table adds a language.
+- Content inspector: packs, load problems, author analysis, dialogue flows.
+- Author analysis: quests nothing starts, dialogues nothing shows, events in
+  unrevealed places, impossible item requirements, quest cycles, missing
+  translations. Core content: zero findings (tested).
+- Tools: `npm run mod:check`, `mod:pack`, `mod:schema` (JSON Schemas for all
+  44 content types and the manifest).
+- Example mod `examples/mods/lakeside_tales`.
+### Changed
+- `verify` treats content of missing packs as dormant, not as a fault.
+- Danger-coloured text derives from the theme (readable on light themes).
+
 ## [0.13.0] — 2026-11-30
 
 Closes the gaps left in Phases 5–7 and delivers Phase 8 (romance).

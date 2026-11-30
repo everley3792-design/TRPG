@@ -1,5 +1,17 @@
 # Release Notes
 
+## 0.14.0 — Mods (2026-11-30, internal)
+
+* Install mods from a file on your phone: new people, places, stories,
+  themes, even languages. Turn them on and off, change their order, read
+  what each one changes.
+* A broken mod never stops the game: it is set aside and the report says why.
+* Your saves are safe: turning a mod off never deletes what it added. Its
+  people and things wait, hidden, until you turn it back on.
+* New looks: a light Parchment theme and a High-contrast theme.
+* For mod makers: an example mod, JSON Schemas for your editor, and checks
+  that find quests nothing starts and dialogue nobody can reach.
+
 ## 0.13.0 — Company, a home, and someone to come home to (2026-11-30, internal)
 
 * Bring a friend. Corin, Liesl, Ines, Nell, Brannagh, Kestrel and Isaura

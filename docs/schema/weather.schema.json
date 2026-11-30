@@ -1,0 +1,86 @@
+{
+  "title": "ARCANA content file: weather",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "type": {
+      "type": "string",
+      "const": "weather"
+    },
+    "definitions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+          },
+          "name_key": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)+$"
+          },
+          "description_key": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)+$"
+          },
+          "precipitation": {
+            "type": "string",
+            "enum": [
+              "none",
+              "rain",
+              "snow"
+            ]
+          },
+          "temp_modifier": {
+            "default": 0,
+            "type": "number",
+            "minimum": -30,
+            "maximum": 30
+          },
+          "min_temp": {
+            "type": "number"
+          },
+          "max_temp": {
+            "type": "number"
+          },
+          "travel_multiplier": {
+            "default": 1,
+            "type": "number",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "exposure_rates": {
+            "default": {},
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+            },
+            "additionalProperties": {
+              "type": "number",
+              "minimum": -100,
+              "maximum": 100
+            }
+          },
+          "magical": {
+            "default": false,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "name_key",
+          "description_key",
+          "precipitation"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "type",
+    "definitions"
+  ],
+  "additionalProperties": false
+}

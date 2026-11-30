@@ -1,0 +1,149 @@
+{
+  "title": "ARCANA content file: species",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "type": {
+      "type": "string",
+      "const": "species"
+    },
+    "definitions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+          },
+          "name_key": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)+$"
+          },
+          "description_key": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)+$"
+          },
+          "biology_key": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)+$"
+          },
+          "playable": {
+            "default": true,
+            "type": "boolean"
+          },
+          "lifespan": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000
+          },
+          "maturity_age": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "min_player_age": {
+            "type": "integer",
+            "minimum": 18,
+            "maximum": 1000
+          },
+          "max_player_age": {
+            "type": "integer",
+            "minimum": 18,
+            "maximum": 10000
+          },
+          "attribute_modifiers": {
+            "default": {},
+            "type": "object",
+            "properties": {
+              "str": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "dex": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "con": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "int": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "wis": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "cha": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              }
+            },
+            "additionalProperties": false
+          },
+          "need_multipliers": {
+            "default": {},
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+            },
+            "additionalProperties": {
+              "type": "number",
+              "minimum": 0.25,
+              "maximum": 3
+            }
+          },
+          "temperature_tolerance": {
+            "default": {
+              "cold": 0,
+              "heat": 0
+            },
+            "type": "object",
+            "properties": {
+              "cold": {
+                "type": "number",
+                "minimum": -20,
+                "maximum": 20
+              },
+              "heat": {
+                "type": "number",
+                "minimum": -20,
+                "maximum": 20
+              }
+            },
+            "required": [
+              "cold",
+              "heat"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "name_key",
+          "description_key",
+          "biology_key",
+          "lifespan",
+          "maturity_age",
+          "min_player_age",
+          "max_player_age"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "type",
+    "definitions"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,208 @@
+{
+  "title": "ARCANA content file: enemy",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "type": {
+      "type": "string",
+      "const": "enemy"
+    },
+    "definitions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+          },
+          "name_key": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)+$"
+          },
+          "description_key": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)+$"
+          },
+          "creature_type": {
+            "type": "string",
+            "enum": [
+              "beast",
+              "construct",
+              "humanoid",
+              "spirit",
+              "aberration"
+            ]
+          },
+          "level": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30
+          },
+          "hp": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 999
+          },
+          "ac": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30
+          },
+          "initiative": {
+            "type": "integer",
+            "minimum": -5,
+            "maximum": 15
+          },
+          "attacks": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+                },
+                "name_key": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)+$"
+                },
+                "to_hit": {
+                  "type": "integer",
+                  "minimum": -5,
+                  "maximum": 20
+                },
+                "damage": {
+                  "type": "string",
+                  "pattern": "^\\d{1,2}d(4|6|8|10|12|20)([+-]\\d{1,2})?$"
+                },
+                "damage_type": {
+                  "type": "string",
+                  "enum": [
+                    "slashing",
+                    "piercing",
+                    "bludgeoning",
+                    "fire",
+                    "cold",
+                    "poison",
+                    "arcane"
+                  ]
+                },
+                "applies": {
+                  "type": "object",
+                  "properties": {
+                    "condition": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+                    },
+                    "chance": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    }
+                  },
+                  "required": [
+                    "condition",
+                    "chance"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "id",
+                "name_key",
+                "to_hit",
+                "damage",
+                "damage_type"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "resistances": {
+            "default": {},
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "enum": [
+                "slashing",
+                "piercing",
+                "bludgeoning",
+                "fire",
+                "cold",
+                "poison",
+                "arcane"
+              ]
+            },
+            "additionalProperties": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 2
+            }
+          },
+          "temperament": {
+            "type": "string",
+            "enum": [
+              "aggressive",
+              "cowardly",
+              "relentless"
+            ]
+          },
+          "experience": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "loot": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "item": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+                },
+                "chance": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "quantity": {
+                  "default": 1,
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "item",
+                "chance"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "name_key",
+          "description_key",
+          "creature_type",
+          "level",
+          "hp",
+          "ac",
+          "initiative",
+          "attacks",
+          "temperament",
+          "experience"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "type",
+    "definitions"
+  ],
+  "additionalProperties": false
+}
