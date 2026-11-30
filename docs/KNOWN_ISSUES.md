@@ -48,10 +48,13 @@
 | K44 | Magic covers 8 of the 19 disciplines in the brief (Arcane, Elemental, Healing, Illusion, Rune, Enchantment, Summoning, Necromancy) with 17 spells; no spell research or creation, no NPC casters, no area spells beyond "every foe" | Breadth, not depth: the rules take any number of spells | Content (mods can add disciplines and spells) |
 | K45 | Main story Act III is not written; the bell's choice (STORY_BELL) has no consequence yet | The story stops after Act II with a teaser | Content |
 | K46 | Accessibility checked by contrast calculation and touch-target audit, not with a screen reader on a device | Real TalkBack behaviour unknown | TODO #1 |
-| K47 | Scene texts are written in Chinese first: the English build shows Chinese for untranslated lines (counted in docs/TRANSLATION_TODO.md) | English players see mixed languages in new content | Translate in batches |
-| K48 | Content volume is far from Degrees of Lewdity: 25 chance happenings, 15 romance routes of 4 scenes plus one intimate scene each, the first day, three side quests, Acts I–II | The world repeats sooner than intended | A content batch every release (season + place packs) |
+| K47 | Scenes are written in Traditional Chinese first: in English, 406 untranslated scene texts show the Chinese (listed in docs/TRANSLATION_TODO.md) | English play is mixed-language in scenes | Translate before 1.0 |
+| K48 | 0.18 content volume: one main-story chapter, 16 heroine meetings, 16 spark/confession/evening/intimacy sets, 31 chance happenings; no side quests yet | Story runs out after Chapter One | 0.19–0.26 per docs/ROADMAP.md |
 | K49 | Name lists for character creation live in the interface (not content): mods cannot add names yet | | Move to content |
 | K50 | Stress has no dedicated relief activities beyond sleep, rest, company, dates, baths and passing exams; no therapy, hobbies or club-based relief yet | | Clubs and hobbies as relief |
 | K51 | Haptics, the hardware back button closing an open sheet, and the sticky HUD under a real status bar were verified in headless Chromium only, not on a device | Feel and edge cases on Android unknown | TODO #1 |
-| K52 | Bag and people search need the on-screen keyboard (the only text entry left); they appear only for lists longer than six | | By design |
+| K52 | ~~Bag and people search needed the keyboard~~ — removed in 0.18.0: the name is the only free-text field (ROADMAP decision); lists use tabs, shelves and sort | | — |
 | K53 | The HUD shows money only in full mode; in minimal mode money is on the Bag tab | One extra tap | Setting |
+
+| K54 | Saves from 0.17.0 and earlier belong to the old world and are refused (marked in the save list) | Old progress cannot continue | By design (ADR-0019) |
+| K55 | NPC simulation costs ~0.19 ms per NPC per in-game hour with 59 NPCs (all ordinary); the 30-day test budget was raised in proportion | Long waits take longer on slow phones | Profile on device (TODO #1); promote only story-relevant NPCs |

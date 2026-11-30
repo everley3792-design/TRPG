@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import type { ConditionDef, ItemDef } from '../../kernel/content/schema';
 import type { InventoryView } from '../../kernel/modules/inventory/inventory.module';
-import { Button, Chip, Chips, Confirm, EmptyState, Loading, Meter, SearchField, TopBar } from '../components';
+import { Button, Chip, Chips, Confirm, EmptyState, Loading, Meter, TopBar } from '../components';
 import { useT } from '../i18n';
 import { Icon, type IconName } from '../icons';
 import { useServices } from '../kernel-context';
@@ -27,7 +27,6 @@ export function InventoryScreen(_props: { onBack: () => void }) {
   const [conds, setConds] = useState<{ def: ConditionDef }[]>([]);
   const [cat, setCat] = useState<Cat>('all');
   const [sort, setSort] = useState<Sort>('name');
-  const [q, setQ] = useState('');
   const [focus, setFocus] = useState<string | null>(null);
   const [discarding, setDiscarding] = useState<ItemDef | null>(null);
   const load = async () => {
@@ -49,14 +48,12 @@ export function InventoryScreen(_props: { onBack: () => void }) {
     return c;
   }, [inv]);
   const shown = useMemo(() => {
-    const needle = q.trim().toLowerCase();
     return (inv?.items ?? [])
       .filter((x) => cat === 'all' || CAT_OF(x.item) === cat)
-      .filter((x) => !needle || t(x.item.name_key).toLowerCase().includes(needle))
       .sort((a, b) => sort === 'weight' ? b.item.weight * b.quantity - a.item.weight * a.quantity
         : sort === 'value' ? b.item.value - a.item.value
           : t(a.item.name_key).localeCompare(t(b.item.name_key)));
-  }, [inv, cat, sort, q]);
+  }, [inv, cat, sort]);
 
   if (!inv) return <main class="screen"><TopBar title={t('ui.inventory.title')} /><Loading /></main>;
   return (
@@ -91,7 +88,6 @@ export function InventoryScreen(_props: { onBack: () => void }) {
         <p class="eyebrow">{t('ui.inventory.carried')}</p>
         <Chips label={t('ui.inventory.category')} value={cat} onChange={(c) => { setCat(c); setFocus(null); }}
           options={(['all', 'supplies', 'gear', 'books', 'materials', 'other'] as const).filter((c) => c === 'all' || counts[c] > 0).map((c) => ({ id: c, label: t(`ui.inventory.cat.${c}`), count: counts[c] }))} />
-        {inv.items.length > 6 && <SearchField value={q} onInput={setQ} label={t('ui.inventory.search')} />}
         {inv.items.length > 1 && (
           <div class="sort-row">
             <Icon name="sort" size={16} />

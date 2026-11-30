@@ -1,5 +1,19 @@
 # Release Notes
 
+## 0.18.0 — Seamist City (2026-11-30, internal)
+
+* A new world. You step off the red line at University Station on your first
+  morning at St. Laurent, a university of magic in a misty port city where
+  people take the metro, check their phones, and argue about rent.
+* Ride the metro, the night bus or the ferry — each has a fare and hours.
+* Sixteen women to meet, from the student-union treasurer to the night
+  librarian in the restricted stacks; each has her own life, schedule,
+  secrets and pace.
+* The opening ceremony ends with a thirteenth bell that should not exist, and
+  a boy next to you disappears in the fog. Chapter One follows the trail.
+* Old saves belong to the old world and cannot be loaded; start a new one.
+* Most new scenes are written in Traditional Chinese; English is in progress.
+
 ## 0.17.0 — A new face (2026-11-30, internal)
 
 * The whole game has been redrawn. Your time, the weather, your purse, your

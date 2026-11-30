@@ -3,11 +3,11 @@ import type { GameSession } from '../../src/kernel/session';
 import { HERO, loadContent, newSession, ok } from '../helpers';
 import { advance, L, meet, play, sys, travel, until, where } from '../play';
 
-const THEA = 'npc.thea_marlowe';
-const TAMSIN = 'npc.tamsin_orrel';
-const NELL = 'npc.nell_corrigan';
-const ISAURA = 'npc.isaura_venn';
-const YSOLDE = 'npc.ysolde_varrick';
+const THEA = 'npc.serena_vesper'; // quick, not exclusive
+const TAMSIN = 'npc.agnes_moreau'; // not at work
+const NELL = 'npc.chloe_sterling'; // quick, not exclusive
+const ISAURA = 'npc.kyra_vance'; // exclusive
+const YSOLDE = 'npc.auntie_huang'; // the South Hall warden
 type Vars = Record<'affection' | 'trust' | 'familiarity' | 'attraction' | 'respect', number>;
 type View = { state: string; warmth: string; ready: boolean; next: string | null; unavailable: string | null; invited: boolean; coolingOff: boolean; boundaries: string[]; dates: number; level: string };
 const session = async (seed: string, rules: Record<string, unknown> = {}, story = false) => {
@@ -52,10 +52,10 @@ describe('romance: she decides', () => {
     expect(view(s, THEA)).toMatchObject({ next: 'courting', ready: true, warmth: 'ready' });
     withHer(s, THEA);
     const offers = s.query<{ dialogue: string }[]>('story.offers', { npc: THEA }).map((o) => o.dialogue);
-    expect(offers).toContain('dialogue.romance.thea.spark');
-    ok(s.dispatch('story.start', { dialogue: 'dialogue.romance.thea.spark' }));
+    expect(offers).toContain('dialogue.romance.serena.spark');
+    ok(s.dispatch('story.start', { dialogue: 'dialogue.romance.serena.spark' }));
     expect(play(s, ['warm'])).toEqual(['warm']);
-    expect(s.query('story.seen', { key: 'dialogue.romance.thea.spark:yes' })).toBe(1);
+    expect(s.query('story.seen', { key: 'dialogue.romance.serena.spark:yes' })).toBe(1);
     expect(state(s, THEA)).toBe('courting');
     expect(s.query<{ text_key: string }[]>('story.chronicle').map((e) => e.text_key)).toContain('chronicle.romance_courting');
     expect(s.query<{ type: string }[]>('memory.of', { owner: THEA, subject: 'player' }).map((m) => m.type)).toContain('romance.courting');
@@ -68,9 +68,9 @@ describe('romance: she decides', () => {
     warm(s, THEA, { attraction: 16, familiarity: 22 }); // drawn, but not fond enough yet
     expect(state(s, THEA)).toBe('noticed');
     withHer(s, THEA);
-    ok(s.dispatch('story.start', { dialogue: 'dialogue.romance.thea.spark' }));
+    ok(s.dispatch('story.start', { dialogue: 'dialogue.romance.serena.spark' }));
     play(s, ['warm']);
-    expect(s.query('story.seen', { key: 'dialogue.romance.thea.spark:notyet' })).toBe(1);
+    expect(s.query('story.seen', { key: 'dialogue.romance.serena.spark:notyet' })).toBe(1);
     expect(state(s, THEA)).toBe('noticed');
   });
 
@@ -151,7 +151,7 @@ describe('romance: boundaries and who is never romanceable', () => {
     expect(err(s.dispatch('romance.flirt', { npc: TAMSIN }))).toBe('romance.not_at_work');
   });
 
-  it('the housemistress, an authority over students, is never open to romance; nor is anyone when romance is off', async () => {
+  it('the hall warden, an authority over students, is never open to romance; nor is anyone when romance is off', async () => {
     const s = await session('ysolde');
     withHer(s, YSOLDE); introduce(s, YSOLDE);
     warm(s, YSOLDE, { affection: 80, attraction: 80, trust: 80, familiarity: 80 });
@@ -174,7 +174,7 @@ describe('romance: boundaries and who is never romanceable', () => {
     ok(s.dispatch('romance.ask', { npc: NELL, step: 'courting' }));
     expect(state(s, NELL)).toBe('courting');
     expect(err(s.dispatch('romance.ask', { npc: NELL, step: 'dating' }))).toBe('romance.content_setting');
-    expect(s.query<{ dialogue: string }[]>('story.offers', { npc: NELL }).map((o) => o.dialogue)).not.toContain('dialogue.romance.nell.confess');
+    expect(s.query<{ dialogue: string }[]>('story.offers', { npc: NELL }).map((o) => o.dialogue)).not.toContain('dialogue.romance.chloe.confess');
   });
 
   it('exclusive partners expect to be the only one', async () => {
@@ -189,7 +189,7 @@ describe('romance: boundaries and who is never romanceable', () => {
     const trust = () => s.query<{ values: Vars }>('relationships.get', { from: ISAURA, to: 'player' }).values.trust;
     const t0 = trust();
     advance(s, 3 * day);
-    expect(trust()).toBeLessThan(t0); // Isaura is exclusive; Nell is not
+    expect(trust()).toBeLessThan(t0); // Kyra is exclusive; Chloe is not
     expect(s.query<{ type: string }[]>('memory.of', { owner: ISAURA, subject: 'player' }).map((m) => m.type)).toContain('romance.not_the_only_one');
     expect(s.query<{ type: string }[]>('memory.of', { owner: NELL, subject: 'player' }).map((m) => m.type)).not.toContain('romance.not_the_only_one');
     for (let d = 0; d < 40 && state(s, ISAURA) === 'dating'; d++) advance(s, day);
@@ -212,24 +212,29 @@ describe('romance: partners and quiet evenings', () => {
       const midday = s.dispatch('romance.together', { npc: NELL });
       expect(midday.ok).toBe(false);
       // A home of your own; walk there together in the evening.
-      sys(s, 'inventory.adjust_money', { entity: 'player', delta: 1500, reason: 'test' });
-      travel(s, 'lowmere.lakeside_cottage');
-      ok(s.dispatch('housing.buy', { residence: 'residence.lakeside_cottage' }));
+      sys(s, 'inventory.adjust_money', { entity: 'player', delta: 2_800_000, reason: 'test' });
+      travel(s, 'lake.manor');
+      ok(s.dispatch('housing.buy', { residence: 'residence.lake_manor' }));
       until(s, 18);
       withHer(s, NELL);
+      for (const n of s.query<{ id: string }[]>('needs.values', { entity: NELL })) sys(s, 'needs.adjust', { entity: NELL, need: n.id, delta: 100, reason: 'test' }); // fresh for the ride
       ok(s.dispatch('party.invite', { npc: NELL }));
-      travel(s, 'lowmere.lakeside_cottage');
-      until(s, 20);
-      expect(where(s, NELL)).toBe(L('lowmere.lakeside_cottage'));
+      travel(s, 'lake.manor');
+      const hour = s.query<{ hour: number }>('clock.now').hour;
+      if (hour < 20 && hour >= 6) until(s, 20); // (a long ride may already have brought the evening)
+      expect(where(s, NELL)).toBe(L('lake.manor'));
       const r = ok(s.dispatch<{ willing: boolean; mature: boolean; text_key: string; scene: string | null }>('romance.together', { npc: NELL }));
       expect(r).toMatchObject({ willing: true, mature: level === 'mature', text_key: level === 'mature' ? 'romance.together.mature' : 'romance.together.evening' });
-      // Nell's own scene opens at the mature setting (with its consent beat); answer it.
-      if (level === 'mature') { expect(r.scene).toBe('dialogue.intimacy.nell'); expect(s.query<{ dialogue: string } | null>('story.active')?.dialogue).toBe('dialogue.intimacy.nell'); play(s, ['ask']); }
+      // Her own scene opens: a quiet evening, or at the mature setting the intimacy scene with its consent beat; answer it.
+      const scene = level === 'mature' ? 'dialogue.intimacy.chloe' : 'dialogue.evening.chloe';
+      expect(r.scene).toBe(scene);
+      expect(s.query<{ dialogue: string } | null>('story.active')?.dialogue).toBe(scene);
+      play(s, ['yes']);
       expect(s.query('story.active')).toBeNull();
       // Another night, worn out, she says not tonight — and that is the end of it for tonight.
       advance(s, day - 120);
       until(s, 20);
-      sys(s, 'world.place', { entity: NELL, location: L('lowmere.lakeside_cottage') });
+      sys(s, 'world.place', { entity: NELL, location: L('lake.manor') });
       sys(s, 'activities.set', { entity: NELL, activity: 'activity.npc.leisure' }); // up, but done in
       sys(s, 'needs.adjust', { entity: NELL, need: 'need.energy', delta: -100, reason: 'test' });
       const tired = ok(s.dispatch<{ willing: boolean; text_key: string }>('romance.together', { npc: NELL }));

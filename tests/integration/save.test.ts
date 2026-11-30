@@ -41,7 +41,7 @@ describe('save and load', () => {
     arc[arc.length - 1] = arc[arc.length - 1]! ^ 0xff; // bit rot in the newest generation
     const res = await engine.load('s');
     expect(res.recoveredFrom).toBe('bak');
-    expect(res.snapshot.clock.minuteOfEpoch).toBe(360);
+    expect(res.snapshot.clock.minuteOfEpoch).toBe(460);
     const list = await engine.listSaves();
     expect(list.find((x) => x.slot === 's')?.status).toBe('ok'); // listing uses the meta cache…
     storage.files.delete('saves/s.meta.json');
@@ -59,7 +59,7 @@ describe('save and load', () => {
     expect(storage.files.get('saves/s.arc')).toEqual(original);
     const res = await engine.load('s');
     expect(res.recoveredFrom).toBeUndefined();
-    expect(res.snapshot.clock.minuteOfEpoch).toBe(360);
+    expect(res.snapshot.clock.minuteOfEpoch).toBe(460);
   });
 
   it('recovers when interrupted between "main → backup" and "tmp → main"', async () => {
@@ -72,7 +72,7 @@ describe('save and load', () => {
     expect(storage.files.has('saves/s.arc')).toBe(false);
     const res = await engine.load('s');
     expect(res.recoveredFrom).toBe('bak');
-    expect(res.snapshot.clock.minuteOfEpoch).toBe(360);
+    expect(res.snapshot.clock.minuteOfEpoch).toBe(460);
   });
 
   it('reports a slot as corrupt when no generation verifies, and NOT_FOUND for empty slots', async () => {
@@ -86,7 +86,7 @@ describe('save and load', () => {
 
   it('refuses a well-formed envelope whose payload is not a database', async () => {
     const { engine, storage } = await newEngine();
-    const { bytes } = await encodeSave({ gameVersion: '0.1.0', schemaVersion: 1, slot: 'y', kind: 'manual', label: '', savedAt: '', worldMinute: 0, worldDateLabel: '', playtimeSeconds: 0, content: [] }, new TextEncoder().encode('definitely not sqlite'));
+    const { bytes } = await encodeSave({ gameVersion: '0.18.0', schemaVersion: 1, slot: 'y', kind: 'manual', label: '', savedAt: '', worldMinute: 0, worldDateLabel: '', playtimeSeconds: 0, content: [] }, new TextEncoder().encode('definitely not sqlite'));
     storage.files.set('saves/y.arc', bytes);
     await expect(engine.load('y')).rejects.toMatchObject({ code: 'CORRUPT_SAVE' });
   });
@@ -101,7 +101,7 @@ describe('save and load', () => {
     const slots = (await engine.listSaves()).map((s) => s.slot).sort();
     expect(slots).toEqual([...AUTOSAVE_SLOTS]);
     const auto1 = await engine.load('auto_1');
-    expect(auto1.snapshot.clock.minuteOfEpoch).toBe(360 + 40); // overwritten by the 4th autosave
+    expect(auto1.snapshot.clock.minuteOfEpoch).toBe(460 + 40); // overwritten by the 4th autosave
   });
 
   it('exports and imports a save file between installations', async () => {
@@ -114,7 +114,7 @@ describe('save and load', () => {
     const b = await newEngine(new MemoryStorage());
     await b.engine.importSave('imported', file);
     const res = await b.engine.load('imported');
-    expect(res.snapshot.clock.minuteOfEpoch).toBe(437);
+    expect(res.snapshot.clock.minuteOfEpoch).toBe(537);
     await expect(b.engine.importSave('bad', new Uint8Array([1, 2, 3]))).rejects.toMatchObject({ code: 'CORRUPT_SAVE' });
   });
 
@@ -135,8 +135,8 @@ describe('save and load', () => {
     await engine.newGame(SETUP);
     const ops = [engine.dispatch('clock.advance', advance(1)), engine.save('c'), engine.dispatch('clock.advance', advance(1)), engine.save('d')];
     await Promise.all(ops);
-    expect((await engine.load('c')).snapshot.clock.minuteOfEpoch).toBe(361);
-    expect((await engine.load('d')).snapshot.clock.minuteOfEpoch).toBe(362);
+    expect((await engine.load('c')).snapshot.clock.minuteOfEpoch).toBe(461);
+    expect((await engine.load('d')).snapshot.clock.minuteOfEpoch).toBe(462);
   });
 });
 

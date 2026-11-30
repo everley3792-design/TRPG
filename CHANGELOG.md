@@ -3,6 +3,50 @@
 All notable changes. Versions follow semantic versioning; the save schema
 version is tracked separately (docs/DATA_SCHEMA.md).
 
+## [0.18.0] — 2026-11-30
+
+The world reset (docs/ROADMAP.md R1–R5, docs/WORLD_BIBLE.md, ADR-0019). Every
+line of old setting text, every old place and every old NPC is gone; the game
+now takes place in Seamist City and at St. Laurent University of Arcane &
+Applied Sciences. Saves from 0.17.0 and earlier are **refused** (they belong to
+the old world); save schema stays 14, fixture v0.18.0 added.
+
+### Added
+- Seamist City: 10 regions, 72 places (campus, University District, Central,
+  Old Port, Rust Tooth, Starlight Hill, Mirror Lake, the Mist Belt, the sea and
+  the ruins below), a calendar with the Confluence epoch, the Seamist dollar
+  (元), two climates and seven weathers.
+- Transit: metro, night bus and ferry legs alongside walking, each with a fare
+  and service hours (which may run past midnight); fares are charged per leg;
+  closed or unaffordable legs are shown and disabled; a walking route is used
+  when the player cannot pay.
+- People: 59 NPCs — 16 adult heroines (12 on campus, 4 in town) with
+  secrets, values, likes, boundaries and romance pace, and 43 supporting
+  characters (shopkeepers, staff, faction figures). Schedules are normalised
+  for sleep, washing, meals and social time; 31 social ties; 6 factions.
+- Creation: 13 peoples and 9 backgrounds; the name is the single free-text
+  field in the game (with suggestions and a roll button kept).
+- University: 8 departments, 15 courses, 11 clubs, 4 research projects,
+  3 qualifications; tuition 28,000 元 a term, at most 12 credits.
+- Life: 91 items, 13 shops, 10 jobs, 6 homes (rent or buy), 13 recipes,
+  3 crops, 7 harvest tables, 9 encounters and 10 enemies.
+- Magic: 8 disciplines and 17 spells rewritten for the new world; six books.
+- Story (Traditional Chinese first): the arrival on the red line, the opening
+  ceremony and the thirteenth bell, North Hall and three roommates, course
+  week; Chapter One of the main story ("The Thirteenth Bell": the forum post,
+  Jay's return, Agnes in the restricted stacks, Elena and the drowned bell);
+  meetings for the heroines; romance sparks and confessions; quiet evenings
+  and intimacy scenes (consent beat, fade to black); 28 random events.
+
+### Changed
+- Engine: `WORLD_ERA = 0.18.0`; loading an older save fails with
+  `INCOMPATIBLE_SAVE {legacy: true}` and the save list marks it.
+- Scene text keeps its line breaks on screen.
+
+### Removed
+- All pre-0.18 content: Aetherion, Lowmere, Thornwood, the Undercroft, their
+  people, quests and stories (Acts I–II, side quests).
+
 ## [0.17.0] — 2026-11-30
 
 The visual overhaul (docs/UI_AUDIT.md, ADR-0018). No gameplay, kernel or

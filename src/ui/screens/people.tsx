@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'preact/hooks';
 import type { CheckOutcome } from '../../kernel/modules/dice/dice.module';
 import type { InventoryView } from '../../kernel/modules/inventory/inventory.module';
 import { DiceCard } from '../components/dice';
-import { Badge, Chips, Confirm, EmptyState, Loading, SearchField, Tabs, TopBar } from '../components';
+import { Badge, Chips, Confirm, EmptyState, Loading, Tabs, TopBar } from '../components';
 import { Icon } from '../icons';
 import { useT, type Translate } from '../i18n';
 import { useServices } from '../kernel-context';
@@ -37,7 +37,6 @@ export function PeopleScreen(props: { onBack: () => void; onPerson: (id: string)
   const [people, setPeople] = useState<KnownPerson[] | null>(null);
   const [romance, setRomance] = useState<Record<string, string>>({});
   const [filter, setFilter] = useState<PeopleFilter>('all');
-  const [q, setQ] = useState('');
   useEffect(() => {
     kernel.api.query<KnownPerson[]>('social.people').then(setPeople).catch(fail);
     kernel.api.query<{ npc: string; state: string }[]>('romance.all').then((r) => setRomance(Object.fromEntries(r.map((x) => [x.npc, x.state])))).catch(() => undefined);
@@ -45,17 +44,15 @@ export function PeopleScreen(props: { onBack: () => void; onPerson: (id: string)
   const seeing = (id: string) => ['courting', 'dating', 'partners'].includes(romance[id] ?? '');
   const test: Record<PeopleFilter, (p: KnownPerson) => boolean> = { all: () => true, here: (p) => p.here, close: (p) => CLOSE.includes(p.attitude), heart: (p) => seeing(p.id) };
   const shown = useMemo(() => {
-    const needle = q.trim().toLowerCase();
-    return (people ?? []).filter(test[filter]).filter((p) => !needle || `${t(p.name_key)} ${t(p.epithet_key)}`.toLowerCase().includes(needle))
+    return (people ?? []).filter(test[filter])
       .sort((a, b) => Number(b.here) - Number(a.here) || t(a.name_key).localeCompare(t(b.name_key)));
-  }, [people, filter, q, romance]);
+  }, [people, filter, romance]);
   if (!people) return <main class="screen"><TopBar title={t('ui.people.known_title')} /><Loading /></main>;
   return (
     <main class="screen people-screen">
       <TopBar title={t('ui.people.known_title')} />
       {people.length === 0 ? <EmptyState icon="people" title={t('ui.people.known_none')} hint={t('ui.people.known_none_hint')} /> : (
         <>
-          {people.length > 6 && <SearchField value={q} onInput={setQ} label={t('ui.people.search')} />}
           <Chips label={t('ui.people.filter')} value={filter} onChange={setFilter}
             options={(['all', 'here', 'close', 'heart'] as const).map((f) => ({ id: f, label: t(`ui.people.filter.${f}`), count: people.filter(test[f]).length }))} />
           {shown.length === 0 ? <EmptyState icon="search" title={t('ui.people.no_match')} /> : (
