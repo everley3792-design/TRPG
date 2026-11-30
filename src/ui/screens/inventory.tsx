@@ -65,6 +65,7 @@ export function InventoryScreen(props: { onBack: () => void }) {
                 <div class="row wrap">
                   {item.consumable && <button class="btn compact" disabled={busy} onClick={() => act('inventory.use', { item: item.id }, (r) => notify('info', `${t('ui.inventory.used', { item: t(item.name_key) })}${Number(r['healed']) > 0 ? ' ' + t('ui.inventory.healed', { hp: r['healed']! }) : ''}`))}>{t('ui.inventory.use')}</button>}
                   {item.equipment && <button class="btn compact" disabled={busy} onClick={() => act('inventory.equip', { item: item.id })}>{t('ui.inventory.equip')}</button>}
+                  {item.teaches_spell && <button class="btn compact" disabled={busy} onClick={() => act('magic.study', { item: item.id }, (r) => notify('info', t(r['learned'] ? 'ui.magic.studied' : 'ui.magic.study_more', { minutes: Number(r['minutes']) })))}>{t('ui.magic.study')}</button>}
                   {item.bound ? <span class="tag warn">{t('ui.inventory.bound')}</span>
                     : <button class="btn compact danger" disabled={busy} onClick={() => act('inventory.discard', { item: item.id, quantity: 1 })}>{t('ui.inventory.discard')}</button>}
                 </div>

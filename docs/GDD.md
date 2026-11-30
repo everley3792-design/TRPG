@@ -133,21 +133,55 @@ Combat drills; 06–21), Glass Gardens (Magical Biology; 08–18).
 * **Level-1 balance** (ADR-0010): construct ≈23% for an armed scholar, ≈98%
   for a duelist; lurker ≈43% for a duelist, ≈65% armoured, ≈2% for a scholar.
 
-## Realised systems
+## Magic (Phase 10)
+
+**Source.** Aether seeps into Elyndra through the seam of the Mended Sky — thicker
+at the Moonwell and in the Glass Gardens (places tagged `aether`) and in the
+sky-weather called an *aether glimmer*.
+
+**Channel and capacity.** Every person has a *wellspring*: 4 + 2 per level + 2 ×
+the best of INT/WIS/CHA modifiers, plus a focus (wand, staff, mantle). It refills
+about 1 an hour awake and 3 asleep, doubled where aether is thick. Emptying it
+leaves the caster *spent* (−1 to checks, tiring faster) until a quarter returns.
+
+**Construction and activation.** A spell is a shape. Casting is a check with the
+discipline's attribute and skill against the spell's DC (place +2, hindering
+weather −2, focus +n, conditions apply). Critical success: full strength, double
+dice. Success: full. Partial: half strength; held conditions do not take.
+Failure: nothing, half the mana lost. Critical failure: nothing, full mana and
+extra burnt, and *backlash* (damage, often aether burn).
+
+**Maintenance and interference.** Spells held by *concentration* are one at a
+time; a new one ends the old, and taking damage calls for a CON check (DC 10 or
+half the damage). Targets may *resist* (d20 + their level against the caster's
+save DC: 8 + attribute + skill + focus): damage halves, conditions fail.
+
+**Disciplines** (content; mods add more): Arcane Theory (bolts, wards, light),
+Elemental Magic (fire and frost; weather matters), Healing (mending, purging,
+rest), Illusion (veils and fears), Rune Magic (glyphs that hold), Enchantment
+(edges and steady hands), Summoning (a familiar for the fight; needs an aether
+mote), Necromancy (drains life; *corrupting* — at 5 corruption the caster bears a
+grave pallor; it fades one a week). The academy does not teach necromancy.
+
+**Learning.** Classes (attending the first session teaches the introductory
+spells; passing the exam the next), books (study: a check and an hour and a half
+or more; needs the skill at level − 1 and any spell it builds on), mentors
+(Seren: fire; Lysande: mending), research (ward glyphs, moonpetals), and loot
+(the Grey Codex from the Hollow Warden).
+
+## Realised systems (0.15.0)
 
 | System | State |
 |---|---|
-| World time & calendar | Implemented (authoritative clock, boundary events) |
-| World flags | Implemented (declared, typed, owned) |
-| Rules & presets | Implemented: Balanced Adventure (recommended), Story, Survival; needs master switch, pace (0.25×–2×), per-need switches |
-| Needs | Implemented: Nourishment, Hydration, Rest, Energy, Hygiene |
-| Activities | Implemented: wait, sleep (incl. until rested), sit and rest, refectory meals (06–09, 11–14, 17–20), drink, wash; walking while travelling |
-| Weather | Implemented: Veyra Highlands climate for both regions; clear, overcast, lake fog, rain, storm, snow, aether glimmer; daily and seasonal temperature; exposure outdoors; travel slowdown |
-| Character creation | Implemented: 4 peoples, 6 backgrounds, point buy or 4 presets, name and age, explicit adulthood; female player character |
-| D20 & skills | Implemented: 36 skills, checks with transparent breakdown, practice activities (library research and history, yard drills, gardening) with experience scaled by outcome, self-study cap at Proficient |
-| Items & shops | Implemented: 20 items, 3 shops open by keeper schedule (fish stall, tavern bar, outfitter), money, encumbrance, background kits |
-| Conditions | Implemented: weakness, exhaustion (from critical needs), battered, poison, curse (persistent); bleeding, burning, freezing, paralysis, fear, charm, blindness (combat) |
-| Combat & progression | Implemented: turn-based fights with transparent rolls, stamina manoeuvres, auto mode, training construct, lakeshore ambush, rescue or permanent death, levels 1–20, attribute increases |
-| NPCs | Implemented: 9 residents and staff with weekday/rest-day schedules, walking between places, four simulation levels; shown to strangers by role, never by name |
-| Locations & travel | Implemented: 2 regions, 15 locations, walking travel along the cheapest known route, hidden places, visit history, region map |
-| Everything else in Parts 4–18 | Planned — see ROADMAP.md |
+| Time, calendar, flags, rules | Implemented; rule presets; romance and content settings |
+| Needs, activities, weather | Implemented; Veyra Highlands climate; exposure; aether glimmer |
+| Character creation, D20, skills | 4 peoples, 6 backgrounds, point buy or presets, 36 skills, transparent checks, practice and instruction |
+| Items, shops, economy | 100+ items, 8 shops by keeper schedule, supply- and reputation-driven prices, NPC customers |
+| Conditions, combat | Persistent and combat conditions; turn-based fights; companions; summons; spells; rescue or permanent death |
+| Magic | 8 disciplines, 17 spells, wellspring, concentration, resistance, backlash, corruption, books, foci, course-taught spells |
+| NPCs | 18 people with schedules, free will, needs, memories, relationships, gossip, NPC–NPC romance; four simulation levels |
+| Story | Dialogue, events, quests, chronicle; first week, main story Acts I–II, 3 side quests, 12 romance routes |
+| Academy | 9 courses, exams, clubs, research, qualifications (no year levels) |
+| Life | Jobs, missed shifts, rented and owned homes, households, cooking, crafting, alchemy, farming, gathering |
+| World | 3 regions + 2 dungeons (barrow, drowned undercroft), factions, ecosystems |
+| Mods | `.arcmod` packages, manager, hooks, themes, languages, inspector, tools |

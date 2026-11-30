@@ -86,7 +86,8 @@
                     "fire",
                     "cold",
                     "poison",
-                    "arcane"
+                    "arcane",
+                    "necrotic"
                   ]
                 },
                 "applies": {
@@ -131,7 +132,8 @@
                 "fire",
                 "cold",
                 "poison",
-                "arcane"
+                "arcane",
+                "necrotic"
               ]
             },
             "additionalProperties": {

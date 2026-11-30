@@ -3,6 +3,39 @@
 All notable changes. Versions follow semantic versioning; the save schema
 version is tracked separately (docs/DATA_SCHEMA.md).
 
+## [0.15.0] — 2026-11-30
+
+Phase 10: magic, content expansion, polish.
+
+### Added — magic (schema 13)
+- The wellspring (mana), refilled by time, faster asleep and where aether is
+  thick; exhaustion when emptied.
+- 8 disciplines and 17 spells (bolts, wards, volleys, fire, frost, mending,
+  purging, rest, veils, phantasms, glyphs, binding, edges, steady hands, a
+  summoned familiar, a necromantic drain): every Part 6.4 field, as content.
+- Casting is a transparent D20 check: strength and price by outcome,
+  backlash on critical failure, resistance saves, concentration that damage
+  can break, components, cooldowns, weather and place modifiers, corruption.
+- In fights: a Cast menu, spell targets, summoned allies; auto mode heals
+  with spells and casts when the weapon is unlikely to land.
+- Learning: first class of a magic course (core hooks), passing its exam,
+  books (study checks with real prerequisites), mentors (Seren, Lysande),
+  research, and the Grey Codex.
+- Spellbook screen; mana on the character sheet; Study in the inventory.
+### Added — content
+- Equipment: wand, staff, aetherweave mantle (foci), spear, hand axe, chain
+  shirt; the library counter and Holt's forge.
+- Creatures: glass moths, the ash wraith (shrugs off steel), an aether
+  familiar.
+- Side quests: *Moths in the Glasshouse*, *Seren's Volatile Notes*, *Ash on
+  the Charcoal Road*.
+### Changed
+- Accessibility: muted and faint text now ≥ 4.5:1 on every surface of every
+  core theme (faint was 2.3–3.7); touch targets ≥ 44 px; visible focus on
+  every focusable element; past dialogue lines more legible.
+- NPC tick: the household and the party are read once per pass.
+- Android: the mod picker accepts files Android types as octet-stream.
+
 ## [0.14.0] — 2026-11-30
 
 Phase 9: the modding platform.

@@ -174,6 +174,10 @@
         {
           "item": "item.aether_mote",
           "chance": 1.0
+        },
+        {
+          "item": "item.grey_codex",
+          "chance": 1.0
         }
       ]
     },
@@ -241,6 +245,89 @@
         {
           "item": "item.aether_mote",
           "chance": 1.0
+        }
+      ]
+    },
+    {
+      "id": "enemy.aether_familiar",
+      "name_key": "enemy.aether_familiar.name",
+      "description_key": "enemy.aether_familiar.desc",
+      "creature_type": "spirit",
+      "level": 2,
+      "hp": 9,
+      "ac": 13,
+      "initiative": 3,
+      "attacks": [
+        {
+          "id": "attack.aether_familiar.spark_bite",
+          "name_key": "attack.aether_familiar.spark_bite",
+          "to_hit": 4,
+          "damage": "1d6+1",
+          "damage_type": "arcane"
+        }
+      ],
+      "temperament": "relentless",
+      "experience": 0
+    },
+    {
+      "id": "enemy.ash_wraith",
+      "name_key": "enemy.ash_wraith.name",
+      "description_key": "enemy.ash_wraith.desc",
+      "creature_type": "spirit",
+      "level": 3,
+      "hp": 15,
+      "ac": 12,
+      "initiative": 2,
+      "attacks": [
+        {
+          "id": "attack.ash_wraith.cinder_grasp",
+          "name_key": "attack.ash_wraith.cinder_grasp",
+          "to_hit": 4,
+          "damage": "1d6+1",
+          "damage_type": "fire"
+        }
+      ],
+      "resistances": {
+        "slashing": 0.5,
+        "piercing": 0.5,
+        "bludgeoning": 0.5,
+        "fire": 0,
+        "cold": 1.5,
+        "arcane": 1.25
+      },
+      "temperament": "relentless",
+      "experience": 120,
+      "loot": [
+        {
+          "item": "item.aether_mote",
+          "chance": 1.0
+        }
+      ]
+    },
+    {
+      "id": "enemy.glass_moth",
+      "name_key": "enemy.glass_moth.name",
+      "description_key": "enemy.glass_moth.desc",
+      "creature_type": "beast",
+      "level": 1,
+      "hp": 4,
+      "ac": 10,
+      "initiative": 4,
+      "attacks": [
+        {
+          "id": "attack.glass_moth.dust",
+          "name_key": "attack.glass_moth.dust",
+          "to_hit": 2,
+          "damage": "1d4",
+          "damage_type": "arcane"
+        }
+      ],
+      "temperament": "cowardly",
+      "experience": 25,
+      "loot": [
+        {
+          "item": "item.aether_mote",
+          "chance": 0.4
         }
       ]
     }

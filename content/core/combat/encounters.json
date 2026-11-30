@@ -145,6 +145,36 @@
         "text_key": "encounter.undercroft.rescue"
       },
       "victory_key": "encounter.tolling_warden.victory"
+    },
+    {
+      "id": "encounter.ash_wraith",
+      "name_key": "encounter.ash_wraith.name",
+      "intro_key": "encounter.ash_wraith.intro",
+      "enemies": [
+        {
+          "enemy": "enemy.ash_wraith",
+          "count": 1
+        }
+      ],
+      "lethal": true,
+      "rescue": {
+        "location": "location.thornwood.hollow_oak",
+        "text_key": "encounter.ash_wraith.rescue"
+      },
+      "victory_key": "encounter.ash_wraith.victory"
+    },
+    {
+      "id": "encounter.glass_moths",
+      "name_key": "encounter.glass_moths.name",
+      "intro_key": "encounter.glass_moths.intro",
+      "enemies": [
+        {
+          "enemy": "enemy.glass_moth",
+          "count": 2
+        }
+      ],
+      "lethal": false,
+      "victory_key": "encounter.glass_moths.victory"
     }
   ]
 }

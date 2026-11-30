@@ -1,0 +1,96 @@
+{
+  "type": "condition",
+  "definitions": [
+    {
+      "id": "condition.lamplight",
+      "name_key": "condition.lamplight.name",
+      "description_key": "condition.lamplight.desc",
+      "scope": "persistent",
+      "minutes": 120,
+      "effects": {
+        "check_modifier": 1
+      }
+    },
+    {
+      "id": "condition.arcane_ward",
+      "name_key": "condition.arcane_ward.name",
+      "description_key": "condition.arcane_ward.desc",
+      "scope": "combat",
+      "rounds": 4,
+      "effects": {
+        "ac_modifier": 2
+      }
+    },
+    {
+      "id": "condition.veiled",
+      "name_key": "condition.veiled.name",
+      "description_key": "condition.veiled.desc",
+      "scope": "combat",
+      "rounds": 2,
+      "effects": {
+        "ac_modifier": 3
+      }
+    },
+    {
+      "id": "condition.keen_edge",
+      "name_key": "condition.keen_edge.name",
+      "description_key": "condition.keen_edge.desc",
+      "scope": "combat",
+      "rounds": 3,
+      "effects": {
+        "damage_modifier": 2
+      }
+    },
+    {
+      "id": "condition.steady_hands",
+      "name_key": "condition.steady_hands.name",
+      "description_key": "condition.steady_hands.desc",
+      "scope": "persistent",
+      "minutes": 120,
+      "effects": {
+        "check_modifier": 1
+      }
+    },
+    {
+      "id": "condition.rune_ward",
+      "name_key": "condition.rune_ward.name",
+      "description_key": "condition.rune_ward.desc",
+      "scope": "persistent",
+      "minutes": 480,
+      "effects": {
+        "ac_modifier": 1
+      }
+    },
+    {
+      "id": "condition.mana_exhausted",
+      "name_key": "condition.mana_exhausted.name",
+      "description_key": "condition.mana_exhausted.desc",
+      "scope": "persistent",
+      "effects": {
+        "check_modifier": -1,
+        "need_rates": {
+          "need.energy": -2
+        }
+      }
+    },
+    {
+      "id": "condition.pallor",
+      "name_key": "condition.pallor.name",
+      "description_key": "condition.pallor.desc",
+      "scope": "persistent",
+      "effects": {
+        "check_modifier": -1
+      }
+    },
+    {
+      "id": "condition.aether_burn",
+      "name_key": "condition.aether_burn.name",
+      "description_key": "condition.aether_burn.desc",
+      "scope": "persistent",
+      "minutes": 240,
+      "effects": {
+        "check_modifier": -2
+      }
+    }
+  ]
+}

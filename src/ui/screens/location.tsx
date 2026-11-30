@@ -30,7 +30,7 @@ type RouteInfo = { ok: true; minutes: number; hops: { to: string }[] } | { ok: f
 interface Pending { to: string; name: string; route: RouteInfo }
 
 /** The player's view of where they are: the place, the way on, and the time it costs. */
-export function LocationScreen(props: { initial: SessionSnapshot; onExit: () => void; onDiagnostics: () => void; onRules: () => void; onCharacter: () => void; onInventory: () => void; onCombat: () => void; onPerson: (npc: string) => void; onPeople: () => void; onDialogue: () => void; onJournal: () => void; onAcademy: () => void; onCrafting: () => void; onHome: (residence: string) => void }) {
+export function LocationScreen(props: { initial: SessionSnapshot; onExit: () => void; onDiagnostics: () => void; onRules: () => void; onCharacter: () => void; onInventory: () => void; onCombat: () => void; onPerson: (npc: string) => void; onPeople: () => void; onDialogue: () => void; onJournal: () => void; onAcademy: () => void; onSpellbook: () => void; onCrafting: () => void; onHome: (residence: string) => void }) {
   const t = useT();
   const { kernel, notify, fail } = useServices();
   const [clock, setClock] = useState<ClockNow>(props.initial.clock);
@@ -357,6 +357,7 @@ export function LocationScreen(props: { initial: SessionSnapshot; onExit: () => 
           <button class="btn compact" onClick={props.onPeople}>{t('ui.world.people')}</button>
           <button class="btn compact" onClick={props.onJournal}>{t('ui.world.journal')}</button>
           <button class="btn compact" onClick={props.onAcademy}>{t('ui.world.academy')}</button>
+          <button class="btn compact" onClick={props.onSpellbook}>{t('ui.magic.title')}</button>
           <button class="btn compact" onClick={props.onCrafting}>{t('ui.world.crafting')}</button>
           <button class="btn compact" onClick={props.onRules}>{t('ui.world.rules')}</button>
           <button class="btn compact" onClick={props.onDiagnostics}>{t('ui.world.dev_tools')}</button>

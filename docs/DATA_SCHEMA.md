@@ -48,6 +48,8 @@ Migrations are append-only; never edit a shipped migration.
 | `households(npc_id PK, residence_id, since)` | housing | *(schema 11)* NPCs who live with the player; their home for schedules and sleep |
 | `party_members(npc_id PK, joined_at)` | party | *(schema 11)* at most two companions |
 | `qualifications(qualification_id PK, awarded_at)` | academy | *(schema 11)* |
+| `mana(entity_id PK, mp, corruption, updated_at, concentration)` | magic | *(schema 13)* no row = a full wellspring never drawn on |
+| `spell_cooldowns(entity_id, spell_id, ready_at)` | magic | *(schema 13)* |
 | `hook_state(hook_id PK, fired, last_fired)` | hooks | *(schema 12)* `once` and `cooldown_days` of mod hooks |
 | `romances(npc_id PK, state none/courting/dating/partners/declined/ended, since, dates, last_date_day, cooldown_until, invited_at, flirt_day, flirts)` | romance | *(schema 11)* `noticed` is derived, never stored; partnership is also a `partner` social tie |
 | `plots(plot_id, location_id, crop_id, planted_at, last_watered, growth, status)` | farming | *(schema 10)* `plot_id` = `<location>#n` |
@@ -98,11 +100,13 @@ never pruned.
 | `background` | `name_key`, `description_key`, `skills[]` (start at Beginner), `starting_money`, `starting_items[]` | Distinct skills |
 | `attribute_preset` | `name_key`, `description_key`, `scores` | Must be a legal point buy |
 | `currency` | `name_key`, `symbol_key`, `value` (copper) | |
-| `item` | `name_key`, `description_key`, `category`, `weight` (kg), `value` (copper), `max_stack`, `consumable{minutes, need_deltas, remove_conditions, heal, usable_in_combat}`, `equipment{slot, two_handed, weapon{damage, damage_type, attribute, skill, reach}, armor{ac, max_dex}, temperature_tolerance}`, `bound` (story item: cannot be sold, discarded or given) | |
+| `item` | `name_key`, `description_key`, `category`, `weight` (kg), `value` (copper), `max_stack`, `consumable{minutes, need_deltas, remove_conditions, heal, usable_in_combat}`, `equipment{slot, two_handed, weapon{damage, damage_type, attribute, skill, reach}, armor{ac, max_dex}, temperature_tolerance}`, `bound` (story item: cannot be sold, discarded or given), `teaches_spell`, `equipment.focus{casting, mana}` | |
 | `shop` | `name_key`, `location`, `keeper` (NPC), `markup`, `buys_at`, `buys_categories`, `funds`, `stock[{item, quantity, restock_per_day}]` | |
 | `condition` | `name_key`, `description_key`, `scope` combat/persistent, `rounds`/`minutes`, `save{attribute, dc}`, `from_needs[]`, `effects{check_modifier, attack_disadvantage, ac_modifier, damage_modifier, skip_turn, damage_per_turn, damage_type, need_rates, travel_multiplier}` | Combat conditions need `rounds` |
 | `enemy` | `creature_type`, `level`, `hp`, `ac`, `initiative`, `attacks[{to_hit, damage, damage_type, applies{condition, chance}}]`, `resistances`, `temperament`, `experience`, `loot[]` | |
 | `npc` (0.13.0 additions) | `combat{level, hp, ac, initiative, attacks[]}` (can be a companion); `romance{open, pace slow/steady/quick, exclusive, boundaries[not_at_work, private, slow], with_npcs}` — anyone with `open` or `with_npcs` must be `adult: true` and age ≥ 18 (load-time check) | |
+| `discipline` | `name_key`, `description_key`, `skill`, `attribute`, `corrupting`, `sigil` | |
+| `spell` | `discipline`, `level` 1–5, `requires[]`, `upgrade`, `mana`, `stamina`, `use` combat/world/both, `minutes`, `range`, `target` self/ally/enemy/all_enemies/place, `duration`, `concentration`, `cooldown_minutes`, `components[{item, quantity, consumed}]`, `dc`, `resist`, `effects{damage{dice,type}, heal, condition, summon, cleanse[], world[], drain}`, `environment{hindered_by[], helped_by_tags[]}`, `backlash{damage, condition, mana_burn}` | Known as knowledge `spell:<id>` |
 | `hook` | `on` (whitelisted event), `match{field: value}`, `conditions`, `effects[]` (no `combat`), `once`, `cooldown_days`, `chance` | See MODDING_GUIDE |
 | `theme` | `name_key`, `scheme` dark/light, `colors{ink, ink_raised, plum, slate, brass, parchment, forest, arcane, crimson}` (#rrggbb), `order` | |
 | `qualification` | `name_key`, `description_key`, `credits`, `required[]` (courses), `rewards[]` (story effects) | Awarded when its credits and courses are passed |

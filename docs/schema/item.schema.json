@@ -58,6 +58,10 @@
             "default": false,
             "type": "boolean"
           },
+          "teaches_spell": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+          },
           "consumable": {
             "type": "object",
             "properties": {
@@ -131,7 +135,8 @@
                       "fire",
                       "cold",
                       "poison",
-                      "arcane"
+                      "arcane",
+                      "necrotic"
                     ]
                   },
                   "attribute": {
@@ -195,6 +200,24 @@
                     "type": "number",
                     "minimum": 0,
                     "maximum": 15
+                  }
+                },
+                "additionalProperties": false
+              },
+              "focus": {
+                "type": "object",
+                "properties": {
+                  "casting": {
+                    "default": 0,
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 5
+                  },
+                  "mana": {
+                    "default": 0,
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 20
                   }
                 },
                 "additionalProperties": false

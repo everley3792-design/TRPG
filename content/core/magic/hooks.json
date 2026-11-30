@@ -1,0 +1,144 @@
+{
+  "type": "hook",
+  "definitions": [
+    {
+      "id": "hook.core.learn_arcane_foundations",
+      "on": "academy.attended",
+      "match": {
+        "course": "course.arcane_foundations",
+        "counted": true
+      },
+      "once": true,
+      "effects": [
+        {
+          "learn": "spell:spell.mage_light"
+        },
+        {
+          "learn": "spell:spell.arcane_bolt"
+        },
+        {
+          "chronicle": {
+            "text_key": "hook.core.learn_arcane_foundations",
+            "importance": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "hook.core.passed_arcane_foundations",
+      "on": "academy.exam_taken",
+      "match": {
+        "course": "course.arcane_foundations",
+        "passed": true
+      },
+      "once": true,
+      "effects": [
+        {
+          "learn": "spell:spell.arcane_ward"
+        }
+      ]
+    },
+    {
+      "id": "hook.core.learn_elemental_principles",
+      "on": "academy.attended",
+      "match": {
+        "course": "course.elemental_principles",
+        "counted": true
+      },
+      "once": true,
+      "effects": [
+        {
+          "learn": "spell:spell.flame_lance"
+        },
+        {
+          "chronicle": {
+            "text_key": "hook.core.learn_elemental_principles",
+            "importance": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "hook.core.passed_elemental_principles",
+      "on": "academy.exam_taken",
+      "match": {
+        "course": "course.elemental_principles",
+        "passed": true
+      },
+      "once": true,
+      "effects": [
+        {
+          "learn": "spell:spell.frost_bind"
+        }
+      ]
+    },
+    {
+      "id": "hook.core.learn_runes_and_wards",
+      "on": "academy.attended",
+      "match": {
+        "course": "course.runes_and_wards",
+        "counted": true
+      },
+      "once": true,
+      "effects": [
+        {
+          "learn": "spell:spell.ward_glyph"
+        },
+        {
+          "chronicle": {
+            "text_key": "hook.core.learn_runes_and_wards",
+            "importance": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "hook.core.passed_runes_and_wards",
+      "on": "academy.exam_taken",
+      "match": {
+        "course": "course.runes_and_wards",
+        "passed": true
+      },
+      "once": true,
+      "effects": [
+        {
+          "learn": "spell:spell.binding_rune"
+        }
+      ]
+    },
+    {
+      "id": "hook.core.learn_healing_arts",
+      "on": "academy.attended",
+      "match": {
+        "course": "course.healing_arts",
+        "counted": true
+      },
+      "once": true,
+      "effects": [
+        {
+          "learn": "spell:spell.mend_wounds"
+        },
+        {
+          "chronicle": {
+            "text_key": "hook.core.learn_healing_arts",
+            "importance": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "hook.core.passed_healing_arts",
+      "on": "academy.exam_taken",
+      "match": {
+        "course": "course.healing_arts",
+        "passed": true
+      },
+      "once": true,
+      "effects": [
+        {
+          "learn": "spell:spell.purge"
+        }
+      ]
+    }
+  ]
+}

@@ -18,9 +18,10 @@ export function CharacterSheetScreen(props: { onBack: () => void }) {
   const [standing, setStanding] = useState<{ id: string; name_key: string; value: number; rank_key: string }[]>([]);
   const [record, setRecord] = useState<{ gpa: number | null; creditsEarned: number } | null>(null);
   const [jobs, setJobs] = useState<{ id: string; name_key: string; status: string | null; shifts_worked: number; earned: number }[]>([]);
+  const [mana, setMana] = useState<{ mp: number; maxMp: number; corruption: number } | null>(null);
   const load = () => Promise.all([kernel.api.query<CharacterSheet | null>('character.sheet'), kernel.api.query<Vitals | null>('character.vitals'),
-    kernel.api.query<typeof standing>('factions.all'), kernel.api.query<{ gpa: number | null; creditsEarned: number }>('academy.transcript'), kernel.api.query<typeof jobs>('work.jobs')])
-    .then(([a, b, f, r, j]) => { setC(a); setV(b); setStanding(f); setRecord(r); setJobs(j.filter((x) => x.status === 'employed')); }, fail);
+    kernel.api.query<typeof standing>('factions.all'), kernel.api.query<{ gpa: number | null; creditsEarned: number }>('academy.transcript'), kernel.api.query<typeof jobs>('work.jobs'), kernel.api.query<typeof mana>('magic.state')])
+    .then(([a, b, f, r, j, m]) => { setC(a); setV(b); setStanding(f); setRecord(r); setJobs(j.filter((x) => x.status === 'employed')); setMana(m); }, fail);
   useEffect(() => { void load(); }, []);
   const raise = async (attribute: string) => { const out = await kernel.api.dispatch('character.raise_attribute', { attribute }); if (out.ok) await load(); };
   if (!c) return <main class="screen"><TopBar title={t('ui.sheet.title')} onBack={props.onBack} /><p class="faint">{t('ui.common.loading')}</p></main>;
@@ -34,6 +35,7 @@ export function CharacterSheetScreen(props: { onBack: () => void }) {
           <dl class="kv">
             <dt>{t('ui.sheet.hp')}</dt><dd class="mono">{v.hp} / {v.maxHp}</dd>
             <dt>{t('ui.sheet.sp')}</dt><dd class="mono">{v.sp} / {v.maxSp}</dd>
+            {mana && <><dt>{t('ui.magic.wellspring')}</dt><dd class="mono">{mana.mp} / {mana.maxMp}{mana.corruption > 0 ? ` · ${t('ui.magic.corruption', { n: mana.corruption })}` : ''}</dd></>}
             <dt>{t('ui.sheet.ac')}</dt><dd class="mono">{v.ac}</dd>
             <dt>{t('ui.sheet.initiative')}</dt><dd class="mono">{sign(v.initiative)}</dd>
             <dt>{t('ui.sheet.weapon')}</dt><dd>{v.weapon.name_key ? t(v.weapon.name_key) : t('ui.sheet.unarmed')} <span class="mono faint">{v.weapon.damage}</span></dd>

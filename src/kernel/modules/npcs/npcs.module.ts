@@ -69,12 +69,12 @@ function withHome(ctx: QueryContext, npc: NpcDef): NpcDef {
   const home = ctx.hasQuery('housing.home_of') ? ctx.query<string | null>('housing.home_of', { npc: npc.id }) : null;
   return home ? { ...npc, home } : npc;
 }
-/** Companions travelling with the player set their schedule aside (party module). */
-const inParty = (ctx: QueryContext, id: string) => ctx.hasQuery('party.members') && ctx.query<string[]>('party.members').includes(id);
 
 function defs(ctx: QueryContext): { npc: NpcDef; schedule: ScheduleDef }[] {
+  // One look at the household for the whole cast (not one query per NPC: this runs several times an hour).
+  const homes = new Map(ctx.hasQuery('housing.household') ? ctx.query<{ npc_id: string }[]>('housing.household').map((h) => [h.npc_id, true]) : []);
   return ctx.content.list('npc')
-    .map((npc) => ({ npc: withHome(ctx, npc), schedule: ctx.content.get('schedule', npc.schedule)! }))
+    .map((npc) => ({ npc: homes.has(npc.id) ? withHome(ctx, npc) : npc, schedule: ctx.content.get('schedule', npc.schedule)! }))
     .filter((x) => x.schedule)
     .sort((a, b) => a.npc.id.localeCompare(b.npc.id));
 }
@@ -376,11 +376,12 @@ function reclassifyAll(ctx: CommandContext): void {
   const c = cal(ctx);
   const { minutesPerDay } = metrics(c);
   const now = ctx.worldMinute();
+  const party = new Set(ctx.hasQuery('party.members') ? ctx.query<string[]>('party.members') : []);
   for (const { npc, schedule } of defs(ctx)) {
     const row = stateOf(ctx, npc.id);
     if (!row) continue;
     let level = classify(ctx, npc, playerLoc, playerRegion);
-    if (inParty(ctx, npc.id)) {
+    if (party.has(npc.id)) {
       if (row.level !== level) ctx.db.run('UPDATE npc_state SET level = ?, updated_at = ? WHERE npc_id = ?', [level, now, npc.id]);
       continue;
     }

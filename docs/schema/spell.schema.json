@@ -1,0 +1,949 @@
+{
+  "title": "ARCANA content file: spell",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "type": {
+      "type": "string",
+      "const": "spell"
+    },
+    "definitions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+          },
+          "name_key": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)+$"
+          },
+          "description_key": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)+$"
+          },
+          "discipline": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+          },
+          "level": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "requires": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+            }
+          },
+          "upgrade": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+          },
+          "mana": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 50
+          },
+          "stamina": {
+            "default": 0,
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10
+          },
+          "use": {
+            "type": "string",
+            "enum": [
+              "combat",
+              "world",
+              "both"
+            ]
+          },
+          "minutes": {
+            "default": 1,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 240
+          },
+          "range": {
+            "type": "string",
+            "enum": [
+              "self",
+              "touch",
+              "near",
+              "far"
+            ]
+          },
+          "target": {
+            "type": "string",
+            "enum": [
+              "self",
+              "ally",
+              "enemy",
+              "all_enemies",
+              "place"
+            ]
+          },
+          "duration": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10080
+          },
+          "concentration": {
+            "default": false,
+            "type": "boolean"
+          },
+          "cooldown_minutes": {
+            "default": 0,
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10080
+          },
+          "components": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "item": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+                },
+                "quantity": {
+                  "default": 1,
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9
+                },
+                "consumed": {
+                  "default": true,
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "item"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "dc": {
+            "type": "integer",
+            "minimum": 5,
+            "maximum": 30
+          },
+          "resist": {
+            "type": "string",
+            "enum": [
+              "str",
+              "dex",
+              "con",
+              "int",
+              "wis",
+              "cha"
+            ]
+          },
+          "effects": {
+            "default": {
+              "cleanse": [],
+              "world": [],
+              "drain": 0
+            },
+            "type": "object",
+            "properties": {
+              "damage": {
+                "type": "object",
+                "properties": {
+                  "dice": {
+                    "type": "string",
+                    "pattern": "^\\d{1,2}d\\d{1,3}([+-]\\d{1,3})?$"
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "slashing",
+                      "piercing",
+                      "bludgeoning",
+                      "fire",
+                      "cold",
+                      "poison",
+                      "arcane",
+                      "necrotic"
+                    ]
+                  }
+                },
+                "required": [
+                  "dice",
+                  "type"
+                ],
+                "additionalProperties": false
+              },
+              "heal": {
+                "type": "string",
+                "pattern": "^\\d{1,2}d\\d{1,3}([+-]\\d{1,3})?$"
+              },
+              "condition": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+              },
+              "summon": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+              },
+              "cleanse": {
+                "default": [],
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+                }
+              },
+              "world": {
+                "default": [],
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "set_flag": {
+                          "type": "object",
+                          "properties": {
+                            "flag": {
+                              "type": "string",
+                              "pattern": "^[A-Z][A-Z0-9_]{2,95}$"
+                            },
+                            "value": {
+                              "type": [
+                                "boolean",
+                                "number",
+                                "string"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "flag",
+                            "value"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "set_flag"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "add_flag": {
+                          "type": "object",
+                          "properties": {
+                            "flag": {
+                              "type": "string",
+                              "pattern": "^[A-Z][A-Z0-9_]{2,95}$"
+                            },
+                            "delta": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            }
+                          },
+                          "required": [
+                            "flag",
+                            "delta"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "add_flag"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "regard": {
+                          "type": "object",
+                          "properties": {
+                            "npc": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+                            },
+                            "deltas": {
+                              "type": "object",
+                              "propertyNames": {
+                                "type": "string",
+                                "enum": [
+                                  "affection",
+                                  "trust",
+                                  "respect",
+                                  "familiarity",
+                                  "attraction"
+                                ]
+                              },
+                              "additionalProperties": {
+                                "type": "number",
+                                "minimum": -100,
+                                "maximum": 100
+                              }
+                            }
+                          },
+                          "required": [
+                            "npc",
+                            "deltas"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "regard"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "npc_regard": {
+                          "type": "object",
+                          "properties": {
+                            "from": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+                            },
+                            "to": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+                            },
+                            "deltas": {
+                              "type": "object",
+                              "propertyNames": {
+                                "type": "string",
+                                "enum": [
+                                  "affection",
+                                  "trust",
+                                  "respect",
+                                  "familiarity",
+                                  "attraction"
+                                ]
+                              },
+                              "additionalProperties": {
+                                "type": "number",
+                                "minimum": -100,
+                                "maximum": 100
+                              }
+                            },
+                            "both": {
+                              "default": false,
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "from",
+                            "to",
+                            "deltas"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "npc_regard"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "tie": {
+                          "type": "object",
+                          "properties": {
+                            "a": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+                            },
+                            "b": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+                            },
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "family",
+                                "friend",
+                                "colleague",
+                                "mentor",
+                                "rival",
+                                "neighbour",
+                                "partner"
+                              ]
+                            },
+                            "remove": {
+                              "default": false,
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "a",
+                            "b",
+                            "type"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "tie"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "meet": {
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+                        }
+                      },
+                      "required": [
+                        "meet"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "give": {
+                          "type": "object",
+                          "properties": {
+                            "item": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+                            },
+                            "quantity": {
+                              "default": 1,
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 9007199254740991
+                            }
+                          },
+                          "required": [
+                            "item"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "give"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "take": {
+                          "type": "object",
+                          "properties": {
+                            "item": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+                            },
+                            "quantity": {
+                              "default": 1,
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 9007199254740991
+                            }
+                          },
+                          "required": [
+                            "item"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "take"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "money": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        }
+                      },
+                      "required": [
+                        "money"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "learn": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 200
+                        }
+                      },
+                      "required": [
+                        "learn"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "npc_remembers": {
+                          "type": "object",
+                          "properties": {
+                            "npc": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+                            },
+                            "type": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_.]*$"
+                            },
+                            "importance": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 10
+                            },
+                            "valence": {
+                              "type": "integer",
+                              "minimum": -5,
+                              "maximum": 5
+                            },
+                            "text_key": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)+$"
+                            },
+                            "lasting": {
+                              "default": false,
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "npc",
+                            "type",
+                            "importance",
+                            "valence",
+                            "text_key"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "npc_remembers"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "start_quest": {
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+                        }
+                      },
+                      "required": [
+                        "start_quest"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "quest_stage": {
+                          "type": "object",
+                          "properties": {
+                            "quest": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+                            },
+                            "stage": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_]*$"
+                            }
+                          },
+                          "required": [
+                            "quest",
+                            "stage"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "quest_stage"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "complete_quest": {
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+                        }
+                      },
+                      "required": [
+                        "complete_quest"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "fail_quest": {
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+                        }
+                      },
+                      "required": [
+                        "fail_quest"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "advance": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 720
+                        }
+                      },
+                      "required": [
+                        "advance"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "need": {
+                          "type": "object",
+                          "properties": {
+                            "need": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+                            },
+                            "delta": {
+                              "type": "number",
+                              "minimum": -100,
+                              "maximum": 100
+                            }
+                          },
+                          "required": [
+                            "need",
+                            "delta"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "need"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "practice": {
+                          "type": "object",
+                          "properties": {
+                            "skill": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+                            },
+                            "xp": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 500
+                            }
+                          },
+                          "required": [
+                            "skill",
+                            "xp"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "practice"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "experience": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 10000
+                        }
+                      },
+                      "required": [
+                        "experience"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "combat": {
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+                        }
+                      },
+                      "required": [
+                        "combat"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "chronicle": {
+                          "type": "object",
+                          "properties": {
+                            "text_key": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)+$"
+                            },
+                            "importance": {
+                              "default": 3,
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 5
+                            }
+                          },
+                          "required": [
+                            "text_key"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "chronicle"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "reputation": {
+                          "type": "object",
+                          "properties": {
+                            "faction": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+                            },
+                            "delta": {
+                              "type": "number",
+                              "minimum": -100,
+                              "maximum": 100
+                            }
+                          },
+                          "required": [
+                            "faction",
+                            "delta"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "reputation"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "discover": {
+                          "type": "string",
+                          "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+                        }
+                      },
+                      "required": [
+                        "discover"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "population": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+                            },
+                            "delta": {
+                              "type": "number",
+                              "minimum": -1,
+                              "maximum": 1
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "delta"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "population"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "party": {
+                          "type": "object",
+                          "properties": {
+                            "npc": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+                            },
+                            "join": {
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "npc",
+                            "join"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "party"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "romance": {
+                          "type": "object",
+                          "properties": {
+                            "npc": {
+                              "type": "string",
+                              "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+                            },
+                            "step": {
+                              "type": "string",
+                              "enum": [
+                                "courting",
+                                "dating",
+                                "partners",
+                                "end"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "npc",
+                            "step"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "romance"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              },
+              "drain": {
+                "default": 0,
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            },
+            "additionalProperties": false
+          },
+          "environment": {
+            "default": {
+              "hindered_by": [],
+              "helped_by_tags": []
+            },
+            "type": "object",
+            "properties": {
+              "hindered_by": {
+                "default": [],
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+                }
+              },
+              "helped_by_tags": {
+                "default": [],
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]*$"
+                }
+              }
+            },
+            "additionalProperties": false
+          },
+          "backlash": {
+            "default": {
+              "mana_burn": 0
+            },
+            "type": "object",
+            "properties": {
+              "damage": {
+                "type": "string",
+                "pattern": "^\\d{1,2}d\\d{1,3}([+-]\\d{1,3})?$"
+              },
+              "condition": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)*$"
+              },
+              "mana_burn": {
+                "default": 0,
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 50
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "name_key",
+          "description_key",
+          "discipline",
+          "level",
+          "mana",
+          "use",
+          "range",
+          "target",
+          "dc"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "type",
+    "definitions"
+  ],
+  "additionalProperties": false
+}

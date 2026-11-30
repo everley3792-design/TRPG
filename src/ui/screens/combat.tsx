@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'preact/hooks';
+import type { SpellView } from '../../kernel/modules/magic/magic.module';
 import type { CombatView, LogEntry } from '../../kernel/modules/combat/combat.module';
 import type { InventoryView } from '../../kernel/modules/inventory/inventory.module';
 import { TopBar } from '../components';
@@ -28,12 +29,13 @@ export function CombatScreen(props: { onDone: () => void }) {
   const currencies = useCurrencies(kernel);
   const [v, setV] = useState<CombatView | null>(null);
   const [items, setItems] = useState<InventoryView['items']>([]);
-  const [mode, setMode] = useState<'main' | 'target' | 'items'>('main');
-  const [pending, setPending] = useState<'attack' | 'power_strike'>('attack');
+  const [mode, setMode] = useState<'main' | 'target' | 'items' | 'spells'>('main');
+  const [pending, setPending] = useState<'attack' | 'power_strike' | { spell: string }>('attack');
+  const [magic, setMagic] = useState<{ mp: number; maxMp: number; known: SpellView[] } | null>(null);
   const [busy, setBusy] = useState(false);
   const load = async () => {
-    const [c, inv] = await Promise.all([kernel.api.query<CombatView | null>('combat.view'), kernel.api.query<InventoryView>('inventory.of')]);
-    setV(c); setItems(inv.items.filter((i) => i.item.consumable?.usable_in_combat));
+    const [c, inv, mg] = await Promise.all([kernel.api.query<CombatView | null>('combat.view'), kernel.api.query<InventoryView>('inventory.of'), kernel.api.query<{ mp: number; maxMp: number; known: SpellView[] } | null>('magic.state')]);
+    setV(c); setItems(inv.items.filter((i) => i.item.consumable?.usable_in_combat)); setMagic(mg);
   };
   useEffect(() => { load().catch(fail); }, []);
   const act = async (payload: Record<string, unknown>) => {
@@ -53,6 +55,13 @@ export function CombatScreen(props: { onDone: () => void }) {
   const allies = st.combatants.filter((c) => c.side === 'ally');
   const live = foes.filter((c) => c.out === 'no');
   const ended = v.status !== 'active';
+  const combatSpells = (magic?.known ?? []).filter((k) => k.use !== 'world');
+  const friends = st.combatants.filter((c) => c.side !== 'enemy' && c.out === 'no');
+  const castSpell = (sp: SpellView) => {
+    if (sp.target === 'enemy') { if (live.length === 1) void act({ action: 'cast', spell: sp.id, target: live[0]!.id }); else { setPending({ spell: sp.id }); setMode('target'); } }
+    else if (sp.target === 'ally' && friends.length > 1) { setPending({ spell: sp.id }); setMode('target'); }
+    else void act({ action: 'cast', spell: sp.id });
+  };
   const choose = (a: 'attack' | 'power_strike') => { if (live.length === 1) void act({ action: a, target: live[0]!.id }); else { setPending(a); setMode('target'); } };
 
   return (
@@ -95,6 +104,7 @@ export function CombatScreen(props: { onDone: () => void }) {
             <button class="btn" disabled={busy || me.sp < 2} onClick={() => choose('power_strike')}><span>{t('combat.action.power_strike')}</span><span class="hint">{t('combat.cost_sp', { n: 2 })} · {t('combat.hint.power_strike')}</span></button>
             <button class="btn" disabled={busy} onClick={() => act({ action: 'defend' })}><span>{t('combat.action.defend')}</span><span class="hint">{t('combat.hint.defend')}</span></button>
             <button class="btn" disabled={busy || me.sp < 3} onClick={() => act({ action: 'second_wind' })}><span>{t('combat.action.second_wind')}</span><span class="hint">{t('combat.cost_sp', { n: 3 })} · {t('combat.hint.second_wind')}</span></button>
+            {combatSpells.length > 0 && <button class="btn" disabled={busy} onClick={() => setMode('spells')}><span>{t('combat.action.cast')}</span><span class="hint">{t('ui.magic.mana', { mp: magic!.mp, max: magic!.maxMp })}</span></button>}
             <button class="btn" disabled={busy || items.length === 0} onClick={() => setMode('items')}>{t('combat.action.item')}</button>
             <button class="btn" disabled={busy} onClick={() => act({ action: 'flee' })}><span>{t('combat.action.flee')}</span><span class="hint">{t('combat.hint.flee')}</span></button>
           </div>
@@ -102,7 +112,19 @@ export function CombatScreen(props: { onDone: () => void }) {
       )}
       {!ended && mode === 'target' && (
         <section class="panel"><div class="menu">
-          {live.map((f) => <button key={f.id} class="btn" onClick={() => act({ action: pending, target: f.id })}>{t(f.name_key)}</button>)}
+          {(typeof pending === 'object' && combatSpells.find((x) => x.id === pending.spell)?.target === 'ally' ? friends : live).map((f) => (
+            <button key={f.id} class="btn" onClick={() => act(typeof pending === 'object' ? { action: 'cast', spell: pending.spell, target: f.id } : { action: pending, target: f.id })}>{t(f.name_key)}</button>))}
+          <button class="btn compact" onClick={() => setMode('main')}>{t('ui.common.back')}</button>
+        </div></section>
+      )}
+      {!ended && mode === 'spells' && (
+        <section class="panel"><div class="menu">
+          {combatSpells.map((sp) => (
+            <button key={sp.id} class="btn" disabled={busy || sp.combat !== null} onClick={() => castSpell(sp)}>
+              <span>{sp.discipline.sigil} {t(sp.name_key)}</span>
+              <span class="hint">{sp.mana} ◇ · {sp.combat ? t(sp.combat) : [sp.effects.damage && `${sp.effects.damage}`, sp.effects.heal && `+${sp.effects.heal}`, sp.effects.condition && t(`${sp.effects.condition}.name`), sp.effects.summon && t(`${sp.effects.summon}.name`)].filter(Boolean).join(' · ')}</span>
+            </button>
+          ))}
           <button class="btn compact" onClick={() => setMode('main')}>{t('ui.common.back')}</button>
         </div></section>
       )}

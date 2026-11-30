@@ -1,0 +1,126 @@
+{
+  "type": "quest",
+  "definitions": [
+    {
+      "id": "quest.side.glass_moths",
+      "name_key": "quest.side.glass_moths.name",
+      "summary_key": "quest.side.glass_moths.summary",
+      "giver": "npc.lysande_morrow",
+      "category": "side",
+      "stages": [
+        {
+          "id": "watch",
+          "journal_key": "quest.side.glass_moths.watch",
+          "objectives": [
+            {
+              "id": "moths",
+              "text_key": "quest.side.glass_moths.o.moths",
+              "condition": {
+                "seen": "story_event.side_moths_won"
+              }
+            }
+          ]
+        },
+        {
+          "id": "tell",
+          "journal_key": "quest.side.glass_moths.tell",
+          "objectives": [
+            {
+              "id": "told",
+              "text_key": "quest.side.glass_moths.o.told",
+              "condition": {
+                "seen": "dialogue.side.moths_done"
+              }
+            }
+          ]
+        }
+      ],
+      "on_complete": [
+        {
+          "experience": 80
+        },
+        {
+          "reputation": {
+            "faction": "faction.academy",
+            "delta": 4
+          }
+        }
+      ],
+      "completion_key": "quest.side.glass_moths.done"
+    },
+    {
+      "id": "quest.side.volatile_notes",
+      "name_key": "quest.side.volatile_notes.name",
+      "summary_key": "quest.side.volatile_notes.summary",
+      "giver": "npc.seren_ashdown",
+      "category": "side",
+      "stages": [
+        {
+          "id": "gather",
+          "journal_key": "quest.side.volatile_notes.gather",
+          "objectives": [
+            {
+              "id": "motes",
+              "text_key": "quest.side.volatile_notes.o.motes",
+              "condition": {
+                "seen": "dialogue.side.seren_motes:ask:hand"
+              }
+            }
+          ]
+        }
+      ],
+      "on_complete": [
+        {
+          "give": {
+            "item": "item.apprentice_wand",
+            "quantity": 1
+          }
+        },
+        {
+          "experience": 60
+        }
+      ],
+      "completion_key": "quest.side.volatile_notes.done"
+    },
+    {
+      "id": "quest.side.ash_road",
+      "name_key": "quest.side.ash_road.name",
+      "summary_key": "quest.side.ash_road.summary",
+      "giver": "npc.kestrel_aubade",
+      "category": "side",
+      "stages": [
+        {
+          "id": "hunt",
+          "journal_key": "quest.side.ash_road.hunt",
+          "objectives": [
+            {
+              "id": "wraith",
+              "text_key": "quest.side.ash_road.o.wraith",
+              "condition": {
+                "seen": "story_event.side_ash_won"
+              }
+            }
+          ]
+        }
+      ],
+      "on_complete": [
+        {
+          "reputation": {
+            "faction": "faction.wardens",
+            "delta": 8
+          }
+        },
+        {
+          "experience": 150
+        },
+        {
+          "give": {
+            "item": "item.spear",
+            "quantity": 1
+          }
+        }
+      ],
+      "completion_key": "quest.side.ash_road.done"
+    }
+  ]
+}

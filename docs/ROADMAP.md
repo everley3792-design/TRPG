@@ -1,6 +1,6 @@
 # Roadmap
 
-Each phase ends in a functioning, tested build. Status as of 2026-11-30 (v0.14.0).
+Each phase ends in a functioning, tested build. Status as of 2026-11-30 (v0.15.0).
 
 | Phase | Scope | Status |
 |---|---|---|
@@ -14,7 +14,7 @@ Each phase ends in a functioning, tested build. Status as of 2026-11-30 (v0.14.0
 | 7 | World map ✔ (region tabs), regions ✔, wilderness ✔ (Thornwood), dungeons ✔ (First Barrow), creatures ✔, ecosystems ✔, factions ✔, reputation ✔, main story ◐ (Acts I–II), companions ✔ (0.13.0) | **Done** (Acts I–II) |
 | 8 | Twelve romance routes ✔, NPC–NPC romance ✔, boundaries ✔, mature-content settings ✔ (fade to black) | **Done** (0.13.0; routes end at partnership) |
 | 9 | Loader ✔, manifest validation ✔, dependencies ✔, registration ✔, mod APIs ✔ (hooks, themes, languages), sandbox ✔ (data-only: no scripts), save compatibility ✔ (dormant content), management UI ✔, tools ✔ (check, pack, schemas, inspector), docs ✔ | **Done** (0.14.0; no form editors, K40) |
-| 10 | Content expansion and polish | Planned |
+| 10 | Magic ✔ (8 disciplines, 17 spells), equipment ✔, creatures ✔, quests and events ✔ (3 side quests), storylines ◐ (Act III not written), UI refinement ✔, animations ✔ (with reduced motion), performance ✔ (measured; no regression), localization ✔ (en, zh-Hant; languages as content), accessibility ✔ (contrast, targets, focus), Android ◐ (builds; unverified on a device) | **Delivered** (0.15.0); content expansion stays open-ended |
 
 Vertical slice target (Part 27): *The First Week of a New Student*, built on
 Phases 1–5 foundations.

@@ -1,0 +1,114 @@
+{
+  "type": "story_event",
+  "definitions": [
+    {
+      "id": "story_event.side_moths",
+      "trigger": "hour",
+      "location": "location.aetherion.glass_gardens",
+      "once": false,
+      "conditions": {
+        "all": [
+          {
+            "quest": "quest.side.glass_moths",
+            "stage": "watch"
+          },
+          {
+            "hours": [
+              20,
+              3
+            ]
+          }
+        ]
+      },
+      "dialogue": "dialogue.side.moths_arrive"
+    },
+    {
+      "id": "story_event.side_moths_now",
+      "trigger": "arrive",
+      "location": "location.aetherion.glass_gardens",
+      "once": false,
+      "conditions": {
+        "all": [
+          {
+            "quest": "quest.side.glass_moths",
+            "stage": "watch"
+          },
+          {
+            "hours": [
+              20,
+              3
+            ]
+          }
+        ]
+      },
+      "dialogue": "dialogue.side.moths_arrive"
+    },
+    {
+      "id": "story_event.side_moths_won",
+      "trigger": "victory",
+      "encounter": "encounter.glass_moths",
+      "effects": [
+        {
+          "quest_stage": {
+            "quest": "quest.side.glass_moths",
+            "stage": "tell"
+          }
+        }
+      ],
+      "text_key": "story_event.side_moths_won.text"
+    },
+    {
+      "id": "story_event.side_ash",
+      "trigger": "hour",
+      "location": "location.thornwood.charcoal_road",
+      "once": false,
+      "conditions": {
+        "all": [
+          {
+            "quest": "quest.side.ash_road",
+            "stage": "hunt"
+          },
+          {
+            "hours": [
+              21,
+              4
+            ]
+          }
+        ]
+      },
+      "dialogue": "dialogue.side.ash_wraith"
+    },
+    {
+      "id": "story_event.side_ash_arrive",
+      "trigger": "arrive",
+      "location": "location.thornwood.charcoal_road",
+      "once": false,
+      "conditions": {
+        "all": [
+          {
+            "quest": "quest.side.ash_road",
+            "stage": "hunt"
+          },
+          {
+            "hours": [
+              21,
+              4
+            ]
+          }
+        ]
+      },
+      "dialogue": "dialogue.side.ash_wraith"
+    },
+    {
+      "id": "story_event.side_ash_won",
+      "trigger": "victory",
+      "encounter": "encounter.ash_wraith",
+      "effects": [
+        {
+          "complete_quest": "quest.side.ash_road"
+        }
+      ],
+      "text_key": "story_event.side_ash_won.text"
+    }
+  ]
+}

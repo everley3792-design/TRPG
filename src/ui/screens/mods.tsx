@@ -47,7 +47,7 @@ export function ModsScreen(props: { onBack: () => void; onInspect: () => void })
       <p class="prose muted">{t('ui.mods.intro')}</p>
       <div class="row wrap">
         <button class="btn compact primary" disabled={busy} onClick={() => picker.current?.click()}>{t('ui.mods.install')}</button>
-        <input ref={picker} type="file" accept=".arcmod,.json,application/json" hidden onChange={(e) => { const f = (e.currentTarget as HTMLInputElement).files?.[0]; (e.currentTarget as HTMLInputElement).value = ''; if (f) void install(f); }} />
+        <input ref={picker} type="file" accept=".arcmod,.json,application/json,application/octet-stream" hidden onChange={(e) => { const f = (e.currentTarget as HTMLInputElement).files?.[0]; (e.currentTarget as HTMLInputElement).value = ''; if (f) void install(f); }} />
         <button class="btn compact" onClick={props.onInspect}>{t('ui.mods.inspect')}</button>
       </div>
       {view.pendingRestart && (

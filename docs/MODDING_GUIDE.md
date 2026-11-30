@@ -96,6 +96,23 @@ those fields. Also: `once`, `cooldown_days`, `chance` (seeded: a world
 replays the same). Effects are story effects, except starting a fight.
 Effects applied by a hook never trigger other hooks.
 
+## Spells
+
+```json
+{ "type": "spell", "definitions": [{ "id": "spell.my_pack.ember_dart", "name_key": "…", "description_key": "…",
+  "discipline": "discipline.elemental", "level": 1, "mana": 2, "use": "combat", "range": "near", "target": "enemy", "dc": 11,
+  "effects": { "damage": { "dice": "1d6", "type": "fire" } },
+  "environment": { "hindered_by": ["weather.rain"], "helped_by_tags": [] },
+  "backlash": { "damage": "1d4", "mana_burn": 1 } }] }
+```
+
+Players learn it from a book (`"teaches_spell": "spell.my_pack.ember_dart"` on
+an item), a story effect (`{ "learn": "spell:spell.my_pack.ember_dart" }`) —
+e.g. in a mentor's dialogue — or a hook (attending a course, passing an
+exam). A `discipline` names a skill and attribute; `corrupting: true` makes it
+leave corruption. Wands, staves and mantles are equipment with
+`"focus": { "casting": 1, "mana": 2 }`.
+
 ## Themes and languages
 
 A `theme` recolours the nine palette tokens (`ink`, `ink_raised`, `plum`,

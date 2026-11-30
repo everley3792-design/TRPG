@@ -166,6 +166,11 @@
           "item": "item.linen_strip",
           "quantity": 10,
           "restock_per_day": 5
+        },
+        {
+          "item": "item.aetherweave_mantle",
+          "quantity": 1,
+          "restock_per_day": 1
         }
       ],
       "markup": 1.2,

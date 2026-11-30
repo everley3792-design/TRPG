@@ -12,7 +12,7 @@
  * weapon's skill.
  *
  * Commands  combat.start { encounter }            (modules/system: ambushes, activities)
- *           combat.act { action, target?, item? } (player)   combat.set_auto { auto } (player)
+ *           combat.act { action, target?, item?, spell? } (player; `cast` goes through magic.channel)   combat.set_auto { auto } (player)
  * Queries   combat.active  combat.view { id? }
  * Events    combat.started / combat.ended { combat, encounter, result, experience, loot }
  *
@@ -37,13 +37,18 @@ const PLAYER = 'player';
 const ROUND_SECONDS = 6;
 const LOG_LIMIT = 80;
 
-export type Action = 'attack' | 'power_strike' | 'defend' | 'second_wind' | 'item' | 'flee' | 'auto';
+export type Action = 'attack' | 'power_strike' | 'defend' | 'second_wind' | 'item' | 'cast' | 'flee' | 'auto';
+type Input = { action: Exclude<Action, 'auto'>; target?: string; item?: string; spell?: string };
 export const MANEUVER_COST = { power_strike: 2, second_wind: 3 } as const;
 
 export interface Combatant {
   id: string; side: 'player' | 'ally' | 'enemy'; enemy?: string; npc?: string; name_key: string;
   hp: number; maxHp: number; sp: number; maxSp: number; ac: number; initiative: number;
   conditions: { id: string; rounds: number }[]; defending: boolean; out: 'no' | 'down' | 'fled';
+  /** The spell condition this caster holds by concentration, and on whom. */
+  concentration?: { condition: string; on: string } | null;
+  /** Called by a spell: gone when the fight ends. */
+  summoned?: boolean;
 }
 export interface LogEntry {
   round: number; actor: string; text_key: string; params?: Record<string, string | number>;
@@ -157,6 +162,7 @@ function enemyTurn(ctx: CommandContext, st: CombatState, me: Combatant): void {
   const check = resolveCheck(ctx.rng('combat'), { attributeModifier: attack.to_hit, skillBonus: 0, dc: effectiveAc(ctx, target), ...(fx.check_modifier ? { modifiers: [{ source: 'conditions', value: fx.check_modifier }] } : {}), ...(fx.attack_disadvantage ? { disadvantage: true } : {}) });
   const dmg = damageFor(ctx, check.outcome, attack.damage, fx.damage_modifier, 0);
   hurt(st, target, dmg);
+  if (dmg && target.side === 'player' && target.concentration) holdConcentration(ctx, st, target, dmg);
   log(st, { round: st.round, actor: me.id, text_key: dmg ? (check.outcome === 'partial' ? 'combat.log.graze' : 'combat.log.hit') : 'combat.log.miss',
     params: { actor: me.name_key, target: target.name_key, damage: dmg, attack: attack.name_key }, check: compact(check), damage: dmg });
   if (dmg && attack.applies && ctx.rng('combat').chance(attack.applies.chance)) addCondition(ctx, target, attack.applies.condition, st);
@@ -165,7 +171,7 @@ function enemyTurn(ctx: CommandContext, st: CombatState, me: Combatant): void {
 
 /** A companion's turn: their best attack against the weakest foe. */
 function allyTurn(ctx: CommandContext, st: CombatState, me: Combatant): void {
-  const def = ctx.content.get('npc', me.npc!)?.combat;
+  const def = me.npc ? ctx.content.get('npc', me.npc)?.combat : me.enemy ? ctx.content.get('enemy', me.enemy) : undefined;
   const target = live(st, 'enemy').sort((a, b) => a.hp - b.hp)[0];
   if (!def || !target) return;
   const attack = [...def.attacks].sort((a, b) => averageDice(b.damage) - averageDice(a.damage))[0]!;
@@ -179,9 +185,12 @@ function allyTurn(ctx: CommandContext, st: CombatState, me: Combatant): void {
 }
 
 /** The AI's choice for the player in auto mode. */
-function autoChoice(ctx: QueryContext, st: CombatState, me: Combatant): { action: Exclude<Action, 'auto'>; target?: string; item?: string } {
+function autoChoice(ctx: QueryContext, st: CombatState, me: Combatant): Input {
   const foes = live(st, 'enemy').sort((a, b) => a.hp - b.hp);
   if (me.hp < me.maxHp * 0.35) {
+    // A known healing spell first, if the wellspring allows it.
+    const heal = ctx.hasQuery('magic.state') ? ctx.query<{ known: { id: string; target: string; effects: { heal: string | null }; combat: string | null }[] } | null>('magic.state')?.known.find((k) => k.effects.heal && k.combat === null && (k.target === 'self' || k.target === 'ally')) : undefined;
+    if (heal) return { action: 'cast', spell: heal.id };
     const inv = ctx.query<{ items: { item: { id: string; consumable?: { usable_in_combat: boolean; heal?: string } }; quantity: number }[] }>('inventory.of', { entity: PLAYER });
     const potion = inv.items.find((i) => i.item.consumable?.usable_in_combat && i.item.consumable.heal);
     if (potion) return { action: 'item', item: potion.item.id };
@@ -193,10 +202,95 @@ function autoChoice(ctx: QueryContext, st: CombatState, me: Combatant): { action
   const w = ctx.query<Vitals>('character.vitals', { entity: PLAYER }).weapon;
   const bonus = ctx.query<{ attributeModifier: number; skillBonus: number }>('character.check_bonus', { entity: PLAYER, attribute: w.attribute, skill: w.skill });
   const hitChance = (21 - (effectiveAc(ctx, target) - (bonus.attributeModifier + bonus.skillBonus - 2))) / 20;
+  // A caster whose blade is unlikely to land uses their strongest attack spell while the wellspring lasts.
+  if (hitChance < 0.55 && ctx.hasQuery('magic.state')) {
+    const attack = ctx.query<{ known: { id: string; target: string; effects: { damage: string | null }; combat: string | null }[] } | null>('magic.state')?.known
+      .filter((k) => k.effects.damage && k.combat === null && (k.target === 'enemy' || k.target === 'all_enemies'))
+      .sort((a, b) => averageDice(b.effects.damage!) * (b.target === 'all_enemies' ? foes.length : 1) - averageDice(a.effects.damage!) * (a.target === 'all_enemies' ? foes.length : 1))[0];
+    if (attack) return { action: 'cast', spell: attack.id, target: target.id };
+  }
   return me.sp >= MANEUVER_COST.power_strike && target.hp > 4 && hitChance >= 0.5 ? { action: 'power_strike', target: target.id } : { action: 'attack', target: target.id };
 }
 
-function playerAction(ctx: CommandContext, st: CombatState, me: Combatant, a: { action: Exclude<Action, 'auto'>; target?: string; item?: string }): void {
+/** Hurt, the caster keeps a held spell with a CON check (DC 10, or half the damage if more). */
+function holdConcentration(ctx: CommandContext, st: CombatState, me: Combatant, dmg: number): void {
+  const held = me.concentration!;
+  const holder = st.combatants.find((c) => c.id === held.on);
+  if (!holder || !holder.conditions.some((c) => c.id === held.condition)) { me.concentration = null; return; }
+  if (me.out !== 'no') { dropConcentration(ctx, st, me); return; }
+  const r = ctx.dispatch<CheckResult & { outcome: Outcome }>('dice.check', { entity: PLAYER, attribute: 'con', dc: Math.max(10, Math.floor(dmg / 2)), label_key: 'combat.check.concentration' });
+  if (r.outcome === 'failure' || r.outcome === 'critical_failure') {
+    dropConcentration(ctx, st, me);
+    log(st, { round: st.round, actor: me.id, text_key: 'combat.log.concentration_lost', params: { actor: me.name_key }, check: compact(r) });
+  }
+}
+function dropConcentration(ctx: CommandContext, st: CombatState, me: Combatant): void {
+  const held = me.concentration;
+  if (!held) return;
+  const holder = st.combatants.find((c) => c.id === held.on);
+  if (holder) holder.conditions = holder.conditions.filter((c) => c.id !== held.condition);
+  me.concentration = null;
+}
+
+/** A spell in a fight: the magic module shapes it (and takes its price); its effects land here. */
+function playerCast(ctx: CommandContext, st: CombatState, me: Combatant, spellId: string, targetId?: string): void {
+  const s = ctx.content.get('spell', spellId)!;
+  const out = ctx.dispatch<{ check: CheckResult & { outcome: Outcome }; strength: number; backlash: { damage: number; condition: string | null } | null; saveDc: number }>('magic.channel', { spell: spellId });
+  log(st, { round: st.round, actor: me.id, text_key: out.strength > 0 ? 'combat.log.cast' : 'combat.log.fizzle', params: { actor: me.name_key, spell: s.name_key }, check: compact(out.check) });
+  if (out.backlash) {
+    if (out.backlash.damage) { hurt(st, me, out.backlash.damage); log(st, { round: st.round, actor: me.id, text_key: 'combat.log.backlash', params: { actor: me.name_key, damage: out.backlash.damage }, damage: out.backlash.damage }); }
+    if (out.backlash.condition) addCondition(ctx, me, out.backlash.condition, st);
+    if (me.out === 'down') log(st, { round: st.round, actor: me.id, text_key: 'combat.log.down', params: { target: me.name_key } });
+  }
+  if (out.strength <= 0) return;
+  if (s.stamina) me.sp = Math.max(0, me.sp - s.stamina);
+  const targets = s.target === 'all_enemies' ? live(st, 'enemy') : s.target === 'enemy' ? [get(st, targetId!)] : s.target === 'ally' ? [targetId ? get(st, targetId) : me] : [me];
+  const resisted = (t: Combatant): boolean => {
+    if (!s.resist || t.side !== 'enemy') return false;
+    const lvl = ctx.content.get('enemy', t.enemy!)?.level ?? 1;
+    const ok = resolveCheck(ctx.rng('combat'), { attributeModifier: Math.floor(lvl / 2), skillBonus: 0, dc: out.saveDc }).outcome.endsWith('success');
+    if (ok) log(st, { round: st.round, actor: t.id, text_key: 'combat.log.resisted', params: { target: t.name_key, spell: s.name_key } });
+    return ok;
+  };
+  for (const t of targets) {
+    const saved = resisted(t);
+    if (s.effects.damage) {
+      const dice = parseDice(s.effects.damage.dice);
+      const rolled = rollDice(ctx.rng('combat'), s.effects.damage.dice, out.strength > 1 ? dice.count : 0).total;
+      const base = Math.max(1, Math.floor((out.strength < 1 ? rolled / 2 : rolled) / (saved ? 2 : 1)));
+      const dmg = resist(ctx, t, s.effects.damage.type, base);
+      hurt(st, t, dmg);
+      log(st, { round: st.round, actor: me.id, text_key: 'combat.log.spell_hit', params: { actor: me.name_key, target: t.name_key, damage: dmg, spell: s.name_key }, damage: dmg });
+      if (s.effects.drain && dmg) { const back = Math.max(1, Math.floor(dmg * s.effects.drain)); me.hp = Math.min(me.maxHp, me.hp + back); log(st, { round: st.round, actor: me.id, text_key: 'combat.log.spell_heal', params: { actor: me.name_key, target: me.name_key, amount: back, spell: s.name_key } }); }
+      if (t.out === 'down') log(st, { round: st.round, actor: t.id, text_key: 'combat.log.down', params: { target: t.name_key } });
+    }
+    if (s.effects.heal && t.out === 'no') {
+      const amount = Math.max(1, Math.round(rollDice(ctx.rng('combat'), s.effects.heal).total * Math.min(1.5, out.strength)));
+      t.hp = Math.min(t.maxHp, t.hp + amount);
+      log(st, { round: st.round, actor: me.id, text_key: 'combat.log.spell_heal', params: { actor: me.name_key, target: t.name_key, amount, spell: s.name_key } });
+    }
+    if (s.effects.cleanse.length) {
+      t.conditions = t.conditions.filter((c) => !s.effects.cleanse.includes(c.id));
+      if (t.side === 'player') for (const c of s.effects.cleanse) ctx.dispatch('conditions.remove', { entity: PLAYER, condition: c });
+    }
+    if (s.effects.condition && out.strength >= 1 && !saved && t.out === 'no') {
+      if (s.concentration) dropConcentration(ctx, st, me);
+      addCondition(ctx, t, s.effects.condition, st);
+      if (s.duration) { const c = t.conditions.find((x) => x.id === s.effects.condition); if (c) c.rounds = s.duration; }
+      if (s.concentration) me.concentration = { condition: s.effects.condition, on: t.id };
+    }
+  }
+  if (s.effects.summon) {
+    const def = ctx.content.get('enemy', s.effects.summon)!;
+    const id = `summon${st.combatants.filter((c) => c.summoned).length + 1}`;
+    const hp = Math.max(1, Math.round(def.hp * Math.min(1, out.strength)));
+    st.combatants.push({ id, side: 'ally', enemy: def.id, name_key: def.name_key, hp, maxHp: hp, sp: 0, maxSp: 0, ac: def.ac, initiative: def.initiative, conditions: [], defending: false, out: 'no', summoned: true });
+    st.order.splice(st.turn + 1, 0, id); // it acts right after its caster
+    log(st, { round: st.round, actor: me.id, text_key: 'combat.log.summoned', params: { actor: me.name_key, target: def.name_key } });
+  }
+}
+
+function playerAction(ctx: CommandContext, st: CombatState, me: Combatant, a: Input): void {
   me.defending = false;
   switch (a.action) {
     case 'attack':
@@ -229,6 +323,9 @@ function playerAction(ctx: CommandContext, st: CombatState, me: Combatant, a: { 
       log(st, { round: st.round, actor: me.id, text_key: 'combat.log.item', params: { actor: me.name_key, item: def.name_key, amount: heal } });
       return;
     }
+    case 'cast':
+      playerCast(ctx, st, me, a.spell!, a.target);
+      return;
     case 'flee': {
       const check = ctx.dispatch<CheckResult & { outcome: Outcome }>('dice.check', { entity: PLAYER, attribute: 'dex', skill: 'skill.evasion', dc: 10 + 2 * live(st, 'enemy').length, label_key: 'combat.action.flee' });
       const ok = check.outcome === 'success' || check.outcome === 'critical_success';
@@ -285,7 +382,7 @@ function advance(st: CombatState): void {
 const over = (st: CombatState) => live(st, 'player').length === 0 || live(st, 'enemy').length === 0;
 
 /** Run turns until it is the (manual) player's turn or the fight is over. */
-function run(ctx: CommandContext, id: string, st: CombatState, playerInput?: { action: Exclude<Action, 'auto'>; target?: string; item?: string }): void {
+function run(ctx: CommandContext, id: string, st: CombatState, playerInput?: Input): void {
   let input = playerInput;
   for (let guard = 0; guard < 500 && !over(st); guard++) {
     const c = get(st, st.order[st.turn]!);
@@ -313,7 +410,7 @@ function finish(ctx: CommandContext, id: string, st: CombatState): void {
       : { result: 'won', experience: 0, loot: [], text_key: enc.victory_key };
   ctx.db.run("UPDATE combats SET status = ?, ended_at = ? WHERE combat_id = ?", [result.result, ctx.worldMinute(), id]);
   // Those who fought beside the player remember it.
-  for (const a of st.combatants.filter((c) => c.side === 'ally')) {
+  for (const a of st.combatants.filter((c) => c.side === 'ally' && c.npc)) {
     ctx.dispatch('relationships.adjust', { from: a.npc!, to: PLAYER, deltas: { trust: 3, affection: a.out === 'down' ? 1 : 3, familiarity: 3 }, reason: 'fought_together' });
     ctx.dispatch('memory.record', { owner: a.npc!, type: 'player.fought_together', subject: PLAYER, importance: 5, valence: result.result === 'won' ? 3 : 1, text_key: 'memory.npc.fought_together', params: { encounter: st.encounter }, persistence: 'lasting' });
   }
@@ -435,7 +532,7 @@ export const combatModule: GameModule = {
 
     api.command({
       type: 'combat.act', owner: 'combat',
-      schema: z.strictObject({ action: z.enum(['attack', 'power_strike', 'defend', 'second_wind', 'item', 'flee', 'auto']), target: z.string().optional(), item: z.string().optional() }),
+      schema: z.strictObject({ action: z.enum(['attack', 'power_strike', 'defend', 'second_wind', 'item', 'cast', 'flee', 'auto']), target: z.string().optional(), item: z.string().optional(), spell: z.string().optional() }),
       validate(ctx, p) {
         const row = active(ctx);
         if (!row) return 'combat.none';
@@ -445,6 +542,14 @@ export const combatModule: GameModule = {
         if ((p.action === 'attack' || p.action === 'power_strike') && !(p.target && live(st, 'enemy').some((c) => c.id === p.target))) return 'combat.choose_target';
         if (p.action === 'power_strike' && me.sp < MANEUVER_COST.power_strike) return 'combat.no_stamina';
         if (p.action === 'second_wind' && me.sp < MANEUVER_COST.second_wind) return 'combat.no_stamina';
+        if (p.action === 'cast') {
+          const spell = p.spell ? api.content.get('spell', p.spell) : undefined;
+          if (!spell || !ctx.hasQuery('magic.castable')) return 'magic.unknown_spell';
+          const why = ctx.query<string | null>('magic.castable', { spell: spell.id, context: 'combat' });
+          if (why) return why;
+          if (spell.target === 'enemy' && !(p.target && live(st, 'enemy').some((c) => c.id === p.target))) return 'combat.choose_target';
+          if (spell.target === 'ally' && p.target && !live(st).some((c) => c.id === p.target && c.side !== 'enemy')) return 'combat.choose_target';
+        }
         if (p.action === 'item') {
           const def = p.item ? api.content.get('item', p.item) : undefined;
           if (!def?.consumable?.usable_in_combat) return 'combat.item_unusable';
@@ -456,7 +561,7 @@ export const combatModule: GameModule = {
         const row = active(ctx)!;
         const st = JSON.parse(row.state) as CombatState;
         const me = get(st, PLAYER);
-        const input = p.action === 'auto' ? autoChoice(ctx, st, me) : { action: p.action, ...(p.target ? { target: p.target } : {}), ...(p.item ? { item: p.item } : {}) };
+        const input: Input = p.action === 'auto' ? autoChoice(ctx, st, me) : { action: p.action, ...(p.target ? { target: p.target } : {}), ...(p.item ? { item: p.item } : {}), ...(p.spell ? { spell: p.spell } : {}) };
         run(ctx, row.combat_id, st, input);
         return { combat: row.combat_id };
       },

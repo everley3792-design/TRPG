@@ -3,7 +3,7 @@
 An offline-first fantasy RPG, life simulation and autonomous world simulation
 for Android, set in the world of Elyndra around Aetherion Academy.
 
-**Status: 0.14.0 — Phases 0–9 complete.** Engine, saves, content pipeline and
+**Status: 0.15.0 — Phases 0–10 delivered.** Engine, saves, content pipeline and
 Android packaging are in place; the world has places, walking travel, world
 rules, needs, context actions, weather, residents who live their own days, character creation,
 D20-driven practice, items and shops, conditions and turn-based combat, and
@@ -15,7 +15,7 @@ research and qualifications; jobs, rented and owned homes, households,
 cooking, crafting, alchemy, gardens, fishing, foraging and mining; a town
 that shops on its own; factions and reputation, living ecosystems, the
 Thornwood and its barrow, the drowned chapel under the lake, and Acts I–II
-of the main story; companions who fight beside you; and twelve romance
+of the main story and three side quests; magic (eight disciplines, seventeen spells, a wellspring, learned in class, from books and from friends); companions who fight beside you; and twelve romance
 routes with adult characters, where every step is her choice, boundaries
 are kept by the rules, and the content level is the player's setting
 (intimacy fades to black). Mods install from a file on the device (data only, never code), with a

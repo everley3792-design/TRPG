@@ -15,8 +15,9 @@
   --crimson: #914e52;
 
   --text: var(--parchment);
-  --text-muted: color-mix(in srgb, var(--parchment) 62%, var(--ink));
-  --text-faint: color-mix(in srgb, var(--parchment) 40%, var(--ink));
+  --text-muted: color-mix(in srgb, var(--parchment) 80%, var(--ink));
+  /* Faint is still ≥ 4.5:1 on every surface of every core theme (WCAG AA for small text; checked in 0.15.0). */
+  --text-faint: color-mix(in srgb, var(--parchment) 70%, var(--ink));
   --rule: color-mix(in srgb, var(--brass) 28%, transparent);
   --surface: var(--ink-raised);
   --surface-strong: var(--plum);
@@ -120,7 +121,7 @@ h3 { font-size: var(--fs-lg); }
 .btn[disabled] { opacity: 0.4; cursor: not-allowed; }
 .btn.primary { border-color: var(--brass); color: var(--brass); }
 .btn.danger { border-color: color-mix(in srgb, var(--crimson) 70%, transparent); color: var(--danger-text); }
-.btn.compact { min-height: 40px; padding: var(--space-2) var(--space-3); justify-content: center; text-align: center; }
+.btn.compact { min-height: 44px; padding: var(--space-2) var(--space-3); justify-content: center; text-align: center; }
 .btn .hint { color: var(--text-faint); font-size: var(--fs-xs); }
 .grid-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
 .row { display: flex; gap: var(--space-2); flex-wrap: wrap; }
@@ -224,7 +225,7 @@ h3 { font-size: var(--fs-lg); }
 
 /* ── People ────────────────────────────────────────── */
 .people details { display: grid; gap: var(--space-2); }
-.people summary { cursor: pointer; list-style: none; min-height: 32px; display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 var(--space-1); }
+.people summary { cursor: pointer; list-style: none; min-height: 44px; display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 var(--space-1); }
 .people summary::-webkit-details-marker { display: none; }
 .people summary:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
 .people .person { font-family: var(--font-display); font-size: var(--fs-lg); }
@@ -275,7 +276,7 @@ h3 { font-size: var(--fs-lg); }
 .me { display: grid; gap: var(--space-2); }
 .combat-log li { font-size: var(--fs-sm); }
 .combat .result { border: 1px solid var(--rule); padding: var(--space-4); border-radius: var(--radius); }
-.btn.inline { min-height: 32px; padding: 2px var(--space-2); display: inline-flex; margin-left: var(--space-2); }
+.btn.inline { min-height: 44px; padding: 2px var(--space-2); display: inline-flex; margin-left: var(--space-2); }
 .conditions-row { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .shop .stock li { grid-template-columns: 1fr auto; display: grid !important; align-items: center; }
 
@@ -287,7 +288,7 @@ h3 { font-size: var(--fs-lg); }
 .dialogue .line.narrator .what { font-style: italic; color: var(--text-muted); }
 .dialogue .line.player { justify-items: end; text-align: right; }
 .dialogue .line.player .what { color: var(--text-muted); }
-.dialogue .line.past { opacity: 0.62; }
+.dialogue .line.past { opacity: 0.75; }
 .dialogue .line.past .what { font-size: var(--fs-sm); }
 .dialogue .line.now { border-left: 2px solid var(--brass); padding-left: var(--space-3); }
 .dialogue .line.now.player { border-left: 0; border-right: 2px solid var(--brass); padding: 0 var(--space-3) 0 0; }
@@ -318,3 +319,11 @@ h3 { font-size: var(--fs-lg); }
 .flow-fx { font-size: var(--fs-xs); overflow-wrap: anywhere; margin: 0; }
 .inspector .topbar h2 { font-size: var(--fs-lg); overflow-wrap: anywhere; min-width: 0; }
 .inspector, .mods { overflow-wrap: anywhere; }
+
+/* Magic */
+.mana-bar { height: 8px; background: color-mix(in srgb, var(--arcane) 18%, transparent); border-radius: 4px; overflow: hidden; }
+.mana-bar > span { display: block; height: 100%; background: var(--arcane); transition: width var(--dur-panel) var(--ease); }
+.spell-facts li { font-size: var(--fs-sm); color: var(--text-muted); }
+
+/* Keyboard and switch users: every focusable thing shows where focus is. */
+:where(summary, .node, .choice, .input, .theme-choice, [role="tab"], a):focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }

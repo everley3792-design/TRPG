@@ -8,6 +8,7 @@
 import { z } from 'zod';
 import { ATTRIBUTES, OUTCOMES } from '../core/d20';
 import { isValidRange, parseSemver } from '../core/semver';
+import { disciplineSchema, spellSchema, MAGIC_REFERENCES, type DisciplineDef, type SpellDef } from './magic-schema';
 import { hookSchema, themeSchema, MOD_REFERENCES, type HookDef, type ThemeDef } from './mod-schema';
 import { LIFE_REFERENCES, qualificationSchema, type QualificationDef, departmentSchema, courseSchema, clubSchema, researchSchema, jobSchema, residenceSchema, recipeSchema, cropSchema, harvestTableSchema, factionSchema, populationSchema, type DepartmentDef, type CourseDef, type ClubDef, type ResearchDef, type JobDef, type ResidenceDef, type RecipeDef, type CropDef, type HarvestTableDef, type FactionDef, type PopulationDef } from './life-schema';
 export type { QualificationDef, DepartmentDef, CourseDef, ClubDef, ResearchDef, JobDef, ResidenceDef, RecipeDef, CropDef, HarvestTableDef, FactionDef, PopulationDef } from './life-schema';
@@ -412,7 +413,7 @@ export const attributePresetSchema = z.strictObject({
 });
 export type AttributePresetDef = z.infer<typeof attributePresetSchema>;
 
-export const DAMAGE_TYPES = ['slashing', 'piercing', 'bludgeoning', 'fire', 'cold', 'poison', 'arcane'] as const;
+export const DAMAGE_TYPES = ['slashing', 'piercing', 'bludgeoning', 'fire', 'cold', 'poison', 'arcane', 'necrotic'] as const;
 export const SLOTS = ['main_hand', 'off_hand', 'body', 'cloak'] as const;
 const dice = z.string().regex(/^\d{1,2}d(4|6|8|10|12|20)([+-]\d{1,2})?$/, 'dice like 1d6 or 2d4+1');
 
@@ -438,6 +439,8 @@ export const itemSchema = z.strictObject({
   max_stack: z.number().int().min(1).max(999).default(20),
   /** A story item: it cannot be sold, discarded or given away except where the story takes it. */
   bound: z.boolean().default(false),
+  /** A book or scroll: studying it can teach this spell (magic.study). */
+  teaches_spell: z.string().regex(DEF_ID).optional(),
   /** Using it: minutes it takes, need changes, conditions removed, healing. Consumed on use. */
   consumable: z.strictObject({
     minutes: z.number().int().min(0).max(120).default(5),
@@ -452,6 +455,8 @@ export const itemSchema = z.strictObject({
     weapon: z.strictObject({ damage: dice, damage_type: z.enum(DAMAGE_TYPES), attribute: z.enum(['str', 'dex']), skill: z.string().regex(DEF_ID), reach: z.enum(['melee', 'ranged']) }).optional(),
     armor: z.strictObject({ ac: z.number().int().min(0).max(10), max_dex: z.number().int().min(0).max(10).optional() }).optional(),
     temperature_tolerance: z.strictObject({ cold: z.number().min(0).max(15).default(0), heat: z.number().min(0).max(15).default(0) }).optional(),
+    /** A wand, staff or ring: + to shaping checks and to the wellspring while equipped. */
+    focus: z.strictObject({ casting: z.number().int().min(0).max(5).default(0), mana: z.number().int().min(0).max(20).default(0) }).optional(),
   }).optional(),
 });
 export type ItemDef = z.infer<typeof itemSchema>;
@@ -618,6 +623,8 @@ export const CONTENT_TYPES = {
   qualification: qualificationSchema,
   hook: hookSchema,
   theme: themeSchema,
+  discipline: disciplineSchema,
+  spell: spellSchema,
 } as const;
 
 export type ContentType = keyof typeof CONTENT_TYPES;
@@ -666,6 +673,8 @@ export type ContentDefMap = {
   qualification: QualificationDef;
   hook: HookDef;
   theme: ThemeDef;
+  discipline: DisciplineDef;
+  spell: SpellDef;
 };
 
 /** References each definition makes to other definitions, checked after all packs load. */
@@ -717,6 +726,7 @@ export const REFERENCES: { [K in ContentType]: (def: ContentDefMap[K]) => { type
     ...Object.keys(d.consumable?.need_deltas ?? {}).map((id) => ({ type: 'need' as const, id, field: `consumable.need_deltas.${id}` })),
     ...(d.consumable?.remove_conditions ?? []).map((id, i) => ({ type: 'condition' as const, id, field: `consumable.remove_conditions.${i}` })),
     ...(d.equipment?.weapon ? [{ type: 'skill' as const, id: d.equipment.weapon.skill, field: 'equipment.weapon.skill' }] : []),
+    ...(d.teaches_spell ? [{ type: 'spell' as const, id: d.teaches_spell, field: 'teaches_spell' }] : []),
   ],
   shop: (d) => [
     { type: 'location' as const, id: d.location, field: 'location' },
@@ -762,6 +772,8 @@ export const REFERENCES: { [K in ContentType]: (def: ContentDefMap[K]) => { type
   qualification: (d) => LIFE_REFERENCES.qualification(d) as { type: ContentType; id: string; field: string }[],
   hook: (d) => MOD_REFERENCES.hook(d) as { type: ContentType; id: string; field: string }[],
   theme: () => [],
+  discipline: (d) => MAGIC_REFERENCES.discipline(d) as { type: ContentType; id: string; field: string }[],
+  spell: (d) => MAGIC_REFERENCES.spell(d) as { type: ContentType; id: string; field: string }[],
 
 };
 

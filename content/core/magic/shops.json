@@ -1,0 +1,90 @@
+{
+  "type": "shop",
+  "definitions": [
+    {
+      "id": "shop.vellum_counter",
+      "name_key": "shop.vellum_counter.name",
+      "location": "location.aetherion.vellum_library",
+      "keeper": "npc.peregrine_lusk",
+      "markup": 1.1,
+      "buys_at": 0.3,
+      "buys_categories": [
+        "misc"
+      ],
+      "funds": 400,
+      "stock": [
+        {
+          "item": "item.primer_of_veils",
+          "quantity": 2,
+          "restock_per_day": 1
+        },
+        {
+          "item": "item.enchanters_notebook",
+          "quantity": 2,
+          "restock_per_day": 1
+        },
+        {
+          "item": "item.small_enchantments",
+          "quantity": 2,
+          "restock_per_day": 1
+        },
+        {
+          "item": "item.healers_handbook",
+          "quantity": 2,
+          "restock_per_day": 1
+        },
+        {
+          "item": "item.familiars_field_guide",
+          "quantity": 1,
+          "restock_per_day": 1
+        },
+        {
+          "item": "item.advanced_arcana",
+          "quantity": 1,
+          "restock_per_day": 1
+        },
+        {
+          "item": "item.apprentice_wand",
+          "quantity": 2,
+          "restock_per_day": 1
+        }
+      ]
+    },
+    {
+      "id": "shop.holt_forge",
+      "name_key": "shop.holt_forge.name",
+      "location": "location.lowmere.market_row",
+      "keeper": "npc.brannagh_holt",
+      "markup": 1.15,
+      "buys_at": 0.4,
+      "buys_categories": [
+        "weapon",
+        "armor",
+        "material"
+      ],
+      "funds": 500,
+      "stock": [
+        {
+          "item": "item.spear",
+          "quantity": 2,
+          "restock_per_day": 1
+        },
+        {
+          "item": "item.hand_axe",
+          "quantity": 3,
+          "restock_per_day": 1
+        },
+        {
+          "item": "item.chain_shirt",
+          "quantity": 1,
+          "restock_per_day": 1
+        },
+        {
+          "item": "item.ashwood_staff",
+          "quantity": 1,
+          "restock_per_day": 1
+        }
+      ]
+    }
+  ]
+}

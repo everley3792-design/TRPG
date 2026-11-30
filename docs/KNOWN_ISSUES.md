@@ -27,7 +27,7 @@
 | K24 | ~~Levels 3–4 integrated from the schedule, not the plan~~ — 0.9.0 integrates the chosen plan for its block | Walking time between blocks is still not counted for levels 3–4 (K17) | — |
 | K25 | Friend-seeking rarely fires in the core cast (no NPC pair reaches *friend* within a month by default) | Free time is mostly schedule or interests | Tune ties/compatibility when the cast grows |
 | K26 | ~~NPC social life invisible~~ — 0.9.0 shows conversations and quarrels where the player stands; gossip itself is still not overheard | | Overheard gossip lines |
-| K27 | Authored story: the first week, Act I and (0.13.0) Act II of the main story, and twelve four-scene romance routes | Act III not written; romance routes have no scenes after partnership | Content expansion |
+| K27 | Authored story: the first week, main story Acts I–II, three side quests (0.15.0), and twelve four-scene romance routes | Act III not written (K45); romance routes have no scenes after partnership | Content expansion |
 | K30 | ~~Losing a dungeon fight still opened the way on~~ — 0.13.0: the next room is discovered only by winning (or warding past); the fight can be retried | | — |
 | K31 | Degree requirements exist from 0.13.0 (qualifications: credits + required courses, awarded on passing). **No year levels**: one catalogue for every term | Academic structure still flat by year | Course content by year |
 | K32 | ~~Missed shifts, households and owned property~~ — 0.13.0: three missed shifts dismiss; homes can be bought; partners and close friends can move in. No player-run business | | Business, later |
@@ -45,4 +45,7 @@
 | K41 | Mods cannot run code (by design): systems are extended only through hooks on 22 whitelisted events; a mod cannot add new commands, screens or rules logic | Some "system extension" mods are not possible | Widen the hook whitelist and effect set on request |
 | K42 | Mod changes apply after a restart (content is fixed for a kernel's lifetime) | One extra step | By design |
 | K43 | Installing a mod from a file was verified in headless Chromium (web storage); **the Android file picker and storage for mods are unverified on a device** | | TODO #1 |
+| K44 | Magic covers 8 of the 19 disciplines in the brief (Arcane, Elemental, Healing, Illusion, Rune, Enchantment, Summoning, Necromancy) with 17 spells; no spell research or creation, no NPC casters, no area spells beyond "every foe" | Breadth, not depth: the rules take any number of spells | Content (mods can add disciplines and spells) |
+| K45 | Main story Act III is not written; the bell's choice (STORY_BELL) has no consequence yet | The story stops after Act II with a teaser | Content |
+| K46 | Accessibility checked by contrast calculation and touch-target audit, not with a screen reader on a device | Real TalkBack behaviour unknown | TODO #1 |
 

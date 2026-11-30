@@ -126,7 +126,8 @@
                   "fire",
                   "cold",
                   "poison",
-                  "arcane"
+                  "arcane",
+                  "necrotic"
                 ]
               },
               "need_rates": {

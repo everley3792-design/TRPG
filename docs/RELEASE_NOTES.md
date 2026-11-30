@@ -1,5 +1,19 @@
 # Release Notes
 
+## 0.15.0 — Magic (2026-11-30, internal)
+
+* Learn magic: your first Foundations class teaches a mage-light and an
+  arcane bolt; more come from passing exams, books at the library counter,
+  friends who know a trick or two, and one book you should probably not read.
+* Every spell tells you what it costs, what it does, how hard it is to shape
+  and what happens if it goes wrong — and the roll is always shown.
+* Cast in fights: bolts, wards, fire, frost, illusions, a fox made of light.
+* Three new stories: moths in the glasshouse, Seren's experiment, and
+  something made of smoke on the Charcoal Road.
+* New gear: a wand, a staff, a mantle, a spear and a chain shirt.
+* Easier to read: fainter text is now clearly legible on every theme, and
+  every button is big enough for a thumb.
+
 ## 0.14.0 — Mods (2026-11-30, internal)
 
 * Install mods from a file on your phone: new people, places, stories,

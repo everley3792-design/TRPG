@@ -60,6 +60,9 @@
         },
         {
           "experience": 40
+        },
+        {
+          "learn": "spell:spell.soothing_rest"
         }
       ],
       "completion_key": "research.moonpetal.done"
@@ -114,6 +117,9 @@
         },
         {
           "experience": 60
+        },
+        {
+          "learn": "spell:spell.ward_glyph"
         }
       ],
       "completion_key": "research.ward_glyphs.done"
