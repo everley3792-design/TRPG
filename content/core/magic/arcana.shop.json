@@ -11,7 +11,7 @@
       "buys_categories": [
         "misc"
       ],
-      "funds": 8000,
+      "funds": 20000,
       "stock": [
         {
           "item": "item.veil_handbook",
@@ -63,7 +63,7 @@
         "material",
         "tool"
       ],
-      "funds": 15000,
+      "funds": 37500,
       "stock": [
         {
           "item": "item.focus_wand",

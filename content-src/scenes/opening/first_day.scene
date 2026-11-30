@@ -1,18 +1,19 @@
-// 開學日：學府站、開學典禮（點燈、選主修、第十三聲鐘響）、北棟宿舍的室友、選課。
+// 開學首日：學院街站、入學典禮（點燈、選主修、第十三聲鐘）、北庭的室友、選課。
+// 文風：WORLD_BIBLE §1（英倫學院城；好的翻譯小說的質地）。
 
 @quest quest.fy.welcome
-name: 新生報到 || Freshers' Week
-summary: 開學典禮、宿舍、選課——聖羅蘭魔大的第一週。 || The ceremony, a bed, a timetable: your first week at St. Laurent.
+name: 新生週 || Freshers' Week
+summary: 入學典禮、一個房間、一份課表——你在聖羅蘭的第一週。 || Matriculation, a room, a timetable: your first week at St. Laurent.
 giver: npc.charlotte_lin
 category: main
-complete: 新生報到：你點了燈，選了系，有了一張床、三個室友和一份課表。還有一個沒人解釋的第十三聲鐘響。 || Freshers' Week: a lamp lit, a major chosen, a bed, three roommates and a timetable — and a thirteenth bell nobody has explained.
+complete: 新生週：你點了燈，選了學院，有了一個房間、三位鄰居和一份課表。還有一聲沒有人肯解釋的第十三響。 || Freshers' Week: a lamp lit, a school chosen, a room, three neighbours and a timetable — and a thirteenth stroke nobody will explain.
 reward: [{"experience": 40}, {"stress": -5}]
--- ceremony 上午十點，鐘塔廣場：開學典禮。 || Ten o'clock, Bell Tower Square: the opening ceremony.
-objective square 出席開學典禮 || Attend the opening ceremony :: {"any": [{"seen": "dialogue.fy.ceremony"}, {"seen": "dialogue.fy.ceremony_missed"}]}
--- dorm 回北棟宿舍，見見你的室友。 || Back to North Hall to meet your roommates.
-objective room 到北棟宿舍報到 || Check in at North Hall :: {"seen": "dialogue.fy.dorm"}
--- courses 選課週：在「大學」面板選修至少一門課。 || Course week: enrol in at least one course (the University panel).
-objective enrol 選修一門課 || Enrol in a course :: {"any": [{"course": {"id": "course.aether_basics", "status": ["enrolled", "passed"]}}, {"course": {"id": "course.confluence_history", "status": ["enrolled", "passed"]}}, {"course": {"id": "course.uni_writing", "status": ["enrolled", "passed"]}}, {"course": {"id": "course.evocation_intro", "status": ["enrolled", "passed"]}}, {"course": {"id": "course.soul_intro", "status": ["enrolled", "passed"]}}, {"course": {"id": "course.alchemy_intro", "status": ["enrolled", "passed"]}}, {"course": {"id": "course.illusion_intro", "status": ["enrolled", "passed"]}}, {"course": {"id": "course.divination_intro", "status": ["enrolled", "passed"]}}, {"course": {"id": "course.artifice_intro", "status": ["enrolled", "passed"]}}, {"course": {"id": "course.beasts_intro", "status": ["enrolled", "passed"]}}, {"course": {"id": "course.combat_practicum", "status": ["enrolled", "passed"]}}]}
+-- ceremony 上午十點，鐘塔方庭：入學典禮。 || Ten o'clock, Bell Tower Quad: matriculation.
+objective square 出席入學典禮 || Attend matriculation :: {"any": [{"seen": "dialogue.fy.ceremony"}, {"seen": "dialogue.fy.ceremony_missed"}]}
+-- dorm 去北庭，找到你的房間。 || Find your room in North Quad.
+objective room 到北庭報到 || Settle in at North Quad :: {"seen": "dialogue.fy.dorm"}
+-- courses 選課週：在「學院」面板選修至少一門課。 || Course week: sign up for at least one course (the College panel).
+objective enrol 選修一門課 || Sign up for a course :: {"any": [{"course": {"id": "course.aether_basics", "status": ["enrolled", "passed"]}}, {"course": {"id": "course.confluence_history", "status": ["enrolled", "passed"]}}, {"course": {"id": "course.uni_writing", "status": ["enrolled", "passed"]}}, {"course": {"id": "course.evocation_intro", "status": ["enrolled", "passed"]}}, {"course": {"id": "course.soul_intro", "status": ["enrolled", "passed"]}}, {"course": {"id": "course.alchemy_intro", "status": ["enrolled", "passed"]}}, {"course": {"id": "course.illusion_intro", "status": ["enrolled", "passed"]}}, {"course": {"id": "course.divination_intro", "status": ["enrolled", "passed"]}}, {"course": {"id": "course.artifice_intro", "status": ["enrolled", "passed"]}}, {"course": {"id": "course.beasts_intro", "status": ["enrolled", "passed"]}}, {"course": {"id": "course.combat_practicum", "status": ["enrolled", "passed"]}}]}
 
 @event story_event.fy.arrival
 trigger: start
@@ -20,21 +21,23 @@ dialogue: dialogue.fy.arrival
 
 @dialogue dialogue.fy.arrival
 == train
-紅線的車廂在早上七點四十分擠得像沙丁魚罐頭。你旁邊的龍裔上班族體溫高得像一台暖爐，對面的妖精女孩在補妝，手機螢幕上的霧聊跳個不停。廣播用三種語言說：「下一站，學府站。往聖羅蘭魔大的旅客，請在本站下車。」
-半個車廂的人同時站起來。你被人潮推著走出車門，手扶梯又在維修，大家一邊抱怨一邊爬樓梯。出站的那一刻，海風帶著鹹味和炸雞排的油香撲過來——霧燈街的早餐攤已經開了。
-遠處，鐘塔的鐘響了。八點整。你看了一眼手機：七點五十八分。
+早上七點四十分的紅線電車，擠得連報紙都翻不開。你對面坐著一位龍裔的老紳士，大衣領口冒著淡淡的熱氣，膝上攤著一份《海霧晨報》，頭版是裂隙署的新規定；車廂另一頭，兩個穿學院圍巾的學生在爭論某位教授的鬍子到底是真是假。窗外，皇冠街的屋頂一排排退後，煙囪、尖塔、晾在窗台上的襯衫，全都泡在一層薄薄的霧裡。
+車掌搖了搖頭頂的銅鈴：「學院街——要去聖羅蘭的，在這裡下。」
+半車廂的人同時站了起來。你被人潮帶下車，踏上濕漉漉的石板路。空氣裡有煤煙、海鹽和剛出爐的麵包味，街角的報童正扯著嗓子叫賣，聲音被霧削去了一半。
+遠處，鐘塔響了八下。你掏出懷錶：七點五十八分。
 do: [{"start_quest": "quest.fy.welcome"}, {"give": {"item": "item.acceptance_message"}}]
-* phone 打開霧聊，再看一次入學通知。 || Open Mistchat and read the notice again.
+* phone 在站牌下停一停，把錄取信再讀一遍。 || Stop under the shelter and read the letter once more.
   -> phone
-* walk 直接往鐘塔走。 || Head straight for the clock tower.
+* walk 直接朝鐘塔走。 || Walk straight towards the bell tower.
   -> walk
 == phone
-「恭喜您！您已獲錄取為國立聖羅蘭魔導與應用科學大學一年級新生。」你已經看了大概四十次。下面多了一則新訊息，是同一個官方帳號：「提醒您：開學典禮上午十點於鐘塔廣場舉行。鐘塔快兩分鐘，請勿依其對時。」
-後面接了一個很不官方的貼圖：一隻在冒汗的貓頭鷹。
+信紙厚得像布，摺痕已經被你摸得發白。「本院欣然通知……」這幾行字你大概讀過四十遍了，可每讀一次，心裡還是會輕輕一跳。
+信的最末，在註冊處主任的簽名底下，有人用鉛筆補了一行小字，字跡潦草，像是臨時想起來的：「又及：鐘塔快兩分鐘，請勿依其對錶。我們也不知道為什麼。」
+你把信摺好，收回大衣內袋。
 -> walk
 == walk
-霧燈街兩旁的店才剛拉開鐵門。手搖飲店的店員在寫今日特價，二手書店的精靈老闆在門口曬書，一台以太路燈還沒關，在晨光裡亮得有點尷尬。你經過的每個人都穿著不同顏色的新生帽T，看起來都跟你一樣緊張。
-正門的鑄鐵大門上，校徽被鴿子當成了公寓。警衛室的大叔在看棒球直播，頭也不抬地揮手讓你過。
+學院街兩旁的店家才剛卸下門板。書店的精靈老闆把一摞舊書搬到門口的木架上，用袖子撣去露水；裁縫鋪的櫥窗裡，三件學院袍並排掛著，像三個等人的影子；一盞以太路燈忘了熄，在晨光裡亮得有些尷尬。你經過的每個年輕人都揹著行李，脖子上圍著顏色各異的新圍巾，看起來和你一樣緊張，也和你一樣努力裝作不緊張。
+學院的正門是一扇包著鐵皮的橡木門，門楣上的紋章已經被一代又一代的鴿子坐得發亮。門房小窗後，一位戴圓頂禮帽的老人正在讀報。他沒有抬頭，只是翻過一頁，用下巴朝方庭的方向點了點。
 你到了。
 end
 
@@ -54,116 +57,116 @@ dialogue: dialogue.fy.ceremony_missed
 @dialogue dialogue.fy.ceremony
 npc: npc.charlotte_lin
 == square
-鐘塔廣場擠了三千個新生。學生會的人戴著黃色臂章在人群裡穿梭，用擴音器喊：「請依科系排隊——還沒選科系的，請站在中間那一區，不要害羞，大家都一樣——」
-一個戴黑框眼鏡的女生從你面前走過，停下來，低頭看了你一眼，又看了一眼她平板上的名單。「新生？還沒選系？」她說話很快，每個字都像算過字數。「中間那區。拿一盞燈。不要弄丟，那是財產。」
-她把一盞小小的黃銅燈塞進你手裡，就走了。臂章上寫著：學生會・財務長。
+鐘塔方庭上站著九百個新生，黑袍連成一片，像一群還沒學會安靜的烏鴉。學生會的幹事戴著黃色袖章在人群裡穿梭，手裡抱著一箱箱黃銅小燈。「依學院排隊——還沒決定學院的，請站中間那一區。不必難為情，每年都有一半的人站在那裡。」
+一個戴黑框眼鏡的女生在你面前停下，低頭看了看手上的名冊，又抬頭看了看你。她說話很快，每個字都像事先秤過重量。「新生。還沒選學院。」不是問句。「中間那一區。燈拿好，別弄丟——那是學院財產，弄丟了要照價賠償，而我會親自寄帳單給你。」
+她把一盞巴掌大的黃銅燈放進你手裡，轉身就走。你瞥見她的袖章：學生會・財務。
 do: [{"meet": "npc.charlotte_lin"}, {"give": {"item": "item.ceremony_lamp"}}]
 -> speech
 == speech
-講台上，校長是一位頭髮全白的人類女士，聲音透過擴音法陣傳遍整座廣場，像有人在你耳邊說話。
-「五百年前，天空裂開了。」她說，「我們的祖先花了兩百年害怕它，又花了三百年學會跟它相處。你們今天坐在這裡，是因為人類終於學會了一件事——裂縫不是終點。裂縫是門。」
-有人在打哈欠。有人在偷偷滑手機。你旁邊一個寸頭的男生把帽T拉鍊拉到下巴，眼睛亮得像在看演唱會。「欸，好帥喔。」他小聲說，「我叫黃家杰，叫我阿杰就好。你哪個系的？」
+院長是一位滿頭白髮的人類女士。她沒有用擴音法陣，聲音卻清清楚楚地落進方庭的每一個角落，像有人站在你身後說話。
+「五百年前，天空裂開了。」她說，「我們的祖先花了兩百年學會害怕它，又花了三百年學會與它共處。今天你們站在這裡，是因為人類終於明白了一件事——裂縫不是終點。裂縫是門。」
+有人在偷偷打呵欠。你身旁一個剃著短髮的男生把學院圍巾圍得緊到下巴，眼睛亮得像在看一場球賽。他湊過來，壓低聲音：「講得真好，對吧？我叫傑斯珀，傑斯珀・霍爾特。你是哪個學院的？」
 * answer 「還沒決定。」 || "Haven't decided."
   -> lamps
-* quiet 對他笑一下，沒說話。 || Smile, say nothing.
+* quiet 朝他笑一笑，沒有出聲。 || Smile at him and say nothing.
   -> lamps
 == lamps
-「現在，請點亮你們的燈。」校長說，「不用火柴，不用打火機。用你自己——想一想，你為什麼來這裡。」
-三千盞燈一盞接一盞亮起來。有人的火焰是金色的，有人的是藍色，有一盞冒出了一大團黑煙，引起一陣笑聲。前面不遠處，一個龍裔女生的燈「轟」地竄起半公尺高的火柱，她小聲罵了一句髒話，旁邊的人全部後退一步。
-你把手放在燈罩上。
-* calm 閉上眼，慢慢地想。 || Close your eyes and take your time.
+「現在，請點亮你們的燈。」院長說，「不用火柴。用你自己——想一想，你為什麼來到這裡。」
+九百盞燈一盞接一盞地亮了起來。有的火焰是金色的，有的是淡藍色；有一盞冒出一大團黑煙，引起一陣壓低了的笑聲。前排一個龍裔女生的燈「轟」地竄起半尺高的火舌，她低聲罵了一句很不學院的話，身旁的人齊齊往後退了一步。
+你把手覆在燈罩上。
+* calm 閉上眼睛，慢慢地想。 || Close your eyes and take your time.
   check: int skill.arcane_theory 9 bright dim
-* honest 想著真正的理由，哪怕有點丟臉。 || Think of the real reason, embarrassing or not.
+* honest 想那個真正的理由，哪怕有些難以啟齒。 || Think of the real reason, however awkward it is.
   check: wis 10 bright dim
 == bright
-燈芯「噗」地一聲亮了，火焰穩穩地站著，顏色乾淨得像早上的天空。坐在講台邊的幾位教授低頭在名冊上記了什麼。阿杰在旁邊「哇」了一聲，像是你中了樂透。
+燈芯輕輕一響，火苗亮了，穩穩地立在那裡，顏色乾淨得像清晨的天空。坐在講台邊的幾位教授低下頭，在名冊上記了一筆。傑斯珀在旁邊吸了一口氣，那表情，彷彿你剛剛贏了一匹馬。
 do: [{"reputation": {"faction": "faction.academy", "delta": 2}}, {"practice": {"skill": "skill.arcane_theory", "xp": 10}}]
 -> major
 == dim
-一開始什麼都沒有。手心開始冒汗，旁邊已經有人在看你了——然後，終於，一點很小、很倔強的火苗冒了出來，搖搖晃晃，但沒有熄。前面那個燒出火柱的龍裔女生回頭看了你一眼，對你比了個大拇指，然後馬上轉回去，像什麼都沒發生。
+起初什麼也沒有。掌心開始出汗，旁邊已經有人在看你了。然後，終於，一點很小、很倔強的火苗冒了出來，搖搖晃晃，卻始終沒有熄滅。前排那個燒出火舌的龍裔女生回過頭看了你一眼，朝你豎起拇指，隨即又轉了回去，像什麼事也沒發生過。
 do: [{"stress": 3}, {"regard": {"npc": "npc.kyra_vance", "deltas": {"affection": 3, "familiarity": 5}}}]
 -> major
 == major
-「很好。」校長說，「現在，請宣告你的主修。不是永遠——轉系申請一年一次，註冊組的伊凡先生會很樂意幫你們填表——但總得有個起點。」
-學生會的人拿著平板沿著隊伍走過來。黑框眼鏡的財務長停在你面前，手指懸在螢幕上方。「科系？」
-* evocation 塑能與能量工程。 || Evocation & Energy Engineering.
+「很好。」院長說，「現在，請說出你們選擇的學院。這不是終身大事——每年都可以申請轉院一次，註冊處的伊爾凡先生會非常樂意替你們填表格。但是，總得有個起點。」
+黑框眼鏡的財務又出現在你面前，鋼筆懸在名冊上方。「學院？」
+* evocation 塑能學院。 || The School of Evocation.
   do: [{"set_flag": {"flag": "STORY_MAJOR", "value": "evocation"}}, {"practice": {"skill": "skill.elemental_magic", "xp": 10}}]
   -> bell
-* soul 死靈與靈魂法醫。 || Necromancy & Soul Forensics.
+* soul 靈魂法醫學院。 || The School of Soul Forensics.
   do: [{"set_flag": {"flag": "STORY_MAJOR", "value": "soul"}}, {"practice": {"skill": "skill.necromancy", "xp": 10}}]
   -> bell
-* alchemy 煉金與藥理。 || Alchemy & Pharmacology.
+* alchemy 煉金與藥學學院。 || The School of Alchemy & Pharmacy.
   do: [{"set_flag": {"flag": "STORY_MAJOR", "value": "alchemy"}}, {"practice": {"skill": "skill.alchemy", "xp": 10}}]
   -> bell
-* illusion 幻術與認知心理。 || Illusion & Cognitive Psychology.
+* illusion 幻術與心智學院。 || The School of Illusion & Mind.
   do: [{"set_flag": {"flag": "STORY_MAJOR", "value": "illusion"}}, {"practice": {"skill": "skill.illusion", "xp": 10}}]
   -> bell
-* divination 占星與數據預言。 || Astrology & Predictive Data.
+* divination 占星與機率學院。 || The School of Astrology & Probability.
   do: [{"set_flag": {"flag": "STORY_MAJOR", "value": "divination"}}, {"practice": {"skill": "skill.investigation", "xp": 10}}, {"regard": {"npc": "npc.charlotte_lin", "deltas": {"respect": 3}}}]
   -> bell
-* artifice 魔導機械。 || Arcane Engineering.
+* artifice 以太工程學院。 || The School of Aether Engineering.
   do: [{"set_flag": {"flag": "STORY_MAJOR", "value": "artifice"}}, {"practice": {"skill": "skill.crafting", "xp": 10}}]
   -> bell
-* beasts 奇獸飼育。 || Beast Husbandry.
+* beasts 奇獸學院。 || The School of Beasts.
   do: [{"set_flag": {"flag": "STORY_MAJOR", "value": "beasts"}}, {"practice": {"skill": "skill.animal_care", "xp": 10}}]
   -> bell
 == bell
-她在平板上點了一下，正要走，鐘塔的鐘響了。
-十點整，鐘響十下。全場安靜下來，有人在數。八、九、十——
-第十一下。
-笑聲從後排傳過來，「欸，壞掉了喔？」第十二下。笑聲停了。
-第十三下的聲音跟前面都不一樣。它不像是從鐘塔傳來的，比較像是從你腳底下、從石板底下、從很深很深的地方傳上來的。你手裡的燈一下子熄了。全場三千盞燈，一起熄了。
+她在名冊上寫下一行字，正要轉身，鐘塔響了。
+十點整。一下，兩下……方庭漸漸安靜下來，有人在心裡默數。八、九、十。
+第十一響。
+後排傳來一聲輕笑：「鐘壞了吧？」第十二響。笑聲停了。
+第十三響和前面的都不一樣。它不像是從鐘塔上傳來的，倒像是從你腳下、從石板底下、從某個很深很深的地方升上來。你手裡的燈熄了。整座方庭，九百盞燈，同時熄滅。
 然後，霧來了。
 -> fog
 == fog
-霧不是從海那邊來的。它從石板的縫隙裡冒出來，貼著地面，很快就淹過了腳踝、膝蓋、腰。四周開始有人尖叫，擴音法陣發出刺耳的嗡嗡聲。你看不見三公尺外的東西。
-財務長的聲音從霧裡傳來，冷靜得不像話：「所有人原地蹲下！不要跑！學生會幹部，開照明！」
-阿杰剛剛還在你左邊。你伸手去抓，抓到的只有霧。
-* stay 照她說的，原地蹲下。 || Do as she says — crouch where you are.
+這霧不是從河上飄來的。它從石板的縫隙裡滲出來，貼著地面流動，很快就淹過了腳踝，淹過了膝蓋。四周有人驚叫，有人在喊某個名字。三步之外的東西，你已經看不清了。
+財務的聲音從霧裡傳來，冷靜得不像話：「所有人原地蹲下，不要跑。學生會幹事——照明。」
+傑斯珀剛才就站在你左手邊。你伸手一抓，抓住的只有霧。
+* stay 照她說的，原地蹲下。 || Do as she says: crouch where you are.
   -> stay
-* reach 往阿杰剛剛的位置摸過去。 || Feel your way towards where Jay was.
+* reach 朝傑斯珀剛才的位置摸過去。 || Feel your way to where Jasper was.
   check: wis skill.investigation 12 reach_ok reach_bad
 * light 試著再點亮手裡的燈。 || Try to light your lamp again.
   check: int skill.arcane_theory 12 light_ok light_bad
 == stay
-你蹲下，手按著冰冷的石板。霧裡有東西在動——不是人，人走路不是那種節奏。有什麼濕濕涼涼的東西擦過你的手背，像一根很長的頭髮。
-一隻手抓住你的肩膀，很熱，熱得不正常。「別動。」一個沙啞的女聲說。是剛剛那個燒出火柱的龍裔女生。她蹲在你旁邊，另一隻手掌心朝上，一小團火在霧裡撐出一個圓。「這東西怕熱。」她說，好像在聊天氣。
+你蹲下來，掌心貼著冰冷的石板。霧裡有東西在移動——不是人，人走路不是那種節奏。有什麼濕冷的東西擦過你的手背，細長，像一縷頭髮。
+一隻手按住了你的肩膀，燙得不正常。「別動。」一個沙啞的女聲說。是剛才那個燒出火舌的龍裔女生。她蹲在你身邊，另一隻手掌心朝上，托著一小團火，在霧裡撐開一個圓。「這東西怕熱。」她說，語氣像在談論天氣。
 do: [{"meet": "npc.kyra_vance"}, {"regard": {"npc": "npc.kyra_vance", "deltas": {"trust": 5, "familiarity": 10}}}]
 -> after
 == reach_ok
-你往左邊摸過去，指尖碰到了一件帽T的袖子——是阿杰的。你抓緊，用力往回拉。那一瞬間，你感覺到另一邊也有東西在拉，力氣不大，很有耐心，像在拔河的時候對方一點都不急。
-袖子從你手裡滑走了。
-你手裡只剩一截被扯斷的拉鍊頭，冷得像冰。
+你朝左邊摸過去，指尖碰到一截羊毛袖子——是傑斯珀的。你用力抓住，往回拉。就在那一瞬間，你感覺到另一頭也有東西在拉：力氣不大，卻極有耐心，像一個一點也不著急的對手。
+袖子從你指間滑走了。
+你手裡只剩下一顆鈕扣，冷得像冰。
 do: [{"stress": 6}, {"give": {"item": "item.bell_rubbing"}}, {"chronicle": {"text_key": "chronicle.fy.zipper", "importance": 4}}]
 -> stay
 == reach_bad
-你往左邊摸過去，什麼都沒有。霧越來越濃，你開始分不清哪邊是前面。有一瞬間，你很確定自己聽見有人在很遠的地方叫你的名字——用你媽的聲音。
+你朝左邊摸過去，什麼也沒有。霧越來越濃，你漸漸分不清哪一邊是前方。有那麼一瞬間，你非常確定自己聽見有人在很遠的地方喚你的名字——用你母親的聲音。
 你停下來，大口喘氣。
 do: [{"stress": 8}]
 -> stay
 == light_ok
-你把手按在燈罩上，想著你剛剛想的那件事。火苗「噗」地重新亮起來——全場唯一一盞。霧在你身邊退開了半步，像被燙到。
-三公尺外，一個披著毛毯的灰皮膚女人站在霧裡，正看著你。她手裡拿著一杯咖啡。下一秒霧又合起來，她不見了。
+你把手按在燈罩上，再想一次剛才想過的那件事。火苗輕輕一響，重新亮了——整座方庭唯一的一盞。霧在你身邊退開半步，像被燙著了。
+三步之外，一個披著格紋毛毯的灰皮膚女人站在霧中，正看著你。她手裡端著一杯咖啡。下一刻，霧又合攏了，她不見了。
 do: [{"practice": {"skill": "skill.arcane_theory", "xp": 15}}, {"regard": {"npc": "npc.agnes_moreau", "deltas": {"familiarity": 5, "respect": 5}}}]
 -> stay
 == light_bad
-你的手在發抖。燈罩冰得像剛從冰箱拿出來，燈芯一點反應都沒有。
+你的手在發抖。燈罩冰得像剛從井裡撈上來，燈芯毫無反應。
 do: [{"stress": 4}]
 -> stay
 == after
-霧散得跟來的時候一樣快。三分鐘，也許五分鐘。陽光重新照在廣場上，鐘塔顯示十點零七分。三千個新生蹲在地上，面面相覷。
-擴音法陣恢復了，校長的聲音很穩，穩得像排練過：「各位同學，剛才是校區以太管線的例行壓力測試，造成短暫的霧化現象。讓大家受驚了。典禮到此結束，請各位依照手冊前往宿舍報到。」
-你看向左邊。阿杰的位置是空的。地上只有他的新生手冊，攤開在第一頁：歡迎來到聖羅蘭。
-龍裔女生站起來，拍掉膝蓋上的灰。「例行測試，」她重複了一遍，冷笑了一聲，「最好是。」她看了你一眼。「凱拉。魔導機械，大二。如果你今天晚上睡不著，那很正常。」
-她走了。人群開始散開，學生會的財務長站在講台旁邊，盯著平板，臉色比霧還白。
+霧散得和來時一樣快。三分鐘，也許五分鐘。陽光重新落在方庭上，鐘塔的指針停在十點零七分。九百個新生蹲在地上，面面相覷。
+院長的聲音再度響起，平穩得像事先排練過：「各位，方才是校區以太管線的例行檢修，造成了短暫的霧化現象。讓大家受驚了。典禮到此結束，請依照手冊前往各自的宿舍。」
+你看向左邊。傑斯珀的位置空著，石板上只有他的新生手冊，攤開在第一頁：歡迎來到聖羅蘭。
+龍裔女生站起身，拍掉膝上的灰。「例行檢修。」她把這四個字重複了一遍，冷笑一聲，「那可真是例行。」她看了你一眼。「凱拉。以太工程，二年級。你今晚要是睡不著，那很正常。」
+她走了。人群慢慢散開。學生會的財務站在講台旁，盯著手上的名冊，臉色比方才的霧還白。
 do: [{"quest_stage": {"quest": "quest.fy.welcome", "stage": "dorm"}}, {"give": {"item": "item.student_card"}}, {"stress": 5}, {"chronicle": {"text_key": "chronicle.fy.thirteenth_bell", "importance": 5}}]
 end
 
 @dialogue dialogue.fy.ceremony_missed
 == late
-鐘塔廣場上只剩工人在拆舞台。學生會的布條被風吹得啪啪響，地上散落著幾百盞熄掉的黃銅燈。一個掃地的阿伯看到你，搖搖頭：「典禮喔？昨天就結束了啦。你是沒看到，最後起大霧，大家都嚇死了。」
-他壓低聲音：「聽說有一個學生不見了。學校說是設備測試啦。測什麼東西會測到人不見？」
-你在註冊組補了報到手續。精靈職員從午休中醒來，花了四十分鐘幫你蓋了一個章。
+鐘塔方庭上只剩幾個工人在拆講台。學生會的布條被風吹得啪啪作響，草地邊散落著幾百盞熄滅的黃銅燈。一個推著獨輪車的老園丁看見你，搖了搖頭：「典禮？昨天就辦完了。你沒趕上也好——到最後起了大霧，大家都嚇壞了。」
+他壓低聲音：「聽說有個學生不見了。學院說是什麼管線檢修。檢修什麼東西，會把人檢修沒了？」
+你到註冊處補辦了入學手續。伊爾凡先生從午睡中醒來，花了四十分鐘，替你蓋了一個章。
 do: [{"quest_stage": {"quest": "quest.fy.welcome", "stage": "dorm"}}, {"give": {"item": "item.student_card"}}, {"set_flag": {"flag": "STORY_MAJOR", "value": "undeclared"}}, {"reputation": {"faction": "faction.academy", "delta": -2}}]
 end
 
@@ -176,46 +179,46 @@ dialogue: dialogue.fy.dorm
 
 @dialogue dialogue.fy.dorm
 == hall
-北棟宿舍的走廊上永遠有人在講電話、煮泡麵、或兩件事一起做。四樓，412 號房。門上貼著四張名牌，其中一張是你的。
-你推開門。房間裡已經有三個人。
-靠窗的上鋪，一個毛茸茸的熊耳朵女生正在把零食一包一包塞進櫃子裡，塞到第二層的時候櫃子門彈開了，零食掉了一地。「啊啊啊——」她轉過頭看到你，整張臉笑皺在一起，「室友！你是室友對不對！我叫朵朵，奇獸系！你要吃乖乖嗎？」
-靠門的下鋪，窗簾全部拉起來的那一側，一個戴著大號降噪耳機的女生縮在棉被裡，只露出半張很白很白的臉。她看了你一眼，點了一下頭，又縮回去了。
-第三個人坐得很直，正在把一套陶瓷茶具排列在書桌上，排得非常整齊。她轉過頭，眼睛的光圈縮放了一下。「妳好。」她說，「我是米拉・科瓦奇，構裝人偶，一年級。我已經把四個人的使用習慣建檔了，除了妳。可以請問妳的作息嗎？」
+北庭第七號樓梯，三樓。一扇深綠色的門，門邊的小木牌上釘著四張名卡，其中一張寫著你的名字。門後是一間共用的起居室：一座壁爐、兩張扶手椅，一扇對著方庭的窗，以及通往四間小臥室的四扇門。
+起居室裡已經有三個人了。
+壁爐前，一個頂著圓圓熊耳的女生正在把餅乾一包包塞進櫥櫃，塞到第二層時，櫃門彈開，餅乾滾了一地。「啊——」她回過頭看見你，整張臉笑皺在一起，「鄰居！你是我們的鄰居對吧？我是朵拉，奇獸學院的。要吃消化餅嗎？」
+靠窗的那扇臥室門只開了一條縫，裡頭的窗簾全拉上了。門縫後面，一個圍著厚圍巾的女生露出半張蒼白的臉，看了你一眼，點了一下頭，又把門帶上了。
+第三個人坐得筆直，正把一套白瓷茶具在小桌上排列整齊，每一只杯子的把手都朝著同一個方向。她轉過頭，瞳孔的光圈輕輕一縮。「午安。」她說，「我是米拉・科瓦奇，構裝人偶，一年級。我已經記下這間屋子裡每個人的作息，只差妳了。方便請教妳平常幾點就寢嗎？」
 do: [{"meet": "npc.duoduo_bramble"}, {"meet": "npc.mira_kovac"}, {"regard": {"npc": "npc.duoduo_bramble", "deltas": {"affection": 5, "familiarity": 15}}}, {"regard": {"npc": "npc.mira_kovac", "deltas": {"familiarity": 15}}}, {"regard": {"npc": "npc.vivian_hsu", "deltas": {"familiarity": 10}}}]
-* snack 先接住朵朵的零食。 || Catch Duoduo's snacks first.
+* snack 先蹲下來，幫朵拉撿餅乾。 || Crouch down and help Dora pick up the biscuits.
   do: {"regard": {"npc": "npc.duoduo_bramble", "deltas": {"affection": 4}}}
   -> fog_talk
-* mira 認真回答米拉：「晚睡晚起，偶爾通宵。」 || Answer Mira seriously: "Late to bed, late to rise, the odd all-nighter."
+* mira 認真回答米拉：「睡得晚，起得也晚，偶爾通宵。」 || Answer Mira properly: "Late to bed, late to rise, the odd all-nighter."
   do: {"regard": {"npc": "npc.mira_kovac", "deltas": {"affection": 4, "trust": 3}}}
   -> fog_talk
-* vivian 對棉被裡的室友說：「妳也是新生嗎？」 || Ask the roommate in the duvet: "Are you new too?"
+* vivian 走到那扇半掩的門前：「妳也是新生嗎？」 || Go to the half-closed door: "Are you new as well?"
   do: {"regard": {"npc": "npc.vivian_hsu", "deltas": {"affection": 3, "trust": 3}}}
   -> vivian
 == vivian
-棉被動了一下。過了很久，一個很低的聲音從裡面傳出來：「……嗯。死靈法醫。」又過了很久：「薇薇安。」
-朵朵小聲說：「她怕光，所以窗簾要拉起來喔。我們剛剛已經講好了。」
-棉被裡又傳出一句：「……謝謝。」
+門後安靜了很久。久到你以為她不會回答了，才聽見一個很低的聲音：「……嗯。靈魂法醫。」又過了一會兒：「薇薇安。」
+朵拉在你身後小聲說：「她怕光，窗簾要一直拉著。我們剛剛說好了。」
+門後又傳來一句，輕得幾乎聽不見：「……謝謝。」
 do: {"meet": "npc.vivian_hsu"}
 -> fog_talk
 == fog_talk
-你們四個人收拾到一半，朵朵突然停下來，抱著一包洋芋片坐在床上。「欸，你們剛剛在廣場……有看到那個霧嗎？」
-米拉的光圈縮了一下。「我的錄影功能在第十三聲鐘響的時候中斷了四分十二秒。」她說，「我從來沒有中斷過。」
-窗簾那一側，耳機被拿下來了。薇薇安的聲音很輕：「霧裡……有人在唱歌。」
-沒有人接話。走廊上有人在笑，有人在吵架，有人在播一首很吵的歌。412 號房很安靜。
-* comfort 「先吃飯吧。我請大家吃鹹酥雞。」 || "Let's eat first. Fried chicken's on me."
-  do: [{"money": -320}, {"regard": {"npc": "npc.duoduo_bramble", "deltas": {"affection": 6}}}, {"regard": {"npc": "npc.mira_kovac", "deltas": {"affection": 4}}}, {"regard": {"npc": "npc.vivian_hsu", "deltas": {"affection": 4}}}, {"stress": -6}]
+東西收拾到一半，朵拉忽然停了手，抱著一包餅乾坐到扶手椅上。「你們……今天在方庭，也看見那個霧了吧？」
+米拉的光圈縮了一下。「第十三響的時候，我的記錄中斷了四分十二秒。」她說，「我從來沒有中斷過。」
+臥室的門開了一條縫。薇薇安的聲音很輕：「霧裡……有人在唱歌。」
+沒有人接話。樓梯間有人在笑，有人在吵架，樓下有人在練一首不太成調的小提琴曲。這間起居室裡，卻安靜得聽得見壁爐裡的柴火聲。
+* comfort 「先吃點東西吧。我去市集買炸魚薯條，算我的。」 || "Let's eat first. I'll fetch fish and chips from the market — my treat."
+  do: [{"money": -1600}, {"regard": {"npc": "npc.duoduo_bramble", "deltas": {"affection": 6}}}, {"regard": {"npc": "npc.mira_kovac", "deltas": {"affection": 4}}}, {"regard": {"npc": "npc.vivian_hsu", "deltas": {"affection": 4}}}, {"stress": -6}]
   -> food
-* honest 「我旁邊的人不見了。」 || "The boy next to me disappeared."
+* honest 「我旁邊的人不見了。」 || "The boy beside me disappeared."
   do: [{"regard": {"npc": "npc.vivian_hsu", "deltas": {"trust": 6}}}, {"regard": {"npc": "npc.mira_kovac", "deltas": {"trust": 4}}}]
   -> honest
 == food
-凌晨十二點，四個人坐在宿舍地板上，圍著兩袋鹹酥雞和一袋甜不辣。朵朵一個人吃掉了一半。米拉吃第一口的時候眼睛的光圈整個放大，然後很認真地說：「我需要重新定義『好吃』這個詞。」薇薇安默默把九層塔全部挑出來，放在你的那一邊。
-窗外起霧了。這次是普通的霧，海霧市的霧。你們都假裝沒注意到。
+將近午夜，四個人圍坐在壁爐前的地毯上，中間攤著幾包被油浸透的報紙。朵拉一個人吃掉了一半。米拉咬下第一口時，光圈整個放大，然後非常認真地說：「我需要修訂『好吃』這個詞的定義。」薇薇安裹著圍巾坐在最靠近臥室門的地方，安安靜靜地把自己那份魚皮全挑了出來，放到你的那一邊。
+窗外又起霧了。這一次是普通的霧，海霧每晚都有的那種。你們都假裝沒有注意到。
 do: {"quest_stage": {"quest": "quest.fy.welcome", "stage": "courses"}}
 end
 == honest
-米拉轉過來看你，光圈縮得很小。「妳確定？」
-「學校說是測試。」朵朵小聲說，「應該、應該會找到吧？」
-窗簾那一側，薇薇安坐了起來。她看著你，很久，然後說：「我明天要去總圖查資料。」停頓。「……妳可以一起來。」
+米拉轉過頭看你，光圈縮得很小。「妳確定？」
+「學院說是檢修。」朵拉小聲說，「應該……應該會找到他的吧？」
+臥室的門完全打開了。薇薇安站在門口，看了你很久，然後說：「明天我要去圖書館查一些東西。」她停了一下。「……妳可以一起來。」
 do: [{"quest_stage": {"quest": "quest.fy.welcome", "stage": "courses"}}, {"stress": 3}]
 end

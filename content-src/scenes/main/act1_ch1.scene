@@ -1,18 +1,19 @@
-// 主線第一幕・第一章「第十三聲」：阿杰回來了、禁書區的夜班管理員、都市怪談研究社。
+// 主線第一幕・第一章「第十三響」：傑斯珀回來了、禁書庫的值夜館員、民俗學會。
+// 文風：WORLD_BIBLE §1。
 
 @quest quest.main.thirteenth_bell
-name: 第十三聲 || The Thirteenth Bell
-summary: 開學典禮上，鐘響了十三下，有人在霧裡不見了。第二天他回來了，帶著一個不屬於他的影子。 || At the opening ceremony the bell rang thirteen times and a boy vanished in the fog. The next day he came back, with a shadow that is not his.
+name: 第十三響 || The Thirteenth Stroke
+summary: 入學典禮上，鐘響了十三下，有人在霧裡不見了。第二天他回來了，帶著一個不屬於他的影子。 || At matriculation the bell struck thirteen and a boy vanished into the fog. The next day he came back, with a shadow that is not his own.
 giver: npc.agnes_moreau
 category: main
-complete: 第一章完：你知道了三件事——第十三聲不是第一次響；鐘的圖案到處都是；而有人希望你什麼都不知道。 || End of chapter one: you know three things — the thirteenth bell has rung before; the bell is everywhere; and someone would rather you knew none of this.
+complete: 第一章終：你知道了三件事——第十三響不是第一次響起；鐘的紋樣無處不在；而有人寧可你什麼都不知道。 || End of chapter one: you know three things — the thirteenth stroke has sounded before; the bell is everywhere; and someone would rather you knew none of it.
 reward: [{"experience": 120}, {"reputation": {"faction": "faction.academy", "delta": 2}}]
--- rumor 海霧論壇上說，阿杰回來了。去學生餐廳看看。 || The forum says Jay is back. Go and see him at the cafeteria.
-objective jay 在第一學生餐廳找到阿杰 || Find Jay at the First Student Cafeteria :: {"seen": "dialogue.main.jay_returned"}
--- stacks 晚上去總圖地下二樓，禁書區。霧裡那個披毛毯的人，好像知道些什麼。 || At night, the library's second basement: the restricted stacks. The woman in the blanket seemed to know something.
-objective agnes 和禁書區的夜班管理員談談（晚上七點後） || Talk to the night librarian in the restricted stacks (after 7 p.m.) :: {"seen": "dialogue.main.agnes_first"}
--- legends 都市怪談研究社每週四晚上在總圖聚會。艾格妮絲說，有個學姐一直在查「沉鐘」。 || The Urban Legends Society meets at the library on Thursday evenings. Agnes says a senior has been chasing the "drowned bell".
-objective elena 找到研究「沉鐘」的學姐 || Find the senior who studies the drowned bell :: {"seen": "dialogue.main.elena_first"}
+-- rumor 《霧報》說，傑斯珀回來了。去學院大廳看看。 || The Mist says Jasper is back. Go and look for him in Hall.
+objective jay 在學院大廳找到傑斯珀 || Find Jasper in College Hall :: {"seen": "dialogue.main.jay_returned"}
+-- stacks 入夜後，去圖書館地下二層的禁書庫。霧裡那個披毛毯的人，似乎知道些什麼。 || After dark, go down to the restricted stacks beneath the library. The woman in the blanket seemed to know something.
+objective agnes 和禁書庫的值夜館員談談（晚上七點後） || Speak to the night librarian in the restricted stacks (after seven) :: {"seen": "dialogue.main.agnes_first"}
+-- legends 民俗學會每週四晚上在圖書館聚會。艾格妮絲說，有位學姐一直在追查「沉鐘」。 || The Folklore Society meets in the library on Thursday evenings. Agnes says a graduate has been chasing the drowned bell.
+objective elena 找到研究「沉鐘」的學姐 || Find the graduate who studies the drowned bell :: {"seen": "dialogue.main.elena_first"}
 
 @event story_event.main.forum
 trigger: hour
@@ -21,22 +22,22 @@ dialogue: dialogue.main.forum
 
 @dialogue dialogue.main.forum
 == phone
-手機震了。霧聊的新生群組已經九百九十九則未讀，置頂的是一個海霧論壇的連結，標題寫著：【爆】開學典禮失蹤的學弟回來了！！但是……（有影片）
-發文帳號：霧燈街的眼睛。
-影片是在學生餐廳拍的。阿杰坐在靠窗的位置，面前一盤炸雞腿飯，一口都沒動。他看起來很正常——直到拍的人把鏡頭拉近。窗外的陽光從他背後照過來，他的影子落在桌上。阿杰舉起手去拿湯匙。
-影子慢了一秒才舉手。
-留言區已經吵了三百樓。「特效啦」「我室友也看到」「學校說是測試，測三小」「有沒有人覺得影子的形狀怪怪的」「樓上不要嚇人」。
+門縫底下塞進來一張對折的油印小報。紙很薄，油墨還沒乾透，刊頭歪歪扭扭地印著兩個字：《霧報》。底下一行小字——「學院街之眼」敬呈，閱後請傳給下一位。
+頭條只有一句話：典禮上失蹤的新生，昨夜回來了。
+報上附了一張照片，拍得很糊。學院大廳，靠窗的長桌，傑斯珀坐在那裡，面前一盤烤肉，一口也沒動。他看起來很正常——直到你注意到窗光把他的影子投在桌面上。照片裡的傑斯珀正伸手去拿湯匙。
+他的影子沒有伸手。
+照片底下，有人用鋼筆加了一句眉批：「那個影子的形狀，你們不覺得很眼熟嗎？」
 do: [{"start_quest": "quest.main.thirteenth_bell"}, {"stress": 3}]
-* go 現在就去學餐。 || Go to the cafeteria now.
+* go 現在就去大廳。 || Go to Hall at once.
   -> go
-* later 把手機蓋起來，深呼吸。 || Put the phone face down and breathe.
+* later 把小報翻過去，先深呼吸。 || Turn the sheet face down and breathe.
   -> later
 == go
-你抓起外套就出門了。
+你抓起大衣，出了門。
 end
 == later
-你把手機蓋在桌上。手機又震了一次，又一次。你翻過來看了一眼：有人把那一秒截成了圖，把影子的輪廓用紅筆描了出來。
-不像人的輪廓。比較像一口鐘。
+你把小報翻過去，壓在茶杯底下。過了一會兒，你還是忍不住又翻回來看。
+照片很糊，可你越看越確定：那個影子的輪廓不像人。它更像一口鐘。
 do: {"stress": 2}
 end
 
@@ -49,148 +50,148 @@ dialogue: dialogue.main.jay_returned
 
 @dialogue dialogue.main.jay_returned
 == cafeteria
-學餐跟平常一樣吵。打菜的牛頭人大叔在喊「雞腿還有喔」，有人在搶插座，有人在背書。只有靠窗那一桌周圍空了一圈——大家都在偷看，沒有人坐過去。
-阿杰坐在那裡。帽T、寸頭，跟典禮那天一模一樣。他抬頭看到你，笑了一下。「欸，是你！典禮那天坐我旁邊的對不對？」
-他的聲音很正常。笑容也很正常。可是他面前的炸雞腿飯已經冷掉了，上面一口都沒動。
-* sit 坐下來。「你還好嗎？」 || Sit down. "Are you all right?"
+大廳和平常一樣吵。刀叉碰著瓷盤，有人在背拉丁文的咒語詞根，有人在為一場板球賽爭執。廚房門口，老布拉姆正把一大鍋燉肉擱上長桌。只有靠窗的那一頭，長凳空出了一大截——人人都在偷看，卻沒有人坐過去。
+傑斯珀坐在那裡。同一條圍得太緊的學院圍巾，同一頭剃得太短的頭髮。他抬起頭，看見你，笑了。「是你！典禮那天站我旁邊的，對吧？」
+他的聲音很正常，笑容也很正常。可他面前那盤烤肉已經涼透了，一口也沒動過。
+* sit 在他對面坐下。「你還好嗎？」 || Sit down across from him. "Are you all right?"
   -> sit
 * shadow 不動聲色地看他的影子。 || Watch his shadow without seeming to.
   check: wis skill.insight 12 shadow_ok shadow_bad
-* photo 偷偷拿手機錄影。 || Quietly start filming.
+* photo 假裝翻筆記，把他的影子畫下來。 || Pretend to read your notes and sketch his shadow.
   -> photo
 == sit
-「很好啊！」他說，「就……睡了一覺。醒來在宿舍。室友說我失蹤了一天，可是我不記得。」他抓抓頭。「最奇怪的是，我一直聽到有人在唱歌。很小聲，在很遠的地方。你有聽到嗎？」
-學餐裡的吵鬧聲好像突然退得很遠。你沒有聽到唱歌。
-你只聽到鐘響。很輕、很輕的，一下。
+「好得很。」他說，「就是……睡了一覺。醒來的時候在自己床上。鄰居說我失蹤了一整天，可我一點也不記得。」他抓了抓頭。「最奇怪的是，我一直聽見有人在唱歌。很輕，很遠。你聽得見嗎？」
+大廳裡的喧鬧聲彷彿忽然退得很遠。你沒有聽見歌聲。
+你只聽見鐘響。很輕，很輕的一下。
 do: [{"meet": "npc.jay_huang"}, {"regard": {"npc": "npc.jay_huang", "deltas": {"trust": 8, "affection": 5}}}, {"stress": 3}]
 -> union
 == shadow_ok
-陽光從窗戶斜照進來，阿杰的影子落在桌面上。他拿起筷子，影子沒有動。過了一秒，影子才拿起筷子——可是它拿起的不是筷子，是一根很長、很細的東西，像鐘舌。
-你眨了一下眼。影子恢復正常了。
+窗光斜斜地照進來，傑斯珀的影子落在桌面上。他拿起叉子；影子沒有動。過了一秒，影子才抬起手——可它拿起的不是叉子，而是一樣細長的東西，像一根鐘舌。
+你眨了眨眼。影子又恢復了正常。
 do: [{"practice": {"skill": "skill.insight", "xp": 15}}, {"give": {"item": "item.bell_rubbing"}}, {"chronicle": {"text_key": "chronicle.main.shadow", "importance": 4}}]
 -> sit
 == shadow_bad
-你盯著他的影子看了很久，看到眼睛都痠了。影子很正常，你很不正常——旁邊兩桌的人已經在看你了。
+你盯著他的影子看了很久，看得眼睛都痠了。影子很正常；不正常的是你——隔壁兩張桌子的人已經開始看你了。
 -> sit
 == photo
-你把手機放在桌上，鏡頭對著他。阿杰沒注意到。錄到第十秒的時候，畫面開始出現雜訊，然後手機自己關機了。重開之後，那段影片不見了。相簿裡多了一張你沒拍過的照片：一片很深的水，水底有一口鐘。
+你攤開筆記本，裝作在溫習，筆尖卻沿著桌上的影子描了下去。描到一半，鉛筆芯「啪」地斷了。你低頭一看：紙上的線條自己接了下去，接成一個你沒有畫過的形狀——一片很深的水，水底有一口鐘。
 do: [{"stress": 4}, {"give": {"item": "item.bell_rubbing"}}]
 -> sit
 == union
-一隻手按在你的肩膀上。黑框眼鏡、學生會臂章、平板。夏洛特・林。
-「黃家杰同學，」她說，聲音很客氣，「醫護中心那邊想再幫你做一次檢查，我陪你過去。」她轉向你，壓低聲音：「論壇那篇文，學生會在處理了。你什麼都沒看到，對吧？」
-* lie 「什麼都沒看到。」 || "I saw nothing."
+一隻手按上了你的肩膀。黑框眼鏡，黃色袖章，腋下夾著那本帳簿。夏洛特・林。
+「霍爾特先生，」她說，語氣很客氣，「醫務室想再替你檢查一次。我陪你過去。」她轉向你，聲音壓低了：「《霧報》那張照片，學生會正在處理。你什麼也沒看見，對吧？」
+* lie 「什麼也沒看見。」 || "I saw nothing."
   do: [{"regard": {"npc": "npc.charlotte_lin", "deltas": {"trust": 5}}}, {"stress": 2}]
   -> charlotte_lie
 * truth 「他的影子不對勁。妳也知道。」 || "His shadow is wrong. You know it too."
   do: [{"regard": {"npc": "npc.charlotte_lin", "deltas": {"respect": 6, "trust": -2}}}]
   -> charlotte_truth
 == charlotte_lie
-「很好。」她說，但她沒有笑。她帶著阿杰走了，走到門口的時候回頭看了你一眼，眼神像在算一道很難的題目。
+「很好。」她說，臉上卻沒有笑意。她領著傑斯珀離開，走到門口時回頭看了你一眼——那眼神，像在核對一筆怎麼也對不上的帳。
 -> after
 == charlotte_truth
-夏洛特的手指在平板上停住了。她看了你三秒，然後非常小聲地說：「我知道。學校要我們說是測試。」她深吸一口氣。「我在查。不要在網路上講。」
-她帶著阿杰走了。
+夏洛特翻帳簿的手指停住了。她看了你三秒，然後用極輕的聲音說：「我知道。上面要我們說那是檢修。」她吸了一口氣。「我在查。別到處說。」
+她領著傑斯珀走了。
 do: {"chronicle": {"text_key": "chronicle.main.charlotte_knows", "importance": 3}}
 -> after
 == after
-你回到座位上，發現托盤旁邊多了一張摺起來的便條紙。字很小，很工整，用的是圖書館的借書單：
-「如果你想知道第十三聲的事，晚上來總圖 B2。不要帶手機。——夜班」
+你回到座位上，發現托盤邊多了一張對折的紙條。用的是圖書館的借書單，字跡細小而工整：
+「若想知道第十三響的事，今晚到圖書館地下二層。別帶傳聲石。——值夜者」
 do: {"quest_stage": {"quest": "quest.main.thirteenth_bell", "stage": "stacks"}}
 end
 
 @dialogue dialogue.main.agnes_first
 npc: npc.agnes_moreau
-offer: 「便條是妳留的？」 || "Was the note yours?"
+offer: 「紙條是妳留的？」 || "Was the note yours?"
 offer_if: {"all": [{"quest": "quest.main.thirteenth_bell", "stage": "stacks"}, {"hours": [19, 24]}]}
 offer_priority: 20
 offer_once: true
 == desk
-總圖地下二樓。鐵柵門沒鎖，燈只開了一半，書架之間冷得像冰箱。最裡面的桌子後面，一個灰皮膚、深紫色眼睛的女人披著格子毛毯，正在讀一本比她的頭還大的書。桌上那杯黑咖啡已經冷了。
-她沒有抬頭。「手機呢？」
-* left 「放在宿舍了。」 || "Left it in my room."
+圖書館地下二層。鐵柵門沒有上鎖，燈只開了一半，書架之間冷得像地窖。最深處的一張桌子後面，一個灰皮膚、深紫色眼睛的女人披著格紋毛毯，正在讀一本比她的頭還大的書。桌上那杯黑咖啡早就涼了。
+她沒有抬頭。「傳聲石呢？」
+* left 「留在房裡了。」 || "I left it in my room."
   do: {"regard": {"npc": "npc.agnes_moreau", "deltas": {"trust": 6}}}
   -> talk
-* lie 「……放在宿舍了。」（其實在口袋裡） || "...Left it in my room." (It is in your pocket.)
+* lie 「……留在房裡了。」（其實在口袋裡） || "...I left it in my room." (It is in your pocket.)
   check: cha skill.deception 13 lie_ok lie_bad
 == lie_ok
-她抬起眼睛看了你一下，又低下去。「好。」
+她抬起眼睛看了你一下，又垂下去。「好。」
 -> talk
 == lie_bad
-「妳口袋裡那個在震的東西，」她翻了一頁，「是心臟嗎？」
-你的手機剛好在這時候響了。是朵朵傳來的貼圖。
-「關掉。」她說，「這裡的書不喜歡被拍。」
+「你口袋裡那個嗡嗡作響的東西，」她翻過一頁，「是你的心嗎？」
+恰好在這時候，傳聲石在你口袋裡亮了起來。是朵拉傳來的一句話：「你去哪了？我留了司康給你。」
+「關掉。」艾格妮絲說，「這裡的書不喜歡被人偷聽。」
 do: {"regard": {"npc": "npc.agnes_moreau", "deltas": {"trust": -3, "familiarity": 3}}}
 -> talk
 == talk
-「艾格妮絲。」她說，「夜班。這裡是我的。」她終於把書闔起來，推過來給你看封面——沒有字，只有一個燙金的圖案：一口沒有鐘舌的鐘。
-「第十三聲不是第一次響。」她說，「交匯潮汐那一年響過一次。兩百年前響過一次。五十三年前響過一次。每一次，都有人在霧裡不見。大部分人回來了。」她停了一下。「回來的人，不太一樣。」
-「學校知道嗎？」
-她笑了。不是很好聽的笑聲。「學校蓋在它上面。」
+「艾格妮絲。」她說，「值夜。這一層歸我管。」她終於闔上書，把它轉過來推到你面前。封面上沒有書名，只有一個燙金的紋樣：一口沒有鐘舌的鐘。
+「第十三響不是第一次。」她說，「交匯潮汐那一年響過一次，兩百年前響過一次，五十三年前也響過一次。每一次，都有人在霧裡失蹤。大多數人後來都回來了。」她停了停。「回來的人，都和從前不太一樣。」
+「學院知道嗎？」
+她笑了。那不是很好聽的笑聲。「學院就蓋在它上面。」
 do: [{"meet": "npc.agnes_moreau"}, {"regard": {"npc": "npc.agnes_moreau", "deltas": {"familiarity": 15, "respect": 5}}}, {"give": {"item": "item.stacks_pass"}}, {"learn": "lore:thirteenth_bell"}]
 * why 「為什麼告訴我？」 || "Why tell me?"
   -> why
-* bell 「那個鐘的圖案，我在別的地方也看過。」 || "I've seen that bell somewhere else."
+* bell 「這個鐘的紋樣，我在別處也見過。」 || "I have seen this bell somewhere else."
   if: {"item": "item.bell_rubbing"}
   do: {"regard": {"npc": "npc.agnes_moreau", "deltas": {"trust": 6, "respect": 4}}}
   -> bell
 == why
-「因為典禮那天，霧在妳身邊退了半步。」她拿起冷咖啡喝了一口，皺眉。「霧不會對每個人退。」
-她從抽屜裡拿出一張蓋了三個章的卡片，丟到你面前。「禁書區特許證。有效期限是我改變主意為止。別讓我改變主意。」
+「因為典禮那天，霧在你身邊退了半步。」她端起涼掉的咖啡喝了一口，皺起眉頭。「霧不會為每個人退。」
+她從抽屜裡取出一張蓋了三個章的卡片，推到你面前。「禁書庫特許證。有效期限：到我改變主意為止。別讓我改變主意。」
 -> legends
 == bell
-你把那張拓印放在桌上。艾格妮絲看了很久，久到你以為她睡著了。
-「妳在哪裡拿到的？」
-你告訴她。她的手指在桌上敲了兩下，然後說：「很好。很糟。兩個都是。」她把特許證推給你。「收好。」
+你把那張拓片擱在桌上。艾格妮絲看了很久，久到你以為她睡著了。
+「在哪裡拿到的？」
+你告訴了她。她的指尖在桌面上叩了兩下。「很好。也很糟。兩者都是。」她把特許證推過來。「收好。」
 -> legends
 == legends
-「我能告訴妳的就這麼多了。」她把書收回抽屜，鎖上。「想知道更多，去找研究『沉鐘』的人。都市怪談研究社，週四晚上，樓上的討論室。指導學姐姓瓦倫丁。」她頓了一下。「對她客氣一點。也別太相信她。」
+「我能說的就這麼多。」她把書收回抽屜，上了鎖。「想知道更多，去找研究沉鐘的人。民俗學會，週四晚上，樓上的研討室。帶頭的那位姓瓦倫丁。」她頓了一下。「對她客氣些。但也別太相信她。」
 do: {"quest_stage": {"quest": "quest.main.thirteenth_bell", "stage": "legends"}}
 end
 
 @dialogue dialogue.main.elena_first
 npc: npc.elena_valentine
-offer: 問她關於「沉鐘」的事 || Ask her about the drowned bell
+offer: 向她請教沉鐘的事 || Ask her about the drowned bell
 offer_if: {"quest": "quest.main.thirteenth_bell", "stage": "legends"}
 offer_priority: 20
 offer_once: true
 == meet
-深綠色的長洋裝，珍珠耳環，手上拿著一本皮面筆記本。她的動作很慢、很優雅，像是從一張舊照片裡走出來的人。都市怪談研究社的其他人都叫她「學姐」，叫得很小心。
-「新社員？」她微笑，「還是……被艾格妮絲派來的？」
-你還沒回答，她已經點了點頭。「她只會派一種人來。坐吧。」
+深綠色的長裙，珍珠耳墜，手裡拿著一本皮面筆記本。她的動作很慢，很從容，像是從一張舊照片裡走出來的人。民俗學會的其他人稱她「瓦倫丁小姐」，語氣都很小心。
+「新會員？」她微笑，「還是……艾格妮絲讓你來的？」
+你還沒開口，她已經點了點頭。「她只會讓一種人來。請坐。」
 do: [{"meet": "npc.elena_valentine"}, {"regard": {"npc": "npc.elena_valentine", "deltas": {"familiarity": 15, "affection": 3}}}]
 -> legend
 == legend
-「海霧市在交匯之前，叫鐘灣。」她說，「不是因為這裡有教堂。是因為漁夫們說，起大霧的晚上，海底會傳來鐘聲。」
-她翻開筆記本，裡面貼滿了剪報、照片和拓印。每一張上面都有同一個圖案。
-「民俗學上，這叫『沉鐘』。一個被淹沒的神，或者一個被淹沒的城市，說法很多。漁夫們會在船頭掛一個沒有鐘舌的鐘當護身符——意思是，『我們不會讓你響』。」
-她的手指停在一張很舊的照片上。照片裡是一棟老房子，鐵門上的家徽看不清楚。
-「這是我家。」她說得很輕，好像只是在聊天氣。「瓦倫丁家在鐘灣住了七百年。比交匯潮汐還久。」
-* ask 「妳家跟沉鐘有什麼關係？」 || "What has your family to do with it?"
+「交匯以前，海霧這個地方叫鐘灣。」她說，「不是因為這裡有教堂。是因為漁夫們說，起大霧的夜裡，海底會傳來鐘聲。」
+她翻開筆記本。裡面貼滿了剪報、照片和拓片，每一張上都有同一個紋樣。
+「民俗學上稱之為『沉鐘』。一位被淹沒的神，或者一座被淹沒的城——說法很多。從前的漁夫會在船頭掛一口沒有鐘舌的小鐘當護身符，意思是：『我們不會讓你響。』」
+她的指尖停在一張很舊的照片上。照片裡是一棟老宅，鐵門上的家徽模糊難辨。
+「這是我家。」她說得很輕，像在談論天氣。「瓦倫丁家在鐘灣住了七百年。比交匯潮汐還久。」
+* ask 「妳家和沉鐘有什麼關係？」 || "What has your family to do with it?"
   check: cha skill.persuasion 14 ask_ok ask_bad
-* scar 你注意到她手腕上那道細細的疤。 || You notice the thin scar on her wrist.
+* scar 你注意到她手腕內側那道細細的疤。 || You notice the thin scar on the inside of her wrist.
   -> scar
-* thank 「謝謝妳告訴我這些。」 || "Thank you for telling me."
+* thank 「謝謝妳告訴我這些。」 || "Thank you for telling me this."
   do: {"regard": {"npc": "npc.elena_valentine", "deltas": {"affection": 4}}}
   -> end_scene
 == ask_ok
-她看了你很久。燭光在她的珍珠耳環上晃。
-「我們是守鐘人。」她說，「或者說，我們以前是。守鐘人的意思是，要確保鐘不會響。」她闔上筆記本。「第十三聲響了。所以，要嘛是我們失職了——要嘛是有人不希望我們再守下去。」
-她站起來，對你微微點頭。「下次霧潮之前，我們再談。」
+她看了你很久。燭光在她的珍珠耳墜上輕輕搖晃。
+「我們是守鐘人。」她說，「或者說，我們曾經是。守鐘人的職責，是確保那口鐘永遠不響。」她闔上筆記本。「第十三響響了。所以，要不是我們失職了——就是有人不希望我們再守下去。」
+她站起身，朝你微微頷首。「下一次霧潮之前，我們再談。」
 do: [{"regard": {"npc": "npc.elena_valentine", "deltas": {"trust": 8}}}, {"learn": "lore:bell_keepers"}, {"chronicle": {"text_key": "chronicle.main.bell_keepers", "importance": 4}}]
 -> end_scene
 == ask_bad
-「那是另一個故事了。」她微笑，笑容很完美，完美得像一扇關上的門。「改天吧。」
+「那是另一個故事了。」她微笑。那笑容無懈可擊，無懈可擊得像一扇關上的門。「改天吧。」
 -> end_scene
 == scar
-你沒問，她卻注意到你在看。她把手腕翻過來，讓你看清楚那道疤：很細、很直，像是用很小的刀，很小心地劃的。
-「家族傳統。」她說，「每一代都有一個。」她把袖子放下來。「不要問是什麼傳統。我也還在查。」
+你沒有問，她卻察覺到你的視線。她把手腕翻過來，讓你看清那道疤：很細，很直，像是用一把很小的刀，很仔細地劃出來的。
+「家族的傳統。」她說，「每一代都有一道。」她把袖口拉下來。「別問是什麼傳統。我自己也還在查。」
 do: [{"regard": {"npc": "npc.elena_valentine", "deltas": {"trust": 5, "attraction": 3}}}]
 -> end_scene
 == end_scene
-研究社的其他人開始討論下週要去哪裡探險——舊港排水道，還是迷霧林帶的禁區鐵網。艾琳娜沒有加入討論。她站在窗邊，看著外面的霧。
-你離開的時候，她在你背後說：「對了。鐘塔每天快兩分鐘，你知道為什麼嗎？」
-你轉頭。她沒有看你。
+其他會員開始爭論下週該去哪裡實地考察——舊碼頭的排水道，還是霧林那道禁區鐵柵。艾琳娜沒有加入。她站在窗邊，看著窗外的霧。
+你起身離開時，她在你背後說：「對了。你知道鐘塔為什麼每天快兩分鐘嗎？」
+你回過頭。她沒有看你。
 「因為它在等。」
 do: [{"complete_quest": "quest.main.thirteenth_bell"}, {"chronicle": {"text_key": "chronicle.main.chapter_one", "importance": 5}}]
 end

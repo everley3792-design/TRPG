@@ -9,7 +9,7 @@
         "skill.history",
         "skill.persuasion"
       ],
-      "starting_money": 6000,
+      "starting_money": 15000,
       "starting_items": [
         {
           "item": "item.folklore_book",
@@ -29,7 +29,7 @@
         "skill.research",
         "skill.ancient_civilizations"
       ],
-      "starting_money": 4000,
+      "starting_money": 10000,
       "starting_items": [
         {
           "item": "item.folklore_book",
@@ -49,7 +49,7 @@
         "skill.stealth",
         "skill.insight"
       ],
-      "starting_money": 1500,
+      "starting_money": 3750,
       "starting_items": [
         {
           "item": "item.pocket_knife",
@@ -69,7 +69,7 @@
         "skill.deception",
         "skill.survival"
       ],
-      "starting_money": 2500,
+      "starting_money": 6250,
       "starting_items": [
         {
           "item": "item.bandage",
@@ -89,7 +89,7 @@
         "skill.alchemy",
         "skill.farming"
       ],
-      "starting_money": 5000,
+      "starting_money": 12500,
       "starting_items": [
         {
           "item": "item.herbal_salve",
@@ -113,7 +113,7 @@
         "skill.tracking",
         "skill.swordsmanship"
       ],
-      "starting_money": 7000,
+      "starting_money": 17500,
       "starting_items": [
         {
           "item": "item.pocket_knife",
@@ -137,7 +137,7 @@
         "skill.healing",
         "skill.insight"
       ],
-      "starting_money": 3000,
+      "starting_money": 7500,
       "starting_items": [
         {
           "item": "item.beeswax_candle",
@@ -157,7 +157,7 @@
         "skill.navigation",
         "skill.repair"
       ],
-      "starting_money": 4500,
+      "starting_money": 11250,
       "starting_items": [
         {
           "item": "item.rain_coat",
@@ -177,7 +177,7 @@
         "skill.performance",
         "skill.deception"
       ],
-      "starting_money": 6500,
+      "starting_money": 16250,
       "starting_items": [
         {
           "item": "item.cute_charm",

@@ -24,7 +24,7 @@
         "npc.roderick_flint",
         "npc.jay_huang"
       ],
-      "dues": 300
+      "dues": 750
     },
     {
       "id": "club.baking",
@@ -49,7 +49,7 @@
         "npc.margaret_chen",
         "npc.duoduo_bramble"
       ],
-      "dues": 200
+      "dues": 500
     },
     {
       "id": "club.beast_care",
@@ -67,7 +67,7 @@
       "members": [
         "npc.duoduo_bramble"
       ],
-      "dues": 100
+      "dues": 250
     },
     {
       "id": "club.indie_band",
@@ -91,7 +91,7 @@
         "npc.chloe_sterling",
         "npc.lian_sylvaine"
       ],
-      "dues": 250
+      "dues": 625
     },
     {
       "id": "club.art",
@@ -109,7 +109,7 @@
       "members": [
         "npc.serena_vesper"
       ],
-      "dues": 300
+      "dues": 750
     },
     {
       "id": "club.tabletop",
@@ -128,7 +128,7 @@
         "npc.jay_huang",
         "npc.mira_kovac"
       ],
-      "dues": 100
+      "dues": 250
     },
     {
       "id": "club.urban_legends",
@@ -148,7 +148,7 @@
         "npc.gossip_eye",
         "npc.vivian_hsu"
       ],
-      "dues": 150
+      "dues": 375
     },
     {
       "id": "club.stargazing",
@@ -166,7 +166,7 @@
       "members": [
         "npc.charlotte_lin"
       ],
-      "dues": 100
+      "dues": 250
     },
     {
       "id": "club.moto",
@@ -184,7 +184,7 @@
       "members": [
         "npc.kyra_vance"
       ],
-      "dues": 400
+      "dues": 1000
     },
     {
       "id": "club.gardening",
@@ -202,7 +202,7 @@
       "members": [
         "npc.margaret_chen"
       ],
-      "dues": 100
+      "dues": 250
     },
     {
       "id": "club.night_run",

@@ -558,7 +558,7 @@
           "to": "location.central.station",
           "minutes": 9,
           "mode": "metro",
-          "fare": 30,
+          "fare": 80,
           "service": [
             5.5,
             23.5
@@ -568,7 +568,7 @@
           "to": "location.lake.station",
           "minutes": 22,
           "mode": "metro",
-          "fare": 45,
+          "fare": 120,
           "service": [
             6,
             23.17
@@ -649,7 +649,7 @@
           "to": "location.central.station",
           "minutes": 30,
           "mode": "bus",
-          "fare": 15,
+          "fare": 40,
           "service": [
             23,
             5.5
@@ -736,7 +736,7 @@
           "to": "location.central.station",
           "minutes": 8,
           "mode": "metro",
-          "fare": 30,
+          "fare": 80,
           "service": [
             5.5,
             23.5
@@ -886,7 +886,7 @@
           "to": "location.sea.reef",
           "minutes": 70,
           "mode": "boat",
-          "fare": 350,
+          "fare": 900,
           "service": [
             5,
             16
@@ -940,7 +940,7 @@
           "to": "location.starlight.station",
           "minutes": 7,
           "mode": "metro",
-          "fare": 25,
+          "fare": 60,
           "service": [
             5.5,
             23.5
@@ -950,7 +950,7 @@
           "to": "location.rust.yard_station",
           "minutes": 11,
           "mode": "metro",
-          "fare": 35,
+          "fare": 90,
           "service": [
             5.5,
             23.5
@@ -1489,7 +1489,7 @@
           "to": "location.lake.island",
           "minutes": 25,
           "mode": "boat",
-          "fare": 120,
+          "fare": 300,
           "service": [
             7,
             18

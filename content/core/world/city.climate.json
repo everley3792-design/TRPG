@@ -7,7 +7,7 @@
       "persistence": 0.6,
       "seasons": {
         "season.autumn": {
-          "temp_mean": 22,
+          "temp_mean": 13,
           "temp_range": 3,
           "diurnal": 5,
           "weather": {
@@ -20,21 +20,21 @@
           }
         },
         "season.winter": {
-          "temp_mean": 11,
+          "temp_mean": 5,
           "temp_range": 3,
           "diurnal": 4,
           "weather": {
-            "weather.clear": 18,
-            "weather.overcast": 34,
-            "weather.sea_fog": 26,
-            "weather.rain": 17,
-            "weather.storm": 1,
-            "weather.snow": 2,
+            "weather.clear": 14,
+            "weather.overcast": 32,
+            "weather.sea_fog": 24,
+            "weather.rain": 20,
+            "weather.storm": 4,
+            "weather.snow": 6,
             "weather.aether_glimmer": 2
           }
         },
         "season.spring": {
-          "temp_mean": 18,
+          "temp_mean": 11,
           "temp_range": 3,
           "diurnal": 5,
           "weather": {
@@ -47,15 +47,15 @@
           }
         },
         "season.summer": {
-          "temp_mean": 29,
+          "temp_mean": 19,
           "temp_range": 2,
           "diurnal": 5,
           "weather": {
-            "weather.clear": 40,
-            "weather.overcast": 20,
-            "weather.sea_fog": 6,
-            "weather.rain": 18,
-            "weather.storm": 14,
+            "weather.clear": 36,
+            "weather.overcast": 26,
+            "weather.sea_fog": 8,
+            "weather.rain": 24,
+            "weather.storm": 4,
             "weather.aether_glimmer": 2
           }
         }
@@ -67,7 +67,7 @@
       "persistence": 0.6,
       "seasons": {
         "season.autumn": {
-          "temp_mean": 20,
+          "temp_mean": 11,
           "temp_range": 3,
           "diurnal": 5,
           "weather": {
@@ -80,21 +80,21 @@
           }
         },
         "season.winter": {
-          "temp_mean": 9,
+          "temp_mean": 3,
           "temp_range": 3,
           "diurnal": 4,
           "weather": {
-            "weather.clear": 18,
-            "weather.overcast": 34,
-            "weather.sea_fog": 38,
-            "weather.rain": 17,
-            "weather.storm": 1,
-            "weather.snow": 2,
+            "weather.clear": 14,
+            "weather.overcast": 32,
+            "weather.sea_fog": 36,
+            "weather.rain": 20,
+            "weather.storm": 4,
+            "weather.snow": 6,
             "weather.aether_glimmer": 4
           }
         },
         "season.spring": {
-          "temp_mean": 16,
+          "temp_mean": 9,
           "temp_range": 3,
           "diurnal": 5,
           "weather": {
@@ -107,15 +107,15 @@
           }
         },
         "season.summer": {
-          "temp_mean": 27,
+          "temp_mean": 17,
           "temp_range": 2,
           "diurnal": 5,
           "weather": {
-            "weather.clear": 40,
-            "weather.overcast": 20,
-            "weather.sea_fog": 18,
-            "weather.rain": 18,
-            "weather.storm": 14,
+            "weather.clear": 36,
+            "weather.overcast": 26,
+            "weather.sea_fog": 20,
+            "weather.rain": 24,
+            "weather.storm": 4,
             "weather.aether_glimmer": 4
           }
         }

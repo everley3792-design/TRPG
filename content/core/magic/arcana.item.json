@@ -7,7 +7,7 @@
       "description_key": "item.veil_handbook.desc",
       "category": "misc",
       "weight": 0.5,
-      "value": 1200,
+      "value": 3000,
       "teaches_spell": "spell.veil"
     },
     {
@@ -16,7 +16,7 @@
       "description_key": "item.enchanting_notes.desc",
       "category": "misc",
       "weight": 0.5,
-      "value": 1400,
+      "value": 3500,
       "teaches_spell": "spell.keen_edge"
     },
     {
@@ -25,7 +25,7 @@
       "description_key": "item.everyday_charms.desc",
       "category": "misc",
       "weight": 0.5,
-      "value": 900,
+      "value": 2250,
       "teaches_spell": "spell.steady_hands"
     },
     {
@@ -34,7 +34,7 @@
       "description_key": "item.rest_guide.desc",
       "category": "misc",
       "weight": 0.5,
-      "value": 1100,
+      "value": 2750,
       "teaches_spell": "spell.soothing_rest"
     },
     {
@@ -43,7 +43,7 @@
       "description_key": "item.familiar_contracts.desc",
       "category": "misc",
       "weight": 0.5,
-      "value": 2200,
+      "value": 5500,
       "teaches_spell": "spell.call_familiar"
     },
     {
@@ -52,7 +52,7 @@
       "description_key": "item.advanced_aether.desc",
       "category": "misc",
       "weight": 0.5,
-      "value": 3600,
+      "value": 9000,
       "teaches_spell": "spell.arcane_volley"
     },
     {

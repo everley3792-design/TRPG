@@ -3070,7 +3070,7 @@
        "text_key": "dialogue.fy.dorm.fog_talk.comfort",
        "effects": [
         {
-         "money": -320
+         "money": -1600
         },
         {
          "regard": {
@@ -3390,7 +3390,7 @@
    "offer": {
     "label_key": "dialogue.meet.agnes.offer",
     "conditions": {
-     "money": 55
+     "money": 140
     },
     "priority": 6,
     "once": true
@@ -3400,7 +3400,7 @@
      "text_key": "dialogue.meet.agnes.coffee",
      "effects": [
       {
-       "money": -55
+       "money": -140
       },
       {
        "meet": "npc.agnes_moreau"
@@ -4036,7 +4036,7 @@
        }
       },
       {
-       "money": -65
+       "money": -160
       }
      ],
      "end": true

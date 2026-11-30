@@ -17,7 +17,7 @@
       "name_key": "residence.south_dorm.name",
       "description_key": "residence.south_dorm.desc",
       "location": "location.campus.south_dorm",
-      "rent_per_week": 1600,
+      "rent_per_week": 4000,
       "comfort": 1.0,
       "storage_kg": 20,
       "starting": false,
@@ -28,7 +28,7 @@
       "name_key": "residence.mistlamp_flat.name",
       "description_key": "residence.mistlamp_flat.desc",
       "location": "location.uni.flats",
-      "rent_per_week": 2200,
+      "rent_per_week": 5500,
       "comfort": 1.1,
       "storage_kg": 40,
       "starting": false,
@@ -39,7 +39,7 @@
       "name_key": "residence.warehouse_loft.name",
       "description_key": "residence.warehouse_loft.desc",
       "location": "location.port.lofts",
-      "rent_per_week": 2600,
+      "rent_per_week": 6500,
       "comfort": 1.15,
       "storage_kg": 60,
       "starting": false
@@ -49,11 +49,11 @@
       "name_key": "residence.tower_studio.name",
       "description_key": "residence.tower_studio.desc",
       "location": "location.central.tower_flats",
-      "rent_per_week": 4200,
+      "rent_per_week": 10500,
       "comfort": 1.3,
       "storage_kg": 50,
       "starting": false,
-      "price": 4200000
+      "price": 10500000
     },
     {
       "id": "residence.lake_manor",
@@ -65,7 +65,7 @@
       "storage_kg": 300,
       "starting": false,
       "landlord": "npc.realtor_dawn",
-      "price": 2800000
+      "price": 7000000
     }
   ]
 }

@@ -172,7 +172,7 @@
         "food"
       ],
       "keeper": "npc.eve_rossi",
-      "funds": 3000
+      "funds": 7500
     },
     {
       "id": "shop.fish_market",
@@ -205,7 +205,7 @@
         "food"
       ],
       "keeper": "npc.fish_granny",
-      "funds": 6000
+      "funds": 15000
     },
     {
       "id": "shop.mall",
@@ -317,7 +317,7 @@
         "armor"
       ],
       "keeper": "npc.old_wrench",
-      "funds": 20000
+      "funds": 50000
     },
     {
       "id": "shop.clinic",
@@ -401,7 +401,7 @@
         "material"
       ],
       "keeper": "npc.phoebe_green",
-      "funds": 5000
+      "funds": 12500
     },
     {
       "id": "shop.campus_coop",
