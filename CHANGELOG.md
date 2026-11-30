@@ -3,6 +3,31 @@
 All notable changes. Versions follow semantic versioning; the save schema
 version is tracked separately (docs/DATA_SCHEMA.md).
 
+## [0.18.1] — 2026-11-30
+
+Setting and prose rewrite (docs/WORLD_BIBLE.md §0–4, rules §1). Content ids
+are unchanged; every player-visible line was rewritten.
+
+### Changed
+- Seamist City is now an English collegiate city: St. Laurent College (eleven
+  colleges, quads, porters, Hall), College Street, the Old Harbour, Crown
+  Street, Starlight Hill, Mirror Lake and the Mistwood. Trams, a branch railway,
+  a night omnibus and ferries replace the metro.
+- Money is pounds and pence (£1.20), stored in pence; all prices, wages, rents,
+  fares, tuition (£700 a term) and story amounts were converted.
+- Climate: a cooler North Sea coast with winter gales.
+- Every scene (opening, Chapter One, sixteen meetings, thirty-two romance
+  scenes, thirty-two evening and intimacy scenes, thirty-one chance events),
+  every place, person, item, shop, course, club, job, home, species and
+  background was rewritten in the register of a translated literary novel.
+- Supporting cast renamed where the old names did not fit (Jasper Holt, Dora
+  Bramble, Mrs Hughes, Old Bram, Wynn, Mrs Judd, Mr Quill and others).
+- Character-creation name lists are European.
+
+### Note
+- Saves made with 0.18.0 still load, but money in them was counted in the old
+  unit (it now reads as pence: a 0.18.0 purse of 4,000 shows as £40.00).
+
 ## [0.18.0] — 2026-11-30
 
 The world reset (docs/ROADMAP.md R1–R5, docs/WORLD_BIBLE.md, ADR-0019). Every

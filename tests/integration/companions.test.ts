@@ -92,10 +92,10 @@ describe('homes you own, and who lives in them', () => {
     travel(s, 'lake.manor');
     expect(err(s.dispatch('housing.buy', { residence: 'residence.lake_manor' }))).toBe('shops.cannot_afford');
     expect(err(s.dispatch('housing.buy', { residence: 'residence.south_dorm' }))).toBe('housing.not_for_sale');
-    sys(s, 'inventory.adjust_money', { entity: 'player', delta: 2_800_000, reason: 'test' });
+    sys(s, 'inventory.adjust_money', { entity: 'player', delta: 7_000_000, reason: 'test' });
     const m = money(s);
     ok(s.dispatch('housing.buy', { residence: 'residence.lake_manor' }));
-    expect(money(s)).toBe(m - 2_800_000);
+    expect(money(s)).toBe(m - 7_000_000);
     const home = s.query<{ id: string; owned: boolean; active: boolean }[]>('housing.residences').find((r) => r.id === 'residence.lake_manor')!;
     expect(home.owned).toBe(true);
     expect(err(s.dispatch('housing.leave', { residence: 'residence.lake_manor' }))).toBe('housing.owned_home');

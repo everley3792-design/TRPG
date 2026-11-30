@@ -212,7 +212,7 @@ describe('romance: partners and quiet evenings', () => {
       const midday = s.dispatch('romance.together', { npc: NELL });
       expect(midday.ok).toBe(false);
       // A home of your own; walk there together in the evening.
-      sys(s, 'inventory.adjust_money', { entity: 'player', delta: 2_800_000, reason: 'test' });
+      sys(s, 'inventory.adjust_money', { entity: 'player', delta: 7_000_000, reason: 'test' });
       travel(s, 'lake.manor');
       ok(s.dispatch('housing.buy', { residence: 'residence.lake_manor' }));
       until(s, 18);

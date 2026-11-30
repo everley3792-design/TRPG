@@ -32,7 +32,7 @@ describe('inventory', () => {
   it('a new character carries their background’s purse and kit, weapons equipped', async () => {
     const { session } = await newSession({ character: { ...HERO, background: 'background.bounty_hunter' } });
     const i = inv(session);
-    expect(i.copper).toBe(7000);
+    expect(i.copper).toBe(17500); // £175
     expect(i.items.map((x) => [x.item.id, x.quantity])).toEqual([['item.bandage', 2]]);
     expect(i.equipment['main_hand']?.id).toBe('item.pocket_knife');
     expect(i.equipment['body']?.id).toBe('item.padded_hoodie');
@@ -90,12 +90,12 @@ describe('shops', () => {
   it('open only while the keeper is there; buying moves money, goods and stock; stock returns daily', async () => {
     const { session } = await newSession({ character: HERO });
     go(session, 'port.fish_market'); // by metro, two fares: ~08:04 on a Monday, Granny Siren is at her stall 02–10
-    expect(inv(session).copper).toBe(4000 - 60);
+    expect(inv(session).copper).toBe(10000 - 160); // two tram fares
     const stall = shop(session, 'fish_market');
     expect(stall.open).toBe(true);
     const price = stall.stock.find((s) => s.item.id === 'item.mullet')!.price;
     ok(session.dispatch('shops.buy', { shop: 'shop.fish_market', item: 'item.mullet', quantity: 2 }));
-    expect(inv(session).copper).toBe(4000 - 60 - 2 * price);
+    expect(inv(session).copper).toBe(10000 - 160 - 2 * price);
     expect(shop(session, 'fish_market').stock.find((s) => s.item.id === 'item.mullet')!.quantity).toBe(10);
     expect(session.dispatch('shops.buy', { shop: 'shop.fish_market', item: 'item.mullet', quantity: 99 })).toMatchObject({ ok: false, error: { message: 'shops.out_of_stock' } });
     wait(session, 5 * 60); // ~13:00: she has gone home
@@ -113,7 +113,7 @@ describe('shops', () => {
     const offer = shop(session, 'fish_market').buys.find((b) => b.item.id === 'item.sea_bass')!.price;
     ok(session.dispatch('shops.sell', { shop: 'shop.fish_market', item: 'item.sea_bass', quantity: 3 }));
     expect(inv(session).copper).toBe(before + 3 * offer);
-    expect(shop(session, 'fish_market').funds).toBe(6000 - 3 * offer);
+    expect(shop(session, 'fish_market').funds).toBe(15000 - 3 * offer);
     expect(session.dispatch('shops.sell', { shop: 'shop.fish_market', item: 'item.folklore_book', quantity: 1 })).toMatchObject({ ok: false, error: { message: 'shops.not_interested' } });
   });
 });

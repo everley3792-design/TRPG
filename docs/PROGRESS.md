@@ -2,8 +2,8 @@
 
 Read this first when resuming work, then verify against the repository.
 
-* **Current phase:** 0.18.0 world reset delivered (Seamist City, St. Laurent, 16 heroines, transit, Chapter One). Next: 0.19 "DM's eyes" per docs/ROADMAP.md
-* **Version:** 0.18.0 · **Save schema:** 14 · **Save format:** 1
+* **Current phase:** 0.18.1 European setting and prose rewrite delivered (after 0.18.0 world reset) (Seamist City, St. Laurent, 16 heroines, transit, Chapter One). Next: 0.19 "DM's eyes" per docs/ROADMAP.md
+* **Version:** 0.18.1 · **Save schema:** 14 · **Save format:** 1
 * **Last updated:** 2026-11-30
 
 ## Completed modules

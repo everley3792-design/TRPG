@@ -72,7 +72,7 @@ describe('weather: simulation', () => {
     expect(mean(samples.filter((s) => s.hour === 15).map((s) => s.temp))).toBeGreaterThan(mean(samples.filter((s) => s.hour === 3).map((s) => s.temp)) + 4);
     for (const season of ['season.autumn', 'season.spring', 'season.summer']) expect(share(season, 'weather.snow')).toBe(0);
     expect(share('season.winter', 'weather.sea_fog')).toBeGreaterThan(share('season.summer', 'weather.sea_fog')); // foggy winters
-    expect(share('season.summer', 'weather.storm')).toBeGreaterThan(share('season.winter', 'weather.storm')); // typhoon summers
+    expect(share('season.winter', 'weather.storm')).toBeGreaterThan(share('season.summer', 'weather.storm')); // winter gales off the North Sea
     // No rain in a hard frost, no snow in warm air (rain's modifier is −2, snow's −1).
     expect(samples.filter((s) => s.weather === 'weather.rain' && s.temp < -6)).toEqual([]);
     expect(samples.filter((s) => s.weather === 'weather.snow' && s.temp > 8)).toEqual([]);

@@ -58,3 +58,4 @@
 
 | K54 | Saves from 0.17.0 and earlier belong to the old world and are refused (marked in the save list) | Old progress cannot continue | By design (ADR-0019) |
 | K55 | NPC simulation costs ~0.19 ms per NPC per in-game hour with 59 NPCs (all ordinary); the 30-day test budget was raised in proportion | Long waits take longer on slow phones | Profile on device (TODO #1); promote only story-relevant NPCs |
+| K56 | Saves made with 0.18.0 keep their money in the old unit, which now reads as pence (a 4,000 purse shows £40.00) | Those players are poorer | Start a new world; internal build only |

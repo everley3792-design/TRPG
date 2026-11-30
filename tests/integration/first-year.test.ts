@@ -104,7 +104,7 @@ describe('tuition', () => {
     expect(fees()).toMatchObject({ due: 0, owed: 0, scholarship: 'bursary', blocked: false });
     ok(s.dispatch('academy.enroll', { course: 'course.confluence_history' }));
     while (s.query<{ seasonIndex: number }>('clock.now').seasonIndex === 0) advance(s, 24 * 60);
-    expect(fees()).toMatchObject({ due: 28000, owed: 28000, scholarship: null }); // no grades last term (the exam was missed)
+    expect(fees()).toMatchObject({ due: 70000, owed: 70000, scholarship: null }); // no grades last term (the exam was missed)
     expect(s.query<{ text_key: string }[]>('story.chronicle').map((c) => c.text_key)).toContain('chronicle.tuition_due');
     for (let d = 0; d < 11; d++) advance(s, 24 * 60);
     expect(fees().blocked).toBe(true);
@@ -112,10 +112,10 @@ describe('tuition', () => {
     travel(s, 'campus.lecture_hall');
     const attend = s.dispatch('academy.attend', { course: 'course.confluence_history' });
     expect(!attend.ok && attend.error.message).toBe('academy.tuition_owed');
-    sys(s, 'inventory.adjust_money', { entity: 'player', delta: 30000, reason: 'test' });
+    sys(s, 'inventory.adjust_money', { entity: 'player', delta: 80000, reason: 'test' });
     const m = money(s);
     ok(s.dispatch('academy.pay_tuition', {}));
-    expect(money(s)).toBe(m - 28000);
+    expect(money(s)).toBe(m - 70000);
     expect(fees()).toMatchObject({ owed: 0, blocked: false });
     expect(s.runtime.verify()).toEqual([]);
   }, 60_000);

@@ -25,7 +25,7 @@ describe('content registry', () => {
   it('has a complete zh-Hant translation of every en key', () => {
     const r = ContentRegistry.load(core(), GAME_VERSION);
     expect(Strings.missingKeys(r, 'zh-Hant')).toEqual([]);
-    expect(new Strings(r, 'zh-Hant').t('academy.name')).toBe('國立聖羅蘭魔導與應用科學大學');
+    expect(new Strings(r, 'zh-Hant').t('academy.name')).toBe('聖羅蘭學院');
     expect(new Strings(r, 'en').t('ui.title.build_note', { version: '9' })).toContain('9');
   });
 

@@ -1,5 +1,14 @@
 # Release Notes
 
+## 0.18.1 — A city of spires and fog (2026-11-30, internal)
+
+* Seamist is now an old English college town: grey stone quads, porters'
+  lodges, dinner in Hall, pubs and a covered market, trams and a little branch
+  railway to the lake. Money is pounds and pence.
+* Every scene has been rewritten — the opening, the thirteenth bell, all sixteen
+  women's stories, the evenings — with quieter, truer dialogue.
+* Saves from 0.18.0 still open, but their money now reads as pence.
+
 ## 0.18.0 — Seamist City (2026-11-30, internal)
 
 * A new world. You step off the red line at University Station on your first

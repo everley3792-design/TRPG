@@ -583,7 +583,7 @@
    "conditions": {
     "all": [
      {
-      "money_lte": 300
+      "money_lte": 750
      },
      {
       "hours": [

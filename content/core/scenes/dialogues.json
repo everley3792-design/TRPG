@@ -92,7 +92,7 @@
      "text_key": "dialogue.rand.cafeteria_chicken.calm_ok",
      "effects": [
       {
-       "money": -100
+       "money": -250
       },
       {
        "meet": "npc.bull_lee"
@@ -252,7 +252,7 @@
      "text_key": "dialogue.rand.duel_challenge.lose",
      "effects": [
       {
-       "money": -60
+       "money": -350
       },
       {
        "practice": {
@@ -368,7 +368,7 @@
      "text_key": "dialogue.rand.beast_escape.missed_it",
      "effects": [
       {
-       "money": -300
+       "money": -750
       },
       {
        "stress": 4
@@ -428,7 +428,7 @@
      "text_key": "dialogue.rand.exam_rumor.scammed",
      "effects": [
       {
-       "money": -500
+       "money": -1250
       },
       {
        "stress": 6
@@ -585,7 +585,7 @@
      "text_key": "dialogue.rand.boba_lottery.jackpot",
      "effects": [
       {
-       "money": -60
+       "money": -150
       },
       {
        "give": {
@@ -613,12 +613,12 @@
      "text_key": "dialogue.rand.boba_lottery.nothing",
      "effects": [
       {
-       "money": -60
+       "money": -150
       },
       {
        "need": {
-        "need": "need.hydration",
-        "delta": 25
+        "need": "need.hunger",
+        "delta": 10
        }
       }
      ],
@@ -826,7 +826,7 @@
      "text_key": "dialogue.rand.busker.tip",
      "effects": [
       {
-       "money": -50
+       "money": -125
       },
       {
        "stress": -4
@@ -841,7 +841,7 @@
      "text_key": "dialogue.rand.busker.duet",
      "effects": [
       {
-       "money": 180
+       "money": 450
       },
       {
        "practice": {
@@ -1171,7 +1171,7 @@
      "text_key": "dialogue.rand.rust_pickpocket.caught_kid",
      "effects": [
       {
-       "money": -100
+       "money": -250
       },
       {
        "meet": "npc.downhill_kid_pip"
@@ -1192,7 +1192,7 @@
      "text_key": "dialogue.rand.rust_pickpocket.lost_kid",
      "effects": [
       {
-       "money": -1200
+       "money": -3000
       },
       {
        "stress": 5
@@ -1248,7 +1248,7 @@
      "text_key": "dialogue.rand.fight_pit_offer.pit_win",
      "effects": [
       {
-       "money": 2000
+       "money": 5000
       },
       {
        "reputation": {
@@ -1298,7 +1298,7 @@
      "text_key": "dialogue.rand.fight_pit_offer.bet_win",
      "effects": [
       {
-       "money": 800
+       "money": 2000
       },
       {
        "reputation": {
@@ -1313,7 +1313,7 @@
      "text_key": "dialogue.rand.fight_pit_offer.bet_lose",
      "effects": [
       {
-       "money": -500
+       "money": -1250
       }
      ],
      "end": true
@@ -1354,7 +1354,7 @@
      "text_key": "dialogue.rand.black_market_shard.buy",
      "effects": [
       {
-       "money": -800
+       "money": -2000
       },
       {
        "give": {
@@ -1386,7 +1386,7 @@
      "text_key": "dialogue.rand.black_market_shard.real",
      "effects": [
       {
-       "money": -800
+       "money": -2000
       },
       {
        "give": {
@@ -1448,7 +1448,7 @@
      "text_key": "dialogue.rand.relief_line.buy",
      "effects": [
       {
-       "money": -450
+       "money": -1100
       },
       {
        "regard": {
@@ -1872,7 +1872,7 @@
      "text_key": "dialogue.rand.broke.home",
      "effects": [
       {
-       "money": 1000
+       "money": 2500
       },
       {
        "stress": -4
@@ -1884,7 +1884,7 @@
      "text_key": "dialogue.rand.broke.noodles",
      "effects": [
       {
-       "money": -225
+       "money": -560
       },
       {
        "give": {

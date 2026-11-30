@@ -858,7 +858,7 @@ offer_priority: 15
 offer_once: true
 == sunset
 你和菲比並排躺在舊貨車的車斗裡，看著鏡湖上的日落。她嘴裡叼著一根草，兩腳翹得高高的，一邊晃一邊講她的雞今天又下了幾顆蛋。
-講到一半，她不講了。湖面被夕陽染成了橘紅色。她轉過頭來看你。「欸。」她說，「你待在我農場的時間，比我爸以前待的還多。」
+講到一半，她不講了。湖面被夕陽染成了橘紅色。她轉過頭來看你。「喂。」她說，「你待在我農場的時間，比我爸以前待的還多。」
 * warm 「因為我喜歡這裡。也喜歡妳。」 || "Because I love it here. And you."
   branch: {"romance_ready": {"npc": "npc.phoebe_green", "step": "courting"}} -> yes
   -> notyet
