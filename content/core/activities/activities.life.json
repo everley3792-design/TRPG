@@ -130,6 +130,27 @@
       "need_rates": {
         "need.energy": -3
       }
+    },
+    {
+      "id": "activity.npc.companion",
+      "name_key": "activity.npc.companion.name",
+      "doing_key": "activity.npc.companion.doing",
+      "player_selectable": false,
+      "need_rates": {
+        "need.energy": -1,
+        "need.social": 3
+      },
+      "npc_role": "obligation"
+    },
+    {
+      "id": "activity.date",
+      "name_key": "activity.date.name",
+      "doing_key": "activity.date.doing",
+      "player_selectable": false,
+      "need_rates": {
+        "need.social": 10,
+        "need.energy": -1
+      }
     }
   ]
 }

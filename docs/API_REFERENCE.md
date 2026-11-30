@@ -42,7 +42,18 @@
 | `academy.start_research` / `academy.research` | academy | player: `{ research }` / `{ research, hours 1–6 }` | `{ check, progress, hours, completed }` | `academy.research_completed` |
 | `work.apply` / `quit` / `shift` | work | player: `{ job }` | shift: `{ check, minutes, pay, practice, dismissed }` | `work.*` |
 | `work.stall` | work | player: `{ items[{item, quantity}] }` at `market_stalls` 08–13 | `{ check, copper }` | `work.stall_sold` |
-| `housing.rent` / `leave` | housing | player: `{ residence }` | | `housing.moved_in` / `moved_out` / `evicted` / `rent_paid` |
+| `housing.rent` / `leave` | housing | player: `{ residence }` — an owned home cannot be left (`housing.owned_home`) | | `housing.moved_in` / `moved_out` / `evicted` / `rent_paid` |
+| `housing.buy` | housing | player: `{ residence }` with a `price`, standing there | | `housing.bought` |
+| `housing.invite_home` / `ask_to_leave` | housing | player: `{ npc, residence }` (a non-dormitory home of yours; partners or close friends with affection ≥ 60, trust ≥ 50) / `{ npc }` | | `housing.household_joined` / `household_left` |
+| `party.invite` / `dismiss` | party | player: `{ npc }` — has `combat`, here, a friend (or dating/partners), not working; max 2 | `{ members }` | `party.joined` / `party.left` |
+| `party.join` / `leave` | party | modules/stories: `{ npc, reason }` | | |
+| `romance.flirt` | romance | player: `{ npc }` — CHA (Persuasion), ≤ 3 a day with diminishing returns | `{ check, landed, state }` | `relationships.changed` |
+| `romance.ask` | romance | player: `{ npc, step courting/dating/partners }` — she decides | `{ accepted, step, answer? not_yet/no }` | `romance.changed` / `romance.declined` |
+| `romance.respond` | romance | player: `{ npc, accept }` to her invitation | `{ accepted }` | |
+| `romance.date` | romance | player: `{ npc, kind walk/meal/music/garden/stargaze/study }` — 120 min, once a day, the place must suit | `{ check, minutes, loved, first, ready }` | `romance.date` |
+| `romance.together` | romance | player: `{ npc }` — partners, private, her home or yours, 19–02 | `{ willing, mature, text_key }` (mature = fade to black) | `romance.together` |
+| `romance.end` | romance | player: `{ npc }` | | `romance.changed` |
+| `romance.step` | romance | modules/stories: `{ npc, step | end }` (after she said yes in a scene) | | `romance.changed` |
 | `housing.store` / `retrieve` | housing | player: `{ residence, item, quantity }` | | |
 | `crafting.make` | crafting | player: `{ recipe, batches 1–6 }` | `{ check, made, outputs, minutes }` | `crafting.made` |
 | `farming.plant` / `water` / `harvest` / `clear` | farming | player: `{ plot, crop? }` | harvest: `{ item, quantity }` | `farming.*` |
@@ -99,6 +110,11 @@
 | `crafting.recipes { kind? }` / `farming.plots { location? }` / `farming.crops` / `gathering.here` | |
 | `factions.all` / `factions.reputation { faction }` / `factions.standing { npc }` / `ecosystem.share { id }` / `ecosystem.of_region { region }` | |
 | `story.holds { condition }` | evaluate a content condition |
+| `party.members` / `party.view` / `party.can_fight { npc }` | companions |
+| `housing.household` / `housing.home_of { npc }` | who lives with you / where an NPC sleeps (household home or content home) |
+| `academy.qualifications` | every qualification with `awarded_at` |
+| `romance.view { npc }` | qualitative only: state, warmth (distant/warming/close/ready), next step, boundaries, exclusive, invited, cooling off, dates, content level |
+| `romance.state { npc }` / `romance.ready { npc, step }` / `romance.all` / `romance.content_level` | |
 | `npcs.levels` | count of NPCs per level |
 | `character.sheet { entity? }` | name, species, background, age, attributes {score, modifier}, skills {level, xp, next, capped} — or null |
 | `character.check_bonus { entity, attribute, skill? }` | `{ attributeModifier, skillBonus, level }` |

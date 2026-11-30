@@ -22,17 +22,22 @@
 | K19 | ~~Expert and Master unreachable~~ — classes teach by instruction since 0.12.0 | | — |
 | K20 | No species subtypes; no player customisation of appearance | Creation covers people, background, attributes, name and age | Later Phase 2 / 10 |
 | K21 | Silence, magical suppression and concentration disruption are not implemented | They only matter with spellcasting | Magic system |
-| K22 | No parties, ranged positioning or NPC combatants; one enemy type per encounter in core | Combat is solo | Phase 7 (parties), content |
+| K22 | ~~No parties or NPC combatants~~ — 0.13.0: up to two companions fight as allies. Still no ranged positioning; allies take no orders and use one attack | | Ally tactics, later |
 | K23 | Enemy exact health is hidden (bar only) by design; there is no "examine" to learn more | | Knowledge system |
 | K24 | ~~Levels 3–4 integrated from the schedule, not the plan~~ — 0.9.0 integrates the chosen plan for its block | Walking time between blocks is still not counted for levels 3–4 (K17) | — |
 | K25 | Friend-seeking rarely fires in the core cast (no NPC pair reaches *friend* within a month by default) | Free time is mostly schedule or interests | Tune ties/compatibility when the cast grows |
 | K26 | ~~NPC social life invisible~~ — 0.9.0 shows conversations and quarrels where the player stands; gossip itself is still not overheard | | Overheard gossip lines |
-| K27 | Authored story: the first week and Act I of the main story; academy, work and the wild give a daily life beyond them | Act II onwards not written | Content expansion |
-| K30 | Losing a dungeon fight does not block the way: the room is already discovered when the fight starts, and defeat rescues you to the Hollow Oak | Forgiving by design; a determined player can walk past lost fights | Decide with playtesting |
-| K31 | Courses have one catalogue for every term; no year levels, no degree requirements | Academic structure is shallow | Course content by year |
-| K32 | Jobs do not track missed shifts; households and owned property do not exist (homes are rented) | Phase 6 is partial on households/business | Later content and systems |
-| K33 | NPCs do not take part in the economy (no NPC buyers at the stall, no NPC jobs or rents) | The economy is player-centred | Agent economy (later) |
-| K34 | Combat is still solo; no companions in the barrow | | Phase 7+ parties |
+| K27 | Authored story: the first week, Act I and (0.13.0) Act II of the main story, and twelve four-scene romance routes | Act III not written; romance routes have no scenes after partnership | Content expansion |
+| K30 | ~~Losing a dungeon fight still opened the way on~~ — 0.13.0: the next room is discovered only by winning (or warding past); the fight can be retried | | — |
+| K31 | Degree requirements exist from 0.13.0 (qualifications: credits + required courses, awarded on passing). **No year levels**: one catalogue for every term | Academic structure still flat by year | Course content by year |
+| K32 | ~~Missed shifts, households and owned property~~ — 0.13.0: three missed shifts dismiss; homes can be bought; partners and close friends can move in. No player-run business | | Business, later |
+| K33 | NPCs buy food and drink at open shops hourly (stock and till move) and their presence lifts stall demand (0.13.0). They still hold no jobs, pay no rent and do not sell | Economy is only partly agent-driven | Agent economy (later) |
+| K34 | ~~Combat is solo~~ — 0.13.0 companions | | — |
+| K35 | During a date the NPC's own schedule is not paused: she may walk off when the two hours end | Cosmetic; the date itself is complete | Hold her for the date |
+| K36 | Privacy at a `housing` location counts awake neighbours: Net Lane (five homes, one location) is rarely private in the evening; sleeping neighbours are treated as behind their own doors | "Together" at her home on Net Lane often refuses; a home of your own always works | Split streets into homes |
+| K37 | NPC–NPC couples form from a world-seeded chemistry: in a 90-day sample of 6 worlds, 2 had a couple (one had two). Couples are visible in ties and the chronicle only; they have no scenes | Sparse by design; no couple drama | Couple scenes |
+| K38 | Hourly tick with 18 NPCs measured at 4.3–4.6 ms (was 3.0–3.2 ms with 11); still linear | Fine on desktop; **unmeasured on device** | Profile on device (K1) |
+| K39 | Act II boss (Tolling Warden): 33 % win rate for a level-4 hero with one companion, 47 % at level 5, 0 % alone; the Ember Wick skips it. Defeat rescues to the lakeshore | Hard by design; retryable | Playtest |
 | K28 | Dialogue is systemic in structure (no voice, portraits or animation); NPC lines do not vary by mood | Presentation is text | Phase 10 polish; mood-dependent variants via conditions |
 | K29 | Distant NPCs' activity is refreshed daily, so from afar someone may read as asleep at noon (ADR-0008); the UI never shows it, but tools and tests must travel there to look | | Documented |
 | K8 | `debug` APK only; no release signing configuration | Not distributable to stores | Release keystore handling when distribution is planned |

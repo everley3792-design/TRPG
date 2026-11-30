@@ -12,6 +12,8 @@ import { memoryModule } from './memory/memory.module';
 import { relationshipsModule } from './relationships/relationships.module';
 import { socialModule } from './social/social.module';
 import { storyModule } from './story/story.module';
+import { partyModule } from './party/party.module';
+import { romanceModule } from './romance/romance.module';
 import { factionsModule } from './factions/factions.module';
 import { ecosystemModule } from './ecosystem/ecosystem.module';
 import { academyModule } from './academy/academy.module';
@@ -30,5 +32,5 @@ import { worldModule } from './world/world.module';
 
 /** All gameplay modules in this build. Order is resolved from dependsOn. */
 export function coreModules(opts: { gameVersion: string; now: () => Date }): GameModule[] {
-  return [createSessionModule(opts), clockModule, flagsModule, worldModule, rulesModule, needsModule, activitiesModule, weatherModule, npcsModule, characterModule, diceModule, inventoryModule, shopsModule, conditionsModule, combatModule, knowledgeModule, memoryModule, relationshipsModule, socialModule, factionsModule, ecosystemModule, storyModule, academyModule, workModule, housingModule, craftingModule, farmingModule, gatheringModule];
+  return [createSessionModule(opts), clockModule, flagsModule, worldModule, rulesModule, needsModule, activitiesModule, weatherModule, npcsModule, characterModule, diceModule, inventoryModule, shopsModule, conditionsModule, combatModule, knowledgeModule, memoryModule, relationshipsModule, socialModule, factionsModule, ecosystemModule, storyModule, academyModule, workModule, housingModule, craftingModule, farmingModule, gatheringModule, partyModule, romanceModule];
 }

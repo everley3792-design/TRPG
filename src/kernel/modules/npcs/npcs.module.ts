@@ -64,9 +64,17 @@ const where = (ctx: QueryContext, entity: string) => ctx.query<{ locationId: str
 const regionOf = (ctx: QueryContext, loc: string | null) => (loc ? ctx.content.get('location', loc)?.region ?? null : null);
 const stateOf = (ctx: QueryContext, id: string) => ctx.db.get<StateRow>('SELECT * FROM npc_state WHERE npc_id = ?', [id]);
 
+/** Where an NPC lives now: their own home, or the player's if they moved in together (housing). */
+function withHome(ctx: QueryContext, npc: NpcDef): NpcDef {
+  const home = ctx.hasQuery('housing.home_of') ? ctx.query<string | null>('housing.home_of', { npc: npc.id }) : null;
+  return home ? { ...npc, home } : npc;
+}
+/** Companions travelling with the player set their schedule aside (party module). */
+const inParty = (ctx: QueryContext, id: string) => ctx.hasQuery('party.members') && ctx.query<string[]>('party.members').includes(id);
+
 function defs(ctx: QueryContext): { npc: NpcDef; schedule: ScheduleDef }[] {
   return ctx.content.list('npc')
-    .map((npc) => ({ npc, schedule: ctx.content.get('schedule', npc.schedule)! }))
+    .map((npc) => ({ npc: withHome(ctx, npc), schedule: ctx.content.get('schedule', npc.schedule)! }))
     .filter((x) => x.schedule)
     .sort((a, b) => a.npc.id.localeCompare(b.npc.id));
 }
@@ -237,6 +245,18 @@ function multipliersOf(npc: NpcDef): Record<string, number> {
   return { 'need.social': Math.max(0.4, 1 + 0.2 * npc.personality.sociability) };
 }
 
+/** A companion lived the time at the player's side, doing what companions do; block state is forgotten so dismissal replans. */
+function companionTick(ctx: CommandContext, npc: NpcDef, from: number, to: number): void {
+  const last = lastNeedUpdate(ctx, npc.id);
+  const start = last ?? from;
+  if (to > start) {
+    const act = ctx.query<{ activityId: string } | null>('activities.current', { entity: npc.id })?.activityId ?? null;
+    const location = where(ctx, npc.id) ?? undefined;
+    ctx.dispatch('needs.integrate', { entity: npc.id, segments: [{ activity: act, minutes: to - start, ...(location ? { location } : {}) }], multipliers: multipliersOf(npc) });
+  }
+  ctx.db.run("UPDATE npc_state SET block_key = 'party', itinerary = NULL, updated_at = ? WHERE npc_id = ?", [ctx.worldMinute(), npc.id]);
+}
+
 /** Levels 3–4 (and promotions): integrate needs over the routine the schedule implies. */
 function integrateRoutine(ctx: CommandContext, npc: NpcDef, schedule: ScheduleDef, until: number): void {
   const last = lastNeedUpdate(ctx, npc.id);
@@ -292,9 +312,11 @@ export const npcsModule: GameModule = {
       const c = cal(ctx);
       const { minutesPerDay } = metrics(c);
       const newDay = Math.floor(from / minutesPerDay) !== Math.floor(to / minutesPerDay);
+      const party = ctx.hasQuery('party.members') ? ctx.query<string[]>('party.members') : [];
       for (const { npc, schedule } of defs(ctx)) {
         const row = stateOf(ctx, npc.id);
         if (!row) continue;
+        if (party.includes(npc.id)) { companionTick(ctx, npc, from, to); continue; }
         if (row.level <= 2) advanceDetailed(ctx, npc, schedule, row.level, from, to);
         // Abstract levels only change when their schedule block does (level 4: at most daily).
         // Level 3 is brought up to date first, so its decision sees how it actually feels
@@ -358,6 +380,10 @@ function reclassifyAll(ctx: CommandContext): void {
     const row = stateOf(ctx, npc.id);
     if (!row) continue;
     let level = classify(ctx, npc, playerLoc, playerRegion);
+    if (inParty(ctx, npc.id)) {
+      if (row.level !== level) ctx.db.run('UPDATE npc_state SET level = ?, updated_at = ? WHERE npc_id = ?', [level, now, npc.id]);
+      continue;
+    }
     const refresh =
       (row.level === 4 && (level < 4 || regionOf(ctx, blockAt(c, schedule, npc, now).location) === playerRegion)) || // the player reached their region
       (row.level >= 3 && level <= 2); // promoted to precise simulation

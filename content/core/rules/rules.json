@@ -76,6 +76,48 @@
       "type": "boolean",
       "default": false,
       "new_game_only": true
+    },
+    {
+      "id": "rule.romance.enabled",
+      "name_key": "rule.romance.enabled.name",
+      "description_key": "rule.romance.enabled.desc",
+      "category": "romance",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "id": "rule.romance.content",
+      "name_key": "rule.romance.content.name",
+      "description_key": "rule.romance.content.desc",
+      "category": "romance",
+      "type": "enum",
+      "default": "romantic",
+      "values": [
+        {
+          "id": "none",
+          "name_key": "rule.romance.content.none"
+        },
+        {
+          "id": "affectionate",
+          "name_key": "rule.romance.content.affectionate"
+        },
+        {
+          "id": "romantic",
+          "name_key": "rule.romance.content.romantic"
+        },
+        {
+          "id": "mature",
+          "name_key": "rule.romance.content.mature"
+        }
+      ]
+    },
+    {
+      "id": "rule.romance.npc_initiative",
+      "name_key": "rule.romance.npc_initiative.name",
+      "description_key": "rule.romance.npc_initiative.desc",
+      "category": "romance",
+      "type": "boolean",
+      "default": true
     }
   ]
 }

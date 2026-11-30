@@ -62,6 +62,15 @@ export const researchSchema = z.strictObject({
 });
 export type ResearchDef = z.infer<typeof researchSchema>;
 
+/** Awarded automatically when its courses are passed and enough credits earned. */
+export const qualificationSchema = z.strictObject({
+  id: id(), name_key: key(), description_key: key(),
+  credits: z.number().int().min(1).max(200),
+  required: z.array(id()).default([]),
+  rewards: z.array(effectSchema).default([]),
+});
+export type QualificationDef = z.infer<typeof qualificationSchema>;
+
 // ── Phase 6: making a living ───────────────────────────────────────────────
 export const jobSchema = z.strictObject({
   id: id(), name_key: key(), description_key: key(),
@@ -85,6 +94,8 @@ export const residenceSchema = z.strictObject({
   comfort: z.number().min(0.6).max(1.6).default(1),
   storage_kg: z.number().min(0).max(1000).default(20),
   landlord: id().optional(),
+  /** Buy it outright (copper): owned homes pay no rent, and can be shared with a household. */
+  price: z.number().int().min(1).optional(),
   /** Every new player starts housed here (rent-free while enrolled). */
   starting: z.boolean().default(false),
 });
@@ -172,5 +183,6 @@ export const LIFE_REFERENCES = {
   crop: (d: CropDef): Ref[] => [...r('item', d.seed, 'seed'), ...r('item', d.harvest.item, 'harvest.item')],
   harvest_table: (d: HarvestTableDef): Ref[] => [...r('skill', d.skill, 'skill'), ...r('item', d.tool, 'tool'), ...d.entries.flatMap((e, i) => [...r('item', e.item, `entries.${i}.item`), ...r('population', e.population, `entries.${i}.population`)])],
   faction: (d: FactionDef): Ref[] => d.members.flatMap((m, i) => r('npc', m, `members.${i}`)),
+  qualification: (d: QualificationDef): Ref[] => d.required.map((c, i) => ({ type: 'course', id: c, field: `required.${i}` })),
   population: (d: PopulationDef): Ref[] => [...r('region', d.region, 'region'), ...r('population', d.prey, 'prey')],
 };

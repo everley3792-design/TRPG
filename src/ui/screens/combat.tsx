@@ -50,6 +50,7 @@ export function CombatScreen(props: { onDone: () => void }) {
   const st = v.state;
   const me = st.combatants.find((c) => c.id === 'player')!;
   const foes = st.combatants.filter((c) => c.side === 'enemy');
+  const allies = st.combatants.filter((c) => c.side === 'ally');
   const live = foes.filter((c) => c.out === 'no');
   const ended = v.status !== 'active';
   const choose = (a: 'attack' | 'power_strike') => { if (live.length === 1) void act({ action: a, target: live[0]!.id }); else { setPending(a); setMode('target'); } };
@@ -74,6 +75,17 @@ export function CombatScreen(props: { onDone: () => void }) {
         </dl>
         {me.conditions.length > 0 && <span class="tag warn">{me.conditions.map((c) => t(`${c.id}.name`)).join(t('ui.common.list_sep'))}</span>}
       </section>
+      {allies.length > 0 && (
+        <section class="foes allies" aria-label={t('combat.allies')}>
+          {allies.map((a) => (
+            <div key={a.id} class={`foe ${a.out !== 'no' ? 'out' : ''}`}>
+              <span class="person">{t(a.name_key)} <span class="faint">· {t('combat.ally')}</span></span>
+              <span class="mono faint">{a.hp} / {a.maxHp}</span>
+              <span class="need-bar"><span style={{ width: `${(100 * a.hp) / a.maxHp}%` }} /></span>
+            </div>
+          ))}
+        </section>
+      )}
 
       {!ended && v.playerTurn && mode === 'main' && (
         <section class="panel">

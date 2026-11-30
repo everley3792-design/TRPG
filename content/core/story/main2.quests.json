@@ -1,0 +1,115 @@
+{
+  "type": "quest",
+  "definitions": [
+    {
+      "id": "quest.main.bell",
+      "name_key": "quest.main.bell.name",
+      "summary_key": "quest.main.bell.summary",
+      "giver": "npc.nell_corrigan",
+      "category": "main",
+      "stages": [
+        {
+          "id": "omen",
+          "journal_key": "quest.main.bell.omen",
+          "objectives": [
+            {
+              "id": "listen",
+              "text_key": "quest.main.bell.o.listen",
+              "condition": {
+                "seen": "dialogue.main2.bell_night:heard"
+              }
+            }
+          ]
+        },
+        {
+          "id": "ferry",
+          "journal_key": "quest.main.bell.ferry",
+          "objectives": [
+            {
+              "id": "nell",
+              "text_key": "quest.main.bell.o.nell",
+              "condition": {
+                "seen": "dialogue.main2.nell:rowed"
+              }
+            }
+          ]
+        },
+        {
+          "id": "descent",
+          "journal_key": "quest.main.bell.descent",
+          "objectives": [
+            {
+              "id": "bell",
+              "text_key": "quest.main.bell.o.bell",
+              "condition": {
+                "any": [
+                  {
+                    "seen": "story_event.main2_warden_won"
+                  },
+                  {
+                    "seen": "dialogue.main2.chamber:wick"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "bell",
+          "journal_key": "quest.main.bell.bell",
+          "objectives": [
+            {
+              "id": "choose",
+              "text_key": "quest.main.bell.o.choose",
+              "condition": {
+                "any": [
+                  {
+                    "flag": "STORY_BELL",
+                    "eq": "silenced"
+                  },
+                  {
+                    "flag": "STORY_BELL",
+                    "eq": "tuned"
+                  },
+                  {
+                    "flag": "STORY_BELL",
+                    "eq": "left"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "tell",
+          "journal_key": "quest.main.bell.tell",
+          "objectives": [
+            {
+              "id": "told",
+              "text_key": "quest.main.bell.o.told",
+              "condition": {
+                "any": [
+                  {
+                    "seen": "dialogue.main2.tell_hollis"
+                  },
+                  {
+                    "seen": "dialogue.main2.tell_ysolde"
+                  },
+                  {
+                    "seen": "dialogue.main2.tell_corin"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "on_complete": [
+        {
+          "experience": 400
+        }
+      ],
+      "completion_key": "quest.main.bell.done"
+    }
+  ]
+}

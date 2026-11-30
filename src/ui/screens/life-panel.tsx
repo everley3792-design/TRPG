@@ -16,7 +16,7 @@ interface AcademyHere {
 interface JobHere { id: string; name_key: string; employed: boolean; wage: number; shift: Slot | null; workedToday: boolean; blocked: string | null }
 interface Gather { id: string; name_key: string; kind: string; minutes: number; blocked: string | null }
 interface Plot { plot_id: string; status: 'empty' | 'growing' | 'ready' | 'withered'; crop_name_key: string | null; growth: number; days: number | null; thirsty: boolean }
-interface Residence { id: string; name_key: string; rent_per_week: number; comfort: number; status: string | null; here: boolean; starting: boolean; storage_kg: number; stored_kg: number }
+interface Residence { id: string; name_key: string; rent_per_week: number; comfort: number; status: string | null; here: boolean; starting: boolean; storage_kg: number; stored_kg: number; price: number | null; owned: boolean; household: string[] }
 interface Recipe { id: string; here: boolean }
 interface Inv { items: { item: { id: string; name_key: string; bound: boolean; value: number }; quantity: number }[] }
 interface Crop { id: string; name_key: string; seed: string }
@@ -107,11 +107,15 @@ export function LifePanel(props: {
         {p.status === 'withered' && <button class="btn compact" disabled={props.busy} onClick={() => props.run('farming.clear', { plot: p.plot_id }, () => [])}>{t('ui.life.clear')}</button>}
       </div></li>);
   for (const h of homes) sections.push(
-    <li key={`home-${h.id}`}><span class="slot-head"><span>{t(h.name_key)}</span>{h.status === 'active' ? <span class="tag warn">{t('ui.life.your_home')}</span> : <span class="mono faint">{t('ui.life.rent', { n: h.rent_per_week })}</span>}</span>
+    <li key={`home-${h.id}`}><span class="slot-head"><span>{t(h.name_key)}</span>
+      {h.status === 'active' ? <span class="tag warn">{t(h.owned ? 'ui.life.owned_home' : 'ui.life.your_home')}</span>
+        : <span class="mono faint">{[h.rent_per_week > 0 ? t('ui.life.rent', { n: h.rent_per_week }) : null, h.price ? t('ui.life.price', { n: h.price }) : null].filter(Boolean).join(' · ')}</span>}</span>
+      {h.household.length > 0 && <p class="faint" style={{ margin: 0, fontSize: 'var(--fs-sm)' }}>{t('ui.life.household', { n: h.household.length })}</p>}
       <div class="row wrap">
-        {h.status === 'active' ? <button class="btn compact" disabled={props.busy} onClick={() => props.onHome(h.id)}>{t('ui.life.storage', { used: h.stored_kg, cap: h.storage_kg })}</button>
-          : <button class="btn compact primary" disabled={props.busy} onClick={() => props.run('housing.rent', { residence: h.id }, () => [t('ui.life.moved_in')])}>{t('ui.life.rent_it')}</button>}
-        {h.status === 'active' && !h.starting && <button class="btn compact danger" disabled={props.busy} onClick={() => props.run('housing.leave', { residence: h.id }, () => [t('ui.life.moved_out')])}>{t('ui.life.give_up')}</button>}
+        {h.status === 'active' && <button class="btn compact" disabled={props.busy} onClick={() => props.onHome(h.id)}>{t('ui.life.storage', { used: h.stored_kg, cap: h.storage_kg })}</button>}
+        {h.status !== 'active' && h.rent_per_week > 0 && <button class="btn compact primary" disabled={props.busy} onClick={() => props.run('housing.rent', { residence: h.id }, () => [t('ui.life.moved_in')])}>{t('ui.life.rent_it')}</button>}
+        {!h.owned && h.price && <button class="btn compact" disabled={props.busy} onClick={() => props.run('housing.buy', { residence: h.id }, () => [t('ui.life.bought')])}>{t('ui.life.buy_it', { n: h.price })}</button>}
+        {h.status === 'active' && !h.starting && !h.owned && <button class="btn compact danger" disabled={props.busy} onClick={() => props.run('housing.leave', { residence: h.id }, () => [t('ui.life.moved_out')])}>{t('ui.life.give_up')}</button>}
       </div></li>);
   if (canCraft) sections.push(<li key="craft"><div class="row"><button class="btn compact primary" onClick={props.onCrafting}>{t('ui.life.open_crafting')}</button></div></li>);
   if (props.tags.includes('market_stalls') && sellable.length) sections.push(

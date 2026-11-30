@@ -1,0 +1,85 @@
+{
+  "type": "qualification",
+  "definitions": [
+    {
+      "id": "qualification.first_year",
+      "name_key": "qualification.first_year.name",
+      "description_key": "qualification.first_year.desc",
+      "credits": 12,
+      "required": [
+        "course.arcane_foundations"
+      ],
+      "rewards": [
+        {
+          "reputation": {
+            "faction": "faction.academy",
+            "delta": 10
+          }
+        },
+        {
+          "experience": 100
+        },
+        {
+          "chronicle": {
+            "text_key": "qualification.first_year.chronicle",
+            "importance": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "qualification.letters",
+      "name_key": "qualification.letters.name",
+      "description_key": "qualification.letters.desc",
+      "credits": 4,
+      "required": [
+        "course.history_mended_sky",
+        "course.linguistics"
+      ],
+      "rewards": [
+        {
+          "learn": "recipe:recipe.warding_charm"
+        },
+        {
+          "reputation": {
+            "faction": "faction.academy",
+            "delta": 5
+          }
+        },
+        {
+          "chronicle": {
+            "text_key": "qualification.letters.chronicle",
+            "importance": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "qualification.natural",
+      "name_key": "qualification.natural.name",
+      "description_key": "qualification.natural.desc",
+      "credits": 4,
+      "required": [
+        "course.magical_biology",
+        "course.alchemy_intro"
+      ],
+      "rewards": [
+        {
+          "learn": "recipe:recipe.glowcap_tonic"
+        },
+        {
+          "reputation": {
+            "faction": "faction.academy",
+            "delta": 5
+          }
+        },
+        {
+          "chronicle": {
+            "text_key": "qualification.natural.chronicle",
+            "importance": 3
+          }
+        }
+      ]
+    }
+  ]
+}

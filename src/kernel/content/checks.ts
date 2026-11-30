@@ -228,4 +228,8 @@ const story: Check = (r) => {
   return out;
 };
 
-export const REGISTRY_CHECKS: readonly Check[] = [parentCycles, travelEdges, reachability, ruleValues, climates, schedules, characters, story];
+/** Romance is for adults only: anyone open to it must be explicitly adult and at least 18. */
+const romanceAdults: Check = (r) => r.list('npc').filter((n) => (n.romance?.open || n.romance?.with_npcs) && (!n.adult || n.age < 18))
+  .map((n) => at(r, 'npc', n.id, 'error', `npc "${n.id}" is open to romance but is not explicitly an adult of 18 or more`));
+
+export const REGISTRY_CHECKS: readonly Check[] = [parentCycles, travelEdges, reachability, ruleValues, climates, schedules, characters, story, romanceAdults];

@@ -39,7 +39,17 @@
       ],
       "gift_dislikes": [
         "item.mire_lurker_hide"
-      ]
+      ],
+      "romance": {
+        "open": true,
+        "pace": "slow",
+        "exclusive": true,
+        "boundaries": [
+          "private",
+          "not_at_work"
+        ],
+        "with_npcs": true
+      }
     },
     {
       "id": "npc.hollis_brann",
@@ -79,7 +89,14 @@
       ],
       "gift_dislikes": [
         "category:weapon"
-      ]
+      ],
+      "romance": {
+        "open": false,
+        "pace": "steady",
+        "exclusive": true,
+        "boundaries": [],
+        "with_npcs": true
+      }
     },
     {
       "id": "npc.ysolde_varrick",
@@ -122,7 +139,14 @@
       "gift_dislikes": [
         "category:weapon",
         "item.apple_cider"
-      ]
+      ],
+      "romance": {
+        "open": false,
+        "pace": "steady",
+        "exclusive": true,
+        "boundaries": [],
+        "with_npcs": true
+      }
     },
     {
       "id": "npc.tamsin_orrel",
@@ -162,7 +186,16 @@
       ],
       "gift_dislikes": [
         "item.rye_roll"
-      ]
+      ],
+      "romance": {
+        "open": true,
+        "pace": "steady",
+        "exclusive": true,
+        "boundaries": [
+          "not_at_work"
+        ],
+        "with_npcs": true
+      }
     },
     {
       "id": "npc.peregrine_lusk",
@@ -204,7 +237,14 @@
       ],
       "gift_dislikes": [
         "category:weapon"
-      ]
+      ],
+      "romance": {
+        "open": false,
+        "pace": "steady",
+        "exclusive": true,
+        "boundaries": [],
+        "with_npcs": true
+      }
     },
     {
       "id": "npc.ines_calloway",
@@ -243,7 +283,31 @@
       ],
       "gift_dislikes": [
         "item.rye_roll"
-      ]
+      ],
+      "romance": {
+        "open": true,
+        "pace": "quick",
+        "exclusive": false,
+        "boundaries": [
+          "private"
+        ],
+        "with_npcs": true
+      },
+      "combat": {
+        "level": 2,
+        "hp": 13,
+        "ac": 11,
+        "initiative": 2,
+        "attacks": [
+          {
+            "id": "attack.ines.cudgel",
+            "name_key": "attack.ines.cudgel",
+            "to_hit": 4,
+            "damage": "1d6+1",
+            "damage_type": "bludgeoning"
+          }
+        ]
+      }
     },
     {
       "id": "npc.bram_kettering",
@@ -284,7 +348,14 @@
       ],
       "gift_dislikes": [
         "item.smoked_eel"
-      ]
+      ],
+      "romance": {
+        "open": false,
+        "pace": "steady",
+        "exclusive": true,
+        "boundaries": [],
+        "with_npcs": true
+      }
     },
     {
       "id": "npc.liesl_amaranth",
@@ -326,7 +397,31 @@
       ],
       "gift_dislikes": [
         "item.apple_cider"
-      ]
+      ],
+      "romance": {
+        "open": true,
+        "pace": "slow",
+        "exclusive": true,
+        "boundaries": [
+          "not_at_work"
+        ],
+        "with_npcs": true
+      },
+      "combat": {
+        "level": 3,
+        "hp": 13,
+        "ac": 13,
+        "initiative": 3,
+        "attacks": [
+          {
+            "id": "attack.liesl.blade",
+            "name_key": "attack.liesl.blade",
+            "to_hit": 5,
+            "damage": "1d6+2",
+            "damage_type": "slashing"
+          }
+        ]
+      }
     },
     {
       "id": "npc.joss_wendell",
@@ -367,7 +462,14 @@
       ],
       "gift_dislikes": [
         "category:weapon"
-      ]
+      ],
+      "romance": {
+        "open": false,
+        "pace": "steady",
+        "exclusive": true,
+        "boundaries": [],
+        "with_npcs": true
+      }
     },
     {
       "id": "npc.odile_fenwick",
@@ -409,7 +511,16 @@
       ],
       "gift_dislikes": [
         "item.honey_cake"
-      ]
+      ],
+      "romance": {
+        "open": true,
+        "pace": "slow",
+        "exclusive": true,
+        "boundaries": [
+          "not_at_work"
+        ],
+        "with_npcs": true
+      }
     }
   ]
 }

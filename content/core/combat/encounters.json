@@ -111,6 +111,40 @@
         "text_key": "encounter.hollow_warden.rescue"
       },
       "victory_key": "encounter.hollow_warden.victory"
+    },
+    {
+      "id": "encounter.drowned_choir",
+      "name_key": "encounter.drowned_choir.name",
+      "intro_key": "encounter.drowned_choir.intro",
+      "enemies": [
+        {
+          "enemy": "enemy.drowned_chorister",
+          "count": 2
+        }
+      ],
+      "lethal": true,
+      "rescue": {
+        "location": "location.lowmere.lakeshore",
+        "text_key": "encounter.undercroft.rescue"
+      },
+      "victory_key": "encounter.drowned_choir.victory"
+    },
+    {
+      "id": "encounter.tolling_warden",
+      "name_key": "encounter.tolling_warden.name",
+      "intro_key": "encounter.tolling_warden.intro",
+      "enemies": [
+        {
+          "enemy": "enemy.tolling_warden",
+          "count": 1
+        }
+      ],
+      "lethal": true,
+      "rescue": {
+        "location": "location.lowmere.lakeshore",
+        "text_key": "encounter.undercroft.rescue"
+      },
+      "victory_key": "encounter.tolling_warden.victory"
     }
   ]
 }

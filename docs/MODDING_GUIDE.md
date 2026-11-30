@@ -154,6 +154,35 @@ between are fixed ids (`activity.npc.meal`, `activity.sleep`, `activity.rest`,
 `activity.npc.socialize`, `activity.npc.leisure`): a pack can retune them, not
 rename them.
 
+A companion needs combat stats (without them, she cannot be invited along):
+
+```json
+"combat": { "level": 2, "hp": 12, "ac": 12, "initiative": 2,
+  "attacks": [{ "id": "attack.my_pack.oar", "name_key": "attack.my_pack.oar", "to_hit": 4, "damage": "1d6+1", "damage_type": "bludgeoning" }] }
+```
+
+Romance is opt-in per character, and only for adults (the loader refuses
+`open` or `with_npcs` on anyone without `adult: true` and age ≥ 18). Do not
+make someone with authority over the player (a teacher, a housemistress)
+romanceable:
+
+```json
+"romance": { "open": true, "pace": "slow", "exclusive": true, "boundaries": ["not_at_work", "private"], "with_npcs": true }
+```
+
+Romance scenes are ordinary dialogues gated by `romance`, `romance_ready` and
+`content` conditions; a choice's `branches` lets her answer depend on
+whether she is ready, and the `romance` effect takes the step only after
+she has said yes:
+
+```json
+{ "id": "warm", "text_key": "…", "next": "notyet",
+  "branches": [{ "if": { "romance_ready": { "npc": "npc.my_pack.ferryman", "step": "courting" } }, "next": "yes" }] }
+```
+
+Write intimacy for the `mature` level as a fade to black. The core never
+shows anything explicit, and nor should a pack.
+
 `adult` must always be stated explicitly. Give every NPC enough sleep (about
 8 h) and three meals: the test suite runs every NPC for 30 simulated days and
 fails if any need reaches *critical*.

@@ -11,7 +11,10 @@
         "npc.liesl_amaranth",
         "npc.maren_tallow",
         "npc.hollis_brann",
-        "npc.tamsin_orrel"
+        "npc.tamsin_orrel",
+        "npc.seren_ashdown",
+        "npc.thea_marlowe",
+        "npc.lysande_morrow"
       ],
       "initial": 0,
       "ranks": [
@@ -48,7 +51,9 @@
       "members": [
         "npc.ines_calloway",
         "npc.bram_kettering",
-        "npc.odile_fenwick"
+        "npc.odile_fenwick",
+        "npc.nell_corrigan",
+        "npc.brannagh_holt"
       ],
       "initial": 0,
       "ranks": [
@@ -83,7 +88,9 @@
       "name_key": "faction.wardens.name",
       "description_key": "faction.wardens.desc",
       "members": [
-        "npc.corin_vale"
+        "npc.corin_vale",
+        "npc.kestrel_aubade",
+        "npc.isaura_venn"
       ],
       "initial": -5,
       "ranks": [

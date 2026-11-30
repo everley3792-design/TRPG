@@ -1,0 +1,391 @@
+{
+  "type": "npc",
+  "definitions": [
+    {
+      "id": "npc.seren_ashdown",
+      "name_key": "npc.seren_ashdown.name",
+      "epithet_key": "npc.seren_ashdown.epithet",
+      "description_key": "npc.seren_ashdown.desc",
+      "age": 24,
+      "adult": true,
+      "importance": "ordinary",
+      "home": "location.aetherion.scholars_row",
+      "schedule": "schedule.seren_ashdown",
+      "tags": [],
+      "personality": {
+        "sociability": 0,
+        "warmth": -1,
+        "curiosity": 3,
+        "discipline": 1,
+        "boldness": 2
+      },
+      "values": [
+        "learning",
+        "fairness"
+      ],
+      "interests": [
+        "topic.magic",
+        "topic.books",
+        "topic.crafts"
+      ],
+      "dislikes": [
+        "topic.town_news"
+      ],
+      "gift_likes": [
+        "item.aether_mote",
+        "item.glowcap_tonic"
+      ],
+      "gift_dislikes": [
+        "item.honey_cake"
+      ],
+      "romance": {
+        "open": true,
+        "pace": "steady",
+        "exclusive": true,
+        "boundaries": [
+          "not_at_work"
+        ],
+        "with_npcs": true
+      }
+    },
+    {
+      "id": "npc.nell_corrigan",
+      "name_key": "npc.nell_corrigan.name",
+      "epithet_key": "npc.nell_corrigan.epithet",
+      "description_key": "npc.nell_corrigan.desc",
+      "age": 27,
+      "adult": true,
+      "importance": "ordinary",
+      "home": "location.lowmere.net_lane",
+      "schedule": "schedule.nell_corrigan",
+      "tags": [],
+      "personality": {
+        "sociability": 2,
+        "warmth": 2,
+        "curiosity": 1,
+        "discipline": 0,
+        "boldness": 2
+      },
+      "values": [
+        "loyalty",
+        "hard_work"
+      ],
+      "interests": [
+        "topic.fishing",
+        "topic.weather",
+        "topic.music"
+      ],
+      "dislikes": [
+        "topic.books"
+      ],
+      "gift_likes": [
+        "item.lake_trout",
+        "item.apple_cider"
+      ],
+      "gift_dislikes": [
+        "category:weapon"
+      ],
+      "romance": {
+        "open": true,
+        "pace": "quick",
+        "exclusive": false,
+        "boundaries": [],
+        "with_npcs": true
+      },
+      "combat": {
+        "level": 2,
+        "hp": 12,
+        "ac": 12,
+        "initiative": 2,
+        "attacks": [
+          {
+            "id": "attack.nell.oar",
+            "name_key": "attack.nell.oar",
+            "to_hit": 4,
+            "damage": "1d6+1",
+            "damage_type": "bludgeoning"
+          }
+        ]
+      }
+    },
+    {
+      "id": "npc.isaura_venn",
+      "name_key": "npc.isaura_venn.name",
+      "epithet_key": "npc.isaura_venn.epithet",
+      "description_key": "npc.isaura_venn.desc",
+      "age": 31,
+      "adult": true,
+      "importance": "ordinary",
+      "home": "location.thornwood.hollow_oak",
+      "schedule": "schedule.isaura_venn",
+      "tags": [],
+      "personality": {
+        "sociability": -1,
+        "warmth": 1,
+        "curiosity": 3,
+        "discipline": 2,
+        "boldness": 1
+      },
+      "values": [
+        "patience",
+        "learning"
+      ],
+      "interests": [
+        "topic.travel",
+        "topic.history",
+        "topic.weather"
+      ],
+      "dislikes": [
+        "topic.trade"
+      ],
+      "gift_likes": [
+        "item.lake_pearl",
+        "item.mint_tea"
+      ],
+      "gift_dislikes": [
+        "item.apple_cider"
+      ],
+      "romance": {
+        "open": true,
+        "pace": "slow",
+        "exclusive": true,
+        "boundaries": [
+          "private",
+          "slow"
+        ],
+        "with_npcs": true
+      },
+      "combat": {
+        "level": 2,
+        "hp": 11,
+        "ac": 13,
+        "initiative": 3,
+        "attacks": [
+          {
+            "id": "attack.isaura.shortbow",
+            "name_key": "attack.isaura.shortbow",
+            "to_hit": 4,
+            "damage": "1d6",
+            "damage_type": "piercing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "npc.thea_marlowe",
+      "name_key": "npc.thea_marlowe.name",
+      "epithet_key": "npc.thea_marlowe.epithet",
+      "description_key": "npc.thea_marlowe.desc",
+      "age": 22,
+      "adult": true,
+      "importance": "ordinary",
+      "home": "location.aetherion.wren_house",
+      "schedule": "schedule.thea_marlowe",
+      "tags": [],
+      "personality": {
+        "sociability": 3,
+        "warmth": 2,
+        "curiosity": 1,
+        "discipline": -1,
+        "boldness": 1
+      },
+      "values": [
+        "kindness",
+        "learning"
+      ],
+      "interests": [
+        "topic.music",
+        "topic.academy_life",
+        "topic.town_news"
+      ],
+      "dislikes": [
+        "topic.combat"
+      ],
+      "gift_likes": [
+        "item.apple_cider",
+        "item.thornberry_tart"
+      ],
+      "gift_dislikes": [
+        "category:weapon"
+      ],
+      "romance": {
+        "open": true,
+        "pace": "quick",
+        "exclusive": true,
+        "boundaries": [],
+        "with_npcs": true
+      }
+    },
+    {
+      "id": "npc.brannagh_holt",
+      "name_key": "npc.brannagh_holt.name",
+      "epithet_key": "npc.brannagh_holt.epithet",
+      "description_key": "npc.brannagh_holt.desc",
+      "age": 35,
+      "adult": true,
+      "importance": "ordinary",
+      "home": "location.lowmere.net_lane",
+      "schedule": "schedule.brannagh_holt",
+      "tags": [],
+      "personality": {
+        "sociability": -1,
+        "warmth": 1,
+        "curiosity": 0,
+        "discipline": 3,
+        "boldness": 2
+      },
+      "values": [
+        "hard_work",
+        "loyalty"
+      ],
+      "interests": [
+        "topic.crafts",
+        "topic.combat",
+        "topic.weather"
+      ],
+      "dislikes": [
+        "topic.town_news"
+      ],
+      "gift_likes": [
+        "item.iron_ore",
+        "item.trout_stew"
+      ],
+      "gift_dislikes": [
+        "item.honey_cake"
+      ],
+      "romance": {
+        "open": true,
+        "pace": "slow",
+        "exclusive": true,
+        "boundaries": [
+          "private"
+        ],
+        "with_npcs": true
+      },
+      "combat": {
+        "level": 3,
+        "hp": 16,
+        "ac": 14,
+        "initiative": 1,
+        "attacks": [
+          {
+            "id": "attack.brannagh.hammer",
+            "name_key": "attack.brannagh.hammer",
+            "to_hit": 5,
+            "damage": "1d8+2",
+            "damage_type": "bludgeoning"
+          }
+        ]
+      }
+    },
+    {
+      "id": "npc.lysande_morrow",
+      "name_key": "npc.lysande_morrow.name",
+      "epithet_key": "npc.lysande_morrow.epithet",
+      "description_key": "npc.lysande_morrow.desc",
+      "age": 29,
+      "adult": true,
+      "importance": "ordinary",
+      "home": "location.aetherion.porters_cottages",
+      "schedule": "schedule.lysande_morrow",
+      "tags": [],
+      "personality": {
+        "sociability": 0,
+        "warmth": 3,
+        "curiosity": 2,
+        "discipline": 1,
+        "boldness": -1
+      },
+      "values": [
+        "kindness",
+        "patience"
+      ],
+      "interests": [
+        "topic.plants",
+        "topic.cooking",
+        "topic.weather"
+      ],
+      "dislikes": [
+        "topic.combat"
+      ],
+      "gift_likes": [
+        "item.thornberry_cane",
+        "item.honeycomb"
+      ],
+      "gift_dislikes": [
+        "category:weapon"
+      ],
+      "romance": {
+        "open": true,
+        "pace": "steady",
+        "exclusive": true,
+        "boundaries": [
+          "not_at_work"
+        ],
+        "with_npcs": true
+      }
+    },
+    {
+      "id": "npc.kestrel_aubade",
+      "name_key": "npc.kestrel_aubade.name",
+      "epithet_key": "npc.kestrel_aubade.epithet",
+      "description_key": "npc.kestrel_aubade.desc",
+      "age": 26,
+      "adult": true,
+      "importance": "ordinary",
+      "home": "location.thornwood.hollow_oak",
+      "schedule": "schedule.kestrel_aubade",
+      "tags": [
+        "wardens"
+      ],
+      "personality": {
+        "sociability": 0,
+        "warmth": 0,
+        "curiosity": 1,
+        "discipline": 1,
+        "boldness": 3
+      },
+      "values": [
+        "duty",
+        "loyalty"
+      ],
+      "interests": [
+        "topic.combat",
+        "topic.travel",
+        "topic.plants"
+      ],
+      "dislikes": [
+        "topic.academy_life"
+      ],
+      "gift_likes": [
+        "item.wolf_pelt",
+        "item.comfrey_salve"
+      ],
+      "gift_dislikes": [
+        "item.honey_cake"
+      ],
+      "romance": {
+        "open": true,
+        "pace": "quick",
+        "exclusive": false,
+        "boundaries": [],
+        "with_npcs": true
+      },
+      "combat": {
+        "level": 3,
+        "hp": 14,
+        "ac": 13,
+        "initiative": 3,
+        "attacks": [
+          {
+            "id": "attack.kestrel.spear",
+            "name_key": "attack.kestrel.spear",
+            "to_hit": 5,
+            "damage": "1d8+1",
+            "damage_type": "piercing"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "type": "flag",
+  "definitions": [
+    {
+      "id": "STORY_BELL",
+      "owner": "story",
+      "type": "enum",
+      "default": "none",
+      "values": [
+        "none",
+        "silenced",
+        "tuned",
+        "left"
+      ]
+    }
+  ]
+}

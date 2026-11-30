@@ -23,6 +23,7 @@ numbers appear below.
 
 | 2026-11-29 (0.7.0) | Node 22 | hourly tick: needs, weather, 10 NPCs, conditions, shops, regeneration | 1.83 ms/tick; journeys ≈7.4 ms; 30 days of the cast ≈2.7–3.4 s |
 | 2026-11-29 (0.7.0) | Node 22 | balance suite: 300 auto-played fights | ≈8 s |
+| 2026-11-30 (0.13.0) | Node 22 | 0.12.0 tick + 18 NPCs (7 new) + NPC customers, NPC–NPC romance, party, romance initiative | **4.3–4.6 ms/tick** (linear in NPCs: ~0.2 ms each). Profile: NPC tick 37 %, no new module above 1 %. The CI budget for 2,000 hourly actions was raised from 10 s to 14 s with the cast (8.1 s alone; over 10 s under the parallel suite) |
 | 2026-11-30 (0.12.0) | Node 22 | 0.9.0 tick + 11 NPCs + factions, ecosystem, academy, work, housing, farming (daily), memoised NPC route times | **3.0–3.2 ms/tick** (before memoising: 3.3–3.5) |
 | 2026-11-29 (0.9.0) | Node 22 | 0.8.0 tick + weather in free will + plan-based abstract integration + linear social pairing + story (quest evaluation every tick, hourly events), player at Wren House | **2.74–3.09 ms/tick** (unchanged within noise from 0.8.0) |
 | 2026-11-29 (0.8.0) | Node 22 | hourly tick + free will + hourly NPC social pass (10 NPCs, player at the Concourse, 720 ticks after 48 warm-up) | **2.65–3.06 ms/tick**; same harness on 0.7.0: 1.85–2.14 ms. Social pass ≈0.5–0.7 ms. First version measured 3.3–3.9 ms: unconditional level-3 integration at every block change (10 % of ticks) and full `needs.of` in decisions — fixed |

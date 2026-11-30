@@ -176,6 +176,73 @@
           "chance": 1.0
         }
       ]
+    },
+    {
+      "id": "enemy.drowned_chorister",
+      "name_key": "enemy.drowned_chorister.name",
+      "description_key": "enemy.drowned_chorister.desc",
+      "creature_type": "spirit",
+      "level": 3,
+      "hp": 10,
+      "ac": 12,
+      "initiative": 2,
+      "attacks": [
+        {
+          "id": "attack.drowned_chorister.dirge",
+          "name_key": "attack.drowned_chorister.dirge",
+          "to_hit": 4,
+          "damage": "1d6",
+          "damage_type": "cold"
+        }
+      ],
+      "resistances": {
+        "piercing": 0.5
+      },
+      "temperament": "relentless",
+      "experience": 70,
+      "loot": [
+        {
+          "item": "item.aether_mote",
+          "chance": 0.5
+        }
+      ]
+    },
+    {
+      "id": "enemy.tolling_warden",
+      "name_key": "enemy.tolling_warden.name",
+      "description_key": "enemy.tolling_warden.desc",
+      "creature_type": "construct",
+      "level": 4,
+      "hp": 24,
+      "ac": 13,
+      "initiative": 0,
+      "attacks": [
+        {
+          "id": "attack.tolling_warden.clapper",
+          "name_key": "attack.tolling_warden.clapper",
+          "to_hit": 4,
+          "damage": "1d8+1",
+          "damage_type": "bludgeoning"
+        },
+        {
+          "id": "attack.tolling_warden.toll",
+          "name_key": "attack.tolling_warden.toll",
+          "to_hit": 3,
+          "damage": "1d8",
+          "damage_type": "arcane"
+        }
+      ],
+      "resistances": {
+        "piercing": 0.5
+      },
+      "temperament": "relentless",
+      "experience": 450,
+      "loot": [
+        {
+          "item": "item.aether_mote",
+          "chance": 1.0
+        }
+      ]
     }
   ]
 }

@@ -3,7 +3,7 @@
 An offline-first fantasy RPG, life simulation and autonomous world simulation
 for Android, set in the world of Elyndra around Aetherion Academy.
 
-**Status: 0.12.0 — Phases 0–7 complete.** Engine, saves, content pipeline and
+**Status: 0.13.0 — Phases 0–8 complete.** Engine, saves, content pipeline and
 Android packaging are in place; the world has places, walking travel, world
 rules, needs, context actions, weather, residents who live their own days, character creation,
 D20-driven practice, items and shops, conditions and turn-based combat, and
@@ -11,9 +11,15 @@ NPCs with personalities, free will, memories and relationships who talk,
 quarrel and gossip among themselves; dialogue with checks and branching
 choices, story events, quests and a chronicle of consequences — the first
 week at Aetherion as playable story; academy courses, exams, clubs and
-research; jobs, rented homes, cooking, crafting, alchemy, gardens, fishing,
-foraging and mining; factions and reputation, living ecosystems, the
-Thornwood and its barrow, and Act I of the main story. Most gameplay systems are still ahead. See [docs/PROGRESS.md](docs/PROGRESS.md).
+research and qualifications; jobs, rented and owned homes, households,
+cooking, crafting, alchemy, gardens, fishing, foraging and mining; a town
+that shops on its own; factions and reputation, living ecosystems, the
+Thornwood and its barrow, the drowned chapel under the lake, and Acts I–II
+of the main story; companions who fight beside you; and twelve romance
+routes with adult characters, where every step is her choice, boundaries
+are kept by the rules, and the content level is the player's setting
+(intimacy fades to black). The mod loader UI and much content are still
+ahead. See [docs/PROGRESS.md](docs/PROGRESS.md).
 
 ## Requirements
 

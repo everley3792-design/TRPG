@@ -70,12 +70,41 @@ function canTrade(ctx: QueryContext, shopId: string): ShopDef | string {
   return isOpen(ctx, shop) ? shop : 'shops.closed';
 }
 
+/**
+ * NPC customers (K33): each hour, residents at an open shop who are eating, at
+ * leisure or socialising may buy something to eat or drink — stock falls
+ * through the day (and prices with scarcity rise) until the daily restock.
+ */
+const CUSTOMER_ACTIVITIES = new Set(['activity.npc.meal', 'activity.npc.leisure', 'activity.npc.socialize']);
+function npcCustomers(ctx: CommandContext): void {
+  const rng = ctx.rng('economy');
+  for (const shop of ctx.content.list('shop')) {
+    if (!isOpen(ctx, shop)) continue;
+    const customers = ctx.query<string[]>('world.occupants', { location: shop.location })
+      .filter((e) => e !== shop.keeper && !!ctx.content.get('npc', e) && CUSTOMER_ACTIVITIES.has(ctx.query<{ activityId: string } | null>('activities.current', { entity: e })?.activityId ?? ''));
+    for (const _c of customers) {
+      if (!rng.chance(0.35)) continue;
+      const wares = ctx.db.all<{ item_id: string; quantity: number }>('SELECT item_id, quantity FROM shop_stock WHERE shop_id = ? AND quantity > 0 ORDER BY item_id', [shop.id])
+        .filter((w) => ['food', 'drink'].includes(ctx.content.get('item', w.item_id)?.category ?? ''));
+      if (!wares.length) break;
+      const w = wares[rng.int(0, wares.length - 1)]!;
+      const item = ctx.content.get('item', w.item_id)!;
+      ctx.db.run('UPDATE shop_stock SET quantity = quantity - 1 WHERE shop_id = ? AND item_id = ?', [shop.id, w.item_id]);
+      ctx.db.run('UPDATE shop_state SET funds = funds + ? WHERE shop_id = ?', [buyPrice(ctx, shop, item), shop.id]);
+    }
+  }
+}
+
 export const shopsModule: GameModule = {
   id: 'shops',
   dependsOn: ['inventory', 'npcs'],
   ownsTables: ['shop_stock', 'shop_state'],
 
   install(api) {
+    api.on('time.advanced', (ctx, ev) => {
+      const { from, to } = ev.payload as { from: number; to: number };
+      if (Math.floor(to / 60) > Math.floor(from / 60)) npcCustomers(ctx);
+    }, { order: 52 });
     api.query('shops.here', (ctx, args?: { entity?: string }): ShopView[] => {
       const loc = where(ctx, args?.entity ?? PLAYER);
       const out: ShopView[] = [];

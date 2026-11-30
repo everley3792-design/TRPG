@@ -78,7 +78,7 @@ const needsCharacter = (ctx: QueryContext) => (ctx.query('character.sheet') ? nu
 export const academyModule: GameModule = {
   id: 'academy',
   dependsOn: ['clock', 'world', 'character', 'dice', 'activities', 'inventory'],
-  ownsTables: ['enrollments', 'academy_attendance', 'club_members', 'research_projects'],
+  ownsTables: ['enrollments', 'academy_attendance', 'club_members', 'research_projects', 'qualifications'],
 
   install(api) {
     const course = (id: string) => api.content.get('course', id);
@@ -113,6 +113,10 @@ export const academyModule: GameModule = {
       return { entries: rows.map((r) => ({ ...r, name_key: course(r.course_id)?.name_key ?? r.course_id, credits: course(r.course_id)?.credits ?? 0 })), creditsEarned, gpa: gpa === null ? null : Math.round(gpa * 100) / 100 };
     });
 
+    api.query('academy.qualifications', (ctx) => api.content.list('qualification').map((q) => {
+      const a = ctx.db.get<{ awarded_at: number }>('SELECT awarded_at FROM qualifications WHERE qualification_id = ?', [q.id]);
+      return { id: q.id, name_key: q.name_key, description_key: q.description_key, credits: q.credits, required: q.required, awarded_at: a?.awarded_at ?? null };
+    }));
     api.query('academy.course_status', (ctx, a: { course: string }) =>
       ctx.db.get<{ status: 'enrolled' | 'passed' | 'failed' | 'dropped' }>("SELECT status FROM enrollments WHERE course_id = ? AND status <> 'dropped' ORDER BY (status = 'passed') DESC, term DESC LIMIT 1", [a.course])?.status ?? null);
 
@@ -228,10 +232,24 @@ export const academyModule: GameModule = {
           ctx.dispatch('character.gain_experience', { entity: PLAYER, amount: 10 * c.credits, source: 'exam' });
         }
         faction(ctx, passed ? (grade === 'A' ? 4 : 2) : -2, `exam:${c.id}`);
+        if (passed) awardQualifications(ctx);
         ctx.emit({ type: 'academy.exam_taken', payload: { course: c.id, grade, passed, attendanceBonus: bonus }, entityIds: [PLAYER, c.id] });
         return { check: chk, grade, passed, attendanceBonus: bonus };
       },
     });
+
+    /** Qualifications whose credits and courses are now complete are awarded (rewards run as story effects). */
+    function awardQualifications(ctx: CommandContext): void {
+      const passed = new Set(ctx.db.all<{ course_id: string }>("SELECT course_id FROM enrollments WHERE status = 'passed'").map((r) => r.course_id));
+      const credits = [...passed].reduce((n, c) => n + (course(c)?.credits ?? 0), 0);
+      for (const q of api.content.list('qualification')) {
+        if (ctx.db.get('SELECT 1 AS x FROM qualifications WHERE qualification_id = ?', [q.id])) continue;
+        if (credits < q.credits || !q.required.every((c) => passed.has(c))) continue;
+        ctx.db.run('INSERT INTO qualifications (qualification_id, awarded_at) VALUES (?, ?)', [q.id, ctx.worldMinute()]);
+        if (q.rewards.length) ctx.dispatch('story.apply', { effects: q.rewards });
+        ctx.emit({ type: 'academy.qualified', payload: { qualification: q.id }, entityIds: [PLAYER, q.id], dedupeKey: `qual:${q.id}` });
+      }
+    }
 
     // ── clubs ──
     const clubArg = z.strictObject({ club: z.string() });

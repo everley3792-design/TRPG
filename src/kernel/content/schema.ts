@@ -8,8 +8,8 @@
 import { z } from 'zod';
 import { ATTRIBUTES, OUTCOMES } from '../core/d20';
 import { isValidRange, parseSemver } from '../core/semver';
-import { LIFE_REFERENCES, departmentSchema, courseSchema, clubSchema, researchSchema, jobSchema, residenceSchema, recipeSchema, cropSchema, harvestTableSchema, factionSchema, populationSchema, type DepartmentDef, type CourseDef, type ClubDef, type ResearchDef, type JobDef, type ResidenceDef, type RecipeDef, type CropDef, type HarvestTableDef, type FactionDef, type PopulationDef } from './life-schema';
-export type { DepartmentDef, CourseDef, ClubDef, ResearchDef, JobDef, ResidenceDef, RecipeDef, CropDef, HarvestTableDef, FactionDef, PopulationDef } from './life-schema';
+import { LIFE_REFERENCES, qualificationSchema, type QualificationDef, departmentSchema, courseSchema, clubSchema, researchSchema, jobSchema, residenceSchema, recipeSchema, cropSchema, harvestTableSchema, factionSchema, populationSchema, type DepartmentDef, type CourseDef, type ClubDef, type ResearchDef, type JobDef, type ResidenceDef, type RecipeDef, type CropDef, type HarvestTableDef, type FactionDef, type PopulationDef } from './life-schema';
+export type { QualificationDef, DepartmentDef, CourseDef, ClubDef, ResearchDef, JobDef, ResidenceDef, RecipeDef, CropDef, HarvestTableDef, FactionDef, PopulationDef } from './life-schema';
 export type { DialogueDef, StoryEventDef, QuestDef } from './story-schema';
 import { dialogueRefs, dialogueSchema, questRefs, questSchema, storyEventRefs, storyEventSchema, type DialogueDef, type QuestDef, type StoryEventDef } from './story-schema';
 
@@ -330,6 +330,24 @@ export const npcSchema = z.strictObject({
   /** Gift preferences: item ids or item categories. */
   gift_likes: z.array(z.string()).default([]),
   gift_dislikes: z.array(z.string()).default([]),
+  /** Fighting beside the player as a companion (party module). */
+  combat: z.strictObject({
+    level: z.number().int().min(1).max(20), hp: z.number().int().min(1), ac: z.number().int().min(5).max(30), initiative: z.number().int().min(-5).max(10),
+    attacks: z.array(z.strictObject({ id: z.string().regex(DEF_ID), name_key: z.string().regex(STRING_KEY), to_hit: z.number().int(), damage: z.string(), damage_type: z.string() })).min(1),
+  }).optional(),
+  /**
+   * Romance (Phase 8). Only explicitly adult characters may be open to it (checked on load).
+   * `pace` scales how much regard each step needs; `exclusive` partners expect to be the only one;
+   * `boundaries` are things she has said and the game enforces.
+   */
+  romance: z.strictObject({
+    open: z.boolean().default(false),
+    pace: z.enum(['slow', 'steady', 'quick']).default('steady'),
+    exclusive: z.boolean().default(true),
+    boundaries: z.array(z.enum(['not_at_work', 'private', 'slow'])).default([]),
+    /** Open to romance with other NPCs (autonomous life). */
+    with_npcs: z.boolean().default(true),
+  }).optional(),
   home: z.string().regex(DEF_ID),
   schedule: z.string().regex(DEF_ID),
   tags: z.array(z.string().regex(/^[a-z][a-z0-9_]*$/)).default([]),
@@ -535,14 +553,15 @@ export const topicSchema = z.strictObject({
 });
 export type TopicDef = z.infer<typeof topicSchema>;
 
-export const RELATIONSHIP_VARIABLES = ['affection', 'trust', 'respect', 'familiarity'] as const;
+export const RELATIONSHIP_VARIABLES = ['affection', 'trust', 'respect', 'familiarity', 'attraction'] as const;
+export const TIE_TYPES = ['family', 'friend', 'colleague', 'mentor', 'rival', 'neighbour', 'partner'] as const;
 const relValues = z.strictObject(Object.fromEntries(RELATIONSHIP_VARIABLES.map((v) => [v, z.number().min(-100).max(100)])) as Record<(typeof RELATIONSHIP_VARIABLES)[number], z.ZodNumber>).partial();
 
 export const socialTieSchema = z.strictObject({
   id: z.string().regex(DEF_ID),
   a: z.string().regex(DEF_ID),
   b: z.string().regex(DEF_ID),
-  type: z.enum(['family', 'friend', 'colleague', 'mentor', 'rival', 'neighbour']),
+  type: z.enum(TIE_TYPES),
   /** Starting values, applied in both directions unless `b_to_a` differs. */
   values: relValues.default({}),
   b_to_a: relValues.optional(),
@@ -595,6 +614,7 @@ export const CONTENT_TYPES = {
   harvest_table: harvestTableSchema,
   faction: factionSchema,
   population: populationSchema,
+  qualification: qualificationSchema,
 } as const;
 
 export type ContentType = keyof typeof CONTENT_TYPES;
@@ -640,6 +660,7 @@ export type ContentDefMap = {
   harvest_table: HarvestTableDef;
   faction: FactionDef;
   population: PopulationDef;
+  qualification: QualificationDef;
 };
 
 /** References each definition makes to other definitions, checked after all packs load. */
@@ -733,6 +754,7 @@ export const REFERENCES: { [K in ContentType]: (def: ContentDefMap[K]) => { type
   harvest_table: (d) => LIFE_REFERENCES.harvest_table(d) as { type: ContentType; id: string; field: string }[],
   faction: (d) => LIFE_REFERENCES.faction(d) as { type: ContentType; id: string; field: string }[],
   population: (d) => LIFE_REFERENCES.population(d) as { type: ContentType; id: string; field: string }[],
+  qualification: (d) => LIFE_REFERENCES.qualification(d) as { type: ContentType; id: string; field: string }[],
 
 };
 

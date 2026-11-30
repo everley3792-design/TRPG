@@ -13,12 +13,16 @@
  * business: three hours selling your own goods to passers-by at better than
  * shop prices, if you can talk.
  *
+ * Missing scheduled shifts counts against you: three missed since the last
+ * one worked and you are let go.
+ *
  * Commands  work.apply / work.quit / work.shift { job }   work.stall { items[{item, quantity}] }   (player)
  * Queries   work.jobs  work.here  work.holds { job }
  * Events    work.hired / work.quit / work.dismissed { job }  work.shift_worked { job, pay, outcome }  work.stall_sold { copper }
  */
 import { z } from 'zod';
-import type { JobDef } from '../../content/schema';
+import type { CalendarDef, JobDef } from '../../content/schema';
+import { metrics, toWorldDate } from '../../core/calendar';
 import type { CommandContext, GameModule, QueryContext } from '../../runtime';
 
 const PLAYER = 'player';
@@ -114,7 +118,7 @@ export const workModule: GameModule = {
         ctx.dispatch('inventory.adjust_money', { entity: PLAYER, delta: pay, reason: `wage:${j.id}` });
         const practice = ctx.dispatch<{ gained: number; level: number; improved: boolean }>('character.practice', { entity: PLAYER, skill: j.skill, xp: Math.round(10 * (spent.minutes / 60) * 100) / 100, source: 'self' });
         const perf = (row(ctx, j.id)!.performance ?? 0) + PERF[chk.outcome]!;
-        ctx.db.run('UPDATE employment SET shifts = shifts + 1, earned = earned + ?, performance = ?, last_shift_day = ? WHERE job_id = ?', [pay, perf, now(ctx).dayIndex, j.id]);
+        ctx.db.run('UPDATE employment SET shifts = shifts + 1, earned = earned + ?, performance = ?, last_shift_day = ?, missed = 0 WHERE job_id = ?', [pay, perf, now(ctx).dayIndex, j.id]);
         if (j.employer && PERF[chk.outcome]! > 0) ctx.dispatch('relationships.adjust', { from: j.employer, to: PLAYER, deltas: { affection: 1, trust: 1, respect: PERF[chk.outcome]!, familiarity: 2 }, reason: `shift:${j.id}` });
         if (j.faction && ctx.content.get('faction', j.faction)) ctx.dispatch('factions.adjust', { faction: j.faction, delta: PERF[chk.outcome]! * 0.5, reason: `shift:${j.id}` });
         let dismissed = false;
@@ -150,11 +154,15 @@ export const workModule: GameModule = {
       execute(ctx, p) {
         const chk = ctx.dispatch<{ outcome: string }>('dice.check', { entity: PLAYER, attribute: 'cha', skill: 'skill.negotiation', dc: 12, label_key: 'work.check.stall' });
         ctx.dispatch('activities.spend', { activity: 'activity.work.stall', minutes: 180 });
+        // More people at the market, more buyers (up to +30 %).
+        const loc = here(ctx)!;
+        const crowd = ctx.query<string[]>('world.occupants', { location: loc }).filter((e) => !!ctx.content.get('npc', e)).length;
+        const demand = 1 + Math.min(0.3, 0.05 * crowd);
         let copper = 0;
         for (const s of p.items) {
           const it = api.content.get('item', s.item)!;
           ctx.dispatch('inventory.take', { entity: PLAYER, item: s.item, quantity: s.quantity });
-          copper += Math.round(it.value * STALL_RATE[chk.outcome]! * s.quantity);
+          copper += Math.round(it.value * STALL_RATE[chk.outcome]! * demand * s.quantity);
         }
         if (copper) ctx.dispatch('inventory.adjust_money', { entity: PLAYER, delta: copper, reason: 'stall' });
         ctx.dispatch('character.practice', { entity: PLAYER, skill: 'skill.negotiation', xp: 15, source: 'self' });
@@ -163,5 +171,26 @@ export const workModule: GameModule = {
         return { check: chk, copper };
       },
     });
+
+    // Yesterday's shifts not worked.
+    api.on('time.day_started', (ctx) => {
+      const cal = ctx.query<CalendarDef>('clock.calendar');
+      const day = metrics(cal).minutesPerDay;
+      const yesterday = Math.floor(ctx.worldMinute() / day) - 1;
+      if (yesterday < 0) return;
+      const weekday = toWorldDate(cal, yesterday * day).weekdayId;
+      for (const e of ctx.db.all<{ job_id: string; hired_at: number; last_shift_day: number | null; missed: number }>("SELECT job_id, hired_at, last_shift_day, missed FROM employment WHERE status = 'employed'")) {
+        const j = job(e.job_id);
+        if (!j || e.hired_at >= yesterday * day || e.last_shift_day === yesterday) continue;
+        if (!j.shifts.some((s) => !s.weekdays.length || s.weekdays.includes(weekday))) continue;
+        const missed = e.missed + 1;
+        ctx.db.run('UPDATE employment SET missed = ?, performance = performance - 1 WHERE job_id = ?', [missed, j.id]);
+        if (missed >= 3) {
+          ctx.db.run("UPDATE employment SET status = 'dismissed' WHERE job_id = ?", [j.id]);
+          if (j.employer) ctx.dispatch('relationships.adjust', { from: j.employer, to: PLAYER, deltas: { respect: -4, trust: -4 }, reason: `absent:${j.id}` });
+          ctx.emit({ type: 'work.dismissed', payload: { job: j.id, reason: 'absent' }, entityIds: [PLAYER, j.id] });
+        }
+      }
+    }, { order: 46 });
   },
 };

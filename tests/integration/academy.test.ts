@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { GameSession } from '../../src/kernel/session';
-import { HERO, newSession, ok } from '../helpers';
+import { HERO, newSession, ok, testPack } from '../helpers';
+import type { RawPack } from '../../src/kernel/content/registry';
 import { advance, L, play, sys, travel, until } from '../play';
 
 type Course = { id: string; status: string | null; attended: number; grade: string | null };
@@ -8,7 +9,13 @@ const courses = (s: GameSession) => s.query<Course[]>('academy.courses');
 const course = (s: GameSession, id: string) => courses(s).find((c) => c.id === id)!;
 const rep = (s: GameSession, f: string) => s.query<number>('factions.reputation', { faction: f });
 const xp = (s: GameSession, skill: string) => s.query<{ skills: { id: string; xp: number; level: number }[] }>('character.sheet').skills.find((x) => x.id === skill)!;
-const session = async (seed = 'academy', story = false) => (await newSession({ seed, character: HERO, story })).session;
+const session = async (seed = 'academy', story = false) => (await newSession({ seed, character: HERO, story, extraPacks: [testPack, qualPack] })).session;
+/** A one-course qualification, so that passing one exam can be seen to award it. */
+const qualPack: RawPack = {
+  origin: 'test:qual',
+  manifest: { mod_id: 'qual', name: 'Qual', version: '1.0.0', author: 'tests', game_version: '*', dependencies: [{ mod_id: 'core', version: '*' }] },
+  files: [{ path: 'q.json', data: { type: 'qualification', definitions: [{ id: 'qualification.test_history', name_key: 'qualification.letters.name', description_key: 'qualification.letters.desc', credits: 1, required: ['course.history_mended_sky'], rewards: [{ experience: 25 }] }] } }],
+};
 
 describe('the academy: courses, classes and exams', () => {
   it('enrolment respects prerequisites and the credit limit', async () => {
@@ -69,6 +76,10 @@ describe('the academy: courses, classes and exams', () => {
     expect(r.attendanceBonus).toBeGreaterThan(0);
     expect(['A', 'B', 'C', 'D', 'F']).toContain(r.grade);
     expect(rep(s, 'faction.academy')).not.toBe(before);
+    // Degree requirements: the one-course qualification is awarded exactly when the exam is passed.
+    const q = s.query<{ id: string; awarded_at: number | null }[]>('academy.qualifications').find((x) => x.id === 'qualification.test_history')!;
+    expect(q.awarded_at !== null).toBe(r.passed);
+    expect(s.query<{ awarded_at: number | null }[]>('academy.qualifications').filter((x) => x.awarded_at !== null).length).toBe(r.passed ? 1 : 0); // the core certificate needs 12 credits
     expect(s.dispatch('academy.take_exam', { course: 'course.history_mended_sky' }).ok).toBe(false);
     // The other exam is never sat: at the turn of term it is failed.
     while (s.query<{ dayOfSeason: number }>('clock.now').dayOfSeason !== 1) advance(s, 12 * 60);

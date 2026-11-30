@@ -20,7 +20,8 @@
       "rent_per_week": 35,
       "comfort": 1.1,
       "storage_kg": 40,
-      "landlord": "npc.bram_kettering"
+      "landlord": "npc.bram_kettering",
+      "price": 700
     },
     {
       "id": "residence.lantern_room",
@@ -31,6 +32,16 @@
       "comfort": 1.3,
       "storage_kg": 25,
       "landlord": "npc.ines_calloway"
+    },
+    {
+      "id": "residence.lakeside_cottage",
+      "name_key": "residence.lakeside_cottage.name",
+      "description_key": "residence.lakeside_cottage.desc",
+      "location": "location.lowmere.lakeside_cottage",
+      "rent_per_week": 0,
+      "price": 1200,
+      "comfort": 1.3,
+      "storage_kg": 80
     }
   ]
 }

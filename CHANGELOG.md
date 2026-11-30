@@ -3,6 +3,56 @@
 All notable changes. Versions follow semantic versioning; the save schema
 version is tracked separately (docs/DATA_SCHEMA.md).
 
+## [0.13.0] — 2026-11-30
+
+Closes the gaps left in Phases 5–7 and delivers Phase 8 (romance).
+
+### Added — companions, homes, economy, academy
+- `party` module (save schema 11): up to two companions follow the player off
+  their schedules, fight as allies with their own stats, remember fighting
+  together, and go home when worn out or estranged. Seven NPCs can fight.
+- Homes for sale: the Lakeside Cottage (1,200 copper; new place) and the Net
+  Loft (700 to buy or rent). Owned homes pay no rent. Partners and close
+  friends can move in (households); living together eases loneliness; they
+  sleep at your home.
+- Townsfolk buy food and drink at open shops every hour; their presence
+  lifts market-stall demand.
+- Missed shifts: three scheduled shifts missed in a row and you are let go.
+- Degree requirements: `qualification` content (credits + required
+  courses), awarded on passing; three in core.
+### Added — main story Act II, *The Drowned Bell*
+- A drowned chapel under Lake Veyra (4 hidden places), Nell the ferrywoman,
+  the drowned choir and the Tolling Warden; 11 dialogues, a five-stage quest,
+  three outcomes for the bell (flag `STORY_BELL`), and a route past the Warden
+  for players who kept the Ember Wick.
+### Added — Phase 8, romance
+- `romance` module: courting → dating → partners, every step her decision
+  (thresholds on her regard, dates and time, scaled by her pace); "not yet"
+  and "no" that rest the question; she may ask first and the player may say
+  no freely; flirting, six kinds of date, quiet evenings; exclusivity;
+  boundaries the kernel enforces (`not_at_work`, `private`, `slow`); ending it.
+- World rules (category Romance): enable romance; content level none /
+  affectionate / romantic / mature (mature = fade to black, never explicit);
+  whether others may ask first.
+- Seven new adult NPCs (Seren, Nell, Isaura, Thea, Brannagh, Lysande,
+  Kestrel) with schedules, minds and ties; twelve romance routes of four
+  scenes each (48 dialogues, en + zh-Hant). Authority figures are never
+  romanceable; the loader refuses romance on anyone not explicitly adult.
+- NPC–NPC romance: world-seeded chemistry; couples form and part; someone
+  drawn to the player is not courting elsewhere.
+- Story: conditions `party`, `romance`, `romance_ready`, `content`,
+  `private`; effects `party`, `romance`; `partner` ties; choice `branches`.
+- UI: a "Between you" panel on each person (state and warmth in words,
+  boundaries, flirt, ask, dates, evenings, invitations, ending it),
+  companions and households on the same screen, allies in combat, buying
+  homes in the life panel. The chronicle records romance steps, first dates,
+  invitations, companions, homes, qualifications and couples.
+### Fixed
+- K30: losing to the barrow wisps no longer opens the Hall of Lanterns; the
+  fight can be retried until won (or warded past).
+### Changed
+- Tick cost with 18 NPCs: 4.3–4.6 ms per hour (was 3.0–3.2 ms with 11).
+
 ## [0.12.0] — 2026-11-30
 
 Phases 5, 6 and 7 in one release (0.10 and 0.11 were never published).

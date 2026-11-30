@@ -17,6 +17,12 @@
  * Events    combat.started / combat.ended { combat, encounter, result, experience, loot }
  *
  * While a fight is active, players may only issue combat commands (gate).
+ *
+ * Companions (party module) fight as allies with their own stats (content
+ * `npc.combat`), acting by AI against the weakest foe; enemies choose among
+ * the player and allies. The fight is lost if the player falls. Allies who
+ * fall are only knocked down, and everyone who fought beside the player
+ * remembers it.
  */
 import { z } from 'zod';
 import type { ConditionDef, EnemyDef, EncounterDef } from '../../content/schema';
@@ -35,7 +41,7 @@ export type Action = 'attack' | 'power_strike' | 'defend' | 'second_wind' | 'ite
 export const MANEUVER_COST = { power_strike: 2, second_wind: 3 } as const;
 
 export interface Combatant {
-  id: string; side: 'player' | 'enemy'; enemy?: string; name_key: string;
+  id: string; side: 'player' | 'ally' | 'enemy'; enemy?: string; npc?: string; name_key: string;
   hp: number; maxHp: number; sp: number; maxSp: number; ac: number; initiative: number;
   conditions: { id: string; rounds: number }[]; defending: boolean; out: 'no' | 'down' | 'fled';
 }
@@ -142,7 +148,9 @@ function enemyTurn(ctx: CommandContext, st: CombatState, me: Combatant): void {
     log(st, { round: st.round, actor: me.id, text_key: 'combat.log.enemy_flees', params: { actor: me.name_key } });
     return;
   }
-  const target = live(st, 'player').sort((a, b) => a.hp - b.hp)[0];
+  // The weakest of the player's side; a lucky draw may pick someone else (enemies are not tacticians).
+  const friends = live(st).filter((c) => c.side !== 'enemy').sort((a, b) => a.hp - b.hp);
+  const target = friends.length > 1 && ctx.rng('combat').chance(0.35) ? friends[1]! : friends[0];
   if (!target) return;
   const attack = [...def.attacks].sort((a, b) => averageDice(b.damage) - averageDice(a.damage))[0]!;
   const fx = effectsOf(ctx, me);
@@ -152,6 +160,21 @@ function enemyTurn(ctx: CommandContext, st: CombatState, me: Combatant): void {
   log(st, { round: st.round, actor: me.id, text_key: dmg ? (check.outcome === 'partial' ? 'combat.log.graze' : 'combat.log.hit') : 'combat.log.miss',
     params: { actor: me.name_key, target: target.name_key, damage: dmg, attack: attack.name_key }, check: compact(check), damage: dmg });
   if (dmg && attack.applies && ctx.rng('combat').chance(attack.applies.chance)) addCondition(ctx, target, attack.applies.condition, st);
+  if (target.out === 'down') log(st, { round: st.round, actor: target.id, text_key: 'combat.log.down', params: { target: target.name_key } });
+}
+
+/** A companion's turn: their best attack against the weakest foe. */
+function allyTurn(ctx: CommandContext, st: CombatState, me: Combatant): void {
+  const def = ctx.content.get('npc', me.npc!)?.combat;
+  const target = live(st, 'enemy').sort((a, b) => a.hp - b.hp)[0];
+  if (!def || !target) return;
+  const attack = [...def.attacks].sort((a, b) => averageDice(b.damage) - averageDice(a.damage))[0]!;
+  const fx = effectsOf(ctx, me);
+  const check = resolveCheck(ctx.rng('combat'), { attributeModifier: attack.to_hit, skillBonus: 0, dc: effectiveAc(ctx, target), ...(fx.check_modifier ? { modifiers: [{ source: 'conditions', value: fx.check_modifier }] } : {}), ...(fx.attack_disadvantage ? { disadvantage: true } : {}) });
+  const dmg = resist(ctx, target, attack.damage_type, damageFor(ctx, check.outcome, attack.damage, fx.damage_modifier, 0));
+  hurt(st, target, dmg);
+  log(st, { round: st.round, actor: me.id, text_key: dmg ? (check.outcome === 'partial' ? 'combat.log.graze' : 'combat.log.hit') : 'combat.log.miss',
+    params: { actor: me.name_key, target: target.name_key, damage: dmg, attack: attack.name_key }, check: compact(check), damage: dmg });
   if (target.out === 'down') log(st, { round: st.round, actor: target.id, text_key: 'combat.log.down', params: { target: target.name_key } });
 }
 
@@ -245,7 +268,7 @@ function endTurn(ctx: CommandContext, st: CombatState, c: Combatant): void {
         const r = ctx.dispatch<{ outcome: Outcome }>('dice.check', { entity: PLAYER, attribute: def.save.attribute, dc: def.save.dc, label_key: def.name_key, hidden: true });
         saved = r.outcome === 'success' || r.outcome === 'critical_success';
       } else {
-        const lvl = ctx.content.get('enemy', c.enemy!)?.level ?? 1;
+        const lvl = c.enemy ? ctx.content.get('enemy', c.enemy)?.level ?? 1 : ctx.content.get('npc', c.npc ?? '')?.combat?.level ?? 1;
         saved = resolveCheck(ctx.rng('combat'), { attributeModifier: Math.floor(lvl / 2), skillBonus: 0, dc: def.save.dc }).outcome.endsWith('success');
       }
     }
@@ -272,7 +295,7 @@ function run(ctx: CommandContext, id: string, st: CombatState, playerInput?: { a
       if (startTurn(ctx, st, c) && c.out === 'no') playerAction(ctx, st, c, input ?? autoChoice(ctx, st, c));
       input = undefined;
     } else if (startTurn(ctx, st, c) && c.out === 'no') {
-      enemyTurn(ctx, st, c);
+      if (c.side === 'ally') allyTurn(ctx, st, c); else enemyTurn(ctx, st, c);
     }
     if (c.out === 'no') endTurn(ctx, st, c);
     advance(st);
@@ -289,6 +312,11 @@ function finish(ctx: CommandContext, id: string, st: CombatState): void {
     : me.out === 'down' ? { result: 'lost', experience: 0, loot: [], text_key: enc.lethal ? 'combat.result.lost' : 'combat.result.yielded' }
       : { result: 'won', experience: 0, loot: [], text_key: enc.victory_key };
   ctx.db.run("UPDATE combats SET status = ?, ended_at = ? WHERE combat_id = ?", [result.result, ctx.worldMinute(), id]);
+  // Those who fought beside the player remember it.
+  for (const a of st.combatants.filter((c) => c.side === 'ally')) {
+    ctx.dispatch('relationships.adjust', { from: a.npc!, to: PLAYER, deltas: { trust: 3, affection: a.out === 'down' ? 1 : 3, familiarity: 3 }, reason: 'fought_together' });
+    ctx.dispatch('memory.record', { owner: a.npc!, type: 'player.fought_together', subject: PLAYER, importance: 5, valence: result.result === 'won' ? 3 : 1, text_key: 'memory.npc.fought_together', params: { encounter: st.encounter }, persistence: 'lasting' });
+  }
 
   // Fighting takes time (rounds of six seconds); everything else follows.
   ctx.dispatch('clock.advance', { minutes: Math.max(1, Math.ceil((st.round * ROUND_SECONDS) / 60)), reason: 'combat' });
@@ -343,6 +371,13 @@ function start(ctx: CommandContext, enc: EncounterDef): string {
     id: PLAYER, side: 'player', name_key: 'combat.you', hp: v.hp, maxHp: v.maxHp, sp: v.sp, maxSp: v.maxSp, ac: v.ac, initiative: v.initiative,
     conditions: [], defending: false, out: 'no', roll: rng.die(20) + v.initiative,
   }];
+  // Companions fight beside the player.
+  for (const id of ctx.hasQuery('party.members') ? ctx.query<string[]>('party.members') : []) {
+    const npc = ctx.content.get('npc', id);
+    if (!npc?.combat) continue;
+    combatants.push({ id, side: 'ally', npc: id, name_key: npc.name_key, hp: npc.combat.hp, maxHp: npc.combat.hp, sp: 0, maxSp: 0, ac: npc.combat.ac, initiative: npc.combat.initiative,
+      conditions: [], defending: false, out: 'no', roll: rng.die(20) + npc.combat.initiative });
+  }
   let n = 0;
   for (const e of enc.enemies) {
     const def: EnemyDef = ctx.content.get('enemy', e.enemy)!;

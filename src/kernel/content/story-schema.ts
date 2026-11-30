@@ -17,7 +17,10 @@ const flagId = () => z.string().regex(/^[A-Z][A-Z0-9_]{2,95}$/);
 
 export const QUEST_STATUSES = ['inactive', 'active', 'completed', 'failed'] as const;
 export const RELATIONSHIP_STAGES = ['stranger', 'first_meeting', 'acquaintance', 'friend', 'close_friend', 'dislike', 'enmity'] as const;
-const relVar = z.enum(['affection', 'trust', 'respect', 'familiarity']);
+const relVar = z.enum(['affection', 'trust', 'respect', 'familiarity', 'attraction']);
+export const CONTENT_LEVELS = ['none', 'affectionate', 'romantic', 'mature'] as const;
+export const ROMANCE_STATES = ['none', 'noticed', 'courting', 'dating', 'partners', 'declined', 'ended'] as const;
+export const ROMANCE_STEPS = ['courting', 'dating', 'partners'] as const;
 const deltas = z.partialRecord(relVar, z.number().min(-100).max(100));
 
 // ── Conditions ──────────────────────────────────────────────────────────────
@@ -32,7 +35,9 @@ export type Condition =
   | { skill: string; level: number } | { attribute: (typeof ATTRIBUTES)[number]; score: number }
   | { need: string; lte?: number; gte?: number } | { seen: string; count?: number; within_days?: number }
   | { reputation: { faction: string; gte?: number; lte?: number } } | { course: { id: string; status: ('enrolled' | 'passed' | 'failed')[] } }
-  | { job: string } | { club: string } | { research: string } | { population: { id: string; gte?: number; lte?: number } };
+  | { job: string } | { club: string } | { research: string } | { population: { id: string; gte?: number; lte?: number } }
+  | { party: { npc?: string; gte?: number } } | { romance: { npc: string; state: (typeof ROMANCE_STATES)[number][] } }
+  | { romance_ready: { npc: string; step: (typeof ROMANCE_STEPS)[number] } } | { content: (typeof CONTENT_LEVELS)[number] } | { private: true };
 
 export const conditionSchema: z.ZodType<Condition> = z.lazy(() => z.union([
   z.strictObject({ all: z.array(conditionSchema).min(1) }),
@@ -70,6 +75,16 @@ export const conditionSchema: z.ZodType<Condition> = z.lazy(() => z.union([
   z.strictObject({ research: id() }),
   /** An ecosystem population's share of its capacity (0–1). */
   z.strictObject({ population: z.strictObject({ id: id(), gte: z.number().min(0).max(1).optional(), lte: z.number().min(0).max(1).optional() }) }),
+  /** A companion is with the player (`npc`), or at least `gte` are. */
+  z.strictObject({ party: z.strictObject({ npc: id().optional(), gte: z.number().int().min(0).optional() }) }),
+  /** Where things stand romantically between the player and `npc`. */
+  z.strictObject({ romance: z.strictObject({ npc: id(), state: z.array(z.enum(ROMANCE_STATES)).min(1) }) }),
+  /** `npc` would say yes to taking this step now (her regard, her pace, her boundaries). */
+  z.strictObject({ romance_ready: z.strictObject({ npc: id(), step: z.enum(ROMANCE_STEPS) }) }),
+  /** The world's romance content setting is at least this level. */
+  z.strictObject({ content: z.enum(CONTENT_LEVELS) }),
+  /** No one but the player and the conversation's NPC is present. */
+  z.strictObject({ private: z.literal(true) }),
 ]));
 
 // ── Effects ────────────────────────────────────────────────────────────────
@@ -80,7 +95,7 @@ export const effectSchema = z.union([
   z.strictObject({ regard: z.strictObject({ npc: id(), deltas }) }),
   /** How one NPC regards another (`both`: and back). */
   z.strictObject({ npc_regard: z.strictObject({ from: id(), to: id(), deltas, both: z.boolean().default(false) }) }),
-  z.strictObject({ tie: z.strictObject({ a: id(), b: id(), type: z.enum(['family', 'friend', 'colleague', 'mentor', 'rival', 'neighbour']), remove: z.boolean().default(false) }) }),
+  z.strictObject({ tie: z.strictObject({ a: id(), b: id(), type: z.enum(['family', 'friend', 'colleague', 'mentor', 'rival', 'neighbour', 'partner']), remove: z.boolean().default(false) }) }),
   /** The player and the NPC learn each other's names (an introduction inside a scene). */
   z.strictObject({ meet: id() }),
   z.strictObject({ give: z.strictObject({ item: id(), quantity: z.number().int().min(1).default(1) }) }),
@@ -107,6 +122,10 @@ export const effectSchema = z.union([
   z.strictObject({ discover: id() }),
   /** Changes an ecosystem population by a share of its capacity (−1…1). */
   z.strictObject({ population: z.strictObject({ id: id(), delta: z.number().min(-1).max(1) }) }),
+  /** A companion joins or leaves the player's party. */
+  z.strictObject({ party: z.strictObject({ npc: id(), join: z.boolean() }) }),
+  /** Takes a romantic step with `npc` (she has agreed in the scene; `romance_ready` should guard the choice). */
+  z.strictObject({ romance: z.strictObject({ npc: id(), step: z.enum([...ROMANCE_STEPS, 'end']) }) }),
 ]);
 export type Effect = z.infer<typeof effectSchema>;
 const effects = () => z.array(effectSchema).default([]);
@@ -130,6 +149,8 @@ const choiceSchema = z.strictObject({
   check: checkSchema.optional(),
   /** Recorded in the chronicle when chosen (consequence tracking). */
   chronicle_key: key().optional(),
+  /** Where it leads depends on the world: the first branch whose condition holds, else `next`. */
+  branches: z.array(z.strictObject({ if: conditionSchema, next: z.string().regex(NODE) })).optional(),
 }).refine((c) => !!c.next !== !!c.check, { message: 'a choice needs exactly one of `next` (a node or "end") or `check`' });
 
 const nodeSchema = z.strictObject({
@@ -153,7 +174,7 @@ export const dialogueSchema = z.strictObject({
 }).superRefine((d, ctx) => {
   const targets = (n: z.infer<typeof nodeSchema>): string[] => [
     ...(n.next ? [n.next] : []),
-    ...(n.choices ?? []).flatMap((c) => [...(c.next ? [c.next] : []), ...(c.check ? [c.check.success, c.check.failure, ...(c.check.partial ? [c.check.partial] : []), ...(c.check.critical_failure ? [c.check.critical_failure] : [])] : [])]),
+    ...(n.choices ?? []).flatMap((c) => [...(c.next ? [c.next] : []), ...(c.branches ?? []).map((b) => b.next), ...(c.check ? [c.check.success, c.check.failure, ...(c.check.partial ? [c.check.partial] : []), ...(c.check.critical_failure ? [c.check.critical_failure] : [])] : [])]),
   ];
   if (!d.nodes[d.start]) ctx.addIssue({ code: 'custom', message: `start node "${d.start}" does not exist`, path: ['start'] });
   for (const [nid, n] of Object.entries(d.nodes)) {
@@ -240,7 +261,7 @@ export function storyParts(d: DialogueDef | StoryEventDef | QuestDef): { conditi
   const effects: Effect[] = [];
   if ('nodes' in d) {
     if (d.offer?.conditions) conditions.push(d.offer.conditions);
-    for (const n of Object.values(d.nodes)) { effects.push(...n.effects); for (const c of n.choices ?? []) { if (c.conditions) conditions.push(c.conditions); effects.push(...c.effects); } }
+    for (const n of Object.values(d.nodes)) { effects.push(...n.effects); for (const c of n.choices ?? []) { if (c.conditions) conditions.push(c.conditions); conditions.push(...(c.branches ?? []).map((b) => b.if)); effects.push(...c.effects); } }
   } else if ('trigger' in d) {
     if (d.conditions) conditions.push(d.conditions);
     effects.push(...d.effects);
@@ -276,6 +297,9 @@ export function conditionRefs(c: Condition | undefined, field: string): Ref[] {
   if ('club' in c) return [{ type: 'club', id: c.club, field }];
   if ('research' in c) return [{ type: 'research', id: c.research, field }];
   if ('population' in c) return [{ type: 'population', id: c.population.id, field }];
+  if ('party' in c) return c.party.npc ? [{ type: 'npc', id: c.party.npc, field }] : [];
+  if ('romance' in c) return [{ type: 'npc', id: c.romance.npc, field }];
+  if ('romance_ready' in c) return [{ type: 'npc', id: c.romance_ready.npc, field }];
   return [];
 }
 
@@ -301,6 +325,8 @@ export function effectRefs(list: Effect[], field: string): Ref[] {
     if ('reputation' in e) return [{ type: 'faction', id: e.reputation.faction, field: f }];
     if ('discover' in e) return [{ type: 'location', id: e.discover, field: f }];
     if ('population' in e) return [{ type: 'population', id: e.population.id, field: f }];
+    if ('party' in e) return [{ type: 'npc', id: e.party.npc, field: f }];
+    if ('romance' in e) return [{ type: 'npc', id: e.romance.npc, field: f }];
     return [];
   });
 }
@@ -314,6 +340,7 @@ export function dialogueRefs(d: DialogueDef): Ref[] {
       ...effectRefs(n.effects, `nodes.${nid}.effects`),
       ...(n.choices ?? []).flatMap((c) => [
         ...conditionRefs(c.conditions, `nodes.${nid}.${c.id}.conditions`),
+        ...(c.branches ?? []).flatMap((b, i) => conditionRefs(b.if, `nodes.${nid}.${c.id}.branches.${i}`)),
         ...effectRefs(c.effects, `nodes.${nid}.${c.id}.effects`),
         ...(c.check?.skill ? [{ type: 'skill' as const, id: c.check.skill, field: `nodes.${nid}.${c.id}.check` }] : []),
       ]),

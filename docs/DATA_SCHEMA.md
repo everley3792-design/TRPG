@@ -43,8 +43,12 @@ Migrations are append-only; never edit a shipped migration.
 | `chronicle(entry_id, at, kind quest/choice/event/ambient/note, text_key, params JSON, location_id, importance 1–5)` | story | *(schema 9)* Ambient entries capped at 300 |
 | `enrollments(course_id, term, status enrolled/dropped/passed/failed, attended, score, grade, enrolled_at, ended_at)` | academy | *(schema 10)* term = year × 4 + season |
 | `academy_attendance(kind class/club, ref_id, day, slot, at)`, `club_members(club_id, joined_at, meetings)`, `research_projects(research_id, status, hours, started_at, completed_at)` | academy | *(schema 10)* |
-| `employment(job_id, status employed/quit/dismissed, hired_at, shifts, earned, performance, last_shift_day)` | work | *(schema 10)* |
-| `tenancies(residence_id, status active/ended, since, paid_until, ended_at)` | housing | *(schema 10)* Storage is the inventory of `storage:<residence>` |
+| `employment(job_id, status employed/quit/dismissed, hired_at, shifts, earned, performance, last_shift_day, missed)` | work | *(schema 10; `missed` schema 11)* scheduled shifts missed since the last worked; 3 → dismissed |
+| `tenancies(residence_id, status active/ended, since, paid_until, ended_at, owned)` | housing | *(schema 10; `owned` schema 11)* Storage is the inventory of `storage:<residence>`; owned homes pay no rent and cannot be given up |
+| `households(npc_id PK, residence_id, since)` | housing | *(schema 11)* NPCs who live with the player; their home for schedules and sleep |
+| `party_members(npc_id PK, joined_at)` | party | *(schema 11)* at most two companions |
+| `qualifications(qualification_id PK, awarded_at)` | academy | *(schema 11)* |
+| `romances(npc_id PK, state none/courting/dating/partners/declined/ended, since, dates, last_date_day, cooldown_until, invited_at, flirt_day, flirts)` | romance | *(schema 11)* `noticed` is derived, never stored; partnership is also a `partner` social tie |
 | `plots(plot_id, location_id, crop_id, planted_at, last_watered, growth, status)` | farming | *(schema 10)* `plot_id` = `<location>#n` |
 | `reputation(faction_id, value −100…100, updated_at)` | factions | *(schema 10)* |
 | `populations(population_id, value ≥ 0, updated_day)` | ecosystem | *(schema 10)* |
@@ -97,6 +101,8 @@ never pruned.
 | `shop` | `name_key`, `location`, `keeper` (NPC), `markup`, `buys_at`, `buys_categories`, `funds`, `stock[{item, quantity, restock_per_day}]` | |
 | `condition` | `name_key`, `description_key`, `scope` combat/persistent, `rounds`/`minutes`, `save{attribute, dc}`, `from_needs[]`, `effects{check_modifier, attack_disadvantage, ac_modifier, damage_modifier, skip_turn, damage_per_turn, damage_type, need_rates, travel_multiplier}` | Combat conditions need `rounds` |
 | `enemy` | `creature_type`, `level`, `hp`, `ac`, `initiative`, `attacks[{to_hit, damage, damage_type, applies{condition, chance}}]`, `resistances`, `temperament`, `experience`, `loot[]` | |
+| `npc` (0.13.0 additions) | `combat{level, hp, ac, initiative, attacks[]}` (can be a companion); `romance{open, pace slow/steady/quick, exclusive, boundaries[not_at_work, private, slow], with_npcs}` — anyone with `open` or `with_npcs` must be `adult: true` and age ≥ 18 (load-time check) | |
+| `qualification` | `name_key`, `description_key`, `credits`, `required[]` (courses), `rewards[]` (story effects) | Awarded when its credits and courses are passed |
 | `encounter` | `enemies[{enemy, count}]`, `lethal`, `ambush{location, hours, chance}`, `rescue{location, text_key}`, `intro_key`, `victory_key` | |
 | `temperature_band` | `name_key`, `from` (inclusive) / `to` (exclusive) °C, `exposure_rates` (outdoors and under cover) | Bands must not overlap |
 | `strings` | `locale`, `strings{key: text}` | Tables for one locale merge in load order |
@@ -107,5 +113,5 @@ string keys dotted lowercase with at least one dot.
 
 ## Planned tables (not yet created)
 
-Per GDD Part 20.6: `players`, `properties` (owned, not rented), `households`, … Each will arrive with
+Per GDD Part 20.6: `players`, businesses, … (`households` and owned homes arrived in schema 11). Each will arrive with
 its owning module and a new migration.

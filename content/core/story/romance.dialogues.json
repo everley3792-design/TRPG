@@ -1,0 +1,3869 @@
+{
+  "type": "dialogue",
+  "definitions": [
+    {
+      "id": "dialogue.romance.liesl.spark",
+      "npc": "npc.liesl_amaranth",
+      "offer": {
+        "label_key": "dialogue.romance.liesl.spark.offer",
+        "conditions": {
+          "all": [
+            {
+              "romance": {
+                "npc": "npc.liesl_amaranth",
+                "state": [
+                  "noticed"
+                ]
+              }
+            },
+            {
+              "content": "affectionate"
+            }
+          ]
+        },
+        "priority": 15,
+        "once": true
+      },
+      "start": "moment",
+      "nodes": {
+        "moment": {
+          "text_key": "dialogue.romance.liesl.spark.moment",
+          "choices": [
+            {
+              "id": "warm",
+              "text_key": "dialogue.romance.liesl.spark.moment.warm",
+              "next": "notyet",
+              "branches": [
+                {
+                  "if": {
+                    "romance_ready": {
+                      "npc": "npc.liesl_amaranth",
+                      "step": "courting"
+                    }
+                  },
+                  "next": "yes"
+                }
+              ]
+            },
+            {
+              "id": "friendly",
+              "text_key": "dialogue.romance.liesl.spark.moment.friendly",
+              "next": "friendly"
+            }
+          ]
+        },
+        "yes": {
+          "text_key": "dialogue.romance.liesl.spark.yes",
+          "effects": [
+            {
+              "romance": {
+                "npc": "npc.liesl_amaranth",
+                "step": "courting"
+              }
+            }
+          ],
+          "end": true
+        },
+        "notyet": {
+          "text_key": "dialogue.romance.liesl.spark.notyet",
+          "end": true
+        },
+        "friendly": {
+          "text_key": "dialogue.romance.liesl.spark.friendly",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.romance.liesl.heart",
+      "npc": "npc.liesl_amaranth",
+      "offer": {
+        "label_key": "dialogue.romance.liesl.heart.offer",
+        "conditions": {
+          "all": [
+            {
+              "romance": {
+                "npc": "npc.liesl_amaranth",
+                "state": [
+                  "courting",
+                  "dating",
+                  "partners"
+                ]
+              }
+            },
+            {
+              "regard": {
+                "npc": "npc.liesl_amaranth",
+                "variable": "trust",
+                "gte": 20
+              }
+            }
+          ]
+        },
+        "priority": 12,
+        "once": true
+      },
+      "start": "story",
+      "nodes": {
+        "story": {
+          "text_key": "dialogue.romance.liesl.heart.story",
+          "choices": [
+            {
+              "id": "support",
+              "text_key": "dialogue.romance.liesl.heart.story.support",
+              "effects": [
+                {
+                  "regard": {
+                    "npc": "npc.liesl_amaranth",
+                    "deltas": {
+                      "trust": 6,
+                      "affection": 3
+                    }
+                  }
+                }
+              ],
+              "next": "after"
+            },
+            {
+              "id": "ask",
+              "text_key": "dialogue.romance.liesl.heart.story.ask",
+              "effects": [
+                {
+                  "regard": {
+                    "npc": "npc.liesl_amaranth",
+                    "deltas": {
+                      "trust": 4,
+                      "familiarity": 4
+                    }
+                  }
+                }
+              ],
+              "next": "after"
+            },
+            {
+              "id": "hold",
+              "text_key": "dialogue.romance.liesl.heart.story.hold",
+              "conditions": {
+                "content": "romantic"
+              },
+              "effects": [
+                {
+                  "regard": {
+                    "npc": "npc.liesl_amaranth",
+                    "deltas": {
+                      "trust": 3,
+                      "attraction": 3
+                    }
+                  }
+                }
+              ],
+              "next": "after"
+            }
+          ]
+        },
+        "after": {
+          "text_key": "dialogue.romance.liesl.heart.after",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.romance.liesl.confess",
+      "npc": "npc.liesl_amaranth",
+      "offer": {
+        "label_key": "dialogue.romance.liesl.confess.offer",
+        "conditions": {
+          "all": [
+            {
+              "romance": {
+                "npc": "npc.liesl_amaranth",
+                "state": [
+                  "courting"
+                ]
+              }
+            },
+            {
+              "content": "romantic"
+            },
+            {
+              "not": {
+                "seen": "dialogue.romance.liesl.confess",
+                "within_days": 2
+              }
+            }
+          ]
+        },
+        "priority": 14
+      },
+      "start": "ask",
+      "nodes": {
+        "ask": {
+          "text_key": "dialogue.romance.liesl.confess.ask",
+          "choices": [
+            {
+              "id": "confess",
+              "text_key": "dialogue.romance.liesl.confess.ask.confess",
+              "next": "notyet",
+              "branches": [
+                {
+                  "if": {
+                    "romance_ready": {
+                      "npc": "npc.liesl_amaranth",
+                      "step": "dating"
+                    }
+                  },
+                  "next": "yes"
+                }
+              ]
+            },
+            {
+              "id": "later",
+              "text_key": "dialogue.romance.liesl.confess.ask.later",
+              "next": "later"
+            }
+          ]
+        },
+        "yes": {
+          "text_key": "dialogue.romance.liesl.confess.yes",
+          "effects": [
+            {
+              "romance": {
+                "npc": "npc.liesl_amaranth",
+                "step": "dating"
+              }
+            }
+          ],
+          "end": true
+        },
+        "notyet": {
+          "text_key": "dialogue.romance.liesl.confess.notyet",
+          "end": true
+        },
+        "later": {
+          "text_key": "dialogue.romance.liesl.confess.later",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.romance.liesl.promise",
+      "npc": "npc.liesl_amaranth",
+      "offer": {
+        "label_key": "dialogue.romance.liesl.promise.offer",
+        "conditions": {
+          "all": [
+            {
+              "romance": {
+                "npc": "npc.liesl_amaranth",
+                "state": [
+                  "dating"
+                ]
+              }
+            },
+            {
+              "content": "romantic"
+            },
+            {
+              "not": {
+                "seen": "dialogue.romance.liesl.promise",
+                "within_days": 3
+              }
+            }
+          ]
+        },
+        "priority": 14
+      },
+      "start": "ask",
+      "nodes": {
+        "ask": {
+          "text_key": "dialogue.romance.liesl.promise.ask",
+          "choices": [
+            {
+              "id": "promise",
+              "text_key": "dialogue.romance.liesl.promise.ask.promise",
+              "next": "notyet",
+              "branches": [
+                {
+                  "if": {
+                    "romance_ready": {
+                      "npc": "npc.liesl_amaranth",
+                      "step": "partners"
+                    }
+                  },
+                  "next": "yes"
+                }
+              ]
+            },
+            {
+              "id": "later",
+              "text_key": "dialogue.romance.liesl.promise.ask.later",
+              "next": "later"
+            }
+          ]
+        },
+        "yes": {
+          "text_key": "dialogue.romance.liesl.promise.yes",
+          "effects": [
+            {
+              "romance": {
+                "npc": "npc.liesl_amaranth",
+                "step": "partners"
+              }
+            }
+          ],
+          "end": true
+        },
+        "notyet": {
+          "text_key": "dialogue.romance.liesl.promise.notyet",
+          "end": true
+        },
+        "later": {
+          "text_key": "dialogue.romance.liesl.promise.later",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.romance.ines.spark",
+      "npc": "npc.ines_calloway",
+      "offer": {
+        "label_key": "dialogue.romance.ines.spark.offer",
+        "conditions": {
+          "all": [
+            {
+              "romance": {
+                "npc": "npc.ines_calloway",
+                "state": [
+                  "noticed"
+                ]
+              }
+            },
+            {
+              "content": "affectionate"
+            }
+          ]
+        },
+        "priority": 15,
+        "once": true
+      },
+      "start": "moment",
+      "nodes": {
+        "moment": {
+          "text_key": "dialogue.romance.ines.spark.moment",
+          "choices": [
+            {
+              "id": "warm",
+              "text_key": "dialogue.romance.ines.spark.moment.warm",
+              "next": "notyet",
+              "branches": [
+                {
+                  "if": {
+                    "romance_ready": {
+                      "npc": "npc.ines_calloway",
+                      "step": "courting"
+                    }
+                  },
+                  "next": "yes"
+                }
+              ]
+            },
+            {
+              "id": "friendly",
+              "text_key": "dialogue.romance.ines.spark.moment.friendly",
+              "next": "friendly"
+            }
+          ]
+        },
+        "yes": {
+          "text_key": "dialogue.romance.ines.spark.yes",
+          "effects": [
+            {
+              "romance": {
+                "npc": "npc.ines_calloway",
+                "step": "courting"
+              }
+            }
+          ],
+          "end": true
+        },
+        "notyet": {
+          "text_key": "dialogue.romance.ines.spark.notyet",
+          "end": true
+        },
+        "friendly": {
+          "text_key": "dialogue.romance.ines.spark.friendly",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.romance.ines.heart",
+      "npc": "npc.ines_calloway",
+      "offer": {
+        "label_key": "dialogue.romance.ines.heart.offer",
+        "conditions": {
+          "all": [
+            {
+              "romance": {
+                "npc": "npc.ines_calloway",
+                "state": [
+                  "courting",
+                  "dating",
+                  "partners"
+                ]
+              }
+            },
+            {
+              "regard": {
+                "npc": "npc.ines_calloway",
+                "variable": "trust",
+                "gte": 20
+              }
+            }
+          ]
+        },
+        "priority": 12,
+        "once": true
+      },
+      "start": "story",
+      "nodes": {
+        "story": {
+          "text_key": "dialogue.romance.ines.heart.story",
+          "choices": [
+            {
+              "id": "support",
+              "text_key": "dialogue.romance.ines.heart.story.support",
+              "effects": [
+                {
+                  "regard": {
+                    "npc": "npc.ines_calloway",
+                    "deltas": {
+                      "trust": 6,
+                      "affection": 3
+                    }
+                  }
+                }
+              ],
+              "next": "after"
+            },
+            {
+              "id": "ask",
+              "text_key": "dialogue.romance.ines.heart.story.ask",
+              "effects": [
+                {
+                  "regard": {
+                    "npc": "npc.ines_calloway",
+                    "deltas": {
+                      "trust": 4,
+                      "familiarity": 4
+                    }
+                  }
+                }
+              ],
+              "next": "after"
+            },
+            {
+              "id": "hold",
+              "text_key": "dialogue.romance.ines.heart.story.hold",
+              "conditions": {
+                "content": "romantic"
+              },
+              "effects": [
+                {
+                  "regard": {
+                    "npc": "npc.ines_calloway",
+                    "deltas": {
+                      "trust": 3,
+                      "attraction": 3
+                    }
+                  }
+                }
+              ],
+              "next": "after"
+            }
+          ]
+        },
+        "after": {
+          "text_key": "dialogue.romance.ines.heart.after",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.romance.ines.confess",
+      "npc": "npc.ines_calloway",
+      "offer": {
+        "label_key": "dialogue.romance.ines.confess.offer",
+        "conditions": {
+          "all": [
+            {
+              "romance": {
+                "npc": "npc.ines_calloway",
+                "state": [
+                  "courting"
+                ]
+              }
+            },
+            {
+              "content": "romantic"
+            },
+            {
+              "not": {
+                "seen": "dialogue.romance.ines.confess",
+                "within_days": 2
+              }
+            }
+          ]
+        },
+        "priority": 14
+      },
+      "start": "ask",
+      "nodes": {
+        "ask": {
+          "text_key": "dialogue.romance.ines.confess.ask",
+          "choices": [
+            {
+              "id": "confess",
+              "text_key": "dialogue.romance.ines.confess.ask.confess",
+              "next": "notyet",
+              "branches": [
+                {
+                  "if": {
+                    "romance_ready": {
+                      "npc": "npc.ines_calloway",
+                      "step": "dating"
+                    }
+                  },
+                  "next": "yes"
+                }
+              ]
+            },
+            {
+              "id": "later",
+              "text_key": "dialogue.romance.ines.confess.ask.later",
+              "next": "later"
+            }
+          ]
+        },
+        "yes": {
+          "text_key": "dialogue.romance.ines.confess.yes",
+          "effects": [
+            {
+              "romance": {
+                "npc": "npc.ines_calloway",
+                "step": "dating"
+              }
+            }
+          ],
+          "end": true
+        },
+        "notyet": {
+          "text_key": "dialogue.romance.ines.confess.notyet",
+          "end": true
+        },
+        "later": {
+          "text_key": "dialogue.romance.ines.confess.later",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.romance.ines.promise",
+      "npc": "npc.ines_calloway",
+      "offer": {
+        "label_key": "dialogue.romance.ines.promise.offer",
+        "conditions": {
+          "all": [
+            {
+              "romance": {
+                "npc": "npc.ines_calloway",
+                "state": [
+                  "dating"
+                ]
+              }
+            },
+            {
+              "content": "romantic"
+            },
+            {
+              "not": {
+                "seen": "dialogue.romance.ines.promise",
+                "within_days": 3
+              }
+            }
+          ]
+        },
+        "priority": 14
+      },
+      "start": "ask",
+      "nodes": {
+        "ask": {
+          "text_key": "dialogue.romance.ines.promise.ask",
+          "choices": [
+            {
+              "id": "promise",
+              "text_key": "dialogue.romance.ines.promise.ask.promise",
+              "next": "notyet",
+              "branches": [
+                {
+                  "if": {
+                    "romance_ready": {
+                      "npc": "npc.ines_calloway",
+                      "step": "partners"
+                    }
+                  },
+                  "next": "yes"
+                }
+              ]
+            },
+            {
+              "id": "later",
+              "text_key": "dialogue.romance.ines.promise.ask.later",
+              "next": "later"
+            }
+          ]
+        },
+        "yes": {
+          "text_key": "dialogue.romance.ines.promise.yes",
+          "effects": [
+            {
+              "romance": {
+                "npc": "npc.ines_calloway",
+                "step": "partners"
+              }
+            }
+          ],
+          "end": true
+        },
+        "notyet": {
+          "text_key": "dialogue.romance.ines.promise.notyet",
+          "end": true
+        },
+        "later": {
+          "text_key": "dialogue.romance.ines.promise.later",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.romance.odile.spark",
+      "npc": "npc.odile_fenwick",
+      "offer": {
+        "label_key": "dialogue.romance.odile.spark.offer",
+        "conditions": {
+          "all": [
+            {
+              "romance": {
+                "npc": "npc.odile_fenwick",
+                "state": [
+                  "noticed"
+                ]
+              }
+            },
+            {
+              "content": "affectionate"
+            }
+          ]
+        },
+        "priority": 15,
+        "once": true
+      },
+      "start": "moment",
+      "nodes": {
+        "moment": {
+          "text_key": "dialogue.romance.odile.spark.moment",
+          "choices": [
+            {
+              "id": "warm",
+              "text_key": "dialogue.romance.odile.spark.moment.warm",
+              "next": "notyet",
+              "branches": [
+                {
+                  "if": {
+                    "romance_ready": {
+                      "npc": "npc.odile_fenwick",
+                      "step": "courting"
+                    }
+                  },
+                  "next": "yes"
+                }
+              ]
+            },
+            {
+              "id": "friendly",
+              "text_key": "dialogue.romance.odile.spark.moment.friendly",
+              "next": "friendly"
+            }
+          ]
+        },
+        "yes": {
+          "text_key": "dialogue.romance.odile.spark.yes",
+          "effects": [
+            {
+              "romance": {
+                "npc": "npc.odile_fenwick",
+                "step": "courting"
+              }
+            }
+          ],
+          "end": true
+        },
+        "notyet": {
+          "text_key": "dialogue.romance.odile.spark.notyet",
+          "end": true
+        },
+        "friendly": {
+          "text_key": "dialogue.romance.odile.spark.friendly",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.romance.odile.heart",
+      "npc": "npc.odile_fenwick",
+      "offer": {
+        "label_key": "dialogue.romance.odile.heart.offer",
+        "conditions": {
+          "all": [
+            {
+              "romance": {
+                "npc": "npc.odile_fenwick",
+                "state": [
+                  "courting",
+                  "dating",
+                  "partners"
+                ]
+              }
+            },
+            {
+              "regard": {
+                "npc": "npc.odile_fenwick",
+                "variable": "trust",
+                "gte": 20
+              }
+            }
+          ]
+        },
+        "priority": 12,
+        "once": true
+      },
+      "start": "story",
+      "nodes": {
+        "story": {
+          "text_key": "dialogue.romance.odile.heart.story",
+          "choices": [
+            {
+              "id": "support",
+              "text_key": "dialogue.romance.odile.heart.story.support",
+              "effects": [
+                {
+                  "regard": {
+                    "npc": "npc.odile_fenwick",
+                    "deltas": {
+                      "trust": 6,
+                      "affection": 3
+                    }
+                  }
+                }
+              ],
+              "next": "after"
+            },
+            {
+              "id": "ask",
+              "text_key": "dialogue.romance.odile.heart.story.ask",
+              "effects": [
+                {
+                  "regard": {
+                    "npc": "npc.odile_fenwick",
+                    "deltas": {
+                      "trust": 4,
+                      "familiarity": 4
+                    }
+                  }
+                }
+              ],
+              "next": "after"
+            },
+            {
+              "id": "hold",
+              "text_key": "dialogue.romance.odile.heart.story.hold",
+              "conditions": {
+                "content": "romantic"
+              },
+              "effects": [
+                {
+                  "regard": {
+                    "npc": "npc.odile_fenwick",
+                    "deltas": {
+                      "trust": 3,
+                      "attraction": 3
+                    }
+                  }
+                }
+              ],
+              "next": "after"
+            }
+          ]
+        },
+        "after": {
+          "text_key": "dialogue.romance.odile.heart.after",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.romance.odile.confess",
+      "npc": "npc.odile_fenwick",
+      "offer": {
+        "label_key": "dialogue.romance.odile.confess.offer",
+        "conditions": {
+          "all": [
+            {
+              "romance": {
+                "npc": "npc.odile_fenwick",
+                "state": [
+                  "courting"
+                ]
+              }
+            },
+            {
+              "content": "romantic"
+            },
+            {
+              "not": {
+                "seen": "dialogue.romance.odile.confess",
+                "within_days": 2
+              }
+            }
+          ]
+        },
+        "priority": 14
+      },
+      "start": "ask",
+      "nodes": {
+        "ask": {
+          "text_key": "dialogue.romance.odile.confess.ask",
+          "choices": [
+            {
+              "id": "confess",
+              "text_key": "dialogue.romance.odile.confess.ask.confess",
+              "next": "notyet",
+              "branches": [
+                {
+                  "if": {
+                    "romance_ready": {
+                      "npc": "npc.odile_fenwick",
+                      "step": "dating"
+                    }
+                  },
+                  "next": "yes"
+                }
+              ]
+            },
+            {
+              "id": "later",
+              "text_key": "dialogue.romance.odile.confess.ask.later",
+              "next": "later"
+            }
+          ]
+        },
+        "yes": {
+          "text_key": "dialogue.romance.odile.confess.yes",
+          "effects": [
+            {
+              "romance": {
+                "npc": "npc.odile_fenwick",
+                "step": "dating"
+              }
+            }
+          ],
+          "end": true
+        },
+        "notyet": {
+          "text_key": "dialogue.romance.odile.confess.notyet",
+          "end": true
+        },
+        "later": {
+          "text_key": "dialogue.romance.odile.confess.later",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.romance.odile.promise",
+      "npc": "npc.odile_fenwick",
+      "offer": {
+        "label_key": "dialogue.romance.odile.promise.offer",
+        "conditions": {
+          "all": [
+            {
+              "romance": {
+                "npc": "npc.odile_fenwick",
+                "state": [
+                  "dating"
+                ]
+              }
+            },
+            {
+              "content": "romantic"
+            },
+            {
+              "not": {
+                "seen": "dialogue.romance.odile.promise",
+                "within_days": 3
+              }
+            }
+          ]
+        },
+        "priority": 14
+      },
+      "start": "ask",
+      "nodes": {
+        "ask": {
+          "text_key": "dialogue.romance.odile.promise.ask",
+          "choices": [
+            {
+              "id": "promise",
+              "text_key": "dialogue.romance.odile.promise.ask.promise",
+              "next": "notyet",
+              "branches": [
+                {
+                  "if": {
+                    "romance_ready": {
+                      "npc": "npc.odile_fenwick",
+                      "step": "partners"
+                    }
+                  },
+                  "next": "yes"
+                }
+              ]
+            },
+            {
+              "id": "later",
+              "text_key": "dialogue.romance.odile.promise.ask.later",
+              "next": "later"
+            }
+          ]
+        },
+        "yes": {
+          "text_key": "dialogue.romance.odile.promise.yes",
+          "effects": [
+            {
+              "romance": {
+                "npc": "npc.odile_fenwick",
+                "step": "partners"
+              }
+            }
+          ],
+          "end": true
+        },
+        "notyet": {
+          "text_key": "dialogue.romance.odile.promise.notyet",
+          "end": true
+        },
+        "later": {
+          "text_key": "dialogue.romance.odile.promise.later",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.romance.tamsin.spark",
+      "npc": "npc.tamsin_orrel",
+      "offer": {
+        "label_key": "dialogue.romance.tamsin.spark.offer",
+        "conditions": {
+          "all": [
+            {
+              "romance": {
+                "npc": "npc.tamsin_orrel",
+                "state": [
+                  "noticed"
+                ]
+              }
+            },
+            {
+              "content": "affectionate"
+            }
+          ]
+        },
+        "priority": 15,
+        "once": true
+      },
+      "start": "moment",
+      "nodes": {
+        "moment": {
+          "text_key": "dialogue.romance.tamsin.spark.moment",
+          "choices": [
+            {
+              "id": "warm",
+              "text_key": "dialogue.romance.tamsin.spark.moment.warm",
+              "next": "notyet",
+              "branches": [
+                {
+                  "if": {
+                    "romance_ready": {
+                      "npc": "npc.tamsin_orrel",
+                      "step": "courting"
+                    }
+                  },
+                  "next": "yes"
+                }
+              ]
+            },
+            {
+              "id": "friendly",
+              "text_key": "dialogue.romance.tamsin.spark.moment.friendly",
+              "next": "friendly"
+            }
+          ]
+        },
+        "yes": {
+          "text_key": "dialogue.romance.tamsin.spark.yes",
+          "effects": [
+            {
+              "romance": {
+                "npc": "npc.tamsin_orrel",
+                "step": "courting"
+              }
+            }
+          ],
+          "end": true
+        },
+        "notyet": {
+          "text_key": "dialogue.romance.tamsin.spark.notyet",
+          "end": true
+        },
+        "friendly": {
+          "text_key": "dialogue.romance.tamsin.spark.friendly",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.romance.tamsin.heart",
+      "npc": "npc.tamsin_orrel",
+      "offer": {
+        "label_key": "dialogue.romance.tamsin.heart.offer",
+        "conditions": {
+          "all": [
+            {
+              "romance": {
+                "npc": "npc.tamsin_orrel",
+                "state": [
+                  "courting",
+                  "dating",
+                  "partners"
+                ]
+              }
+            },
+            {
+              "regard": {
+                "npc": "npc.tamsin_orrel",
+                "variable": "trust",
+                "gte": 20
+              }
+            }
+          ]
+        },
+        "priority": 12,
+        "once": true
+      },
+      "start": "story",
+      "nodes": {
+        "story": {
+          "text_key": "dialogue.romance.tamsin.heart.story",
+          "choices": [
+            {
+              "id": "support",
+              "text_key": "dialogue.romance.tamsin.heart.story.support",
+              "effects": [
+                {
+                  "regard": {
+                    "npc": "npc.tamsin_orrel",
+                    "deltas": {
+                      "trust": 6,
+                      "affection": 3
+                    }
+                  }
+                }
+              ],
+              "next": "after"
+            },
+            {
+              "id": "ask",
+              "text_key": "dialogue.romance.tamsin.heart.story.ask",
+              "effects": [
+                {
+                  "regard": {
+                    "npc": "npc.tamsin_orrel",
+                    "deltas": {
+                      "trust": 4,
+                      "familiarity": 4
+                    }
+                  }
+                }
+              ],
+              "next": "after"
+            },
+            {
+              "id": "hold",
+              "text_key": "dialogue.romance.tamsin.heart.story.hold",
+              "conditions": {
+                "content": "romantic"
+              },
+              "effects": [
+                {
+                  "regard": {
+                    "npc": "npc.tamsin_orrel",
+                    "deltas": {
+                      "trust": 3,
+                      "attraction": 3
+                    }
+                  }
+                }
+              ],
+              "next": "after"
+            }
+          ]
+        },
+        "after": {
+          "text_key": "dialogue.romance.tamsin.heart.after",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.romance.tamsin.confess",
+      "npc": "npc.tamsin_orrel",
+      "offer": {
+        "label_key": "dialogue.romance.tamsin.confess.offer",
+        "conditions": {
+          "all": [
+            {
+              "romance": {
+                "npc": "npc.tamsin_orrel",
+                "state": [
+                  "courting"
+                ]
+              }
+            },
+            {
+              "content": "romantic"
+            },
+            {
+              "not": {
+                "seen": "dialogue.romance.tamsin.confess",
+                "within_days": 2
+              }
+            }
+          ]
+        },
+        "priority": 14
+      },
+      "start": "ask",
+      "nodes": {
+        "ask": {
+          "text_key": "dialogue.romance.tamsin.confess.ask",
+          "choices": [
+            {
+              "id": "confess",
+              "text_key": "dialogue.romance.tamsin.confess.ask.confess",
+              "next": "notyet",
+              "branches": [
+                {
+                  "if": {
+                    "romance_ready": {
+                      "npc": "npc.tamsin_orrel",
+                      "step": "dating"
+                    }
+                  },
+                  "next": "yes"
+                }
+              ]
+            },
+            {
+              "id": "later",
+              "text_key": "dialogue.romance.tamsin.confess.ask.later",
+              "next": "later"
+            }
+          ]
+        },
+        "yes": {
+          "text_key": "dialogue.romance.tamsin.confess.yes",
+          "effects": [
+            {
+              "romance": {
+                "npc": "npc.tamsin_orrel",
+                "step": "dating"
+              }
+            }
+          ],
+          "end": true
+        },
+        "notyet": {
+          "text_key": "dialogue.romance.tamsin.confess.notyet",
+          "end": true
+        },
+        "later": {
+          "text_key": "dialogue.romance.tamsin.confess.later",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.romance.tamsin.promise",
+      "npc": "npc.tamsin_orrel",
+      "offer": {
+        "label_key": "dialogue.romance.tamsin.promise.offer",
+        "conditions": {
+          "all": [
+            {
+              "romance": {
+                "npc": "npc.tamsin_orrel",
+                "state": [
+                  "dating"
+                ]
+              }
+            },
+            {
+              "content": "romantic"
+            },
+            {
+              "not": {
+                "seen": "dialogue.romance.tamsin.promise",
+                "within_days": 3
+              }
+            }
+          ]
+        },
+        "priority": 14
+      },
+      "start": "ask",
+      "nodes": {
+        "ask": {
+          "text_key": "dialogue.romance.tamsin.promise.ask",
+          "choices": [
+            {
+              "id": "promise",
+              "text_key": "dialogue.romance.tamsin.promise.ask.promise",
+              "next": "notyet",
+              "branches": [
+                {
+                  "if": {
+                    "romance_ready": {
+                      "npc": "npc.tamsin_orrel",
+                      "step": "partners"
+                    }
+                  },
+                  "next": "yes"
+                }
+              ]
+            },
+            {
+              "id": "later",
+              "text_key": "dialogue.romance.tamsin.promise.ask.later",
+              "next": "later"
+            }
+          ]
+        },
+        "yes": {
+          "text_key": "dialogue.romance.tamsin.promise.yes",
+          "effects": [
+            {
+              "romance": {
+                "npc": "npc.tamsin_orrel",
+                "step": "partners"
+              }
+            }
+          ],
+          "end": true
+        },
+        "notyet": {
+          "text_key": "dialogue.romance.tamsin.promise.notyet",
+          "end": true
+        },
+        "later": {
+          "text_key": "dialogue.romance.tamsin.promise.later",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.romance.maren.spark",
+      "npc": "npc.maren_tallow",
+      "offer": {
+        "label_key": "dialogue.romance.maren.spark.offer",
+        "conditions": {
+          "all": [
+            {
+              "romance": {
+                "npc": "npc.maren_tallow",
+                "state": [
+                  "noticed"
+                ]
+              }
+            },
+            {
+              "content": "affectionate"
+            }
+          ]
+        },
+        "priority": 15,
+        "once": true
+      },
+      "start": "moment",
+      "nodes": {
+        "moment": {
+          "text_key": "dialogue.romance.maren.spark.moment",
+          "choices": [
+            {
+              "id": "warm",
+              "text_key": "dialogue.romance.maren.spark.moment.warm",
+              "next": "notyet",
+              "branches": [
+                {
+                  "if": {
+                    "romance_ready": {
+                      "npc": "npc.maren_tallow",
+                      "step": "courting"
+                    }
+                  },
+                  "next": "yes"
+                }
+              ]
+            },
+            {
+              "id": "friendly",
+              "text_key": "dialogue.romance.maren.spark.moment.friendly",
+              "next": "friendly"
+            }
+          ]
+        },
+        "yes": {
+          "text_key": "dialogue.romance.maren.spark.yes",
+          "effects": [
+            {
+              "romance": {
+                "npc": "npc.maren_tallow",
+                "step": "courting"
+              }
+            }
+          ],
+          "end": true
+        },
+        "notyet": {
+          "text_key": "dialogue.romance.maren.spark.notyet",
+          "end": true
+        },
+        "friendly": {
+          "text_key": "dialogue.romance.maren.spark.friendly",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.romance.maren.heart",
+      "npc": "npc.maren_tallow",
+      "offer": {
+        "label_key": "dialogue.romance.maren.heart.offer",
+        "conditions": {
+          "all": [
+            {
+              "romance": {
+                "npc": "npc.maren_tallow",
+                "state": [
+                  "courting",
+                  "dating",
+                  "partners"
+                ]
+              }
+            },
+            {
+              "regard": {
+                "npc": "npc.maren_tallow",
+                "variable": "trust",
+                "gte": 20
+              }
+            }
+          ]
+        },
+        "priority": 12,
+        "once": true
+      },
+      "start": "story",
+      "nodes": {
+        "story": {
+          "text_key": "dialogue.romance.maren.heart.story",
+          "choices": [
+            {
+              "id": "support",
+              "text_key": "dialogue.romance.maren.heart.story.support",
+              "effects": [
+                {
+                  "regard": {
+                    "npc": "npc.maren_tallow",
+                    "deltas": {
+                      "trust": 6,
+                      "affection": 3
+                    }
+                  }
+                }
+              ],
+              "next": "after"
+            },
+            {
+              "id": "ask",
+              "text_key": "dialogue.romance.maren.heart.story.ask",
+              "effects": [
+                {
+                  "regard": {
+                    "npc": "npc.maren_tallow",
+                    "deltas": {
+                      "trust": 4,
+                      "familiarity": 4
+                    }
+                  }
+                }
+              ],
+              "next": "after"
+            },
+            {
+              "id": "hold",
+              "text_key": "dialogue.romance.maren.heart.story.hold",
+              "conditions": {
+                "content": "romantic"
+              },
+              "effects": [
+                {
+                  "regard": {
+                    "npc": "npc.maren_tallow",
+                    "deltas": {
+                      "trust": 3,
+                      "attraction": 3
+                    }
+                  }
+                }
+              ],
+              "next": "after"
+            }
+          ]
+        },
+        "after": {
+          "text_key": "dialogue.romance.maren.heart.after",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.romance.maren.confess",
+      "npc": "npc.maren_tallow",
+      "offer": {
+        "label_key": "dialogue.romance.maren.confess.offer",
+        "conditions": {
+          "all": [
+            {
+              "romance": {
+                "npc": "npc.maren_tallow",
+                "state": [
+                  "courting"
+                ]
+              }
+            },
+            {
+              "content": "romantic"
+            },
+            {
+              "not": {
+                "seen": "dialogue.romance.maren.confess",
+                "within_days": 2
+              }
+            }
+          ]
+        },
+        "priority": 14
+      },
+      "start": "ask",
+      "nodes": {
+        "ask": {
+          "text_key": "dialogue.romance.maren.confess.ask",
+          "choices": [
+            {
+              "id": "confess",
+              "text_key": "dialogue.romance.maren.confess.ask.confess",
+              "next": "notyet",
+              "branches": [
+                {
+                  "if": {
+                    "romance_ready": {
+                      "npc": "npc.maren_tallow",
+                      "step": "dating"
+                    }
+                  },
+                  "next": "yes"
+                }
+              ]
+            },
+            {
+              "id": "later",
+              "text_key": "dialogue.romance.maren.confess.ask.later",
+              "next": "later"
+            }
+          ]
+        },
+        "yes": {
+          "text_key": "dialogue.romance.maren.confess.yes",
+          "effects": [
+            {
+              "romance": {
+                "npc": "npc.maren_tallow",
+                "step": "dating"
+              }
+            }
+          ],
+          "end": true
+        },
+        "notyet": {
+          "text_key": "dialogue.romance.maren.confess.notyet",
+          "end": true
+        },
+        "later": {
+          "text_key": "dialogue.romance.maren.confess.later",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.romance.maren.promise",
+      "npc": "npc.maren_tallow",
+      "offer": {
+        "label_key": "dialogue.romance.maren.promise.offer",
+        "conditions": {
+          "all": [
+            {
+              "romance": {
+                "npc": "npc.maren_tallow",
+                "state": [
+                  "dating"
+                ]
+              }
+            },
+            {
+              "content": "romantic"
+            },
+            {
+              "not": {
+                "seen": "dialogue.romance.maren.promise",
+                "within_days": 3
+              }
+            }
+          ]
+        },
+        "priority": 14
+      },
+      "start": "ask",
+      "nodes": {
+        "ask": {
+          "text_key": "dialogue.romance.maren.promise.ask",
+          "choices": [
+            {
+              "id": "promise",
+              "text_key": "dialogue.romance.maren.promise.ask.promise",
+              "next": "notyet",
+              "branches": [
+                {
+                  "if": {
+                    "romance_ready": {
+                      "npc": "npc.maren_tallow",
+                      "step": "partners"
+                    }
+                  },
+                  "next": "yes"
+                }
+              ]
+            },
+            {
+              "id": "later",
+              "text_key": "dialogue.romance.maren.promise.ask.later",
+              "next": "later"
+            }
+          ]
+        },
+        "yes": {
+          "text_key": "dialogue.romance.maren.promise.yes",
+          "effects": [
+            {
+              "romance": {
+                "npc": "npc.maren_tallow",
+                "step": "partners"
+              }
+            }
+          ],
+          "end": true
+        },
+        "notyet": {
+          "text_key": "dialogue.romance.maren.promise.notyet",
+          "end": true
+        },
+        "later": {
+          "text_key": "dialogue.romance.maren.promise.later",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.romance.seren.spark",
+      "npc": "npc.seren_ashdown",
+      "offer": {
+        "label_key": "dialogue.romance.seren.spark.offer",
+        "conditions": {
+          "all": [
+            {
+              "romance": {
+                "npc": "npc.seren_ashdown",
+                "state": [
+                  "noticed"
+                ]
+              }
+            },
+            {
+              "content": "affectionate"
+            }
+          ]
+        },
+        "priority": 15,
+        "once": true
+      },
+      "start": "moment",
+      "nodes": {
+        "moment": {
+          "text_key": "dialogue.romance.seren.spark.moment",
+          "choices": [
+            {
+              "id": "warm",
+              "text_key": "dialogue.romance.seren.spark.moment.warm",
+              "next": "notyet",
+              "branches": [
+                {
+                  "if": {
+                    "romance_ready": {
+                      "npc": "npc.seren_ashdown",
+                      "step": "courting"
+                    }
+                  },
+                  "next": "yes"
+                }
+              ]
+            },
+            {
+              "id": "friendly",
+              "text_key": "dialogue.romance.seren.spark.moment.friendly",
+              "next": "friendly"
+            }
+          ]
+        },
+        "yes": {
+          "text_key": "dialogue.romance.seren.spark.yes",
+          "effects": [
+            {
+              "romance": {
+                "npc": "npc.seren_ashdown",
+                "step": "courting"
+              }
+            }
+          ],
+          "end": true
+        },
+        "notyet": {
+          "text_key": "dialogue.romance.seren.spark.notyet",
+          "end": true
+        },
+        "friendly": {
+          "text_key": "dialogue.romance.seren.spark.friendly",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.romance.seren.heart",
+      "npc": "npc.seren_ashdown",
+      "offer": {
+        "label_key": "dialogue.romance.seren.heart.offer",
+        "conditions": {
+          "all": [
+            {
+              "romance": {
+                "npc": "npc.seren_ashdown",
+                "state": [
+                  "courting",
+                  "dating",
+                  "partners"
+                ]
+              }
+            },
+            {
+              "regard": {
+                "npc": "npc.seren_ashdown",
+                "variable": "trust",
+                "gte": 20
+              }
+            }
+          ]
+        },
+        "priority": 12,
+        "once": true
+      },
+      "start": "story",
+      "nodes": {
+        "story": {
+          "text_key": "dialogue.romance.seren.heart.story",
+          "choices": [
+            {
+              "id": "support",
+              "text_key": "dialogue.romance.seren.heart.story.support",
+              "effects": [
+                {
+                  "regard": {
+                    "npc": "npc.seren_ashdown",
+                    "deltas": {
+                      "trust": 6,
+                      "affection": 3
+                    }
+                  }
+                }
+              ],
+              "next": "after"
+            },
+            {
+              "id": "ask",
+              "text_key": "dialogue.romance.seren.heart.story.ask",
+              "effects": [
+                {
+                  "regard": {
+                    "npc": "npc.seren_ashdown",
+                    "deltas": {
+                      "trust": 4,
+                      "familiarity": 4
+                    }
+                  }
+                }
+              ],
+              "next": "after"
+            },
+            {
+              "id": "hold",
+              "text_key": "dialogue.romance.seren.heart.story.hold",
+              "conditions": {
+                "content": "romantic"
+              },
+              "effects": [
+                {
+                  "regard": {
+                    "npc": "npc.seren_ashdown",
+                    "deltas": {
+                      "trust": 3,
+                      "attraction": 3
+                    }
+                  }
+                }
+              ],
+              "next": "after"
+            }
+          ]
+        },
+        "after": {
+          "text_key": "dialogue.romance.seren.heart.after",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.romance.seren.confess",
+      "npc": "npc.seren_ashdown",
+      "offer": {
+        "label_key": "dialogue.romance.seren.confess.offer",
+        "conditions": {
+          "all": [
+            {
+              "romance": {
+                "npc": "npc.seren_ashdown",
+                "state": [
+                  "courting"
+                ]
+              }
+            },
+            {
+              "content": "romantic"
+            },
+            {
+              "not": {
+                "seen": "dialogue.romance.seren.confess",
+                "within_days": 2
+              }
+            }
+          ]
+        },
+        "priority": 14
+      },
+      "start": "ask",
+      "nodes": {
+        "ask": {
+          "text_key": "dialogue.romance.seren.confess.ask",
+          "choices": [
+            {
+              "id": "confess",
+              "text_key": "dialogue.romance.seren.confess.ask.confess",
+              "next": "notyet",
+              "branches": [
+                {
+                  "if": {
+                    "romance_ready": {
+                      "npc": "npc.seren_ashdown",
+                      "step": "dating"
+                    }
+                  },
+                  "next": "yes"
+                }
+              ]
+            },
+            {
+              "id": "later",
+              "text_key": "dialogue.romance.seren.confess.ask.later",
+              "next": "later"
+            }
+          ]
+        },
+        "yes": {
+          "text_key": "dialogue.romance.seren.confess.yes",
+          "effects": [
+            {
+              "romance": {
+                "npc": "npc.seren_ashdown",
+                "step": "dating"
+              }
+            }
+          ],
+          "end": true
+        },
+        "notyet": {
+          "text_key": "dialogue.romance.seren.confess.notyet",
+          "end": true
+        },
+        "later": {
+          "text_key": "dialogue.romance.seren.confess.later",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.romance.seren.promise",
+      "npc": "npc.seren_ashdown",
+      "offer": {
+        "label_key": "dialogue.romance.seren.promise.offer",
+        "conditions": {
+          "all": [
+            {
+              "romance": {
+                "npc": "npc.seren_ashdown",
+                "state": [
+                  "dating"
+                ]
+              }
+            },
+            {
+              "content": "romantic"
+            },
+            {
+              "not": {
+                "seen": "dialogue.romance.seren.promise",
+                "within_days": 3
+              }
+            }
+          ]
+        },
+        "priority": 14
+      },
+      "start": "ask",
+      "nodes": {
+        "ask": {
+          "text_key": "dialogue.romance.seren.promise.ask",
+          "choices": [
+            {
+              "id": "promise",
+              "text_key": "dialogue.romance.seren.promise.ask.promise",
+              "next": "notyet",
+              "branches": [
+                {
+                  "if": {
+                    "romance_ready": {
+                      "npc": "npc.seren_ashdown",
+                      "step": "partners"
+                    }
+                  },
+                  "next": "yes"
+                }
+              ]
+            },
+            {
+              "id": "later",
+              "text_key": "dialogue.romance.seren.promise.ask.later",
+              "next": "later"
+            }
+          ]
+        },
+        "yes": {
+          "text_key": "dialogue.romance.seren.promise.yes",
+          "effects": [
+            {
+              "romance": {
+                "npc": "npc.seren_ashdown",
+                "step": "partners"
+              }
+            }
+          ],
+          "end": true
+        },
+        "notyet": {
+          "text_key": "dialogue.romance.seren.promise.notyet",
+          "end": true
+        },
+        "later": {
+          "text_key": "dialogue.romance.seren.promise.later",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.romance.nell.spark",
+      "npc": "npc.nell_corrigan",
+      "offer": {
+        "label_key": "dialogue.romance.nell.spark.offer",
+        "conditions": {
+          "all": [
+            {
+              "romance": {
+                "npc": "npc.nell_corrigan",
+                "state": [
+                  "noticed"
+                ]
+              }
+            },
+            {
+              "content": "affectionate"
+            }
+          ]
+        },
+        "priority": 15,
+        "once": true
+      },
+      "start": "moment",
+      "nodes": {
+        "moment": {
+          "text_key": "dialogue.romance.nell.spark.moment",
+          "choices": [
+            {
+              "id": "warm",
+              "text_key": "dialogue.romance.nell.spark.moment.warm",
+              "next": "notyet",
+              "branches": [
+                {
+                  "if": {
+                    "romance_ready": {
+                      "npc": "npc.nell_corrigan",
+                      "step": "courting"
+                    }
+                  },
+                  "next": "yes"
+                }
+              ]
+            },
+            {
+              "id": "friendly",
+              "text_key": "dialogue.romance.nell.spark.moment.friendly",
+              "next": "friendly"
+            }
+          ]
+        },
+        "yes": {
+          "text_key": "dialogue.romance.nell.spark.yes",
+          "effects": [
+            {
+              "romance": {
+                "npc": "npc.nell_corrigan",
+                "step": "courting"
+              }
+            }
+          ],
+          "end": true
+        },
+        "notyet": {
+          "text_key": "dialogue.romance.nell.spark.notyet",
+          "end": true
+        },
+        "friendly": {
+          "text_key": "dialogue.romance.nell.spark.friendly",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.romance.nell.heart",
+      "npc": "npc.nell_corrigan",
+      "offer": {
+        "label_key": "dialogue.romance.nell.heart.offer",
+        "conditions": {
+          "all": [
+            {
+              "romance": {
+                "npc": "npc.nell_corrigan",
+                "state": [
+                  "courting",
+                  "dating",
+                  "partners"
+                ]
+              }
+            },
+            {
+              "regard": {
+                "npc": "npc.nell_corrigan",
+                "variable": "trust",
+                "gte": 20
+              }
+            }
+          ]
+        },
+        "priority": 12,
+        "once": true
+      },
+      "start": "story",
+      "nodes": {
+        "story": {
+          "text_key": "dialogue.romance.nell.heart.story",
+          "choices": [
+            {
+              "id": "support",
+              "text_key": "dialogue.romance.nell.heart.story.support",
+              "effects": [
+                {
+                  "regard": {
+                    "npc": "npc.nell_corrigan",
+                    "deltas": {
+                      "trust": 6,
+                      "affection": 3
+                    }
+                  }
+                }
+              ],
+              "next": "after"
+            },
+            {
+              "id": "ask",
+              "text_key": "dialogue.romance.nell.heart.story.ask",
+              "effects": [
+                {
+                  "regard": {
+                    "npc": "npc.nell_corrigan",
+                    "deltas": {
+                      "trust": 4,
+                      "familiarity": 4
+                    }
+                  }
+                }
+              ],
+              "next": "after"
+            },
+            {
+              "id": "hold",
+              "text_key": "dialogue.romance.nell.heart.story.hold",
+              "conditions": {
+                "content": "romantic"
+              },
+              "effects": [
+                {
+                  "regard": {
+                    "npc": "npc.nell_corrigan",
+                    "deltas": {
+                      "trust": 3,
+                      "attraction": 3
+                    }
+                  }
+                }
+              ],
+              "next": "after"
+            }
+          ]
+        },
+        "after": {
+          "text_key": "dialogue.romance.nell.heart.after",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.romance.nell.confess",
+      "npc": "npc.nell_corrigan",
+      "offer": {
+        "label_key": "dialogue.romance.nell.confess.offer",
+        "conditions": {
+          "all": [
+            {
+              "romance": {
+                "npc": "npc.nell_corrigan",
+                "state": [
+                  "courting"
+                ]
+              }
+            },
+            {
+              "content": "romantic"
+            },
+            {
+              "not": {
+                "seen": "dialogue.romance.nell.confess",
+                "within_days": 2
+              }
+            }
+          ]
+        },
+        "priority": 14
+      },
+      "start": "ask",
+      "nodes": {
+        "ask": {
+          "text_key": "dialogue.romance.nell.confess.ask",
+          "choices": [
+            {
+              "id": "confess",
+              "text_key": "dialogue.romance.nell.confess.ask.confess",
+              "next": "notyet",
+              "branches": [
+                {
+                  "if": {
+                    "romance_ready": {
+                      "npc": "npc.nell_corrigan",
+                      "step": "dating"
+                    }
+                  },
+                  "next": "yes"
+                }
+              ]
+            },
+            {
+              "id": "later",
+              "text_key": "dialogue.romance.nell.confess.ask.later",
+              "next": "later"
+            }
+          ]
+        },
+        "yes": {
+          "text_key": "dialogue.romance.nell.confess.yes",
+          "effects": [
+            {
+              "romance": {
+                "npc": "npc.nell_corrigan",
+                "step": "dating"
+              }
+            }
+          ],
+          "end": true
+        },
+        "notyet": {
+          "text_key": "dialogue.romance.nell.confess.notyet",
+          "end": true
+        },
+        "later": {
+          "text_key": "dialogue.romance.nell.confess.later",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.romance.nell.promise",
+      "npc": "npc.nell_corrigan",
+      "offer": {
+        "label_key": "dialogue.romance.nell.promise.offer",
+        "conditions": {
+          "all": [
+            {
+              "romance": {
+                "npc": "npc.nell_corrigan",
+                "state": [
+                  "dating"
+                ]
+              }
+            },
+            {
+              "content": "romantic"
+            },
+            {
+              "not": {
+                "seen": "dialogue.romance.nell.promise",
+                "within_days": 3
+              }
+            }
+          ]
+        },
+        "priority": 14
+      },
+      "start": "ask",
+      "nodes": {
+        "ask": {
+          "text_key": "dialogue.romance.nell.promise.ask",
+          "choices": [
+            {
+              "id": "promise",
+              "text_key": "dialogue.romance.nell.promise.ask.promise",
+              "next": "notyet",
+              "branches": [
+                {
+                  "if": {
+                    "romance_ready": {
+                      "npc": "npc.nell_corrigan",
+                      "step": "partners"
+                    }
+                  },
+                  "next": "yes"
+                }
+              ]
+            },
+            {
+              "id": "later",
+              "text_key": "dialogue.romance.nell.promise.ask.later",
+              "next": "later"
+            }
+          ]
+        },
+        "yes": {
+          "text_key": "dialogue.romance.nell.promise.yes",
+          "effects": [
+            {
+              "romance": {
+                "npc": "npc.nell_corrigan",
+                "step": "partners"
+              }
+            }
+          ],
+          "end": true
+        },
+        "notyet": {
+          "text_key": "dialogue.romance.nell.promise.notyet",
+          "end": true
+        },
+        "later": {
+          "text_key": "dialogue.romance.nell.promise.later",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.romance.isaura.spark",
+      "npc": "npc.isaura_venn",
+      "offer": {
+        "label_key": "dialogue.romance.isaura.spark.offer",
+        "conditions": {
+          "all": [
+            {
+              "romance": {
+                "npc": "npc.isaura_venn",
+                "state": [
+                  "noticed"
+                ]
+              }
+            },
+            {
+              "content": "affectionate"
+            }
+          ]
+        },
+        "priority": 15,
+        "once": true
+      },
+      "start": "moment",
+      "nodes": {
+        "moment": {
+          "text_key": "dialogue.romance.isaura.spark.moment",
+          "choices": [
+            {
+              "id": "warm",
+              "text_key": "dialogue.romance.isaura.spark.moment.warm",
+              "next": "notyet",
+              "branches": [
+                {
+                  "if": {
+                    "romance_ready": {
+                      "npc": "npc.isaura_venn",
+                      "step": "courting"
+                    }
+                  },
+                  "next": "yes"
+                }
+              ]
+            },
+            {
+              "id": "friendly",
+              "text_key": "dialogue.romance.isaura.spark.moment.friendly",
+              "next": "friendly"
+            }
+          ]
+        },
+        "yes": {
+          "text_key": "dialogue.romance.isaura.spark.yes",
+          "effects": [
+            {
+              "romance": {
+                "npc": "npc.isaura_venn",
+                "step": "courting"
+              }
+            }
+          ],
+          "end": true
+        },
+        "notyet": {
+          "text_key": "dialogue.romance.isaura.spark.notyet",
+          "end": true
+        },
+        "friendly": {
+          "text_key": "dialogue.romance.isaura.spark.friendly",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.romance.isaura.heart",
+      "npc": "npc.isaura_venn",
+      "offer": {
+        "label_key": "dialogue.romance.isaura.heart.offer",
+        "conditions": {
+          "all": [
+            {
+              "romance": {
+                "npc": "npc.isaura_venn",
+                "state": [
+                  "courting",
+                  "dating",
+                  "partners"
+                ]
+              }
+            },
+            {
+              "regard": {
+                "npc": "npc.isaura_venn",
+                "variable": "trust",
+                "gte": 20
+              }
+            }
+          ]
+        },
+        "priority": 12,
+        "once": true
+      },
+      "start": "story",
+      "nodes": {
+        "story": {
+          "text_key": "dialogue.romance.isaura.heart.story",
+          "choices": [
+            {
+              "id": "support",
+              "text_key": "dialogue.romance.isaura.heart.story.support",
+              "effects": [
+                {
+                  "regard": {
+                    "npc": "npc.isaura_venn",
+                    "deltas": {
+                      "trust": 6,
+                      "affection": 3
+                    }
+                  }
+                }
+              ],
+              "next": "after"
+            },
+            {
+              "id": "ask",
+              "text_key": "dialogue.romance.isaura.heart.story.ask",
+              "effects": [
+                {
+                  "regard": {
+                    "npc": "npc.isaura_venn",
+                    "deltas": {
+                      "trust": 4,
+                      "familiarity": 4
+                    }
+                  }
+                }
+              ],
+              "next": "after"
+            },
+            {
+              "id": "hold",
+              "text_key": "dialogue.romance.isaura.heart.story.hold",
+              "conditions": {
+                "content": "romantic"
+              },
+              "effects": [
+                {
+                  "regard": {
+                    "npc": "npc.isaura_venn",
+                    "deltas": {
+                      "trust": 3,
+                      "attraction": 3
+                    }
+                  }
+                }
+              ],
+              "next": "after"
+            }
+          ]
+        },
+        "after": {
+          "text_key": "dialogue.romance.isaura.heart.after",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.romance.isaura.confess",
+      "npc": "npc.isaura_venn",
+      "offer": {
+        "label_key": "dialogue.romance.isaura.confess.offer",
+        "conditions": {
+          "all": [
+            {
+              "romance": {
+                "npc": "npc.isaura_venn",
+                "state": [
+                  "courting"
+                ]
+              }
+            },
+            {
+              "content": "romantic"
+            },
+            {
+              "not": {
+                "seen": "dialogue.romance.isaura.confess",
+                "within_days": 2
+              }
+            }
+          ]
+        },
+        "priority": 14
+      },
+      "start": "ask",
+      "nodes": {
+        "ask": {
+          "text_key": "dialogue.romance.isaura.confess.ask",
+          "choices": [
+            {
+              "id": "confess",
+              "text_key": "dialogue.romance.isaura.confess.ask.confess",
+              "next": "notyet",
+              "branches": [
+                {
+                  "if": {
+                    "romance_ready": {
+                      "npc": "npc.isaura_venn",
+                      "step": "dating"
+                    }
+                  },
+                  "next": "yes"
+                }
+              ]
+            },
+            {
+              "id": "later",
+              "text_key": "dialogue.romance.isaura.confess.ask.later",
+              "next": "later"
+            }
+          ]
+        },
+        "yes": {
+          "text_key": "dialogue.romance.isaura.confess.yes",
+          "effects": [
+            {
+              "romance": {
+                "npc": "npc.isaura_venn",
+                "step": "dating"
+              }
+            }
+          ],
+          "end": true
+        },
+        "notyet": {
+          "text_key": "dialogue.romance.isaura.confess.notyet",
+          "end": true
+        },
+        "later": {
+          "text_key": "dialogue.romance.isaura.confess.later",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.romance.isaura.promise",
+      "npc": "npc.isaura_venn",
+      "offer": {
+        "label_key": "dialogue.romance.isaura.promise.offer",
+        "conditions": {
+          "all": [
+            {
+              "romance": {
+                "npc": "npc.isaura_venn",
+                "state": [
+                  "dating"
+                ]
+              }
+            },
+            {
+              "content": "romantic"
+            },
+            {
+              "not": {
+                "seen": "dialogue.romance.isaura.promise",
+                "within_days": 3
+              }
+            }
+          ]
+        },
+        "priority": 14
+      },
+      "start": "ask",
+      "nodes": {
+        "ask": {
+          "text_key": "dialogue.romance.isaura.promise.ask",
+          "choices": [
+            {
+              "id": "promise",
+              "text_key": "dialogue.romance.isaura.promise.ask.promise",
+              "next": "notyet",
+              "branches": [
+                {
+                  "if": {
+                    "romance_ready": {
+                      "npc": "npc.isaura_venn",
+                      "step": "partners"
+                    }
+                  },
+                  "next": "yes"
+                }
+              ]
+            },
+            {
+              "id": "later",
+              "text_key": "dialogue.romance.isaura.promise.ask.later",
+              "next": "later"
+            }
+          ]
+        },
+        "yes": {
+          "text_key": "dialogue.romance.isaura.promise.yes",
+          "effects": [
+            {
+              "romance": {
+                "npc": "npc.isaura_venn",
+                "step": "partners"
+              }
+            }
+          ],
+          "end": true
+        },
+        "notyet": {
+          "text_key": "dialogue.romance.isaura.promise.notyet",
+          "end": true
+        },
+        "later": {
+          "text_key": "dialogue.romance.isaura.promise.later",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.romance.thea.spark",
+      "npc": "npc.thea_marlowe",
+      "offer": {
+        "label_key": "dialogue.romance.thea.spark.offer",
+        "conditions": {
+          "all": [
+            {
+              "romance": {
+                "npc": "npc.thea_marlowe",
+                "state": [
+                  "noticed"
+                ]
+              }
+            },
+            {
+              "content": "affectionate"
+            }
+          ]
+        },
+        "priority": 15,
+        "once": true
+      },
+      "start": "moment",
+      "nodes": {
+        "moment": {
+          "text_key": "dialogue.romance.thea.spark.moment",
+          "choices": [
+            {
+              "id": "warm",
+              "text_key": "dialogue.romance.thea.spark.moment.warm",
+              "next": "notyet",
+              "branches": [
+                {
+                  "if": {
+                    "romance_ready": {
+                      "npc": "npc.thea_marlowe",
+                      "step": "courting"
+                    }
+                  },
+                  "next": "yes"
+                }
+              ]
+            },
+            {
+              "id": "friendly",
+              "text_key": "dialogue.romance.thea.spark.moment.friendly",
+              "next": "friendly"
+            }
+          ]
+        },
+        "yes": {
+          "text_key": "dialogue.romance.thea.spark.yes",
+          "effects": [
+            {
+              "romance": {
+                "npc": "npc.thea_marlowe",
+                "step": "courting"
+              }
+            }
+          ],
+          "end": true
+        },
+        "notyet": {
+          "text_key": "dialogue.romance.thea.spark.notyet",
+          "end": true
+        },
+        "friendly": {
+          "text_key": "dialogue.romance.thea.spark.friendly",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.romance.thea.heart",
+      "npc": "npc.thea_marlowe",
+      "offer": {
+        "label_key": "dialogue.romance.thea.heart.offer",
+        "conditions": {
+          "all": [
+            {
+              "romance": {
+                "npc": "npc.thea_marlowe",
+                "state": [
+                  "courting",
+                  "dating",
+                  "partners"
+                ]
+              }
+            },
+            {
+              "regard": {
+                "npc": "npc.thea_marlowe",
+                "variable": "trust",
+                "gte": 20
+              }
+            }
+          ]
+        },
+        "priority": 12,
+        "once": true
+      },
+      "start": "story",
+      "nodes": {
+        "story": {
+          "text_key": "dialogue.romance.thea.heart.story",
+          "choices": [
+            {
+              "id": "support",
+              "text_key": "dialogue.romance.thea.heart.story.support",
+              "effects": [
+                {
+                  "regard": {
+                    "npc": "npc.thea_marlowe",
+                    "deltas": {
+                      "trust": 6,
+                      "affection": 3
+                    }
+                  }
+                }
+              ],
+              "next": "after"
+            },
+            {
+              "id": "ask",
+              "text_key": "dialogue.romance.thea.heart.story.ask",
+              "effects": [
+                {
+                  "regard": {
+                    "npc": "npc.thea_marlowe",
+                    "deltas": {
+                      "trust": 4,
+                      "familiarity": 4
+                    }
+                  }
+                }
+              ],
+              "next": "after"
+            },
+            {
+              "id": "hold",
+              "text_key": "dialogue.romance.thea.heart.story.hold",
+              "conditions": {
+                "content": "romantic"
+              },
+              "effects": [
+                {
+                  "regard": {
+                    "npc": "npc.thea_marlowe",
+                    "deltas": {
+                      "trust": 3,
+                      "attraction": 3
+                    }
+                  }
+                }
+              ],
+              "next": "after"
+            }
+          ]
+        },
+        "after": {
+          "text_key": "dialogue.romance.thea.heart.after",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.romance.thea.confess",
+      "npc": "npc.thea_marlowe",
+      "offer": {
+        "label_key": "dialogue.romance.thea.confess.offer",
+        "conditions": {
+          "all": [
+            {
+              "romance": {
+                "npc": "npc.thea_marlowe",
+                "state": [
+                  "courting"
+                ]
+              }
+            },
+            {
+              "content": "romantic"
+            },
+            {
+              "not": {
+                "seen": "dialogue.romance.thea.confess",
+                "within_days": 2
+              }
+            }
+          ]
+        },
+        "priority": 14
+      },
+      "start": "ask",
+      "nodes": {
+        "ask": {
+          "text_key": "dialogue.romance.thea.confess.ask",
+          "choices": [
+            {
+              "id": "confess",
+              "text_key": "dialogue.romance.thea.confess.ask.confess",
+              "next": "notyet",
+              "branches": [
+                {
+                  "if": {
+                    "romance_ready": {
+                      "npc": "npc.thea_marlowe",
+                      "step": "dating"
+                    }
+                  },
+                  "next": "yes"
+                }
+              ]
+            },
+            {
+              "id": "later",
+              "text_key": "dialogue.romance.thea.confess.ask.later",
+              "next": "later"
+            }
+          ]
+        },
+        "yes": {
+          "text_key": "dialogue.romance.thea.confess.yes",
+          "effects": [
+            {
+              "romance": {
+                "npc": "npc.thea_marlowe",
+                "step": "dating"
+              }
+            }
+          ],
+          "end": true
+        },
+        "notyet": {
+          "text_key": "dialogue.romance.thea.confess.notyet",
+          "end": true
+        },
+        "later": {
+          "text_key": "dialogue.romance.thea.confess.later",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.romance.thea.promise",
+      "npc": "npc.thea_marlowe",
+      "offer": {
+        "label_key": "dialogue.romance.thea.promise.offer",
+        "conditions": {
+          "all": [
+            {
+              "romance": {
+                "npc": "npc.thea_marlowe",
+                "state": [
+                  "dating"
+                ]
+              }
+            },
+            {
+              "content": "romantic"
+            },
+            {
+              "not": {
+                "seen": "dialogue.romance.thea.promise",
+                "within_days": 3
+              }
+            }
+          ]
+        },
+        "priority": 14
+      },
+      "start": "ask",
+      "nodes": {
+        "ask": {
+          "text_key": "dialogue.romance.thea.promise.ask",
+          "choices": [
+            {
+              "id": "promise",
+              "text_key": "dialogue.romance.thea.promise.ask.promise",
+              "next": "notyet",
+              "branches": [
+                {
+                  "if": {
+                    "romance_ready": {
+                      "npc": "npc.thea_marlowe",
+                      "step": "partners"
+                    }
+                  },
+                  "next": "yes"
+                }
+              ]
+            },
+            {
+              "id": "later",
+              "text_key": "dialogue.romance.thea.promise.ask.later",
+              "next": "later"
+            }
+          ]
+        },
+        "yes": {
+          "text_key": "dialogue.romance.thea.promise.yes",
+          "effects": [
+            {
+              "romance": {
+                "npc": "npc.thea_marlowe",
+                "step": "partners"
+              }
+            }
+          ],
+          "end": true
+        },
+        "notyet": {
+          "text_key": "dialogue.romance.thea.promise.notyet",
+          "end": true
+        },
+        "later": {
+          "text_key": "dialogue.romance.thea.promise.later",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.romance.brannagh.spark",
+      "npc": "npc.brannagh_holt",
+      "offer": {
+        "label_key": "dialogue.romance.brannagh.spark.offer",
+        "conditions": {
+          "all": [
+            {
+              "romance": {
+                "npc": "npc.brannagh_holt",
+                "state": [
+                  "noticed"
+                ]
+              }
+            },
+            {
+              "content": "affectionate"
+            }
+          ]
+        },
+        "priority": 15,
+        "once": true
+      },
+      "start": "moment",
+      "nodes": {
+        "moment": {
+          "text_key": "dialogue.romance.brannagh.spark.moment",
+          "choices": [
+            {
+              "id": "warm",
+              "text_key": "dialogue.romance.brannagh.spark.moment.warm",
+              "next": "notyet",
+              "branches": [
+                {
+                  "if": {
+                    "romance_ready": {
+                      "npc": "npc.brannagh_holt",
+                      "step": "courting"
+                    }
+                  },
+                  "next": "yes"
+                }
+              ]
+            },
+            {
+              "id": "friendly",
+              "text_key": "dialogue.romance.brannagh.spark.moment.friendly",
+              "next": "friendly"
+            }
+          ]
+        },
+        "yes": {
+          "text_key": "dialogue.romance.brannagh.spark.yes",
+          "effects": [
+            {
+              "romance": {
+                "npc": "npc.brannagh_holt",
+                "step": "courting"
+              }
+            }
+          ],
+          "end": true
+        },
+        "notyet": {
+          "text_key": "dialogue.romance.brannagh.spark.notyet",
+          "end": true
+        },
+        "friendly": {
+          "text_key": "dialogue.romance.brannagh.spark.friendly",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.romance.brannagh.heart",
+      "npc": "npc.brannagh_holt",
+      "offer": {
+        "label_key": "dialogue.romance.brannagh.heart.offer",
+        "conditions": {
+          "all": [
+            {
+              "romance": {
+                "npc": "npc.brannagh_holt",
+                "state": [
+                  "courting",
+                  "dating",
+                  "partners"
+                ]
+              }
+            },
+            {
+              "regard": {
+                "npc": "npc.brannagh_holt",
+                "variable": "trust",
+                "gte": 20
+              }
+            }
+          ]
+        },
+        "priority": 12,
+        "once": true
+      },
+      "start": "story",
+      "nodes": {
+        "story": {
+          "text_key": "dialogue.romance.brannagh.heart.story",
+          "choices": [
+            {
+              "id": "support",
+              "text_key": "dialogue.romance.brannagh.heart.story.support",
+              "effects": [
+                {
+                  "regard": {
+                    "npc": "npc.brannagh_holt",
+                    "deltas": {
+                      "trust": 6,
+                      "affection": 3
+                    }
+                  }
+                }
+              ],
+              "next": "after"
+            },
+            {
+              "id": "ask",
+              "text_key": "dialogue.romance.brannagh.heart.story.ask",
+              "effects": [
+                {
+                  "regard": {
+                    "npc": "npc.brannagh_holt",
+                    "deltas": {
+                      "trust": 4,
+                      "familiarity": 4
+                    }
+                  }
+                }
+              ],
+              "next": "after"
+            },
+            {
+              "id": "hold",
+              "text_key": "dialogue.romance.brannagh.heart.story.hold",
+              "conditions": {
+                "content": "romantic"
+              },
+              "effects": [
+                {
+                  "regard": {
+                    "npc": "npc.brannagh_holt",
+                    "deltas": {
+                      "trust": 3,
+                      "attraction": 3
+                    }
+                  }
+                }
+              ],
+              "next": "after"
+            }
+          ]
+        },
+        "after": {
+          "text_key": "dialogue.romance.brannagh.heart.after",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.romance.brannagh.confess",
+      "npc": "npc.brannagh_holt",
+      "offer": {
+        "label_key": "dialogue.romance.brannagh.confess.offer",
+        "conditions": {
+          "all": [
+            {
+              "romance": {
+                "npc": "npc.brannagh_holt",
+                "state": [
+                  "courting"
+                ]
+              }
+            },
+            {
+              "content": "romantic"
+            },
+            {
+              "not": {
+                "seen": "dialogue.romance.brannagh.confess",
+                "within_days": 2
+              }
+            }
+          ]
+        },
+        "priority": 14
+      },
+      "start": "ask",
+      "nodes": {
+        "ask": {
+          "text_key": "dialogue.romance.brannagh.confess.ask",
+          "choices": [
+            {
+              "id": "confess",
+              "text_key": "dialogue.romance.brannagh.confess.ask.confess",
+              "next": "notyet",
+              "branches": [
+                {
+                  "if": {
+                    "romance_ready": {
+                      "npc": "npc.brannagh_holt",
+                      "step": "dating"
+                    }
+                  },
+                  "next": "yes"
+                }
+              ]
+            },
+            {
+              "id": "later",
+              "text_key": "dialogue.romance.brannagh.confess.ask.later",
+              "next": "later"
+            }
+          ]
+        },
+        "yes": {
+          "text_key": "dialogue.romance.brannagh.confess.yes",
+          "effects": [
+            {
+              "romance": {
+                "npc": "npc.brannagh_holt",
+                "step": "dating"
+              }
+            }
+          ],
+          "end": true
+        },
+        "notyet": {
+          "text_key": "dialogue.romance.brannagh.confess.notyet",
+          "end": true
+        },
+        "later": {
+          "text_key": "dialogue.romance.brannagh.confess.later",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.romance.brannagh.promise",
+      "npc": "npc.brannagh_holt",
+      "offer": {
+        "label_key": "dialogue.romance.brannagh.promise.offer",
+        "conditions": {
+          "all": [
+            {
+              "romance": {
+                "npc": "npc.brannagh_holt",
+                "state": [
+                  "dating"
+                ]
+              }
+            },
+            {
+              "content": "romantic"
+            },
+            {
+              "not": {
+                "seen": "dialogue.romance.brannagh.promise",
+                "within_days": 3
+              }
+            }
+          ]
+        },
+        "priority": 14
+      },
+      "start": "ask",
+      "nodes": {
+        "ask": {
+          "text_key": "dialogue.romance.brannagh.promise.ask",
+          "choices": [
+            {
+              "id": "promise",
+              "text_key": "dialogue.romance.brannagh.promise.ask.promise",
+              "next": "notyet",
+              "branches": [
+                {
+                  "if": {
+                    "romance_ready": {
+                      "npc": "npc.brannagh_holt",
+                      "step": "partners"
+                    }
+                  },
+                  "next": "yes"
+                }
+              ]
+            },
+            {
+              "id": "later",
+              "text_key": "dialogue.romance.brannagh.promise.ask.later",
+              "next": "later"
+            }
+          ]
+        },
+        "yes": {
+          "text_key": "dialogue.romance.brannagh.promise.yes",
+          "effects": [
+            {
+              "romance": {
+                "npc": "npc.brannagh_holt",
+                "step": "partners"
+              }
+            }
+          ],
+          "end": true
+        },
+        "notyet": {
+          "text_key": "dialogue.romance.brannagh.promise.notyet",
+          "end": true
+        },
+        "later": {
+          "text_key": "dialogue.romance.brannagh.promise.later",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.romance.lysande.spark",
+      "npc": "npc.lysande_morrow",
+      "offer": {
+        "label_key": "dialogue.romance.lysande.spark.offer",
+        "conditions": {
+          "all": [
+            {
+              "romance": {
+                "npc": "npc.lysande_morrow",
+                "state": [
+                  "noticed"
+                ]
+              }
+            },
+            {
+              "content": "affectionate"
+            }
+          ]
+        },
+        "priority": 15,
+        "once": true
+      },
+      "start": "moment",
+      "nodes": {
+        "moment": {
+          "text_key": "dialogue.romance.lysande.spark.moment",
+          "choices": [
+            {
+              "id": "warm",
+              "text_key": "dialogue.romance.lysande.spark.moment.warm",
+              "next": "notyet",
+              "branches": [
+                {
+                  "if": {
+                    "romance_ready": {
+                      "npc": "npc.lysande_morrow",
+                      "step": "courting"
+                    }
+                  },
+                  "next": "yes"
+                }
+              ]
+            },
+            {
+              "id": "friendly",
+              "text_key": "dialogue.romance.lysande.spark.moment.friendly",
+              "next": "friendly"
+            }
+          ]
+        },
+        "yes": {
+          "text_key": "dialogue.romance.lysande.spark.yes",
+          "effects": [
+            {
+              "romance": {
+                "npc": "npc.lysande_morrow",
+                "step": "courting"
+              }
+            }
+          ],
+          "end": true
+        },
+        "notyet": {
+          "text_key": "dialogue.romance.lysande.spark.notyet",
+          "end": true
+        },
+        "friendly": {
+          "text_key": "dialogue.romance.lysande.spark.friendly",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.romance.lysande.heart",
+      "npc": "npc.lysande_morrow",
+      "offer": {
+        "label_key": "dialogue.romance.lysande.heart.offer",
+        "conditions": {
+          "all": [
+            {
+              "romance": {
+                "npc": "npc.lysande_morrow",
+                "state": [
+                  "courting",
+                  "dating",
+                  "partners"
+                ]
+              }
+            },
+            {
+              "regard": {
+                "npc": "npc.lysande_morrow",
+                "variable": "trust",
+                "gte": 20
+              }
+            }
+          ]
+        },
+        "priority": 12,
+        "once": true
+      },
+      "start": "story",
+      "nodes": {
+        "story": {
+          "text_key": "dialogue.romance.lysande.heart.story",
+          "choices": [
+            {
+              "id": "support",
+              "text_key": "dialogue.romance.lysande.heart.story.support",
+              "effects": [
+                {
+                  "regard": {
+                    "npc": "npc.lysande_morrow",
+                    "deltas": {
+                      "trust": 6,
+                      "affection": 3
+                    }
+                  }
+                }
+              ],
+              "next": "after"
+            },
+            {
+              "id": "ask",
+              "text_key": "dialogue.romance.lysande.heart.story.ask",
+              "effects": [
+                {
+                  "regard": {
+                    "npc": "npc.lysande_morrow",
+                    "deltas": {
+                      "trust": 4,
+                      "familiarity": 4
+                    }
+                  }
+                }
+              ],
+              "next": "after"
+            },
+            {
+              "id": "hold",
+              "text_key": "dialogue.romance.lysande.heart.story.hold",
+              "conditions": {
+                "content": "romantic"
+              },
+              "effects": [
+                {
+                  "regard": {
+                    "npc": "npc.lysande_morrow",
+                    "deltas": {
+                      "trust": 3,
+                      "attraction": 3
+                    }
+                  }
+                }
+              ],
+              "next": "after"
+            }
+          ]
+        },
+        "after": {
+          "text_key": "dialogue.romance.lysande.heart.after",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.romance.lysande.confess",
+      "npc": "npc.lysande_morrow",
+      "offer": {
+        "label_key": "dialogue.romance.lysande.confess.offer",
+        "conditions": {
+          "all": [
+            {
+              "romance": {
+                "npc": "npc.lysande_morrow",
+                "state": [
+                  "courting"
+                ]
+              }
+            },
+            {
+              "content": "romantic"
+            },
+            {
+              "not": {
+                "seen": "dialogue.romance.lysande.confess",
+                "within_days": 2
+              }
+            }
+          ]
+        },
+        "priority": 14
+      },
+      "start": "ask",
+      "nodes": {
+        "ask": {
+          "text_key": "dialogue.romance.lysande.confess.ask",
+          "choices": [
+            {
+              "id": "confess",
+              "text_key": "dialogue.romance.lysande.confess.ask.confess",
+              "next": "notyet",
+              "branches": [
+                {
+                  "if": {
+                    "romance_ready": {
+                      "npc": "npc.lysande_morrow",
+                      "step": "dating"
+                    }
+                  },
+                  "next": "yes"
+                }
+              ]
+            },
+            {
+              "id": "later",
+              "text_key": "dialogue.romance.lysande.confess.ask.later",
+              "next": "later"
+            }
+          ]
+        },
+        "yes": {
+          "text_key": "dialogue.romance.lysande.confess.yes",
+          "effects": [
+            {
+              "romance": {
+                "npc": "npc.lysande_morrow",
+                "step": "dating"
+              }
+            }
+          ],
+          "end": true
+        },
+        "notyet": {
+          "text_key": "dialogue.romance.lysande.confess.notyet",
+          "end": true
+        },
+        "later": {
+          "text_key": "dialogue.romance.lysande.confess.later",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.romance.lysande.promise",
+      "npc": "npc.lysande_morrow",
+      "offer": {
+        "label_key": "dialogue.romance.lysande.promise.offer",
+        "conditions": {
+          "all": [
+            {
+              "romance": {
+                "npc": "npc.lysande_morrow",
+                "state": [
+                  "dating"
+                ]
+              }
+            },
+            {
+              "content": "romantic"
+            },
+            {
+              "not": {
+                "seen": "dialogue.romance.lysande.promise",
+                "within_days": 3
+              }
+            }
+          ]
+        },
+        "priority": 14
+      },
+      "start": "ask",
+      "nodes": {
+        "ask": {
+          "text_key": "dialogue.romance.lysande.promise.ask",
+          "choices": [
+            {
+              "id": "promise",
+              "text_key": "dialogue.romance.lysande.promise.ask.promise",
+              "next": "notyet",
+              "branches": [
+                {
+                  "if": {
+                    "romance_ready": {
+                      "npc": "npc.lysande_morrow",
+                      "step": "partners"
+                    }
+                  },
+                  "next": "yes"
+                }
+              ]
+            },
+            {
+              "id": "later",
+              "text_key": "dialogue.romance.lysande.promise.ask.later",
+              "next": "later"
+            }
+          ]
+        },
+        "yes": {
+          "text_key": "dialogue.romance.lysande.promise.yes",
+          "effects": [
+            {
+              "romance": {
+                "npc": "npc.lysande_morrow",
+                "step": "partners"
+              }
+            }
+          ],
+          "end": true
+        },
+        "notyet": {
+          "text_key": "dialogue.romance.lysande.promise.notyet",
+          "end": true
+        },
+        "later": {
+          "text_key": "dialogue.romance.lysande.promise.later",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.romance.kestrel.spark",
+      "npc": "npc.kestrel_aubade",
+      "offer": {
+        "label_key": "dialogue.romance.kestrel.spark.offer",
+        "conditions": {
+          "all": [
+            {
+              "romance": {
+                "npc": "npc.kestrel_aubade",
+                "state": [
+                  "noticed"
+                ]
+              }
+            },
+            {
+              "content": "affectionate"
+            }
+          ]
+        },
+        "priority": 15,
+        "once": true
+      },
+      "start": "moment",
+      "nodes": {
+        "moment": {
+          "text_key": "dialogue.romance.kestrel.spark.moment",
+          "choices": [
+            {
+              "id": "warm",
+              "text_key": "dialogue.romance.kestrel.spark.moment.warm",
+              "next": "notyet",
+              "branches": [
+                {
+                  "if": {
+                    "romance_ready": {
+                      "npc": "npc.kestrel_aubade",
+                      "step": "courting"
+                    }
+                  },
+                  "next": "yes"
+                }
+              ]
+            },
+            {
+              "id": "friendly",
+              "text_key": "dialogue.romance.kestrel.spark.moment.friendly",
+              "next": "friendly"
+            }
+          ]
+        },
+        "yes": {
+          "text_key": "dialogue.romance.kestrel.spark.yes",
+          "effects": [
+            {
+              "romance": {
+                "npc": "npc.kestrel_aubade",
+                "step": "courting"
+              }
+            }
+          ],
+          "end": true
+        },
+        "notyet": {
+          "text_key": "dialogue.romance.kestrel.spark.notyet",
+          "end": true
+        },
+        "friendly": {
+          "text_key": "dialogue.romance.kestrel.spark.friendly",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.romance.kestrel.heart",
+      "npc": "npc.kestrel_aubade",
+      "offer": {
+        "label_key": "dialogue.romance.kestrel.heart.offer",
+        "conditions": {
+          "all": [
+            {
+              "romance": {
+                "npc": "npc.kestrel_aubade",
+                "state": [
+                  "courting",
+                  "dating",
+                  "partners"
+                ]
+              }
+            },
+            {
+              "regard": {
+                "npc": "npc.kestrel_aubade",
+                "variable": "trust",
+                "gte": 20
+              }
+            }
+          ]
+        },
+        "priority": 12,
+        "once": true
+      },
+      "start": "story",
+      "nodes": {
+        "story": {
+          "text_key": "dialogue.romance.kestrel.heart.story",
+          "choices": [
+            {
+              "id": "support",
+              "text_key": "dialogue.romance.kestrel.heart.story.support",
+              "effects": [
+                {
+                  "regard": {
+                    "npc": "npc.kestrel_aubade",
+                    "deltas": {
+                      "trust": 6,
+                      "affection": 3
+                    }
+                  }
+                }
+              ],
+              "next": "after"
+            },
+            {
+              "id": "ask",
+              "text_key": "dialogue.romance.kestrel.heart.story.ask",
+              "effects": [
+                {
+                  "regard": {
+                    "npc": "npc.kestrel_aubade",
+                    "deltas": {
+                      "trust": 4,
+                      "familiarity": 4
+                    }
+                  }
+                }
+              ],
+              "next": "after"
+            },
+            {
+              "id": "hold",
+              "text_key": "dialogue.romance.kestrel.heart.story.hold",
+              "conditions": {
+                "content": "romantic"
+              },
+              "effects": [
+                {
+                  "regard": {
+                    "npc": "npc.kestrel_aubade",
+                    "deltas": {
+                      "trust": 3,
+                      "attraction": 3
+                    }
+                  }
+                }
+              ],
+              "next": "after"
+            }
+          ]
+        },
+        "after": {
+          "text_key": "dialogue.romance.kestrel.heart.after",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.romance.kestrel.confess",
+      "npc": "npc.kestrel_aubade",
+      "offer": {
+        "label_key": "dialogue.romance.kestrel.confess.offer",
+        "conditions": {
+          "all": [
+            {
+              "romance": {
+                "npc": "npc.kestrel_aubade",
+                "state": [
+                  "courting"
+                ]
+              }
+            },
+            {
+              "content": "romantic"
+            },
+            {
+              "not": {
+                "seen": "dialogue.romance.kestrel.confess",
+                "within_days": 2
+              }
+            }
+          ]
+        },
+        "priority": 14
+      },
+      "start": "ask",
+      "nodes": {
+        "ask": {
+          "text_key": "dialogue.romance.kestrel.confess.ask",
+          "choices": [
+            {
+              "id": "confess",
+              "text_key": "dialogue.romance.kestrel.confess.ask.confess",
+              "next": "notyet",
+              "branches": [
+                {
+                  "if": {
+                    "romance_ready": {
+                      "npc": "npc.kestrel_aubade",
+                      "step": "dating"
+                    }
+                  },
+                  "next": "yes"
+                }
+              ]
+            },
+            {
+              "id": "later",
+              "text_key": "dialogue.romance.kestrel.confess.ask.later",
+              "next": "later"
+            }
+          ]
+        },
+        "yes": {
+          "text_key": "dialogue.romance.kestrel.confess.yes",
+          "effects": [
+            {
+              "romance": {
+                "npc": "npc.kestrel_aubade",
+                "step": "dating"
+              }
+            }
+          ],
+          "end": true
+        },
+        "notyet": {
+          "text_key": "dialogue.romance.kestrel.confess.notyet",
+          "end": true
+        },
+        "later": {
+          "text_key": "dialogue.romance.kestrel.confess.later",
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "dialogue.romance.kestrel.promise",
+      "npc": "npc.kestrel_aubade",
+      "offer": {
+        "label_key": "dialogue.romance.kestrel.promise.offer",
+        "conditions": {
+          "all": [
+            {
+              "romance": {
+                "npc": "npc.kestrel_aubade",
+                "state": [
+                  "dating"
+                ]
+              }
+            },
+            {
+              "content": "romantic"
+            },
+            {
+              "not": {
+                "seen": "dialogue.romance.kestrel.promise",
+                "within_days": 3
+              }
+            }
+          ]
+        },
+        "priority": 14
+      },
+      "start": "ask",
+      "nodes": {
+        "ask": {
+          "text_key": "dialogue.romance.kestrel.promise.ask",
+          "choices": [
+            {
+              "id": "promise",
+              "text_key": "dialogue.romance.kestrel.promise.ask.promise",
+              "next": "notyet",
+              "branches": [
+                {
+                  "if": {
+                    "romance_ready": {
+                      "npc": "npc.kestrel_aubade",
+                      "step": "partners"
+                    }
+                  },
+                  "next": "yes"
+                }
+              ]
+            },
+            {
+              "id": "later",
+              "text_key": "dialogue.romance.kestrel.promise.ask.later",
+              "next": "later"
+            }
+          ]
+        },
+        "yes": {
+          "text_key": "dialogue.romance.kestrel.promise.yes",
+          "effects": [
+            {
+              "romance": {
+                "npc": "npc.kestrel_aubade",
+                "step": "partners"
+              }
+            }
+          ],
+          "end": true
+        },
+        "notyet": {
+          "text_key": "dialogue.romance.kestrel.promise.notyet",
+          "end": true
+        },
+        "later": {
+          "text_key": "dialogue.romance.kestrel.promise.later",
+          "end": true
+        }
+      }
+    }
+  ]
+}

@@ -37,8 +37,8 @@ const KIND_ACTIONS = ['introduce', 'chat', 'compliment', 'gift'];
 const MINUTES = { introduce: 5, chat: 15, compliment: 5, gift: 5, rude: 2 } as const;
 type Action = keyof typeof MINUTES;
 
-type Vars = Partial<Record<'affection' | 'trust' | 'respect' | 'familiarity', number>>;
-interface Rel { values: Record<'affection' | 'trust' | 'respect' | 'familiarity', number>; stage: string; met: boolean }
+type Vars = Partial<Record<'affection' | 'trust' | 'respect' | 'familiarity' | 'attraction', number>>;
+interface Rel { values: Record<'affection' | 'trust' | 'respect' | 'familiarity' | 'attraction', number>; stage: string; met: boolean }
 interface Mem { memory_id: string; type: string; importance: number; valence: number; text_key: string; params: Record<string, string | number>; source_memory: string | null; created_at: number }
 interface Check { outcome: 'critical_failure' | 'failure' | 'partial' | 'success' | 'critical_success'; total: number; dc: number }
 
@@ -151,8 +151,58 @@ function npcsTalk(ctx: CommandContext, a: NpcDef, b: NpcDef, location: string): 
     adjust(ctx, b.id, a.id, { affection: dB, familiarity: 1, ...(dB > 0.5 ? { trust: 0.4 } : {}) }, 'talk', true);
   }
   for (const x of [a, b]) restoreSocial(ctx, x.id, 6);
+  if (!quarrel) npcRomance(ctx, a, b, rng.float() * 2 - 1);
   if (where(ctx, PLAYER) === location) ctx.emit({ type: 'social.npcs_talked', payload: { a: a.id, b: b.id, location, quarrel }, entityIds: [a.id, b.id] });
   if (!quarrel) { gossip(ctx, a, b); gossip(ctx, b, a); }
+}
+
+/**
+ * NPC–NPC romance (Phase 8): two adults open to it, neither already partnered
+ * nor courting the player, drift in attraction toward a set point given by
+ * their chemistry (fixed per pair) and compatibility. When both are drawn to
+ * and fond of each other, and know each other well, they become partners — a
+ * social tie the world (and the player) can see. Partners whose fondness
+ * collapses part.
+ */
+function chemistry(ctx: QueryContext, a: string, b: string): number {
+  // Fixed per pair within a world, different between worlds: who falls for whom is part of each world's story.
+  const s = `${ctx.query<{ worldSeed: string }>('session.info').worldSeed}|${[a, b].sort().join('|')}`;
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return ((h >>> 0) % 1000) / 1000;
+}
+function partnerOf(ctx: QueryContext, id: string): string | null {
+  return ctx.query<{ other: string; type: string }[]>('relationships.ties', { entity: id }).find((t) => t.type === 'partner')?.other ?? null;
+}
+function npcRomance(ctx: CommandContext, a: NpcDef, b: NpcDef, noise: number): void {
+  const open = (n: NpcDef) => !!n.romance?.with_npcs && n.adult && n.age >= 18;
+  if (!open(a) || !open(b)) return;
+  const pa = partnerOf(ctx, a.id), pb = partnerOf(ctx, b.id);
+  if (pa === b.id && pb === a.id) {
+    // Partners: a quarrel-free talk keeps them close; collapse parts them.
+    if (rel(ctx, a.id, b.id).values.affection < 5 || rel(ctx, b.id, a.id).values.affection < 5) {
+      ctx.dispatch('relationships.tie', { a: a.id, b: b.id, type: 'partner', remove: true });
+      for (const [x, y] of [[a, b], [b, a]] as const) remember(ctx, x.id, { type: 'npc.parted', subject: y.id, importance: 6, valence: -3, text_key: 'memory.npc.parted', params: { other: y.id }, lasting: true });
+      ctx.emit({ type: 'social.parted', payload: { a: a.id, b: b.id }, entityIds: [a.id, b.id] });
+    }
+    return;
+  }
+  if (pa || pb) return;
+  // Someone drawn to the player (or seeing them) is not looking elsewhere: the player's chance is not taken from them unseen.
+  const drawn = (n: NpcDef) => ctx.hasQuery('romance.state') && ['noticed', 'courting', 'dating', 'partners'].includes(ctx.query<string>('romance.state', { npc: n.id }));
+  if (drawn(a) || drawn(b)) return;
+  const chem = chemistry(ctx, a.id, b.id);
+  const target = Math.max(-10, Math.min(70, 70 * chem - 15 + 10 * compatibility(a, b)));
+  for (const [x, y] of [[a, b], [b, a]] as const) {
+    const cur = rel(ctx, x.id, y.id).values.attraction ?? 0;
+    adjust(ctx, x.id, y.id, { attraction: Math.round(((target - cur) * 0.06 + noise) * 10) / 10 }, 'chemistry', true);
+  }
+  const ab = rel(ctx, a.id, b.id).values, ba = rel(ctx, b.id, a.id).values;
+  if (ab.attraction >= 40 && ba.attraction >= 40 && ab.affection >= 35 && ba.affection >= 35 && ab.familiarity >= 35 && ba.familiarity >= 35) {
+    ctx.dispatch('relationships.tie', { a: a.id, b: b.id, type: 'partner' });
+    for (const [x, y] of [[a, b], [b, a]] as const) remember(ctx, x.id, { type: 'bond.partner', subject: y.id, importance: 8, valence: 4, text_key: 'memory.npc.became_partners', params: { other: y.id }, lasting: true });
+    ctx.emit({ type: 'social.couple', payload: { a: a.id, b: b.id }, entityIds: [a.id, b.id], dedupeKey: `couple:${[a.id, b.id].sort().join(':')}:${ctx.worldMinute()}` });
+  }
 }
 
 /** `teller` may pass on the strongest thing they remember about the player. */
@@ -205,7 +255,7 @@ function hourlyLife(ctx: CommandContext, from: number, to: number): void {
 
 export const socialModule: GameModule = {
   id: 'social',
-  dependsOn: ['npcs', 'relationships', 'memory', 'knowledge', 'dice', 'inventory'],
+  dependsOn: ['session', 'npcs', 'relationships', 'memory', 'knowledge', 'dice', 'inventory'],
   ownsTables: [],
   install(api) {
     api.query('social.topics', (ctx) => ctx.content.list('topic').map((t) => ({ id: t.id, name_key: t.name_key })));

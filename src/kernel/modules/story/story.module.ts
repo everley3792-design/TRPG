@@ -106,7 +106,7 @@ function resolver(ctx: QueryContext): Resolver {
   return {
     flag: (id) => once(`f:${id}`, () => ctx.query<boolean | number | string>('flags.get', { flag: id })),
     quest: (id) => { const r = questRow(ctx, id); return r ? { status: r.status, stage: r.stage_id } : { status: 'inactive', stage: null }; },
-    regard: (npc) => once(`r:${npc}`, () => ctx.query<{ values: Record<'affection' | 'trust' | 'respect' | 'familiarity', number>; stage: string }>('relationships.get', { from: npc, to: PLAYER })),
+    regard: (npc) => once(`r:${npc}`, () => ctx.query<{ values: Record<'affection' | 'trust' | 'respect' | 'familiarity' | 'attraction', number>; stage: string }>('relationships.get', { from: npc, to: PLAYER })),
     knows: (key) => ctx.query<boolean>('knowledge.has', { entity: PLAYER, key }),
     itemCount: (item) => ctx.query<number>('inventory.count', { entity: PLAYER, item }),
     money: () => ctx.query<number>('inventory.money', { entity: PLAYER }),
@@ -129,6 +129,18 @@ function resolver(ctx: QueryContext): Resolver {
     inClub: (c) => ctx.hasQuery('academy.in_club') && ctx.query<boolean>('academy.in_club', { club: c }),
     researched: (id) => ctx.hasQuery('academy.researched') && ctx.query<boolean>('academy.researched', { id }),
     population: (id) => (ctx.hasQuery('ecosystem.share') ? ctx.query<number>('ecosystem.share', { id }) : 0),
+    party: () => (ctx.hasQuery('party.members') ? ctx.query<string[]>('party.members') : []),
+    romanceState: (npc) => (ctx.hasQuery('romance.state') ? ctx.query<string>('romance.state', { npc }) : 'none'),
+    romanceReady: (npc, step) => ctx.hasQuery('romance.ready') && ctx.query<boolean>('romance.ready', { npc, step }),
+    contentLevel: () => (ctx.hasQuery('romance.content_level') ? ctx.query<'none' | 'affectionate' | 'romantic' | 'mature'>('romance.content_level') : 'none'),
+    isPrivate: () => {
+      const loc = once('loc', () => where(ctx, PLAYER));
+      const with_ = conv(ctx)?.npc_id ?? null;
+      // Where people live (`housing`), neighbours who are asleep are behind their own doors.
+      const homes = !!loc && !!ctx.content.get('location', loc)?.tags.includes('housing');
+      const others = loc ? ctx.query<string[]>('world.occupants', { location: loc }).filter((e) => e !== PLAYER && e !== with_ && !!ctx.content.get('npc', e) && !(homes && activityOf(ctx, e) === SLEEP)) : [];
+      return others.length === 0;
+    },
   };
 }
 const holds = (ctx: QueryContext, c: Condition | undefined) => !c || evaluate(c, resolver(ctx));
@@ -231,6 +243,8 @@ export const storyModule: GameModule = {
         else if ('reputation' in e) ctx.dispatch('factions.adjust', { faction: e.reputation.faction, delta: e.reputation.delta, reason: 'story' });
         else if ('discover' in e) ctx.dispatch('world.discover', { entity: PLAYER, location: e.discover });
         else if ('population' in e) ctx.dispatch('ecosystem.adjust', { population: e.population.id, share: e.population.delta, reason: 'story' });
+        else if ('party' in e) ctx.dispatch(e.party.join ? 'party.join' : 'party.leave', { npc: e.party.npc, reason: 'story' });
+        else if ('romance' in e) ctx.dispatch('romance.step', { npc: e.romance.npc, step: e.romance.step });
       }
     }
 
@@ -393,6 +407,8 @@ export const storyModule: GameModule = {
         applyEffects(ctx, c.effects, d.npc ?? null);
         if (!conv(ctx)) { evaluateQuests(ctx); return { ended: true }; } // an effect ended it (e.g. a fight)
         let next = c.next;
+        // Branches: where the choice leads depends on the world (does she say yes?).
+        for (const b of c.branches ?? []) if (holds(ctx, b.if)) { next = b.next; break; }
         let check: CheckResult | null = null;
         if (c.check) {
           check = ctx.dispatch<CheckResult>('dice.check', { entity: PLAYER, attribute: c.check.attribute, ...(c.check.skill ? { skill: c.check.skill } : {}), dc: c.check.dc, label_key: c.check.label_key });
@@ -504,7 +520,7 @@ export const storyModule: GameModule = {
         const npc = ctx.content.get('npc', v);
         if (npc) { out[`${k}_key`] = ctx.query<boolean>('knowledge.has', { entity: PLAYER, key: `npc.name:${v}` }) ? npc.name_key : npc.epithet_key; continue; }
         // Any other named content (items, courses, jobs, homes, factions, places…) by its name.
-        const named = (['item', 'course', 'club', 'research', 'job', 'residence', 'faction', 'location', 'population', 'recipe', 'crop'] as const)
+        const named = (['item', 'course', 'club', 'research', 'job', 'residence', 'faction', 'location', 'population', 'recipe', 'crop', 'qualification'] as const)
           .map((t) => ctx.content.get(t, v) as { name_key?: string } | undefined).find((d) => d?.name_key);
         if (named) out[`${k}_key`] = named.name_key!;
         else out[k] = v;
@@ -575,6 +591,14 @@ export const storyModule: GameModule = {
       ['ecosystem.collapsed', (p) => ['chronicle.population_collapsed', { population: p['population'] as string }, 3]],
       ['farming.ripe', (p) => ['chronicle.crop_ripe', { crop: p['crop'] as string }, 1]],
       ['farming.withered', (p) => ['chronicle.crop_withered', { crop: p['crop'] as string }, 2]],
+      ['housing.bought', (p) => ['chronicle.bought_home', { home: p['residence'] as string }, 4]],
+      ['housing.household_joined', (p) => ['chronicle.household_joined', { npc: p['npc'] as string }, 4]],
+      ['housing.household_left', (p) => ['chronicle.household_left', { npc: p['npc'] as string }, 3]],
+      ['academy.qualified', (p) => ['chronicle.qualified', { qualification: p['qualification'] as string }, 4]],
+      ['party.joined', (p) => (p['reason'] === 'invited' ? ['chronicle.party_joined', { npc: p['npc'] as string }, 2] : null)],
+      ['romance.invited', (p) => ['chronicle.romance_invited', { npc: p['npc'] as string }, 3]],
+      ['romance.date', (p) => (p['first'] ? ['chronicle.first_date', { npc: p['npc'] as string }, 3] : null)],
+      ['romance.changed', (p) => (['courting', 'dating', 'partners', 'ended'].includes(p['to'] as string) ? [`chronicle.romance_${p['to'] as string}`, { npc: p['npc'] as string }, p['to'] === 'courting' ? 3 : 4] : null)],
     ];
     for (const [type, line] of lifeLines) {
       api.on(type, (ctx, ev) => { const l = line(ev.payload as Record<string, unknown>); if (l) chronicle(ctx, type.startsWith('academy.exam') || type.startsWith('work') ? 'note' : 'event', ...l); }, { order: 95 });
@@ -585,6 +609,10 @@ export const storyModule: GameModule = {
       const p = ev.payload as { a: string; b: string; location: string; quarrel: boolean };
       if (p.quarrel || p.location !== where(ctx, PLAYER)) return;
       chronicle(ctx, 'ambient', 'chronicle.ambient.talked', { a: p.a, b: p.b }, 1);
+    }, { order: 90 });
+    api.on('social.couple', (ctx, ev) => {
+      const p = ev.payload as { a: string; b: string };
+      chronicle(ctx, 'ambient', 'chronicle.ambient.couple', { a: p.a, b: p.b }, 2);
     }, { order: 90 });
     api.on('social.quarrel', (ctx, ev) => {
       const p = ev.payload as { a: string; b: string; location: string };

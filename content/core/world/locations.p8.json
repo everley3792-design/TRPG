@@ -1,0 +1,141 @@
+{
+  "type": "location",
+  "definitions": [
+    {
+      "id": "location.aetherion.scholars_row",
+      "region": "region.aetherion",
+      "name_key": "location.aetherion.scholars_row.name",
+      "description_key": "location.aetherion.scholars_row.desc",
+      "kind": "building",
+      "environment": "indoor",
+      "map": {
+        "x": 92,
+        "y": 66
+      },
+      "connections": [
+        {
+          "to": "location.aetherion.practice_yard",
+          "minutes": 5
+        }
+      ],
+      "tags": [
+        "campus",
+        "housing"
+      ]
+    },
+    {
+      "id": "location.lowmere.lakeside_cottage",
+      "region": "region.lowmere",
+      "name_key": "location.lowmere.lakeside_cottage.name",
+      "description_key": "location.lowmere.lakeside_cottage.desc",
+      "kind": "building",
+      "environment": "indoor",
+      "map": {
+        "x": 34,
+        "y": 92
+      },
+      "connections": [
+        {
+          "to": "location.lowmere.lakeshore",
+          "minutes": 6
+        }
+      ],
+      "tags": [
+        "town",
+        "housing",
+        "bed",
+        "kitchen",
+        "garden",
+        "allotment"
+      ]
+    },
+    {
+      "id": "location.undercroft.drowned_stair",
+      "region": "region.undercroft",
+      "name_key": "location.undercroft.drowned_stair.name",
+      "description_key": "location.undercroft.drowned_stair.desc",
+      "kind": "landmark",
+      "environment": "covered",
+      "map": {
+        "x": 50,
+        "y": 88
+      },
+      "known_by_default": false,
+      "connections": [
+        {
+          "to": "location.lowmere.lakeshore",
+          "minutes": 20
+        }
+      ],
+      "tags": [
+        "dungeon"
+      ]
+    },
+    {
+      "id": "location.undercroft.flooded_nave",
+      "region": "region.undercroft",
+      "name_key": "location.undercroft.flooded_nave.name",
+      "description_key": "location.undercroft.flooded_nave.desc",
+      "kind": "room",
+      "environment": "indoor",
+      "map": {
+        "x": 50,
+        "y": 62
+      },
+      "known_by_default": false,
+      "connections": [
+        {
+          "to": "location.undercroft.drowned_stair",
+          "minutes": 5
+        }
+      ],
+      "tags": [
+        "dungeon"
+      ]
+    },
+    {
+      "id": "location.undercroft.choir_loft",
+      "region": "region.undercroft",
+      "name_key": "location.undercroft.choir_loft.name",
+      "description_key": "location.undercroft.choir_loft.desc",
+      "kind": "room",
+      "environment": "indoor",
+      "map": {
+        "x": 22,
+        "y": 40
+      },
+      "known_by_default": false,
+      "connections": [
+        {
+          "to": "location.undercroft.flooded_nave",
+          "minutes": 4
+        }
+      ],
+      "tags": [
+        "dungeon"
+      ]
+    },
+    {
+      "id": "location.undercroft.bell_chamber",
+      "region": "region.undercroft",
+      "name_key": "location.undercroft.bell_chamber.name",
+      "description_key": "location.undercroft.bell_chamber.desc",
+      "kind": "room",
+      "environment": "indoor",
+      "map": {
+        "x": 50,
+        "y": 22
+      },
+      "known_by_default": false,
+      "connections": [
+        {
+          "to": "location.undercroft.choir_loft",
+          "minutes": 5
+        }
+      ],
+      "tags": [
+        "dungeon"
+      ]
+    }
+  ]
+}

@@ -597,11 +597,6 @@
       "nodes": {
         "rise": {
           "text_key": "dialogue.main.wisps.rise",
-          "effects": [
-            {
-              "discover": "location.barrow.hall_of_lanterns"
-            }
-          ],
           "choices": [
             {
               "id": "fight",
@@ -635,7 +630,12 @@
         },
         "warded": {
           "text_key": "dialogue.main.wisps.warded",
-          "end": true
+          "end": true,
+          "effects": [
+            {
+              "discover": "location.barrow.hall_of_lanterns"
+            }
+          ]
         },
         "they_come": {
           "text_key": "dialogue.main.wisps.they_come",

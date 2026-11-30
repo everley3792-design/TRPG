@@ -157,6 +157,72 @@
         "familiarity": 25,
         "respect": 10
       }
+    },
+    {
+      "id": "social_tie.wardens_pair",
+      "a": "npc.corin_vale",
+      "b": "npc.kestrel_aubade",
+      "type": "mentor",
+      "values": {
+        "affection": 30,
+        "familiarity": 60,
+        "trust": 40,
+        "respect": 20
+      }
+    },
+    {
+      "id": "social_tie.lake_friends",
+      "a": "npc.nell_corrigan",
+      "b": "npc.bram_kettering",
+      "type": "friend",
+      "values": {
+        "affection": 35,
+        "familiarity": 70,
+        "trust": 30
+      }
+    },
+    {
+      "id": "social_tie.glasshouse",
+      "a": "npc.lysande_morrow",
+      "b": "npc.joss_wendell",
+      "type": "mentor",
+      "values": {
+        "affection": 25,
+        "familiarity": 40,
+        "respect": 15
+      }
+    },
+    {
+      "id": "social_tie.fiddlers",
+      "a": "npc.thea_marlowe",
+      "b": "npc.ines_calloway",
+      "type": "friend",
+      "values": {
+        "affection": 25,
+        "familiarity": 40
+      }
+    },
+    {
+      "id": "social_tie.forge_and_cloth",
+      "a": "npc.brannagh_holt",
+      "b": "npc.odile_fenwick",
+      "type": "colleague",
+      "values": {
+        "affection": 20,
+        "familiarity": 50,
+        "respect": 30
+      }
+    },
+    {
+      "id": "social_tie.retort_scholars",
+      "a": "npc.seren_ashdown",
+      "b": "npc.peregrine_lusk",
+      "type": "colleague",
+      "values": {
+        "affection": 15,
+        "familiarity": 40,
+        "respect": 25
+      }
     }
   ]
 }

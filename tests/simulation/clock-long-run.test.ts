@@ -55,7 +55,9 @@ describe('simulation: one year of world time', () => {
     for (let i = 0; i < 2000; i++) ok(session.dispatch('clock.advance', { minutes: 60, reason: 'perf' }));
     const ms = performance.now() - t0;
     // Generous bound for CI machines; the number itself is logged into PERFORMANCE.md by hand.
-    expect(ms).toBeLessThan(10_000);
+    // The cost is linear in the cast (~0.2 ms per NPC per hour): 10 s was set for 11 NPCs, 14 s covers 18 (0.13.0)
+    // with the same headroom under a parallel test run. Raise it only with the cast, and record why.
+    expect(ms).toBeLessThan(14_000);
     console.info(`[perf] 2000 clock.advance actions: ${ms.toFixed(0)} ms (${(ms / 2000).toFixed(3)} ms/action)`);
   });
 

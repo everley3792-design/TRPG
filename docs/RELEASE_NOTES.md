@@ -1,5 +1,22 @@
 # Release Notes
 
+## 0.13.0 — Company, a home, and someone to come home to (2026-11-30, internal)
+
+* Bring a friend. Corin, Liesl, Ines, Nell, Brannagh, Kestrel and Isaura
+  can come with you if they like you enough — and they fight at your side,
+  get tired, and go home when they've had enough.
+* Buy a home: the Lakeside Cottage, or the Net Loft. Ask someone close to
+  move in; she'll sleep under your roof and the evenings will be less lonely.
+* Act II, *The Drowned Bell*: a bell tolls under Lake Veyra at night. Nell
+  will row you out — if you don't come alone.
+* Romance, with twelve adult women of Aetherion and Lowmere. Spend time
+  together, go on dates, tell her how you feel — and she decides. "Not yet"
+  means not yet; "no" means no. She may ask you first; you may say no too.
+  Her boundaries are kept. Choose in World Rules how far romance goes, or
+  switch it off; the most mature setting fades to black.
+* The town has its own love stories now, different in every world.
+* Fixed: losing to the barrow wisps no longer lets you walk on past them.
+
 ## 0.12.0 — A life, and a world beyond the walls (2026-11-30, internal)
 
 * Enrol in courses — Foundations of Arcana, History of the Mended Sky,

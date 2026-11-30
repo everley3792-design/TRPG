@@ -102,10 +102,25 @@
       "trigger": "arrive",
       "location": "location.barrow.antechamber",
       "conditions": {
-        "quest": "quest.main.lantern",
-        "stage": "barrow"
+        "all": [
+          {
+            "quest": "quest.main.lantern",
+            "stage": "barrow"
+          },
+          {
+            "not": {
+              "seen": "story_event.main_wisps_won"
+            }
+          },
+          {
+            "not": {
+              "seen": "dialogue.main.wisps:warded"
+            }
+          }
+        ]
       },
-      "dialogue": "dialogue.main.wisps"
+      "dialogue": "dialogue.main.wisps",
+      "once": false
     },
     {
       "id": "story_event.main_lanterns",
@@ -225,6 +240,17 @@
       "once": false,
       "cooldown_days": 5,
       "text_key": "story_event.lake_fished_out.text"
+    },
+    {
+      "id": "story_event.main_wisps_won",
+      "trigger": "victory",
+      "encounter": "encounter.barrow_wisps",
+      "effects": [
+        {
+          "discover": "location.barrow.hall_of_lanterns"
+        }
+      ],
+      "text_key": "story_event.main_wisps_won.text"
     }
   ]
 }

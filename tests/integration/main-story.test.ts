@@ -56,8 +56,15 @@ describe('main story, Act I: The Unfailing Lantern', () => {
     travel(s, 'thornwood.barrow_mouth'); // arriving raises the door scene; the Order's words come first and open it
     expect(s.query('story.seen', { key: 'dialogue.main.door:open' })).toBe(1);
     sys(s, 'character.set_vitals', { entity: 'player', hp: 99, sp: 99 });
-    travel(s, 'barrow.antechamber'); // the wisps rise, and are fought
-    expect(s.query('story.seen', { key: 'dialogue.main.wisps:they_come' })).toBe(1);
+    // The wisps rise and are fought. Losing does not open the way on (K30): come back and fight again.
+    for (let attempt = 0; attempt < 10 && s.query<number>('story.seen', { key: 'story_event.main_wisps_won' }) === 0; attempt++) {
+      sys(s, 'character.set_vitals', { entity: 'player', hp: 99, sp: 99 });
+      if (where(s, 'player') !== L('thornwood.barrow_mouth')) travel(s, 'thornwood.barrow_mouth');
+      travel(s, 'barrow.antechamber');
+      if (attempt === 0) expect(s.query<number>('story.seen', { key: 'dialogue.main.wisps:they_come' })).toBeGreaterThanOrEqual(1);
+      if (s.query<number>('story.seen', { key: 'story_event.main_wisps_won' }) === 0) expect(s.dispatch('world.travel', { to: L('barrow.hall_of_lanterns') }).ok).toBe(false);
+    }
+    expect(s.query('story.seen', { key: 'story_event.main_wisps_won' })).toBe(1);
     sys(s, 'character.set_vitals', { entity: 'player', hp: 99, sp: 99 });
     if (where(s, 'player') !== L('barrow.antechamber')) travel(s, 'barrow.antechamber');
     travel(s, 'barrow.hall_of_lanterns');

@@ -5,6 +5,7 @@ import { DiceCard } from '../components/dice';
 import { Confirm, TopBar } from '../components';
 import { useT, type Translate } from '../i18n';
 import { useServices } from '../kernel-context';
+import { PersonClose } from './person-close';
 
 interface Person {
   id: string; known: boolean; name_key: string | null; epithet_key: string; description_key: string;
@@ -159,6 +160,8 @@ export function PersonScreen(props: { npc: string; onBack: () => void; onDialogu
           )}
         </section>
       )}
+
+      {p.known && <PersonClose npc={props.npc} here={p.here} awake={p.awake} onChanged={load} onDialogue={props.onDialogue} />}
 
       {p.known && (p.likes.length > 0 || p.dislikes.length > 0 || p.giftLikes.length > 0) && (
         <section class="panel">
