@@ -1,0 +1,12 @@
+{
+  "type": "world_preset",
+  "definitions": [
+    {
+      "id": "world_preset.seamist_first_term",
+      "name_key": "world_preset.seamist_first_term.name",
+      "calendar": "calendar.confluence",
+      "start_minute": 460,
+      "start_location": "location.uni.station"
+    }
+  ]
+}

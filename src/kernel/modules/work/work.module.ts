@@ -166,7 +166,7 @@ export const workModule: GameModule = {
         }
         if (copper) ctx.dispatch('inventory.adjust_money', { entity: PLAYER, delta: copper, reason: 'stall' });
         ctx.dispatch('character.practice', { entity: PLAYER, skill: 'skill.negotiation', xp: 15, source: 'self' });
-        if (ctx.content.get('faction', 'faction.lowmere')) ctx.dispatch('factions.adjust', { faction: 'faction.lowmere', delta: 1, reason: 'stall' });
+        if (ctx.content.get('faction', 'faction.seamist')) ctx.dispatch('factions.adjust', { faction: 'faction.seamist', delta: 1, reason: 'stall' });
         ctx.emit({ type: 'work.stall_sold', payload: { copper, outcome: chk.outcome }, entityIds: [PLAYER] });
         return { check: chk, copper };
       },

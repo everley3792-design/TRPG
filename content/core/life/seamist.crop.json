@@ -1,0 +1,56 @@
+{
+  "type": "crop",
+  "definitions": [
+    {
+      "id": "crop.lavender",
+      "name_key": "crop.lavender.name",
+      "seed": "item.lavender_seeds",
+      "days": 6,
+      "seasons": [
+        "season.spring",
+        "season.summer",
+        "season.autumn"
+      ],
+      "water_every": 2,
+      "harvest": {
+        "item": "item.lavender",
+        "min": 3,
+        "max": 5
+      }
+    },
+    {
+      "id": "crop.tomato",
+      "name_key": "crop.tomato.name",
+      "seed": "item.tomato_seeds",
+      "days": 5,
+      "seasons": [
+        "season.spring",
+        "season.summer"
+      ],
+      "water_every": 2,
+      "harvest": {
+        "item": "item.tomato",
+        "min": 4,
+        "max": 7
+      }
+    },
+    {
+      "id": "crop.moonmint",
+      "name_key": "crop.moonmint.name",
+      "seed": "item.moonmint_seeds",
+      "days": 4,
+      "seasons": [
+        "season.autumn",
+        "season.winter",
+        "season.spring",
+        "season.summer"
+      ],
+      "water_every": 2,
+      "harvest": {
+        "item": "item.moonmint",
+        "min": 3,
+        "max": 5
+      }
+    }
+  ]
+}

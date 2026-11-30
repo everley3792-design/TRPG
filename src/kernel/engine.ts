@@ -35,6 +35,17 @@ export interface EngineDeps {
   mods?: { manager: ModManager; bundled: readonly RawPack[]; loaded: ModReport };
 }
 
+/**
+ * The world was rebuilt in 0.18.0 (docs/WORLD_BIBLE.md): saves made before that hold
+ * a different world and are refused with a clear reason instead of loading broken.
+ */
+export const WORLD_ERA = '0.18.0';
+export function isLegacyWorld(version: string): boolean {
+  const a = version.split(/[.-]/).map((x) => parseInt(x, 10) || 0), b = WORLD_ERA.split('.').map(Number);
+  for (let i = 0; i < 3; i++) if ((a[i] ?? 0) !== b[i]) return (a[i] ?? 0) < b[i]!;
+  return false;
+}
+
 /** What a save needs that the current content may not provide. */
 export interface SaveCompat {
   /** Packs the save was made with that are not loaded now (installed: present but off or failing). */
@@ -43,6 +54,8 @@ export interface SaveCompat {
   changed: { id: string; from: string; to: string }[];
   /** Packs loaded now that the save has never seen. */
   added: { id: string; version: string }[];
+  /** Made in the old world (before WORLD_ERA): cannot be loaded. */
+  legacy: boolean;
 }
 
 export interface InspectView {
@@ -162,6 +175,7 @@ export class GameEngine {
   load(slot: string): Promise<LoadResult> {
     return this.serial(async () => {
       const loaded = await this.saves.load(slot);
+      if (isLegacyWorld(loaded.header.gameVersion)) throw new GameError('INCOMPATIBLE_SAVE', `This save (${loaded.header.gameVersion}) belongs to the old world, retired in ${WORLD_ERA}`, { legacy: true, gameVersion: loaded.header.gameVersion });
       const { session, report } = GameSession.open(this.sessionDeps(), loaded.payload);
       this.attach(session);
       this.currentSlot = slot.startsWith('auto_') || slot === 'quick' ? null : slot;
@@ -209,10 +223,10 @@ export class GameEngine {
   }
 
   listSaves(): Promise<(SlotSummary & { compat: SaveCompat | null })[]> {
-    return this.serial(async () => (await this.saves.list()).map((s) => ({ ...s, compat: s.header ? this.compat(s.header.content) : null })));
+    return this.serial(async () => (await this.saves.list()).map((s) => ({ ...s, compat: s.header ? { ...this.compat(s.header.content), legacy: isLegacyWorld(s.header.gameVersion) } : null })));
   }
 
-  private compat(saved: { pack_id: string; version: string; hash: string }[]): SaveCompat {
+  private compat(saved: { pack_id: string; version: string; hash: string }[]): Omit<SaveCompat, 'legacy'> {
     const now = new Map(this.deps.content.lock().map((p) => [p.pack_id, p]));
     const was = new Set(saved.map((p) => p.pack_id));
     const installed = new Set(this.deps.mods?.manager.installed().map((r) => (r.manifest as { mod_id: string }).mod_id) ?? []);

@@ -1,0 +1,118 @@
+{
+  "type": "research",
+  "definitions": [
+    {
+      "id": "research.campus_myths",
+      "name_key": "research.campus_myths.name",
+      "description_key": "research.campus_myths.desc",
+      "skill": "skill.investigation",
+      "level": 0,
+      "hours": 8,
+      "location_tags": [
+        "study",
+        "archive"
+      ],
+      "check": {
+        "attribute": "int",
+        "dc": 11,
+        "label_key": "research.campus_myths.check"
+      },
+      "rewards": [
+        {
+          "experience": 60
+        },
+        {
+          "reputation": {
+            "faction": "faction.academy",
+            "delta": 3
+          }
+        }
+      ],
+      "completion_key": "research.campus_myths.done"
+    },
+    {
+      "id": "research.tide_patterns",
+      "name_key": "research.tide_patterns.name",
+      "description_key": "research.tide_patterns.desc",
+      "skill": "skill.research",
+      "level": 1,
+      "hours": 14,
+      "location_tags": [
+        "study"
+      ],
+      "check": {
+        "attribute": "int",
+        "dc": 13,
+        "label_key": "research.tide_patterns.check"
+      },
+      "rewards": [
+        {
+          "experience": 60
+        },
+        {
+          "reputation": {
+            "faction": "faction.academy",
+            "delta": 3
+          }
+        }
+      ],
+      "completion_key": "research.tide_patterns.done"
+    },
+    {
+      "id": "research.beast_census",
+      "name_key": "research.beast_census.name",
+      "description_key": "research.beast_census.desc",
+      "skill": "skill.animal_care",
+      "level": 0,
+      "hours": 10,
+      "location_tags": [
+        "garden"
+      ],
+      "check": {
+        "attribute": "wis",
+        "dc": 11,
+        "label_key": "research.beast_census.check"
+      },
+      "rewards": [
+        {
+          "experience": 60
+        },
+        {
+          "reputation": {
+            "faction": "faction.academy",
+            "delta": 3
+          }
+        }
+      ],
+      "completion_key": "research.beast_census.done"
+    },
+    {
+      "id": "research.engine_efficiency",
+      "name_key": "research.engine_efficiency.name",
+      "description_key": "research.engine_efficiency.desc",
+      "skill": "skill.crafting",
+      "level": 1,
+      "hours": 16,
+      "location_tags": [
+        "workbench"
+      ],
+      "check": {
+        "attribute": "int",
+        "dc": 14,
+        "label_key": "research.engine_efficiency.check"
+      },
+      "rewards": [
+        {
+          "experience": 60
+        },
+        {
+          "reputation": {
+            "faction": "faction.academy",
+            "delta": 3
+          }
+        }
+      ],
+      "completion_key": "research.engine_efficiency.done"
+    }
+  ]
+}

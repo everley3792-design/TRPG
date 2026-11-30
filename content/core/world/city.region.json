@@ -1,0 +1,104 @@
+{
+  "type": "region",
+  "definitions": [
+    {
+      "id": "region.campus",
+      "name_key": "region.campus.name",
+      "description_key": "region.campus.desc",
+      "map": {
+        "x": 50,
+        "y": 46
+      },
+      "climate": "climate.seamist_coast"
+    },
+    {
+      "id": "region.uni_district",
+      "name_key": "region.uni_district.name",
+      "description_key": "region.uni_district.desc",
+      "map": {
+        "x": 56,
+        "y": 52
+      },
+      "climate": "climate.seamist_coast"
+    },
+    {
+      "id": "region.old_port",
+      "name_key": "region.old_port.name",
+      "description_key": "region.old_port.desc",
+      "map": {
+        "x": 74,
+        "y": 62
+      },
+      "climate": "climate.seamist_coast"
+    },
+    {
+      "id": "region.central",
+      "name_key": "region.central.name",
+      "description_key": "region.central.desc",
+      "map": {
+        "x": 62,
+        "y": 36
+      },
+      "climate": "climate.seamist_coast"
+    },
+    {
+      "id": "region.rust_tooth",
+      "name_key": "region.rust_tooth.name",
+      "description_key": "region.rust_tooth.desc",
+      "map": {
+        "x": 80,
+        "y": 30
+      },
+      "climate": "climate.seamist_coast"
+    },
+    {
+      "id": "region.starlight",
+      "name_key": "region.starlight.name",
+      "description_key": "region.starlight.desc",
+      "map": {
+        "x": 40,
+        "y": 28
+      },
+      "climate": "climate.seamist_coast"
+    },
+    {
+      "id": "region.mirror_lake",
+      "name_key": "region.mirror_lake.name",
+      "description_key": "region.mirror_lake.desc",
+      "map": {
+        "x": 22,
+        "y": 62
+      },
+      "climate": "climate.seamist_coast"
+    },
+    {
+      "id": "region.mist_belt",
+      "name_key": "region.mist_belt.name",
+      "description_key": "region.mist_belt.desc",
+      "map": {
+        "x": 30,
+        "y": 12
+      },
+      "climate": "climate.mist_belt"
+    },
+    {
+      "id": "region.deep_ruins",
+      "name_key": "region.deep_ruins.name",
+      "description_key": "region.deep_ruins.desc",
+      "map": {
+        "x": 52,
+        "y": 80
+      }
+    },
+    {
+      "id": "region.rift_sea",
+      "name_key": "region.rift_sea.name",
+      "description_key": "region.rift_sea.desc",
+      "map": {
+        "x": 92,
+        "y": 82
+      },
+      "climate": "climate.seamist_coast"
+    }
+  ]
+}

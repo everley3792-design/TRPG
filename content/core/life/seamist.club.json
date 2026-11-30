@@ -1,0 +1,232 @@
+{
+  "type": "club",
+  "definitions": [
+    {
+      "id": "club.duelling",
+      "name_key": "club.duelling.name",
+      "description_key": "club.duelling.desc",
+      "location": "location.campus.duel_arena",
+      "meets": [
+        {
+          "weekday": "weekday.tue",
+          "from": 18,
+          "to": 20
+        },
+        {
+          "weekday": "weekday.thu",
+          "from": 18,
+          "to": 20
+        }
+      ],
+      "skill": "skill.swordsmanship",
+      "members": [
+        "npc.kyra_vance",
+        "npc.roderick_flint",
+        "npc.jay_huang"
+      ],
+      "dues": 300
+    },
+    {
+      "id": "club.baking",
+      "name_key": "club.baking.name",
+      "description_key": "club.baking.desc",
+      "location": "location.campus.alchemy_hall",
+      "meets": [
+        {
+          "weekday": "weekday.mon",
+          "from": 16,
+          "to": 19
+        },
+        {
+          "weekday": "weekday.fri",
+          "from": 16,
+          "to": 19
+        }
+      ],
+      "skill": "skill.cooking",
+      "members": [
+        "npc.nora_baker",
+        "npc.margaret_chen",
+        "npc.duoduo_bramble"
+      ],
+      "dues": 200
+    },
+    {
+      "id": "club.beast_care",
+      "name_key": "club.beast_care.name",
+      "description_key": "club.beast_care.desc",
+      "location": "location.campus.beast_park",
+      "meets": [
+        {
+          "weekday": "weekday.wed",
+          "from": 16,
+          "to": 18
+        }
+      ],
+      "skill": "skill.animal_care",
+      "members": [
+        "npc.duoduo_bramble"
+      ],
+      "dues": 100
+    },
+    {
+      "id": "club.indie_band",
+      "name_key": "club.indie_band.name",
+      "description_key": "club.indie_band.desc",
+      "location": "location.campus.student_center",
+      "meets": [
+        {
+          "weekday": "weekday.wed",
+          "from": 19,
+          "to": 22
+        },
+        {
+          "weekday": "weekday.sat",
+          "from": 15,
+          "to": 18
+        }
+      ],
+      "skill": "skill.performance",
+      "members": [
+        "npc.chloe_sterling",
+        "npc.lian_sylvaine"
+      ],
+      "dues": 250
+    },
+    {
+      "id": "club.art",
+      "name_key": "club.art.name",
+      "description_key": "club.art.desc",
+      "location": "location.campus.student_center",
+      "meets": [
+        {
+          "weekday": "weekday.tue",
+          "from": 17,
+          "to": 20
+        }
+      ],
+      "skill": "skill.performance",
+      "members": [
+        "npc.serena_vesper"
+      ],
+      "dues": 300
+    },
+    {
+      "id": "club.tabletop",
+      "name_key": "club.tabletop.name",
+      "description_key": "club.tabletop.desc",
+      "location": "location.campus.student_center",
+      "meets": [
+        {
+          "weekday": "weekday.fri",
+          "from": 19,
+          "to": 23
+        }
+      ],
+      "skill": "skill.insight",
+      "members": [
+        "npc.jay_huang",
+        "npc.mira_kovac"
+      ],
+      "dues": 100
+    },
+    {
+      "id": "club.urban_legends",
+      "name_key": "club.urban_legends.name",
+      "description_key": "club.urban_legends.desc",
+      "location": "location.campus.library",
+      "meets": [
+        {
+          "weekday": "weekday.thu",
+          "from": 19,
+          "to": 21
+        }
+      ],
+      "skill": "skill.investigation",
+      "members": [
+        "npc.elena_valentine",
+        "npc.gossip_eye",
+        "npc.vivian_hsu"
+      ],
+      "dues": 150
+    },
+    {
+      "id": "club.stargazing",
+      "name_key": "club.stargazing.name",
+      "description_key": "club.stargazing.desc",
+      "location": "location.campus.observatory",
+      "meets": [
+        {
+          "weekday": "weekday.sat",
+          "from": 20,
+          "to": 23
+        }
+      ],
+      "skill": "skill.navigation",
+      "members": [
+        "npc.charlotte_lin"
+      ],
+      "dues": 100
+    },
+    {
+      "id": "club.moto",
+      "name_key": "club.moto.name",
+      "description_key": "club.moto.desc",
+      "location": "location.campus.forge",
+      "meets": [
+        {
+          "weekday": "weekday.mon",
+          "from": 19,
+          "to": 22
+        }
+      ],
+      "skill": "skill.repair",
+      "members": [
+        "npc.kyra_vance"
+      ],
+      "dues": 400
+    },
+    {
+      "id": "club.gardening",
+      "name_key": "club.gardening.name",
+      "description_key": "club.gardening.desc",
+      "location": "location.campus.glasshouses",
+      "meets": [
+        {
+          "weekday": "weekday.sat",
+          "from": 9,
+          "to": 12
+        }
+      ],
+      "skill": "skill.farming",
+      "members": [
+        "npc.margaret_chen"
+      ],
+      "dues": 100
+    },
+    {
+      "id": "club.night_run",
+      "name_key": "club.night_run.name",
+      "description_key": "club.night_run.desc",
+      "location": "location.campus.track",
+      "meets": [
+        {
+          "weekday": "weekday.tue",
+          "from": 21,
+          "to": 23
+        },
+        {
+          "weekday": "weekday.thu",
+          "from": 21,
+          "to": 23
+        }
+      ],
+      "skill": "skill.survival",
+      "members": [
+        "npc.mira_kovac",
+        "npc.sofia_crawford"
+      ],
+      "dues": 0
+    }
+  ]
+}

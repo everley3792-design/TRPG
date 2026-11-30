@@ -1,0 +1,59 @@
+{
+  "type": "population",
+  "definitions": [
+    {
+      "id": "population.harbour_fish",
+      "name_key": "population.harbour_fish.name",
+      "region": "region.old_port",
+      "kind": "fish",
+      "capacity": 600,
+      "initial": 0.8,
+      "growth": 0.06
+    },
+    {
+      "id": "population.lake_fish",
+      "name_key": "population.lake_fish.name",
+      "region": "region.mirror_lake",
+      "kind": "fish",
+      "capacity": 500,
+      "initial": 0.8,
+      "growth": 0.06
+    },
+    {
+      "id": "population.campus_pond",
+      "name_key": "population.campus_pond.name",
+      "region": "region.campus",
+      "kind": "fish",
+      "capacity": 120,
+      "initial": 0.7,
+      "growth": 0.05
+    },
+    {
+      "id": "population.reef_life",
+      "name_key": "population.reef_life.name",
+      "region": "region.rift_sea",
+      "kind": "fish",
+      "capacity": 200,
+      "initial": 0.7,
+      "growth": 0.03
+    },
+    {
+      "id": "population.mist_herbs",
+      "name_key": "population.mist_herbs.name",
+      "region": "region.mist_belt",
+      "kind": "plant",
+      "capacity": 300,
+      "initial": 0.7,
+      "growth": 0.08
+    },
+    {
+      "id": "population.mist_wolves",
+      "name_key": "population.mist_wolves.name",
+      "region": "region.mist_belt",
+      "kind": "monster",
+      "capacity": 40,
+      "initial": 0.6,
+      "growth": 0.03
+    }
+  ]
+}

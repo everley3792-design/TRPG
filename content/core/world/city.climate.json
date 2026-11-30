@@ -1,0 +1,125 @@
+{
+  "type": "climate",
+  "definitions": [
+    {
+      "id": "climate.seamist_coast",
+      "name_key": "climate.seamist_coast.name",
+      "persistence": 0.6,
+      "seasons": {
+        "season.autumn": {
+          "temp_mean": 22,
+          "temp_range": 3,
+          "diurnal": 5,
+          "weather": {
+            "weather.clear": 28,
+            "weather.overcast": 28,
+            "weather.sea_fog": 18,
+            "weather.rain": 20,
+            "weather.storm": 4,
+            "weather.aether_glimmer": 2
+          }
+        },
+        "season.winter": {
+          "temp_mean": 11,
+          "temp_range": 3,
+          "diurnal": 4,
+          "weather": {
+            "weather.clear": 18,
+            "weather.overcast": 34,
+            "weather.sea_fog": 26,
+            "weather.rain": 17,
+            "weather.storm": 1,
+            "weather.snow": 2,
+            "weather.aether_glimmer": 2
+          }
+        },
+        "season.spring": {
+          "temp_mean": 18,
+          "temp_range": 3,
+          "diurnal": 5,
+          "weather": {
+            "weather.clear": 22,
+            "weather.overcast": 28,
+            "weather.sea_fog": 24,
+            "weather.rain": 23,
+            "weather.storm": 1,
+            "weather.aether_glimmer": 2
+          }
+        },
+        "season.summer": {
+          "temp_mean": 29,
+          "temp_range": 2,
+          "diurnal": 5,
+          "weather": {
+            "weather.clear": 40,
+            "weather.overcast": 20,
+            "weather.sea_fog": 6,
+            "weather.rain": 18,
+            "weather.storm": 14,
+            "weather.aether_glimmer": 2
+          }
+        }
+      }
+    },
+    {
+      "id": "climate.mist_belt",
+      "name_key": "climate.mist_belt.name",
+      "persistence": 0.6,
+      "seasons": {
+        "season.autumn": {
+          "temp_mean": 20,
+          "temp_range": 3,
+          "diurnal": 5,
+          "weather": {
+            "weather.clear": 28,
+            "weather.overcast": 28,
+            "weather.sea_fog": 30,
+            "weather.rain": 20,
+            "weather.storm": 4,
+            "weather.aether_glimmer": 4
+          }
+        },
+        "season.winter": {
+          "temp_mean": 9,
+          "temp_range": 3,
+          "diurnal": 4,
+          "weather": {
+            "weather.clear": 18,
+            "weather.overcast": 34,
+            "weather.sea_fog": 38,
+            "weather.rain": 17,
+            "weather.storm": 1,
+            "weather.snow": 2,
+            "weather.aether_glimmer": 4
+          }
+        },
+        "season.spring": {
+          "temp_mean": 16,
+          "temp_range": 3,
+          "diurnal": 5,
+          "weather": {
+            "weather.clear": 22,
+            "weather.overcast": 28,
+            "weather.sea_fog": 36,
+            "weather.rain": 23,
+            "weather.storm": 1,
+            "weather.aether_glimmer": 4
+          }
+        },
+        "season.summer": {
+          "temp_mean": 27,
+          "temp_range": 2,
+          "diurnal": 5,
+          "weather": {
+            "weather.clear": 40,
+            "weather.overcast": 20,
+            "weather.sea_fog": 18,
+            "weather.rain": 18,
+            "weather.storm": 14,
+            "weather.aether_glimmer": 4
+          }
+        }
+      }
+    }
+  ]
+}

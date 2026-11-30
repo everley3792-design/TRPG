@@ -1,0 +1,298 @@
+{
+  "type": "enemy",
+  "definitions": [
+    {
+      "id": "enemy.training_construct",
+      "name_key": "enemy.training_construct.name",
+      "description_key": "enemy.training_construct.desc",
+      "creature_type": "construct",
+      "level": 1,
+      "hp": 12,
+      "ac": 11,
+      "initiative": 0,
+      "attacks": [
+        {
+          "id": "attack.training_construct.fist",
+          "name_key": "attack.training_construct.fist",
+          "to_hit": 2,
+          "damage": "1d4",
+          "damage_type": "bludgeoning"
+        }
+      ],
+      "resistances": {},
+      "temperament": "relentless",
+      "experience": 40
+    },
+    {
+      "id": "enemy.alley_thug",
+      "name_key": "enemy.alley_thug.name",
+      "description_key": "enemy.alley_thug.desc",
+      "creature_type": "humanoid",
+      "level": 1,
+      "hp": 11,
+      "ac": 12,
+      "initiative": 1,
+      "attacks": [
+        {
+          "id": "attack.alley_thug.knuckles",
+          "name_key": "attack.alley_thug.knuckles",
+          "to_hit": 3,
+          "damage": "1d4+1",
+          "damage_type": "bludgeoning"
+        }
+      ],
+      "resistances": {},
+      "temperament": "cowardly",
+      "experience": 50,
+      "loot": [
+        {
+          "item": "item.rust_scrap",
+          "chance": 0.3
+        }
+      ]
+    },
+    {
+      "id": "enemy.mist_wolf",
+      "name_key": "enemy.mist_wolf.name",
+      "description_key": "enemy.mist_wolf.desc",
+      "creature_type": "beast",
+      "level": 2,
+      "hp": 16,
+      "ac": 12,
+      "initiative": 2,
+      "attacks": [
+        {
+          "id": "attack.mist_wolf.bite",
+          "name_key": "attack.mist_wolf.bite",
+          "to_hit": 4,
+          "damage": "1d6+1",
+          "damage_type": "piercing",
+          "applies": {
+            "condition": "condition.bleeding",
+            "chance": 0.2
+          }
+        }
+      ],
+      "resistances": {},
+      "temperament": "aggressive",
+      "experience": 90,
+      "loot": [
+        {
+          "item": "item.beast_feather",
+          "chance": 0.1
+        }
+      ]
+    },
+    {
+      "id": "enemy.rift_leech",
+      "name_key": "enemy.rift_leech.name",
+      "description_key": "enemy.rift_leech.desc",
+      "creature_type": "beast",
+      "level": 2,
+      "hp": 14,
+      "ac": 11,
+      "initiative": 1,
+      "attacks": [
+        {
+          "id": "attack.rift_leech.latch",
+          "name_key": "attack.rift_leech.latch",
+          "to_hit": 4,
+          "damage": "1d6",
+          "damage_type": "necrotic",
+          "applies": {
+            "condition": "condition.weakness",
+            "chance": 0.25
+          }
+        }
+      ],
+      "resistances": {},
+      "temperament": "aggressive",
+      "experience": 80,
+      "loot": [
+        {
+          "item": "item.aether_shard",
+          "chance": 0.3
+        }
+      ]
+    },
+    {
+      "id": "enemy.drain_lurker",
+      "name_key": "enemy.drain_lurker.name",
+      "description_key": "enemy.drain_lurker.desc",
+      "creature_type": "beast",
+      "level": 3,
+      "hp": 22,
+      "ac": 12,
+      "initiative": 2,
+      "attacks": [
+        {
+          "id": "attack.drain_lurker.claws",
+          "name_key": "attack.drain_lurker.claws",
+          "to_hit": 5,
+          "damage": "1d8+1",
+          "damage_type": "slashing"
+        }
+      ],
+      "resistances": {},
+      "temperament": "aggressive",
+      "experience": 140,
+      "loot": [
+        {
+          "item": "item.rust_scrap",
+          "chance": 0.5
+        }
+      ]
+    },
+    {
+      "id": "enemy.bell_wraith",
+      "name_key": "enemy.bell_wraith.name",
+      "description_key": "enemy.bell_wraith.desc",
+      "creature_type": "spirit",
+      "level": 3,
+      "hp": 18,
+      "ac": 13,
+      "initiative": 3,
+      "attacks": [
+        {
+          "id": "attack.bell_wraith.toll",
+          "name_key": "attack.bell_wraith.toll",
+          "to_hit": 5,
+          "damage": "1d8",
+          "damage_type": "psychic",
+          "applies": {
+            "condition": "condition.fear",
+            "chance": 0.25
+          }
+        }
+      ],
+      "resistances": {
+        "piercing": 0.5,
+        "slashing": 0.5,
+        "bludgeoning": 0.5
+      },
+      "temperament": "relentless",
+      "experience": 160,
+      "loot": [
+        {
+          "item": "item.aether_shard",
+          "chance": 0.6
+        }
+      ]
+    },
+    {
+      "id": "enemy.cultist",
+      "name_key": "enemy.cultist.name",
+      "description_key": "enemy.cultist.desc",
+      "creature_type": "humanoid",
+      "level": 3,
+      "hp": 20,
+      "ac": 12,
+      "initiative": 1,
+      "attacks": [
+        {
+          "id": "attack.cultist.dagger",
+          "name_key": "attack.cultist.dagger",
+          "to_hit": 4,
+          "damage": "1d4+2",
+          "damage_type": "piercing"
+        },
+        {
+          "id": "attack.cultist.hex",
+          "name_key": "attack.cultist.hex",
+          "to_hit": 4,
+          "damage": "1d6",
+          "damage_type": "psychic",
+          "applies": {
+            "condition": "condition.curse",
+            "chance": 0.2
+          }
+        }
+      ],
+      "resistances": {},
+      "temperament": "relentless",
+      "experience": 150
+    },
+    {
+      "id": "enemy.rogue_construct",
+      "name_key": "enemy.rogue_construct.name",
+      "description_key": "enemy.rogue_construct.desc",
+      "creature_type": "construct",
+      "level": 4,
+      "hp": 30,
+      "ac": 14,
+      "initiative": 0,
+      "attacks": [
+        {
+          "id": "attack.rogue_construct.press",
+          "name_key": "attack.rogue_construct.press",
+          "to_hit": 5,
+          "damage": "1d10+2",
+          "damage_type": "bludgeoning"
+        },
+        {
+          "id": "attack.rogue_construct.arc",
+          "name_key": "attack.rogue_construct.arc",
+          "to_hit": 4,
+          "damage": "1d8",
+          "damage_type": "lightning",
+          "applies": {
+            "condition": "condition.paralysis",
+            "chance": 0.15
+          }
+        }
+      ],
+      "resistances": {
+        "poison": 0
+      },
+      "temperament": "relentless",
+      "experience": 260,
+      "loot": [
+        {
+          "item": "item.engine_part",
+          "chance": 0.8
+        }
+      ]
+    },
+    {
+      "id": "enemy.deep_sentinel",
+      "name_key": "enemy.deep_sentinel.name",
+      "description_key": "enemy.deep_sentinel.desc",
+      "creature_type": "construct",
+      "level": 5,
+      "hp": 40,
+      "ac": 15,
+      "initiative": 1,
+      "attacks": [
+        {
+          "id": "attack.deep_sentinel.halberd",
+          "name_key": "attack.deep_sentinel.halberd",
+          "to_hit": 6,
+          "damage": "1d10+2",
+          "damage_type": "slashing"
+        },
+        {
+          "id": "attack.deep_sentinel.peal",
+          "name_key": "attack.deep_sentinel.peal",
+          "to_hit": 5,
+          "damage": "2d6",
+          "damage_type": "thunder",
+          "applies": {
+            "condition": "condition.fear",
+            "chance": 0.3
+          }
+        }
+      ],
+      "resistances": {
+        "piercing": 0.5
+      },
+      "temperament": "relentless",
+      "experience": 420,
+      "loot": [
+        {
+          "item": "item.aether_shard",
+          "chance": 1.0
+        }
+      ]
+    }
+  ]
+}

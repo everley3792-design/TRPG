@@ -1,0 +1,136 @@
+{
+  "type": "topic",
+  "definitions": [
+    {
+      "id": "topic.magic",
+      "name_key": "topic.magic.name",
+      "place_tags": [
+        "aether",
+        "classes"
+      ]
+    },
+    {
+      "id": "topic.studies",
+      "name_key": "topic.studies.name",
+      "place_tags": [
+        "study",
+        "classes"
+      ]
+    },
+    {
+      "id": "topic.gossip",
+      "name_key": "topic.gossip.name",
+      "place_tags": [
+        "gathering",
+        "social"
+      ]
+    },
+    {
+      "id": "topic.food",
+      "name_key": "topic.food.name",
+      "place_tags": [
+        "food"
+      ]
+    },
+    {
+      "id": "topic.music",
+      "name_key": "topic.music.name",
+      "place_tags": [
+        "tavern"
+      ]
+    },
+    {
+      "id": "topic.art",
+      "name_key": "topic.art.name",
+      "place_tags": [
+        "gathering"
+      ]
+    },
+    {
+      "id": "topic.machines",
+      "name_key": "topic.machines.name",
+      "place_tags": [
+        "workbench"
+      ]
+    },
+    {
+      "id": "topic.beasts",
+      "name_key": "topic.beasts.name",
+      "place_tags": [
+        "garden",
+        "forest"
+      ]
+    },
+    {
+      "id": "topic.nature",
+      "name_key": "topic.nature.name",
+      "place_tags": [
+        "garden",
+        "plants"
+      ]
+    },
+    {
+      "id": "topic.money",
+      "name_key": "topic.money.name",
+      "place_tags": [
+        "shops"
+      ]
+    },
+    {
+      "id": "topic.faith",
+      "name_key": "topic.faith.name",
+      "place_tags": [
+        "shrine"
+      ]
+    },
+    {
+      "id": "topic.legends",
+      "name_key": "topic.legends.name",
+      "place_tags": [
+        "archive"
+      ]
+    },
+    {
+      "id": "topic.city",
+      "name_key": "topic.city.name",
+      "place_tags": [
+        "office"
+      ]
+    },
+    {
+      "id": "topic.fighting",
+      "name_key": "topic.fighting.name",
+      "place_tags": [
+        "training"
+      ]
+    },
+    {
+      "id": "topic.stars",
+      "name_key": "topic.stars.name",
+      "place_tags": [
+        "stargaze"
+      ]
+    },
+    {
+      "id": "topic.games",
+      "name_key": "topic.games.name",
+      "place_tags": [
+        "social"
+      ]
+    },
+    {
+      "id": "topic.rift",
+      "name_key": "topic.rift.name",
+      "place_tags": [
+        "aether"
+      ]
+    },
+    {
+      "id": "topic.sea",
+      "name_key": "topic.sea.name",
+      "place_tags": [
+        "fishing"
+      ]
+    }
+  ]
+}

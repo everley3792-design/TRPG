@@ -12,7 +12,7 @@ export const GAME_VERSION = '0.17.0';
 let sqlPromise: Promise<SqlJsStatic> | null = null;
 export const getSQL = () => (sqlPromise ??= initSqlJs());
 
-export const SETUP: NewGameSetup = { seed: 'test-seed', presetId: 'world_preset.aetherion_first_term', rules: {} };
+export const SETUP: NewGameSetup = { seed: 'test-seed', presetId: 'world_preset.seamist_first_term', rules: {} };
 
 /** A pack used only by tests: declares flags owned by the `probe` test module. */
 export const testPack: RawPack = {

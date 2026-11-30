@@ -28,6 +28,8 @@ import { useServices } from '../kernel-context';
 import { reducedMotion } from '../settings';
 import { LifePanel } from './life-panel';
 
+const MODE_ICON: Record<string, 'location' | 'map' | 'clock' | 'sparkle'> = { walk: 'location', metro: 'clock', bus: 'clock', boat: 'sparkle' };
+
 type RouteInfo = { ok: true; minutes: number; hops: { to: string }[] } | { ok: false; reason: string };
 interface Pending { to: string; name: string; route: RouteInfo }
 
@@ -237,9 +239,15 @@ export function LocationScreen(props: { initial: SessionSnapshot; onCombat: () =
               {here.exits.map((e) => {
                 const other = map && !map.nodes.some((n) => n.id === e.to) ? map.links.find((l) => l.to === e.to)?.region : undefined;
                 return (
-                  <button key={e.to} class="btn exit" disabled={busy} onClick={() => go(e.to)}>
-                    <span>{t(e.name_key)}{other && <span class="faint"> {t('ui.world.leads_to', { region: regionName(other) })}</span>}</span>
-                    <span class="hint">{t('ui.world.walk', { minutes: e.minutes })}{e.minutes > e.baseMinutes && <span class="slowed"> · {t('ui.weather.slowed')}</span>}</span>
+                  <button key={e.to} class={`btn exit mode-${e.mode}`} disabled={busy || !e.open || (e.fare > 0 && money < e.fare)} onClick={() => go(e.to)}>
+                    <span class="between"><Icon name={MODE_ICON[e.mode] ?? 'location'} size={16} />{t(e.name_key)}{other && <span class="faint"> {t('ui.world.leads_to', { region: regionName(other) })}</span>}</span>
+                    <span class="hint">
+                      {!e.open ? t('ui.world.closed')
+                        : e.mode === 'walk' ? t('ui.world.walk', { minutes: e.minutes })
+                          : t('ui.world.ride', { mode: t(`ui.world.mode.${e.mode}`), minutes: e.minutes })}
+                      {e.open && e.fare > 0 && ` · ${formatMoney(t, currencies, e.fare)}`}
+                      {e.minutes > e.baseMinutes && <span class="slowed"> · {t('ui.weather.slowed')}</span>}
+                    </span>
                   </button>
                 );
               })}
@@ -357,7 +365,7 @@ export function LocationScreen(props: { initial: SessionSnapshot; onCombat: () =
           <Confirm
             text={<>
               <strong>{pending.name}</strong><br />
-              <span class="muted">{t('ui.world.walk', { minutes: pending.route.minutes })}{pending.route.hops.length > 1 ? ` · ${t('ui.world.travel_via', { via: pending.route.hops.slice(0, -1).map((h) => nameOf(t, map, here, h.to)).join(t('ui.common.list_sep')) })}` : ''}</span>
+              <span class="muted">{t('ui.world.trip', { minutes: pending.route.minutes })}{pending.route.hops.length > 1 ? ` · ${t('ui.world.travel_via', { via: pending.route.hops.slice(0, -1).map((h) => nameOf(t, map, here, h.to)).join(t('ui.common.list_sep')) })}` : ''}</span>
             </>}
             onNo={() => setPending(null)} onYes={() => go(pending.to)} />
         ) : (
@@ -378,7 +386,8 @@ function nameOf(t: Translate, map: MapView | null, here: HereView | null, id: st
 /** Region map: known places as nodes, travel edges as lines, links out of the region as dashed stubs. */
 function RegionMap({ map, regions, t, onPick }: { map: MapView; regions: RegionDef[]; t: Translate; onPick: (id: string) => void }) {
   const pos = useMemo(() => new Map(map.nodes.map((n) => [n.id, n.map])), [map]);
-  const stubs = map.links.map((l) => {
+  const seen = new Set<string>();
+  const stubs = map.links.filter((l) => !seen.has(l.region) && !!seen.add(l.region)).map((l) => {
     const from = pos.get(l.from)!;
     const target = regions.find((r) => r.id === l.region);
     let dx = (target?.map.x ?? map.region.map.x) - map.region.map.x;

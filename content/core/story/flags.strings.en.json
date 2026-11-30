@@ -1,0 +1,17 @@
+{
+  "type": "strings",
+  "definitions": [
+    {
+      "id": "strings.story.flags.en",
+      "locale": "en",
+      "strings": {
+        "chronicle.fy.thirteenth_bell": "At the opening ceremony the bell rang thirteen times. Fog rose from beneath the square and a first-year vanished in it. The university called it a pipe test.",
+        "chronicle.fy.zipper": "In the fog you caught Jay's sleeve, and something took it back. All you kept was a cold zip pull.",
+        "chronicle.main.shadow": "For one second you saw Jay's shadow lift something like a bell's tongue.",
+        "chronicle.main.charlotte_knows": "Charlotte knows something is wrong too. She says she is looking into it.",
+        "chronicle.main.bell_keepers": "Elena says the Valentines were bell-keepers: the ones who made sure the drowned bell never rang.",
+        "chronicle.main.chapter_one": "End of chapter one. The clock tower runs two minutes fast, because it is waiting."
+      }
+    }
+  ]
+}

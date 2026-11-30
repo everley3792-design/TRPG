@@ -2,6 +2,66 @@
  "type": "quest",
  "definitions": [
   {
+   "id": "quest.main.thirteenth_bell",
+   "stages": [
+    {
+     "id": "rumor",
+     "journal_key": "quest.main.thirteenth_bell.rumor",
+     "objectives": [
+      {
+       "id": "jay",
+       "text_key": "quest.main.thirteenth_bell.o.jay",
+       "condition": {
+        "seen": "dialogue.main.jay_returned"
+       }
+      }
+     ]
+    },
+    {
+     "id": "stacks",
+     "journal_key": "quest.main.thirteenth_bell.stacks",
+     "objectives": [
+      {
+       "id": "agnes",
+       "text_key": "quest.main.thirteenth_bell.o.agnes",
+       "condition": {
+        "seen": "dialogue.main.agnes_first"
+       }
+      }
+     ]
+    },
+    {
+     "id": "legends",
+     "journal_key": "quest.main.thirteenth_bell.legends",
+     "objectives": [
+      {
+       "id": "elena",
+       "text_key": "quest.main.thirteenth_bell.o.elena",
+       "condition": {
+        "seen": "dialogue.main.elena_first"
+       }
+      }
+     ]
+    }
+   ],
+   "name_key": "quest.main.thirteenth_bell.name",
+   "summary_key": "quest.main.thirteenth_bell.summary",
+   "giver": "npc.agnes_moreau",
+   "category": "main",
+   "completion_key": "quest.main.thirteenth_bell.done",
+   "on_complete": [
+    {
+     "experience": 120
+    },
+    {
+     "reputation": {
+      "faction": "faction.academy",
+      "delta": 2
+     }
+    }
+   ]
+  },
+  {
    "id": "quest.fy.welcome",
    "stages": [
     {
@@ -9,8 +69,8 @@
      "journal_key": "quest.fy.welcome.ceremony",
      "objectives": [
       {
-       "id": "hall",
-       "text_key": "quest.fy.welcome.o.hall",
+       "id": "square",
+       "text_key": "quest.fy.welcome.o.square",
        "condition": {
         "any": [
          {
@@ -25,14 +85,14 @@
      ]
     },
     {
-     "id": "room",
-     "journal_key": "quest.fy.welcome.room",
+     "id": "dorm",
+     "journal_key": "quest.fy.welcome.dorm",
      "objectives": [
       {
        "id": "room",
        "text_key": "quest.fy.welcome.o.room",
        "condition": {
-        "seen": "dialogue.fy.roommate"
+        "seen": "dialogue.fy.dorm"
        }
       }
      ]
@@ -48,7 +108,7 @@
         "any": [
          {
           "course": {
-           "id": "course.arcane_foundations",
+           "id": "course.aether_basics",
            "status": [
             "enrolled",
             "passed"
@@ -57,7 +117,7 @@
          },
          {
           "course": {
-           "id": "course.elemental_principles",
+           "id": "course.confluence_history",
            "status": [
             "enrolled",
             "passed"
@@ -66,7 +126,7 @@
          },
          {
           "course": {
-           "id": "course.runes_and_wards",
+           "id": "course.uni_writing",
            "status": [
             "enrolled",
             "passed"
@@ -75,7 +135,7 @@
          },
          {
           "course": {
-           "id": "course.healing_arts",
+           "id": "course.evocation_intro",
            "status": [
             "enrolled",
             "passed"
@@ -84,25 +144,7 @@
          },
          {
           "course": {
-           "id": "course.history_mended_sky",
-           "status": [
-            "enrolled",
-            "passed"
-           ]
-          }
-         },
-         {
-          "course": {
-           "id": "course.linguistics",
-           "status": [
-            "enrolled",
-            "passed"
-           ]
-          }
-         },
-         {
-          "course": {
-           "id": "course.magical_biology",
+           "id": "course.soul_intro",
            "status": [
             "enrolled",
             "passed"
@@ -120,7 +162,43 @@
          },
          {
           "course": {
-           "id": "course.wardcraft_drill",
+           "id": "course.illusion_intro",
+           "status": [
+            "enrolled",
+            "passed"
+           ]
+          }
+         },
+         {
+          "course": {
+           "id": "course.divination_intro",
+           "status": [
+            "enrolled",
+            "passed"
+           ]
+          }
+         },
+         {
+          "course": {
+           "id": "course.artifice_intro",
+           "status": [
+            "enrolled",
+            "passed"
+           ]
+          }
+         },
+         {
+          "course": {
+           "id": "course.beasts_intro",
+           "status": [
+            "enrolled",
+            "passed"
+           ]
+          }
+         },
+         {
+          "course": {
+           "id": "course.combat_practicum",
            "status": [
             "enrolled",
             "passed"
@@ -135,15 +213,15 @@
    ],
    "name_key": "quest.fy.welcome.name",
    "summary_key": "quest.fy.welcome.summary",
-   "giver": "npc.ysolde_varrick",
+   "giver": "npc.charlotte_lin",
    "category": "main",
    "completion_key": "quest.fy.welcome.done",
    "on_complete": [
     {
-     "experience": 30
+     "experience": 40
     },
     {
-     "stress": -6
+     "stress": -5
     }
    ]
   }

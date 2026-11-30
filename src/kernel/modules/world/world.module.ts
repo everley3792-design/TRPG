@@ -24,18 +24,18 @@
  * and the traveller's position is correct at every intermediate minute.
  */
 import { z } from 'zod';
-import type { LocationDef, RegionDef } from '../../content/schema';
+import type { LocationDef, RegionDef, TravelMode } from '../../content/schema';
 import { GameError } from '../../core/errors';
 import type { SqlDb } from '../../data/sql';
 import type { CommandContext, GameModule, QueryContext } from '../../runtime';
-import { graphFor, type Route } from './graph';
+import { graphFor, type Edge, type Route } from './graph';
 
 export const PLAYER = 'player';
 /** Longest single clock step travel will request; long journeys are split. */
 const TRAVEL_CHUNK_MINUTES = 24 * 60;
 const ENTITY_ID = /^[a-z][a-z0-9_.:-]{0,95}$/;
 
-export interface Exit { to: string; minutes: number; baseMinutes: number; mode: 'walk'; name_key: string; kind: LocationDef['kind'] }
+export interface Exit { to: string; minutes: number; baseMinutes: number; mode: TravelMode; fare: number; open: boolean; name_key: string; kind: LocationDef['kind'] }
 export interface HereView {
   location: LocationDef;
   region: RegionDef;
@@ -82,7 +82,8 @@ function recordVisit(ctx: CommandContext, entity: string, location: string, at =
  * weather module is installed. Route *choice* uses base times so it stays
  * stable; the cost the traveller pays uses these.
  */
-function legMinutes(ctx: QueryContext, from: string, to: string, base: number, entity?: string): number {
+function legMinutes(ctx: QueryContext, from: string, to: string, base: number, entity?: string, mode: TravelMode = 'walk'): number {
+  if (mode !== 'walk') return base; // trains, buses and boats keep their timetable whatever the weather or the pack
   let m = ctx.hasQuery('weather.leg_multiplier') ? ctx.query<number>('weather.leg_multiplier', { from, to }) : 1;
   if (entity) {
     // A heavy pack or a debilitating condition slows the traveller on every leg.
@@ -96,8 +97,19 @@ type PlannedRoute = { hops: (Route['hops'][number] & { base: number })[]; minute
 
 function withWeather(ctx: QueryContext, from: string, route: Route, entity?: string): PlannedRoute {
   let at = from;
-  const hops = route.hops.map((h) => { const m = legMinutes(ctx, at, h.to, h.minutes, entity); at = h.to; return { ...h, minutes: m, base: h.minutes }; });
+  const hops = route.hops.map((h) => { const m = legMinutes(ctx, at, h.to, h.minutes, entity, h.mode); at = h.to; return { ...h, minutes: m, base: h.minutes }; });
   return { hops, minutes: hops.reduce((n, h) => n + h.minutes, 0), baseMinutes: route.minutes };
+}
+
+const fareOf = (r: Route) => r.hops.reduce((n, h) => n + h.fare, 0);
+
+/** Whether a transit leg runs at the current hour (legs without a timetable always do). */
+function serviceOpen(ctx: QueryContext, e: Edge): boolean {
+  if (!e.service) return true;
+  const now = ctx.query<{ hour: number; minute: number }>('clock.now');
+  const h = now.hour + now.minute / 60;
+  const [a, b] = e.service;
+  return a <= b ? h >= a && h < b : h >= a || h < b;
 }
 
 function planRoute(ctx: QueryContext, entity: string, to: string): { from: string; route: PlannedRoute } | string {
@@ -106,7 +118,13 @@ function planRoute(ctx: QueryContext, entity: string, to: string): { from: strin
   if (!ctx.content.get('location', to)) return `Unknown location "${to}"`;
   if (pos.location_id === to) return 'Already there';
   if (!knows(ctx, entity, to)) return 'That place is not known';
-  const route = graphFor(ctx.content).route(pos.location_id, to, (id) => knows(ctx, entity, id));
+  const graph = graphFor(ctx.content);
+  const passable = (id: string) => knows(ctx, entity, id);
+  let route = graph.route(pos.location_id, to, passable, (e) => serviceOpen(ctx, e));
+  // The player pays fares: if the fastest way costs more than they have, walk instead.
+  if (route && entity === PLAYER && fareOf(route) > 0 && ctx.hasQuery('inventory.money') && ctx.query<number>('inventory.money', { entity }) < fareOf(route)) {
+    route = graph.route(pos.location_id, to, passable, (e) => serviceOpen(ctx, e) && e.fare === 0);
+  }
   return route ? { from: pos.location_id, route: withWeather(ctx, pos.location_id, route, entity) } : 'No known route leads there';
 }
 
@@ -143,7 +161,7 @@ export const worldModule: GameModule = {
       const visits = ctx.db.get<{ visit_count: number }>('SELECT visit_count FROM location_knowledge WHERE entity_id = ? AND location_id = ?', [entity, here.id]);
       const exits = graphFor(api.content).edges(here.id)
         .filter((e) => knows(ctx, entity, e.to))
-        .map((e) => { const d = loc(e.to); return { to: e.to, minutes: legMinutes(ctx, here.id, e.to, e.minutes, entity), baseMinutes: e.minutes, mode: e.mode, name_key: d.name_key, kind: d.kind }; });
+        .map((e) => { const d = loc(e.to); return { to: e.to, minutes: legMinutes(ctx, here.id, e.to, e.minutes, entity, e.mode), baseMinutes: e.minutes, mode: e.mode, fare: e.fare, open: serviceOpen(ctx, e), name_key: d.name_key, kind: d.kind }; });
       const occupants = ctx.db.all<{ entity_id: string }>('SELECT entity_id FROM entity_locations WHERE location_id = ? AND entity_id <> ? ORDER BY entity_id', [here.id, entity]).map((r) => r.entity_id);
       return { location: here, region: region(here.region), parent: here.parent ? loc(here.parent) : null, sinceMinute: p.since_minute, visitCount: visits?.visit_count ?? 0, exits, occupants };
     });
@@ -222,8 +240,9 @@ export const worldModule: GameModule = {
         let interrupted = false;
         for (const hop of plan.route.hops) {
           // Weather can change on the way: each leg's cost is fixed when it is walked.
-          const minutes = legMinutes(ctx, at, hop.to, hop.base, p.entity);
+          const minutes = legMinutes(ctx, at, hop.to, hop.base, p.entity, hop.mode);
           total += minutes;
+          if (hop.fare > 0 && p.entity === PLAYER && ctx.hasCommand('inventory.adjust_money')) ctx.dispatch('inventory.adjust_money', { entity: p.entity, delta: -hop.fare, reason: 'fare' });
           for (let left = minutes; left > 0; left -= TRAVEL_CHUNK_MINUTES) {
             ctx.dispatch('clock.advance', { minutes: Math.min(left, TRAVEL_CHUNK_MINUTES), reason: 'travel' });
           }

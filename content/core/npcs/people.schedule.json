@@ -1,0 +1,5027 @@
+{
+  "type": "schedule",
+  "definitions": [
+    {
+      "id": "schedule.charlotte_lin",
+      "blocks": [
+        {
+          "from": 1,
+          "to": 7,
+          "location": "home",
+          "activity": "activity.sleep"
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "location": "home",
+          "activity": "activity.npc.wash"
+        },
+        {
+          "from": 8,
+          "to": 9,
+          "location": "location.campus.cafeteria",
+          "activity": "activity.npc.meal",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 9,
+          "to": 12,
+          "location": "location.campus.observatory",
+          "activity": "activity.npc.study",
+          "days": [
+            "weekday.mon",
+            "weekday.wed",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 9,
+          "to": 12,
+          "location": "location.campus.lecture_hall",
+          "activity": "activity.npc.study",
+          "days": [
+            "weekday.tue",
+            "weekday.thu"
+          ]
+        },
+        {
+          "from": 12,
+          "to": 13,
+          "location": "location.campus.student_center",
+          "activity": "activity.npc.meal",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 13,
+          "to": 18,
+          "location": "location.campus.student_center",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 18,
+          "to": 19,
+          "location": "location.campus.cafeteria",
+          "activity": "activity.npc.meal",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 19,
+          "to": 23,
+          "location": "location.campus.library",
+          "activity": "activity.npc.study",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 23,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.rest",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 0,
+          "to": 1,
+          "location": "home",
+          "activity": "activity.rest",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 9,
+          "to": 11,
+          "location": "location.uni.latte",
+          "activity": "activity.npc.study",
+          "days": [
+            "weekday.sat",
+            "weekday.sun"
+          ]
+        },
+        {
+          "from": 11,
+          "to": 13,
+          "location": "location.uni.mistlamp_street",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.sat",
+            "weekday.sun"
+          ]
+        },
+        {
+          "from": 13,
+          "to": 19,
+          "location": "location.campus.observatory",
+          "activity": "activity.npc.study",
+          "days": [
+            "weekday.sat",
+            "weekday.sun"
+          ]
+        },
+        {
+          "from": 19,
+          "to": 20,
+          "location": "location.uni.calorie_buffet",
+          "activity": "activity.npc.meal",
+          "days": [
+            "weekday.sat",
+            "weekday.sun"
+          ]
+        },
+        {
+          "from": 20,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.sat",
+            "weekday.sun"
+          ]
+        },
+        {
+          "from": 0,
+          "to": 1,
+          "location": "home",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.sat",
+            "weekday.sun"
+          ]
+        }
+      ],
+      "default": {
+        "location": "home",
+        "activity": "activity.rest"
+      }
+    },
+    {
+      "id": "schedule.margaret_chen",
+      "blocks": [
+        {
+          "from": 0,
+          "to": 6,
+          "location": "home",
+          "activity": "activity.sleep"
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "location": "home",
+          "activity": "activity.npc.wash"
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "location": "home",
+          "activity": "activity.npc.meal"
+        },
+        {
+          "from": 8,
+          "to": 12,
+          "location": "location.campus.alchemy_hall",
+          "activity": "activity.npc.study",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 12,
+          "to": 13,
+          "location": "location.campus.cafeteria",
+          "activity": "activity.npc.meal",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 13,
+          "to": 17,
+          "location": "location.campus.alchemy_hall",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 17,
+          "to": 20,
+          "location": "location.campus.alchemy_hall",
+          "activity": "activity.npc.socialize",
+          "days": [
+            "weekday.mon",
+            "weekday.wed",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 17,
+          "to": 20,
+          "location": "location.campus.glasshouses",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.tue",
+            "weekday.thu"
+          ]
+        },
+        {
+          "from": 20,
+          "to": 21,
+          "location": "home",
+          "activity": "activity.npc.meal",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 21,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 8,
+          "to": 12,
+          "location": "location.lake.farm",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.sat",
+            "weekday.sun"
+          ]
+        },
+        {
+          "from": 12,
+          "to": 13,
+          "location": "location.lake.farm",
+          "activity": "activity.npc.meal",
+          "days": [
+            "weekday.sat",
+            "weekday.sun"
+          ]
+        },
+        {
+          "from": 13,
+          "to": 18,
+          "location": "home",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.sat",
+            "weekday.sun"
+          ]
+        },
+        {
+          "from": 18,
+          "to": 19,
+          "location": "home",
+          "activity": "activity.npc.meal",
+          "days": [
+            "weekday.sat",
+            "weekday.sun"
+          ]
+        },
+        {
+          "from": 19,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.sat",
+            "weekday.sun"
+          ]
+        }
+      ],
+      "default": {
+        "location": "home",
+        "activity": "activity.rest"
+      }
+    },
+    {
+      "id": "schedule.kyra_vance",
+      "blocks": [
+        {
+          "from": 1,
+          "to": 8,
+          "location": "home",
+          "activity": "activity.sleep"
+        },
+        {
+          "from": 8,
+          "to": 9,
+          "location": "home",
+          "activity": "activity.npc.wash"
+        },
+        {
+          "from": 9,
+          "to": 10,
+          "location": "location.campus.cafeteria",
+          "activity": "activity.npc.meal",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 10,
+          "to": 13,
+          "location": "location.campus.forge",
+          "activity": "activity.npc.study",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 13,
+          "to": 14,
+          "location": "location.uni.calorie_buffet",
+          "activity": "activity.npc.meal",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 14,
+          "to": 16,
+          "location": "location.campus.forge",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 16,
+          "to": 19,
+          "location": "location.campus.duel_arena",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 19,
+          "to": 20,
+          "location": "location.campus.cafeteria",
+          "activity": "activity.npc.meal",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 20,
+          "to": 24,
+          "location": "location.campus.forge",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.mon",
+            "weekday.wed",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 20,
+          "to": 24,
+          "location": "location.campus.track",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.tue",
+            "weekday.thu"
+          ]
+        },
+        {
+          "from": 0,
+          "to": 1,
+          "location": "home",
+          "activity": "activity.rest",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 10,
+          "to": 12,
+          "location": "location.uni.mistlamp_street",
+          "activity": "activity.npc.meal",
+          "days": [
+            "weekday.sat",
+            "weekday.sun"
+          ]
+        },
+        {
+          "from": 12,
+          "to": 18,
+          "location": "location.lake.road",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.sat",
+            "weekday.sun"
+          ]
+        },
+        {
+          "from": 18,
+          "to": 19,
+          "location": "location.port.silver_badge",
+          "activity": "activity.npc.meal",
+          "days": [
+            "weekday.sat",
+            "weekday.sun"
+          ]
+        },
+        {
+          "from": 19,
+          "to": 24,
+          "location": "location.port.livehouse",
+          "activity": "activity.npc.socialize",
+          "days": [
+            "weekday.sat",
+            "weekday.sun"
+          ]
+        },
+        {
+          "from": 0,
+          "to": 1,
+          "location": "location.port.livehouse",
+          "activity": "activity.npc.socialize",
+          "days": [
+            "weekday.sat",
+            "weekday.sun"
+          ]
+        }
+      ],
+      "default": {
+        "location": "home",
+        "activity": "activity.rest"
+      }
+    },
+    {
+      "id": "schedule.agnes_moreau",
+      "blocks": [
+        {
+          "from": 8,
+          "to": 15,
+          "location": "home",
+          "activity": "activity.sleep"
+        },
+        {
+          "from": 15,
+          "to": 16,
+          "location": "home",
+          "activity": "activity.npc.wash"
+        },
+        {
+          "from": 16,
+          "to": 17,
+          "location": "location.uni.latte",
+          "activity": "activity.npc.meal"
+        },
+        {
+          "from": 17,
+          "to": 19,
+          "location": "location.uni.mistlamp_street",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri",
+            "weekday.sat"
+          ]
+        },
+        {
+          "from": 19,
+          "to": 24,
+          "location": "location.campus.forbidden_stacks",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri",
+            "weekday.sat"
+          ]
+        },
+        {
+          "from": 0,
+          "to": 4,
+          "location": "location.campus.forbidden_stacks",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri",
+            "weekday.sat"
+          ]
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "location": "location.uni.moonlight_mart",
+          "activity": "activity.npc.meal",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri",
+            "weekday.sat"
+          ]
+        },
+        {
+          "from": 5,
+          "to": 8,
+          "location": "home",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri",
+            "weekday.sat"
+          ]
+        },
+        {
+          "from": 17,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.sun"
+          ]
+        },
+        {
+          "from": 0,
+          "to": 8,
+          "location": "home",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.sun"
+          ]
+        }
+      ],
+      "default": {
+        "location": "home",
+        "activity": "activity.sleep"
+      }
+    },
+    {
+      "id": "schedule.sofia_crawford",
+      "blocks": [
+        {
+          "from": 0,
+          "to": 5,
+          "location": "home",
+          "activity": "activity.sleep"
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "location": "location.campus.track",
+          "activity": "activity.npc.leisure"
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "location": "home",
+          "activity": "activity.npc.wash"
+        },
+        {
+          "from": 7,
+          "to": 12,
+          "location": "location.campus.beast_park",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.mon",
+            "weekday.wed",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 12,
+          "to": 13,
+          "location": "location.campus.cafeteria",
+          "activity": "activity.npc.meal",
+          "days": [
+            "weekday.mon",
+            "weekday.wed",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 13,
+          "to": 18,
+          "location": "location.campus.beast_park",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.mon",
+            "weekday.wed",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 7,
+          "to": 18,
+          "location": "location.mist.ranger_station",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.tue",
+            "weekday.thu"
+          ]
+        },
+        {
+          "from": 7,
+          "to": 16,
+          "location": "location.mist.conservation",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.sat"
+          ]
+        },
+        {
+          "from": 18,
+          "to": 19,
+          "location": "location.uni.calorie_buffet",
+          "activity": "activity.npc.meal",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 19,
+          "to": 22,
+          "location": "home",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 22,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.rest",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 16,
+          "to": 18,
+          "location": "location.port.silver_badge",
+          "activity": "activity.npc.meal",
+          "days": [
+            "weekday.sat"
+          ]
+        },
+        {
+          "from": 18,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.sat"
+          ]
+        },
+        {
+          "from": 7,
+          "to": 12,
+          "location": "location.mist.oak_camp",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.sun"
+          ]
+        },
+        {
+          "from": 12,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.sun"
+          ]
+        }
+      ],
+      "default": {
+        "location": "home",
+        "activity": "activity.rest"
+      }
+    },
+    {
+      "id": "schedule.serena_vesper",
+      "blocks": [
+        {
+          "from": 3,
+          "to": 10,
+          "location": "home",
+          "activity": "activity.sleep"
+        },
+        {
+          "from": 10,
+          "to": 11,
+          "location": "home",
+          "activity": "activity.npc.wash"
+        },
+        {
+          "from": 11,
+          "to": 12,
+          "location": "location.uni.latte",
+          "activity": "activity.npc.meal"
+        },
+        {
+          "from": 12,
+          "to": 17,
+          "location": "location.campus.lecture_hall",
+          "activity": "activity.npc.study",
+          "days": [
+            "weekday.tue",
+            "weekday.thu"
+          ]
+        },
+        {
+          "from": 12,
+          "to": 17,
+          "location": "location.campus.student_center",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.mon",
+            "weekday.wed",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 17,
+          "to": 19,
+          "location": "location.campus.student_center",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 19,
+          "to": 20,
+          "location": "location.port.silver_badge",
+          "activity": "activity.npc.meal",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 20,
+          "to": 24,
+          "location": "location.port.livehouse",
+          "activity": "activity.npc.socialize",
+          "days": [
+            "weekday.fri",
+            "weekday.sat"
+          ]
+        },
+        {
+          "from": 0,
+          "to": 3,
+          "location": "location.port.livehouse",
+          "activity": "activity.npc.socialize",
+          "days": [
+            "weekday.fri",
+            "weekday.sat"
+          ]
+        },
+        {
+          "from": 20,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.wed"
+          ]
+        },
+        {
+          "from": 0,
+          "to": 3,
+          "location": "home",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.wed"
+          ]
+        },
+        {
+          "from": 20,
+          "to": 24,
+          "location": "location.port.silver_badge",
+          "activity": "activity.npc.socialize",
+          "days": [
+            "weekday.mon"
+          ]
+        },
+        {
+          "from": 20,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.tue"
+          ]
+        },
+        {
+          "from": 20,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.thu"
+          ]
+        },
+        {
+          "from": 12,
+          "to": 19,
+          "location": "location.port.warehouse_row",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.sun"
+          ]
+        },
+        {
+          "from": 19,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.sun"
+          ]
+        }
+      ],
+      "default": {
+        "location": "home",
+        "activity": "activity.npc.leisure"
+      }
+    },
+    {
+      "id": "schedule.vivian_hsu",
+      "blocks": [
+        {
+          "from": 6,
+          "to": 13,
+          "location": "home",
+          "activity": "activity.sleep"
+        },
+        {
+          "from": 13,
+          "to": 14,
+          "location": "home",
+          "activity": "activity.npc.wash"
+        },
+        {
+          "from": 14,
+          "to": 15,
+          "location": "location.uni.moonlight_mart",
+          "activity": "activity.npc.meal",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 15,
+          "to": 18,
+          "location": "location.campus.soul_forensics",
+          "activity": "activity.npc.study",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 18,
+          "to": 21,
+          "location": "location.campus.library",
+          "activity": "activity.npc.study",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 21,
+          "to": 22,
+          "location": "location.uni.moonlight_mart",
+          "activity": "activity.npc.meal",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 22,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.mon",
+            "weekday.wed"
+          ]
+        },
+        {
+          "from": 22,
+          "to": 24,
+          "location": "location.campus.lakeside_walk",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.tue",
+            "weekday.thu"
+          ]
+        },
+        {
+          "from": 0,
+          "to": 6,
+          "location": "home",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 22,
+          "to": 24,
+          "location": "location.port.livehouse",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 14,
+          "to": 20,
+          "location": "home",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.sat",
+            "weekday.sun"
+          ]
+        },
+        {
+          "from": 20,
+          "to": 24,
+          "location": "location.uni.mistlamp_street",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.sat",
+            "weekday.sun"
+          ]
+        },
+        {
+          "from": 0,
+          "to": 6,
+          "location": "home",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.sat",
+            "weekday.sun"
+          ]
+        }
+      ],
+      "default": {
+        "location": "home",
+        "activity": "activity.rest"
+      }
+    },
+    {
+      "id": "schedule.evelyn_hart",
+      "blocks": [
+        {
+          "from": 1,
+          "to": 7,
+          "location": "home",
+          "activity": "activity.sleep"
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "location": "home",
+          "activity": "activity.npc.wash"
+        },
+        {
+          "from": 8,
+          "to": 9,
+          "location": "location.central.latte",
+          "activity": "activity.npc.meal",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 9,
+          "to": 12,
+          "location": "location.campus.lecture_hall",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.mon",
+            "weekday.wed",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 9,
+          "to": 12,
+          "location": "location.campus.student_center",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.tue",
+            "weekday.thu"
+          ]
+        },
+        {
+          "from": 12,
+          "to": 13,
+          "location": "location.campus.cafeteria",
+          "activity": "activity.npc.meal",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 13,
+          "to": 19,
+          "location": "location.campus.student_center",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 19,
+          "to": 20,
+          "location": "location.uni.moonlight_mart",
+          "activity": "activity.npc.meal",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 20,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 0,
+          "to": 1,
+          "location": "home",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 10,
+          "to": 14,
+          "location": "location.central.mall",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.sat"
+          ]
+        },
+        {
+          "from": 14,
+          "to": 18,
+          "location": "location.central.latte",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.sat"
+          ]
+        },
+        {
+          "from": 18,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.sat"
+          ]
+        },
+        {
+          "from": 10,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.rest",
+          "days": [
+            "weekday.sun"
+          ]
+        }
+      ],
+      "default": {
+        "location": "home",
+        "activity": "activity.rest"
+      }
+    },
+    {
+      "id": "schedule.nora_baker",
+      "blocks": [
+        {
+          "from": 0,
+          "to": 6,
+          "location": "home",
+          "activity": "activity.sleep"
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "location": "home",
+          "activity": "activity.npc.wash"
+        },
+        {
+          "from": 7,
+          "to": 9,
+          "location": "location.campus.alchemy_hall",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 9,
+          "to": 12,
+          "location": "location.campus.lecture_hall",
+          "activity": "activity.npc.study",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 12,
+          "to": 13,
+          "location": "location.campus.cafeteria",
+          "activity": "activity.npc.meal",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 13,
+          "to": 16,
+          "location": "location.campus.alchemy_hall",
+          "activity": "activity.npc.study",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 16,
+          "to": 19,
+          "location": "location.campus.alchemy_hall",
+          "activity": "activity.npc.socialize",
+          "days": [
+            "weekday.mon",
+            "weekday.wed",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 16,
+          "to": 19,
+          "location": "location.uni.latte",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.tue",
+            "weekday.thu"
+          ]
+        },
+        {
+          "from": 19,
+          "to": 20,
+          "location": "location.campus.cafeteria",
+          "activity": "activity.npc.meal",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 20,
+          "to": 22,
+          "location": "location.campus.student_center",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 22,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.rest",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 7,
+          "to": 9,
+          "location": "location.port.fish_market",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.sat"
+          ]
+        },
+        {
+          "from": 9,
+          "to": 14,
+          "location": "location.lake.farm",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.sat"
+          ]
+        },
+        {
+          "from": 14,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.sat"
+          ]
+        },
+        {
+          "from": 8,
+          "to": 12,
+          "location": "location.lake.dock",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.sun"
+          ]
+        },
+        {
+          "from": 12,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.sun"
+          ]
+        }
+      ],
+      "default": {
+        "location": "home",
+        "activity": "activity.rest"
+      }
+    },
+    {
+      "id": "schedule.chloe_sterling",
+      "blocks": [
+        {
+          "from": 4,
+          "to": 11,
+          "location": "home",
+          "activity": "activity.sleep"
+        },
+        {
+          "from": 11,
+          "to": 12,
+          "location": "home",
+          "activity": "activity.npc.wash"
+        },
+        {
+          "from": 12,
+          "to": 13,
+          "location": "location.uni.calorie_buffet",
+          "activity": "activity.npc.meal",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 13,
+          "to": 16,
+          "location": "location.campus.lecture_hall",
+          "activity": "activity.npc.study",
+          "days": [
+            "weekday.tue",
+            "weekday.thu"
+          ]
+        },
+        {
+          "from": 13,
+          "to": 16,
+          "location": "location.rust.alley",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.mon",
+            "weekday.wed",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 16,
+          "to": 19,
+          "location": "location.rust.track_two",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 19,
+          "to": 20,
+          "location": "location.port.silver_badge",
+          "activity": "activity.npc.meal",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 20,
+          "to": 24,
+          "location": "location.port.livehouse",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri",
+            "weekday.sat"
+          ]
+        },
+        {
+          "from": 0,
+          "to": 4,
+          "location": "location.port.livehouse",
+          "activity": "activity.npc.socialize",
+          "days": [
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri",
+            "weekday.sat"
+          ]
+        },
+        {
+          "from": 20,
+          "to": 24,
+          "location": "location.rust.alley",
+          "activity": "activity.npc.socialize",
+          "days": [
+            "weekday.mon"
+          ]
+        },
+        {
+          "from": 13,
+          "to": 18,
+          "location": "location.uni.mistlamp_street",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.sun"
+          ]
+        },
+        {
+          "from": 18,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.sun"
+          ]
+        }
+      ],
+      "default": {
+        "location": "home",
+        "activity": "activity.npc.leisure"
+      }
+    },
+    {
+      "id": "schedule.elena_valentine",
+      "blocks": [
+        {
+          "from": 0,
+          "to": 7,
+          "location": "home",
+          "activity": "activity.sleep"
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "location": "home",
+          "activity": "activity.npc.wash"
+        },
+        {
+          "from": 8,
+          "to": 9,
+          "location": "home",
+          "activity": "activity.npc.meal"
+        },
+        {
+          "from": 9,
+          "to": 12,
+          "location": "location.campus.library",
+          "activity": "activity.npc.study",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 12,
+          "to": 13,
+          "location": "location.uni.latte",
+          "activity": "activity.npc.meal",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 13,
+          "to": 17,
+          "location": "location.campus.library",
+          "activity": "activity.npc.study",
+          "days": [
+            "weekday.mon",
+            "weekday.wed",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 13,
+          "to": 17,
+          "location": "location.campus.student_center",
+          "activity": "activity.npc.socialize",
+          "days": [
+            "weekday.tue",
+            "weekday.thu"
+          ]
+        },
+        {
+          "from": 17,
+          "to": 19,
+          "location": "location.starlight.cathedral",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 19,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.npc.study",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 10,
+          "to": 16,
+          "location": "location.campus.forbidden_stacks",
+          "activity": "activity.npc.study",
+          "days": [
+            "weekday.sat"
+          ]
+        },
+        {
+          "from": 16,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.sat"
+          ]
+        },
+        {
+          "from": 9,
+          "to": 12,
+          "location": "location.starlight.cathedral",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.sun"
+          ]
+        },
+        {
+          "from": 12,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.npc.study",
+          "days": [
+            "weekday.sun"
+          ]
+        }
+      ],
+      "default": {
+        "location": "home",
+        "activity": "activity.rest"
+      }
+    },
+    {
+      "id": "schedule.mira_kovac",
+      "blocks": [
+        {
+          "from": 0,
+          "to": 6,
+          "location": "home",
+          "activity": "activity.sleep"
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "location": "location.campus.track",
+          "activity": "activity.npc.leisure"
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "location": "home",
+          "activity": "activity.npc.wash"
+        },
+        {
+          "from": 8,
+          "to": 9,
+          "location": "location.campus.cafeteria",
+          "activity": "activity.npc.meal",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 9,
+          "to": 12,
+          "location": "location.campus.lecture_hall",
+          "activity": "activity.npc.study",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 12,
+          "to": 13,
+          "location": "location.campus.cafeteria",
+          "activity": "activity.npc.meal",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 13,
+          "to": 17,
+          "location": "location.campus.forge",
+          "activity": "activity.npc.study",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 17,
+          "to": 19,
+          "location": "location.uni.mistlamp_street",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 19,
+          "to": 20,
+          "location": "location.uni.calorie_buffet",
+          "activity": "activity.npc.meal",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 20,
+          "to": 24,
+          "location": "location.campus.library",
+          "activity": "activity.npc.study",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 9,
+          "to": 12,
+          "location": "location.central.mall",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.sat",
+            "weekday.sun"
+          ]
+        },
+        {
+          "from": 12,
+          "to": 13,
+          "location": "location.central.mall",
+          "activity": "activity.npc.meal",
+          "days": [
+            "weekday.sat",
+            "weekday.sun"
+          ]
+        },
+        {
+          "from": 13,
+          "to": 18,
+          "location": "location.central.plaza",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.sat",
+            "weekday.sun"
+          ]
+        },
+        {
+          "from": 18,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.sat",
+            "weekday.sun"
+          ]
+        }
+      ],
+      "default": {
+        "location": "home",
+        "activity": "activity.rest"
+      }
+    },
+    {
+      "id": "schedule.eve_rossi",
+      "blocks": [
+        {
+          "from": 4,
+          "to": 11,
+          "location": "home",
+          "activity": "activity.sleep"
+        },
+        {
+          "from": 11,
+          "to": 12,
+          "location": "home",
+          "activity": "activity.npc.wash"
+        },
+        {
+          "from": 12,
+          "to": 14,
+          "location": "location.port.fish_market",
+          "activity": "activity.npc.work"
+        },
+        {
+          "from": 14,
+          "to": 17,
+          "location": "home",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri",
+            "weekday.sat"
+          ]
+        },
+        {
+          "from": 17,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri",
+            "weekday.sat"
+          ]
+        },
+        {
+          "from": 0,
+          "to": 4,
+          "location": "home",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri",
+            "weekday.sat"
+          ]
+        },
+        {
+          "from": 14,
+          "to": 20,
+          "location": "location.central.guild",
+          "activity": "activity.npc.socialize",
+          "days": [
+            "weekday.mon"
+          ]
+        },
+        {
+          "from": 20,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.mon"
+          ]
+        },
+        {
+          "from": 14,
+          "to": 20,
+          "location": "location.lake.farm",
+          "activity": "activity.npc.socialize",
+          "days": [
+            "weekday.sun"
+          ]
+        },
+        {
+          "from": 20,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.sun"
+          ]
+        }
+      ],
+      "default": {
+        "location": "home",
+        "activity": "activity.rest"
+      }
+    },
+    {
+      "id": "schedule.carmen_reyes",
+      "blocks": [
+        {
+          "from": 6,
+          "to": 13,
+          "location": "home",
+          "activity": "activity.sleep"
+        },
+        {
+          "from": 13,
+          "to": 14,
+          "location": "home",
+          "activity": "activity.npc.wash"
+        },
+        {
+          "from": 14,
+          "to": 15,
+          "location": "location.rust.alley",
+          "activity": "activity.npc.meal"
+        },
+        {
+          "from": 15,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri",
+            "weekday.sat"
+          ]
+        },
+        {
+          "from": 0,
+          "to": 4,
+          "location": "home",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri",
+            "weekday.sat"
+          ]
+        },
+        {
+          "from": 4,
+          "to": 6,
+          "location": "location.rust.alley",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri",
+            "weekday.sat"
+          ]
+        },
+        {
+          "from": 15,
+          "to": 20,
+          "location": "location.port.silver_badge",
+          "activity": "activity.npc.socialize",
+          "days": [
+            "weekday.sun"
+          ]
+        },
+        {
+          "from": 20,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.sun"
+          ]
+        }
+      ],
+      "default": {
+        "location": "home",
+        "activity": "activity.rest"
+      }
+    },
+    {
+      "id": "schedule.phoebe_green",
+      "blocks": [
+        {
+          "from": 21,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.sleep"
+        },
+        {
+          "from": 0,
+          "to": 5,
+          "location": "home",
+          "activity": "activity.sleep"
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "location": "home",
+          "activity": "activity.npc.wash"
+        },
+        {
+          "from": 6,
+          "to": 12,
+          "location": "home",
+          "activity": "activity.npc.work"
+        },
+        {
+          "from": 12,
+          "to": 13,
+          "location": "home",
+          "activity": "activity.npc.meal"
+        },
+        {
+          "from": 13,
+          "to": 17,
+          "location": "location.port.fish_market",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.mon",
+            "weekday.wed",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 13,
+          "to": 17,
+          "location": "location.uni.mistlamp_street",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.tue",
+            "weekday.thu"
+          ]
+        },
+        {
+          "from": 17,
+          "to": 19,
+          "location": "home",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 19,
+          "to": 21,
+          "location": "home",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 13,
+          "to": 18,
+          "location": "location.lake.road",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.sat"
+          ]
+        },
+        {
+          "from": 18,
+          "to": 21,
+          "location": "location.port.silver_badge",
+          "activity": "activity.npc.socialize",
+          "days": [
+            "weekday.sat"
+          ]
+        },
+        {
+          "from": 13,
+          "to": 21,
+          "location": "home",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.sun"
+          ]
+        }
+      ],
+      "default": {
+        "location": "home",
+        "activity": "activity.rest"
+      }
+    },
+    {
+      "id": "schedule.lucia_montero",
+      "blocks": [
+        {
+          "from": 22,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.sleep"
+        },
+        {
+          "from": 0,
+          "to": 5,
+          "location": "home",
+          "activity": "activity.sleep"
+        },
+        {
+          "from": 5,
+          "to": 7,
+          "location": "home",
+          "activity": "activity.npc.work"
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "location": "home",
+          "activity": "activity.npc.meal"
+        },
+        {
+          "from": 8,
+          "to": 13,
+          "location": "location.starlight.relief",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri",
+            "weekday.sat"
+          ]
+        },
+        {
+          "from": 13,
+          "to": 14,
+          "location": "location.starlight.relief",
+          "activity": "activity.npc.meal",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri",
+            "weekday.sat"
+          ]
+        },
+        {
+          "from": 14,
+          "to": 17,
+          "location": "location.starlight.downhill",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri",
+            "weekday.sat"
+          ]
+        },
+        {
+          "from": 17,
+          "to": 19,
+          "location": "home",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri",
+            "weekday.sat"
+          ]
+        },
+        {
+          "from": 19,
+          "to": 20,
+          "location": "home",
+          "activity": "activity.npc.meal",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri",
+            "weekday.sat"
+          ]
+        },
+        {
+          "from": 20,
+          "to": 22,
+          "location": "home",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri",
+            "weekday.sat"
+          ]
+        },
+        {
+          "from": 8,
+          "to": 13,
+          "location": "home",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.sun"
+          ]
+        },
+        {
+          "from": 13,
+          "to": 17,
+          "location": "location.uni.mistlamp_street",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.sun"
+          ]
+        },
+        {
+          "from": 17,
+          "to": 22,
+          "location": "home",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.sun"
+          ]
+        }
+      ],
+      "default": {
+        "location": "home",
+        "activity": "activity.rest"
+      }
+    },
+    {
+      "id": "schedule.jay_huang",
+      "blocks": [
+        {
+          "from": 1,
+          "to": 7,
+          "location": "home",
+          "activity": "activity.sleep"
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "location": "home",
+          "activity": "activity.npc.wash"
+        },
+        {
+          "from": 8,
+          "to": 9,
+          "location": "location.campus.cafeteria",
+          "activity": "activity.npc.meal",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 9,
+          "to": 12,
+          "location": "location.campus.lecture_hall",
+          "activity": "activity.npc.study",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 12,
+          "to": 13,
+          "location": "location.campus.cafeteria",
+          "activity": "activity.npc.meal",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 13,
+          "to": 17,
+          "location": "location.campus.lecture_hall",
+          "activity": "activity.npc.study",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 17,
+          "to": 19,
+          "location": "location.campus.duel_arena",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 19,
+          "to": 20,
+          "location": "location.campus.cafeteria",
+          "activity": "activity.npc.meal",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 20,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 10,
+          "to": 13,
+          "location": "location.uni.mistlamp_street",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.sat",
+            "weekday.sun"
+          ]
+        },
+        {
+          "from": 13,
+          "to": 18,
+          "location": "location.campus.duel_arena",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.sat",
+            "weekday.sun"
+          ]
+        },
+        {
+          "from": 18,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.sat",
+            "weekday.sun"
+          ]
+        }
+      ],
+      "default": {
+        "location": "home",
+        "activity": "activity.rest"
+      }
+    },
+    {
+      "id": "schedule.lian_sylvaine",
+      "blocks": [
+        {
+          "from": 1,
+          "to": 7,
+          "location": "home",
+          "activity": "activity.sleep"
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "location": "home",
+          "activity": "activity.npc.wash"
+        },
+        {
+          "from": 8,
+          "to": 9,
+          "location": "location.campus.cafeteria",
+          "activity": "activity.npc.meal",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 9,
+          "to": 12,
+          "location": "location.campus.student_center",
+          "activity": "activity.npc.study",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 12,
+          "to": 13,
+          "location": "location.campus.cafeteria",
+          "activity": "activity.npc.meal",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 13,
+          "to": 17,
+          "location": "location.campus.student_center",
+          "activity": "activity.npc.study",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 17,
+          "to": 19,
+          "location": "location.campus.lakeside_walk",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 19,
+          "to": 20,
+          "location": "location.campus.cafeteria",
+          "activity": "activity.npc.meal",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 20,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 10,
+          "to": 13,
+          "location": "location.uni.mistlamp_street",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.sat",
+            "weekday.sun"
+          ]
+        },
+        {
+          "from": 13,
+          "to": 18,
+          "location": "location.campus.lakeside_walk",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.sat",
+            "weekday.sun"
+          ]
+        },
+        {
+          "from": 18,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.sat",
+            "weekday.sun"
+          ]
+        }
+      ],
+      "default": {
+        "location": "home",
+        "activity": "activity.rest"
+      }
+    },
+    {
+      "id": "schedule.duoduo_bramble",
+      "blocks": [
+        {
+          "from": 1,
+          "to": 7,
+          "location": "home",
+          "activity": "activity.sleep"
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "location": "home",
+          "activity": "activity.npc.wash"
+        },
+        {
+          "from": 8,
+          "to": 9,
+          "location": "location.campus.cafeteria",
+          "activity": "activity.npc.meal",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 9,
+          "to": 12,
+          "location": "location.campus.beast_park",
+          "activity": "activity.npc.study",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 12,
+          "to": 13,
+          "location": "location.uni.calorie_buffet",
+          "activity": "activity.npc.meal",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 13,
+          "to": 17,
+          "location": "location.campus.beast_park",
+          "activity": "activity.npc.study",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 17,
+          "to": 19,
+          "location": "location.uni.mistlamp_street",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 19,
+          "to": 20,
+          "location": "location.uni.calorie_buffet",
+          "activity": "activity.npc.meal",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 20,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 10,
+          "to": 13,
+          "location": "location.uni.mistlamp_street",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.sat",
+            "weekday.sun"
+          ]
+        },
+        {
+          "from": 13,
+          "to": 18,
+          "location": "location.uni.mistlamp_street",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.sat",
+            "weekday.sun"
+          ]
+        },
+        {
+          "from": 18,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.sat",
+            "weekday.sun"
+          ]
+        }
+      ],
+      "default": {
+        "location": "home",
+        "activity": "activity.rest"
+      }
+    },
+    {
+      "id": "schedule.simon_clay",
+      "blocks": [
+        {
+          "from": 1,
+          "to": 7,
+          "location": "home",
+          "activity": "activity.sleep"
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "location": "home",
+          "activity": "activity.npc.wash"
+        },
+        {
+          "from": 8,
+          "to": 9,
+          "location": "location.campus.cafeteria",
+          "activity": "activity.npc.meal",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 9,
+          "to": 12,
+          "location": "location.campus.student_center",
+          "activity": "activity.npc.study",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 12,
+          "to": 13,
+          "location": "location.campus.cafeteria",
+          "activity": "activity.npc.meal",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 13,
+          "to": 17,
+          "location": "location.campus.student_center",
+          "activity": "activity.npc.study",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 17,
+          "to": 19,
+          "location": "location.campus.admin",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 19,
+          "to": 20,
+          "location": "location.campus.cafeteria",
+          "activity": "activity.npc.meal",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 20,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 10,
+          "to": 13,
+          "location": "location.uni.mistlamp_street",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.sat",
+            "weekday.sun"
+          ]
+        },
+        {
+          "from": 13,
+          "to": 18,
+          "location": "location.campus.admin",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.sat",
+            "weekday.sun"
+          ]
+        },
+        {
+          "from": 18,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.sat",
+            "weekday.sun"
+          ]
+        }
+      ],
+      "default": {
+        "location": "home",
+        "activity": "activity.rest"
+      }
+    },
+    {
+      "id": "schedule.roderick_flint",
+      "blocks": [
+        {
+          "from": 1,
+          "to": 7,
+          "location": "home",
+          "activity": "activity.sleep"
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "location": "home",
+          "activity": "activity.npc.wash"
+        },
+        {
+          "from": 8,
+          "to": 9,
+          "location": "location.campus.cafeteria",
+          "activity": "activity.npc.meal",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 9,
+          "to": 12,
+          "location": "location.campus.duel_arena",
+          "activity": "activity.npc.study",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 12,
+          "to": 13,
+          "location": "location.campus.cafeteria",
+          "activity": "activity.npc.meal",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 13,
+          "to": 17,
+          "location": "location.campus.duel_arena",
+          "activity": "activity.npc.study",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 17,
+          "to": 19,
+          "location": "location.campus.duel_arena",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 19,
+          "to": 20,
+          "location": "location.campus.cafeteria",
+          "activity": "activity.npc.meal",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 20,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 10,
+          "to": 13,
+          "location": "location.uni.mistlamp_street",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.sat",
+            "weekday.sun"
+          ]
+        },
+        {
+          "from": 13,
+          "to": 18,
+          "location": "location.campus.duel_arena",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.sat",
+            "weekday.sun"
+          ]
+        },
+        {
+          "from": 18,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.sat",
+            "weekday.sun"
+          ]
+        }
+      ],
+      "default": {
+        "location": "home",
+        "activity": "activity.rest"
+      }
+    },
+    {
+      "id": "schedule.auntie_huang",
+      "blocks": [
+        {
+          "from": 0,
+          "to": 6,
+          "location": "home",
+          "activity": "activity.sleep"
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "location": "home",
+          "activity": "activity.npc.wash"
+        },
+        {
+          "from": 7,
+          "to": 22,
+          "location": "home",
+          "activity": "activity.npc.work"
+        },
+        {
+          "from": 22,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.rest"
+        }
+      ],
+      "default": {
+        "location": "home",
+        "activity": "activity.rest"
+      }
+    },
+    {
+      "id": "schedule.bull_lee",
+      "blocks": [
+        {
+          "from": 21,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.sleep"
+        },
+        {
+          "from": 0,
+          "to": 5,
+          "location": "home",
+          "activity": "activity.sleep"
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "location": "home",
+          "activity": "activity.npc.wash"
+        },
+        {
+          "from": 6,
+          "to": 20,
+          "location": "location.campus.cafeteria",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri",
+            "weekday.sat"
+          ]
+        },
+        {
+          "from": 20,
+          "to": 21,
+          "location": "home",
+          "activity": "activity.npc.meal",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri",
+            "weekday.sat"
+          ]
+        },
+        {
+          "from": 6,
+          "to": 21,
+          "location": "home",
+          "activity": "activity.rest",
+          "days": [
+            "weekday.sun"
+          ]
+        }
+      ],
+      "default": {
+        "location": "home",
+        "activity": "activity.rest"
+      }
+    },
+    {
+      "id": "schedule.prof_price",
+      "blocks": [
+        {
+          "from": 0,
+          "to": 7,
+          "location": "home",
+          "activity": "activity.sleep"
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "location": "home",
+          "activity": "activity.npc.wash"
+        },
+        {
+          "from": 8,
+          "to": 9,
+          "location": "location.central.latte",
+          "activity": "activity.npc.meal",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 9,
+          "to": 12,
+          "location": "location.campus.forge",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 12,
+          "to": 13,
+          "location": "location.campus.cafeteria",
+          "activity": "activity.npc.meal",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 13,
+          "to": 18,
+          "location": "location.campus.forge",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 18,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 9,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.sat",
+            "weekday.sun"
+          ]
+        }
+      ],
+      "default": {
+        "location": "home",
+        "activity": "activity.rest"
+      }
+    },
+    {
+      "id": "schedule.prof_hall",
+      "blocks": [
+        {
+          "from": 0,
+          "to": 7,
+          "location": "home",
+          "activity": "activity.sleep"
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "location": "home",
+          "activity": "activity.npc.wash"
+        },
+        {
+          "from": 8,
+          "to": 9,
+          "location": "location.central.latte",
+          "activity": "activity.npc.meal",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 9,
+          "to": 12,
+          "location": "location.campus.soul_forensics",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 12,
+          "to": 13,
+          "location": "location.campus.cafeteria",
+          "activity": "activity.npc.meal",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 13,
+          "to": 18,
+          "location": "location.campus.soul_forensics",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 18,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 9,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.sat",
+            "weekday.sun"
+          ]
+        }
+      ],
+      "default": {
+        "location": "home",
+        "activity": "activity.rest"
+      }
+    },
+    {
+      "id": "schedule.prof_martinez",
+      "blocks": [
+        {
+          "from": 0,
+          "to": 7,
+          "location": "home",
+          "activity": "activity.sleep"
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "location": "home",
+          "activity": "activity.npc.wash"
+        },
+        {
+          "from": 8,
+          "to": 9,
+          "location": "location.central.latte",
+          "activity": "activity.npc.meal",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 9,
+          "to": 12,
+          "location": "location.campus.observatory",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 12,
+          "to": 13,
+          "location": "location.campus.cafeteria",
+          "activity": "activity.npc.meal",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 13,
+          "to": 18,
+          "location": "location.campus.observatory",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 18,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 9,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.sat",
+            "weekday.sun"
+          ]
+        }
+      ],
+      "default": {
+        "location": "home",
+        "activity": "activity.rest"
+      }
+    },
+    {
+      "id": "schedule.prof_duncan",
+      "blocks": [
+        {
+          "from": 0,
+          "to": 7,
+          "location": "home",
+          "activity": "activity.sleep"
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "location": "home",
+          "activity": "activity.npc.wash"
+        },
+        {
+          "from": 8,
+          "to": 9,
+          "location": "location.central.latte",
+          "activity": "activity.npc.meal",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 9,
+          "to": 12,
+          "location": "location.campus.forge",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 12,
+          "to": 13,
+          "location": "location.campus.cafeteria",
+          "activity": "activity.npc.meal",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 13,
+          "to": 18,
+          "location": "location.campus.forge",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 18,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 9,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.sat",
+            "weekday.sun"
+          ]
+        }
+      ],
+      "default": {
+        "location": "home",
+        "activity": "activity.rest"
+      }
+    },
+    {
+      "id": "schedule.prof_emba",
+      "blocks": [
+        {
+          "from": 0,
+          "to": 7,
+          "location": "home",
+          "activity": "activity.sleep"
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "location": "home",
+          "activity": "activity.npc.wash"
+        },
+        {
+          "from": 8,
+          "to": 9,
+          "location": "location.central.latte",
+          "activity": "activity.npc.meal",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 9,
+          "to": 12,
+          "location": "location.campus.beast_park",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 12,
+          "to": 13,
+          "location": "location.campus.cafeteria",
+          "activity": "activity.npc.meal",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 13,
+          "to": 18,
+          "location": "location.campus.beast_park",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 18,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 9,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.sat",
+            "weekday.sun"
+          ]
+        }
+      ],
+      "default": {
+        "location": "home",
+        "activity": "activity.rest"
+      }
+    },
+    {
+      "id": "schedule.prof_chen",
+      "blocks": [
+        {
+          "from": 0,
+          "to": 7,
+          "location": "home",
+          "activity": "activity.sleep"
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "location": "home",
+          "activity": "activity.npc.wash"
+        },
+        {
+          "from": 8,
+          "to": 9,
+          "location": "location.central.latte",
+          "activity": "activity.npc.meal",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 9,
+          "to": 12,
+          "location": "location.campus.alchemy_hall",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 12,
+          "to": 13,
+          "location": "location.campus.cafeteria",
+          "activity": "activity.npc.meal",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 13,
+          "to": 18,
+          "location": "location.campus.alchemy_hall",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 18,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 9,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.sat",
+            "weekday.sun"
+          ]
+        }
+      ],
+      "default": {
+        "location": "home",
+        "activity": "activity.rest"
+      }
+    },
+    {
+      "id": "schedule.clerk_ilvan",
+      "blocks": [
+        {
+          "from": 0,
+          "to": 7,
+          "location": "home",
+          "activity": "activity.sleep"
+        },
+        {
+          "from": 8,
+          "to": 17,
+          "location": "location.campus.admin",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 17,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 8,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.rest",
+          "days": [
+            "weekday.sat",
+            "weekday.sun"
+          ]
+        }
+      ],
+      "default": {
+        "location": "home",
+        "activity": "activity.rest"
+      }
+    },
+    {
+      "id": "schedule.guard_wu",
+      "blocks": [
+        {
+          "from": 22,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.sleep"
+        },
+        {
+          "from": 0,
+          "to": 6,
+          "location": "home",
+          "activity": "activity.sleep"
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "location": "home",
+          "activity": "activity.npc.meal"
+        },
+        {
+          "from": 7,
+          "to": 19,
+          "location": "location.campus.main_gate",
+          "activity": "activity.npc.work"
+        },
+        {
+          "from": 19,
+          "to": 22,
+          "location": "home",
+          "activity": "activity.npc.leisure"
+        }
+      ],
+      "default": {
+        "location": "home",
+        "activity": "activity.rest"
+      }
+    },
+    {
+      "id": "schedule.mart_unit",
+      "blocks": [
+        {
+          "from": 0,
+          "to": 24,
+          "location": "location.uni.moonlight_mart",
+          "activity": "activity.npc.work"
+        }
+      ],
+      "default": {
+        "location": "location.uni.moonlight_mart",
+        "activity": "activity.npc.work"
+      }
+    },
+    {
+      "id": "schedule.rider_tash",
+      "blocks": [
+        {
+          "from": 3,
+          "to": 10,
+          "location": "home",
+          "activity": "activity.sleep"
+        },
+        {
+          "from": 10,
+          "to": 14,
+          "location": "location.uni.mistlamp_street",
+          "activity": "activity.npc.work"
+        },
+        {
+          "from": 14,
+          "to": 18,
+          "location": "location.central.plaza",
+          "activity": "activity.npc.work"
+        },
+        {
+          "from": 18,
+          "to": 23,
+          "location": "location.port.warehouse_row",
+          "activity": "activity.npc.work"
+        },
+        {
+          "from": 23,
+          "to": 24,
+          "location": "location.uni.moonlight_mart",
+          "activity": "activity.npc.meal"
+        },
+        {
+          "from": 0,
+          "to": 3,
+          "location": "home",
+          "activity": "activity.npc.leisure"
+        }
+      ],
+      "default": {
+        "location": "home",
+        "activity": "activity.rest"
+      }
+    },
+    {
+      "id": "schedule.latte_manager",
+      "blocks": [
+        {
+          "from": 0,
+          "to": 6,
+          "location": "home",
+          "activity": "activity.sleep"
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "location": "home",
+          "activity": "activity.npc.wash"
+        },
+        {
+          "from": 7,
+          "to": 16,
+          "location": "location.uni.latte",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri",
+            "weekday.sat"
+          ]
+        },
+        {
+          "from": 16,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri",
+            "weekday.sat"
+          ]
+        },
+        {
+          "from": 7,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.rest",
+          "days": [
+            "weekday.sun"
+          ]
+        }
+      ],
+      "default": {
+        "location": "home",
+        "activity": "activity.rest"
+      }
+    },
+    {
+      "id": "schedule.guild_hilde",
+      "blocks": [
+        {
+          "from": 0,
+          "to": 7,
+          "location": "home",
+          "activity": "activity.sleep"
+        },
+        {
+          "from": 8,
+          "to": 20,
+          "location": "location.central.guild",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri",
+            "weekday.sat"
+          ]
+        },
+        {
+          "from": 20,
+          "to": 24,
+          "location": "location.port.silver_badge",
+          "activity": "activity.npc.socialize",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri",
+            "weekday.sat"
+          ]
+        },
+        {
+          "from": 8,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.rest",
+          "days": [
+            "weekday.sun"
+          ]
+        }
+      ],
+      "default": {
+        "location": "home",
+        "activity": "activity.rest"
+      }
+    },
+    {
+      "id": "schedule.broker_moth",
+      "blocks": [
+        {
+          "from": 8,
+          "to": 15,
+          "location": "home",
+          "activity": "activity.sleep"
+        },
+        {
+          "from": 15,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.npc.work"
+        },
+        {
+          "from": 0,
+          "to": 8,
+          "location": "home",
+          "activity": "activity.npc.work"
+        }
+      ],
+      "default": {
+        "location": "home",
+        "activity": "activity.npc.work"
+      }
+    },
+    {
+      "id": "schedule.old_wrench",
+      "blocks": [
+        {
+          "from": 6,
+          "to": 14,
+          "location": "home",
+          "activity": "activity.sleep"
+        },
+        {
+          "from": 14,
+          "to": 24,
+          "location": "location.rust.alley",
+          "activity": "activity.npc.work"
+        },
+        {
+          "from": 0,
+          "to": 6,
+          "location": "home",
+          "activity": "activity.npc.work"
+        }
+      ],
+      "default": {
+        "location": "home",
+        "activity": "activity.rest"
+      }
+    },
+    {
+      "id": "schedule.pit_bookie",
+      "blocks": [
+        {
+          "from": 6,
+          "to": 16,
+          "location": "home",
+          "activity": "activity.sleep"
+        },
+        {
+          "from": 16,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.npc.work"
+        },
+        {
+          "from": 0,
+          "to": 6,
+          "location": "home",
+          "activity": "activity.npc.work"
+        }
+      ],
+      "default": {
+        "location": "home",
+        "activity": "activity.npc.work"
+      }
+    },
+    {
+      "id": "schedule.agent_cohen",
+      "blocks": [
+        {
+          "from": 0,
+          "to": 6,
+          "location": "home",
+          "activity": "activity.sleep"
+        },
+        {
+          "from": 7,
+          "to": 9,
+          "location": "location.central.latte",
+          "activity": "activity.npc.meal",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 9,
+          "to": 13,
+          "location": "location.central.rift_authority",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 13,
+          "to": 17,
+          "location": "location.campus.admin",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.mon",
+            "weekday.wed",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 13,
+          "to": 17,
+          "location": "location.mist.ranger_station",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.tue",
+            "weekday.thu"
+          ]
+        },
+        {
+          "from": 17,
+          "to": 22,
+          "location": "location.central.rift_authority",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 9,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.sat",
+            "weekday.sun"
+          ]
+        }
+      ],
+      "default": {
+        "location": "home",
+        "activity": "activity.rest"
+      }
+    },
+    {
+      "id": "schedule.clerk_names",
+      "blocks": [
+        {
+          "from": 0,
+          "to": 7,
+          "location": "home",
+          "activity": "activity.sleep"
+        },
+        {
+          "from": 8,
+          "to": 17,
+          "location": "location.central.city_hall",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 17,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 8,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.rest",
+          "days": [
+            "weekday.sat",
+            "weekday.sun"
+          ]
+        }
+      ],
+      "default": {
+        "location": "home",
+        "activity": "activity.rest"
+      }
+    },
+    {
+      "id": "schedule.bishop_vasquez",
+      "blocks": [
+        {
+          "from": 0,
+          "to": 6,
+          "location": "home",
+          "activity": "activity.sleep"
+        },
+        {
+          "from": 6,
+          "to": 12,
+          "location": "home",
+          "activity": "activity.npc.work"
+        },
+        {
+          "from": 12,
+          "to": 13,
+          "location": "home",
+          "activity": "activity.npc.meal"
+        },
+        {
+          "from": 13,
+          "to": 17,
+          "location": "location.central.city_hall",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 13,
+          "to": 17,
+          "location": "home",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.sat",
+            "weekday.sun"
+          ]
+        },
+        {
+          "from": 17,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.npc.leisure"
+        }
+      ],
+      "default": {
+        "location": "home",
+        "activity": "activity.rest"
+      }
+    },
+    {
+      "id": "schedule.fish_granny",
+      "blocks": [
+        {
+          "from": 21,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.sleep"
+        },
+        {
+          "from": 0,
+          "to": 2,
+          "location": "home",
+          "activity": "activity.sleep"
+        },
+        {
+          "from": 2,
+          "to": 10,
+          "location": "location.port.fish_market",
+          "activity": "activity.npc.work"
+        },
+        {
+          "from": 10,
+          "to": 14,
+          "location": "home",
+          "activity": "activity.rest"
+        },
+        {
+          "from": 14,
+          "to": 18,
+          "location": "location.port.pier",
+          "activity": "activity.npc.leisure"
+        },
+        {
+          "from": 18,
+          "to": 21,
+          "location": "home",
+          "activity": "activity.npc.leisure"
+        }
+      ],
+      "default": {
+        "location": "home",
+        "activity": "activity.rest"
+      }
+    },
+    {
+      "id": "schedule.keeper_oriel",
+      "blocks": [
+        {
+          "from": 8,
+          "to": 16,
+          "location": "home",
+          "activity": "activity.sleep"
+        },
+        {
+          "from": 16,
+          "to": 20,
+          "location": "location.port.pier",
+          "activity": "activity.npc.leisure"
+        },
+        {
+          "from": 20,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.npc.work"
+        },
+        {
+          "from": 0,
+          "to": 8,
+          "location": "home",
+          "activity": "activity.npc.work"
+        }
+      ],
+      "default": {
+        "location": "home",
+        "activity": "activity.npc.work"
+      }
+    },
+    {
+      "id": "schedule.recruiter_ash",
+      "blocks": [
+        {
+          "from": 0,
+          "to": 7,
+          "location": "home",
+          "activity": "activity.sleep"
+        },
+        {
+          "from": 9,
+          "to": 17,
+          "location": "location.central.latte",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 18,
+          "to": 23,
+          "location": "location.campus.library",
+          "activity": "activity.npc.socialize",
+          "days": [
+            "weekday.thu"
+          ]
+        },
+        {
+          "from": 18,
+          "to": 23,
+          "location": "home",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.mon",
+            "weekday.wed",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 18,
+          "to": 23,
+          "location": "location.starlight.cathedral",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.tue"
+          ]
+        },
+        {
+          "from": 9,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.sat",
+            "weekday.sun"
+          ]
+        }
+      ],
+      "default": {
+        "location": "home",
+        "activity": "activity.rest"
+      }
+    },
+    {
+      "id": "schedule.grey_dove",
+      "blocks": [
+        {
+          "from": 6,
+          "to": 13,
+          "location": "home",
+          "activity": "activity.sleep"
+        },
+        {
+          "from": 13,
+          "to": 15,
+          "location": "location.starlight.relief",
+          "activity": "activity.npc.meal"
+        },
+        {
+          "from": 15,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.rest"
+        },
+        {
+          "from": 0,
+          "to": 6,
+          "location": "home",
+          "activity": "activity.npc.leisure"
+        }
+      ],
+      "default": {
+        "location": "home",
+        "activity": "activity.rest"
+      }
+    },
+    {
+      "id": "schedule.butler_aldous",
+      "blocks": [
+        {
+          "from": 23,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.sleep"
+        },
+        {
+          "from": 0,
+          "to": 5,
+          "location": "home",
+          "activity": "activity.sleep"
+        },
+        {
+          "from": 5,
+          "to": 23,
+          "location": "home",
+          "activity": "activity.npc.work"
+        }
+      ],
+      "default": {
+        "location": "home",
+        "activity": "activity.rest"
+      }
+    },
+    {
+      "id": "schedule.downhill_kid_pip",
+      "blocks": [
+        {
+          "from": 21,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.sleep"
+        },
+        {
+          "from": 0,
+          "to": 7,
+          "location": "home",
+          "activity": "activity.sleep"
+        },
+        {
+          "from": 7,
+          "to": 12,
+          "location": "location.starlight.downhill",
+          "activity": "activity.npc.leisure"
+        },
+        {
+          "from": 12,
+          "to": 14,
+          "location": "location.starlight.relief",
+          "activity": "activity.npc.meal"
+        },
+        {
+          "from": 14,
+          "to": 21,
+          "location": "location.starlight.downhill",
+          "activity": "activity.npc.leisure"
+        }
+      ],
+      "default": {
+        "location": "home",
+        "activity": "activity.rest"
+      }
+    },
+    {
+      "id": "schedule.nurse_okafor",
+      "blocks": [
+        {
+          "from": 0,
+          "to": 6,
+          "location": "home",
+          "activity": "activity.sleep"
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "location": "home",
+          "activity": "activity.npc.wash"
+        },
+        {
+          "from": 7,
+          "to": 19,
+          "location": "location.campus.infirmary",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 19,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 9,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.rest",
+          "days": [
+            "weekday.sat",
+            "weekday.sun"
+          ]
+        }
+      ],
+      "default": {
+        "location": "home",
+        "activity": "activity.rest"
+      }
+    },
+    {
+      "id": "schedule.gossip_eye",
+      "blocks": [
+        {
+          "from": 1,
+          "to": 7,
+          "location": "home",
+          "activity": "activity.sleep"
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "location": "home",
+          "activity": "activity.npc.wash"
+        },
+        {
+          "from": 8,
+          "to": 9,
+          "location": "location.campus.cafeteria",
+          "activity": "activity.npc.meal",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 9,
+          "to": 12,
+          "location": "location.campus.student_center",
+          "activity": "activity.npc.study",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 12,
+          "to": 13,
+          "location": "location.uni.calorie_buffet",
+          "activity": "activity.npc.meal",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 13,
+          "to": 17,
+          "location": "location.campus.student_center",
+          "activity": "activity.npc.study",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 17,
+          "to": 19,
+          "location": "location.uni.mistlamp_street",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 19,
+          "to": 20,
+          "location": "location.uni.calorie_buffet",
+          "activity": "activity.npc.meal",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 20,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.npc.socialize",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 10,
+          "to": 13,
+          "location": "location.uni.mistlamp_street",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.sat",
+            "weekday.sun"
+          ]
+        },
+        {
+          "from": 13,
+          "to": 18,
+          "location": "location.uni.mistlamp_street",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.sat",
+            "weekday.sun"
+          ]
+        },
+        {
+          "from": 18,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.sat",
+            "weekday.sun"
+          ]
+        }
+      ],
+      "default": {
+        "location": "home",
+        "activity": "activity.rest"
+      }
+    },
+    {
+      "id": "schedule.ranger_tobin",
+      "blocks": [
+        {
+          "from": 21,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.sleep"
+        },
+        {
+          "from": 0,
+          "to": 5,
+          "location": "home",
+          "activity": "activity.sleep"
+        },
+        {
+          "from": 5,
+          "to": 12,
+          "location": "location.mist.oak_camp",
+          "activity": "activity.npc.work"
+        },
+        {
+          "from": 12,
+          "to": 21,
+          "location": "home",
+          "activity": "activity.npc.work"
+        }
+      ],
+      "default": {
+        "location": "home",
+        "activity": "activity.rest"
+      }
+    },
+    {
+      "id": "schedule.captain_mara",
+      "blocks": [
+        {
+          "from": 20,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.sleep"
+        },
+        {
+          "from": 0,
+          "to": 4,
+          "location": "home",
+          "activity": "activity.sleep"
+        },
+        {
+          "from": 4,
+          "to": 17,
+          "location": "location.port.pier",
+          "activity": "activity.npc.work"
+        },
+        {
+          "from": 17,
+          "to": 20,
+          "location": "location.port.silver_badge",
+          "activity": "activity.npc.socialize"
+        }
+      ],
+      "default": {
+        "location": "home",
+        "activity": "activity.rest"
+      }
+    },
+    {
+      "id": "schedule.landlord_kuo",
+      "blocks": [
+        {
+          "from": 0,
+          "to": 7,
+          "location": "home",
+          "activity": "activity.sleep"
+        },
+        {
+          "from": 7,
+          "to": 22,
+          "location": "home",
+          "activity": "activity.npc.work"
+        },
+        {
+          "from": 22,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.rest"
+        }
+      ],
+      "default": {
+        "location": "home",
+        "activity": "activity.rest"
+      }
+    },
+    {
+      "id": "schedule.realtor_dawn",
+      "blocks": [
+        {
+          "from": 0,
+          "to": 7,
+          "location": "home",
+          "activity": "activity.sleep"
+        },
+        {
+          "from": 9,
+          "to": 12,
+          "location": "location.central.mall",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 12,
+          "to": 17,
+          "location": "location.lake.road",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 17,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ]
+        },
+        {
+          "from": 9,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.npc.leisure",
+          "days": [
+            "weekday.sat",
+            "weekday.sun"
+          ]
+        }
+      ],
+      "default": {
+        "location": "home",
+        "activity": "activity.rest"
+      }
+    },
+    {
+      "id": "schedule.buffet_boss",
+      "blocks": [
+        {
+          "from": 0,
+          "to": 6,
+          "location": "home",
+          "activity": "activity.sleep"
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "location": "home",
+          "activity": "activity.npc.wash"
+        },
+        {
+          "from": 10,
+          "to": 21,
+          "location": "location.uni.calorie_buffet",
+          "activity": "activity.npc.work"
+        }
+      ],
+      "default": {
+        "location": "home",
+        "activity": "activity.rest"
+      }
+    },
+    {
+      "id": "schedule.bookseller_tobias",
+      "blocks": [
+        {
+          "from": 0,
+          "to": 6,
+          "location": "home",
+          "activity": "activity.sleep"
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "location": "home",
+          "activity": "activity.npc.wash"
+        },
+        {
+          "from": 11,
+          "to": 21,
+          "location": "location.uni.mistlamp_street",
+          "activity": "activity.npc.work"
+        }
+      ],
+      "default": {
+        "location": "home",
+        "activity": "activity.rest"
+      }
+    },
+    {
+      "id": "schedule.coop_fish",
+      "blocks": [
+        {
+          "from": 0,
+          "to": 6,
+          "location": "home",
+          "activity": "activity.sleep"
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "location": "home",
+          "activity": "activity.npc.wash"
+        },
+        {
+          "from": 9,
+          "to": 18,
+          "location": "location.campus.student_center",
+          "activity": "activity.npc.work",
+          "days": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri",
+            "weekday.sat"
+          ]
+        },
+        {
+          "from": 18,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.npc.leisure"
+        }
+      ],
+      "default": {
+        "location": "home",
+        "activity": "activity.rest"
+      }
+    },
+    {
+      "id": "schedule.barista_kai",
+      "blocks": [
+        {
+          "from": 0,
+          "to": 6,
+          "location": "home",
+          "activity": "activity.sleep"
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "location": "home",
+          "activity": "activity.npc.wash"
+        },
+        {
+          "from": 7,
+          "to": 19,
+          "location": "location.central.latte",
+          "activity": "activity.npc.work"
+        },
+        {
+          "from": 19,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.npc.leisure"
+        }
+      ],
+      "default": {
+        "location": "home",
+        "activity": "activity.rest"
+      }
+    },
+    {
+      "id": "schedule.mall_clerk_ming",
+      "blocks": [
+        {
+          "from": 0,
+          "to": 6,
+          "location": "home",
+          "activity": "activity.sleep"
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "location": "home",
+          "activity": "activity.npc.wash"
+        },
+        {
+          "from": 10,
+          "to": 22,
+          "location": "location.central.mall",
+          "activity": "activity.npc.work"
+        },
+        {
+          "from": 22,
+          "to": 24,
+          "location": "home",
+          "activity": "activity.rest"
+        }
+      ],
+      "default": {
+        "location": "home",
+        "activity": "activity.rest"
+      }
+    },
+    {
+      "id": "schedule.dock_gus",
+      "blocks": [
+        {
+          "from": 0,
+          "to": 6,
+          "location": "home",
+          "activity": "activity.sleep"
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "location": "home",
+          "activity": "activity.npc.wash"
+        },
+        {
+          "from": 7,
+          "to": 19,
+          "location": "location.lake.dock",
+          "activity": "activity.npc.work"
+        }
+      ],
+      "default": {
+        "location": "home",
+        "activity": "activity.rest"
+      }
+    }
+  ]
+}

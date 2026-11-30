@@ -42,7 +42,7 @@ const now = (ctx: QueryContext) => ctx.query<Now>('clock.now');
 const daysPerTerm = (ctx: QueryContext) => ctx.query<{ seasons: { days: number }[] }>('clock.calendar').seasons[now(ctx).seasonIndex]?.days ?? 30;
 export const termOf = (n: Pick<Now, 'yearIndex' | 'seasonIndex'>) => n.yearIndex * 4 + n.seasonIndex;
 /** Fees per term (copper), and the days of grace before unpaid fees bar classes and exams. */
-export const TUITION = 180;
+export const TUITION = 28000;
 export const FEE_GRACE_DAYS = 10;
 const termNow = (ctx: QueryContext) => termOf(ctx.query<Now>('clock.now'));
 /** Owing fees past the grace days of this term. */

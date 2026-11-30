@@ -1,0 +1,457 @@
+{
+  "type": "shop",
+  "definitions": [
+    {
+      "id": "shop.moonlight_mart",
+      "name_key": "shop.moonlight_mart.name",
+      "location": "location.uni.moonlight_mart",
+      "stock": [
+        {
+          "item": "item.rice_ball",
+          "quantity": 20,
+          "restock_per_day": 20
+        },
+        {
+          "item": "item.instant_noodles",
+          "quantity": 20,
+          "restock_per_day": 15
+        },
+        {
+          "item": "item.water_bottle",
+          "quantity": 30,
+          "restock_per_day": 30
+        },
+        {
+          "item": "item.energy_drink",
+          "quantity": 12,
+          "restock_per_day": 10
+        },
+        {
+          "item": "item.black_coffee",
+          "quantity": 15,
+          "restock_per_day": 15
+        },
+        {
+          "item": "item.bandage",
+          "quantity": 6,
+          "restock_per_day": 3
+        },
+        {
+          "item": "item.cute_charm",
+          "quantity": 6,
+          "restock_per_day": 2
+        },
+        {
+          "item": "item.sleep_mask",
+          "quantity": 4,
+          "restock_per_day": 2
+        },
+        {
+          "item": "item.lip_balm",
+          "quantity": 5,
+          "restock_per_day": 2
+        }
+      ],
+      "buys_at": 0.5,
+      "buys_categories": [],
+      "keeper": "npc.mart_unit"
+    },
+    {
+      "id": "shop.calorie_buffet",
+      "name_key": "shop.calorie_buffet.name",
+      "location": "location.uni.calorie_buffet",
+      "stock": [
+        {
+          "item": "item.bento",
+          "quantity": 30,
+          "restock_per_day": 30
+        },
+        {
+          "item": "item.veg_stew",
+          "quantity": 10,
+          "restock_per_day": 10
+        },
+        {
+          "item": "item.herb_tea",
+          "quantity": 10,
+          "restock_per_day": 10
+        }
+      ],
+      "buys_at": 0.5,
+      "buys_categories": [],
+      "keeper": "npc.buffet_boss"
+    },
+    {
+      "id": "shop.latte_mistlamp",
+      "name_key": "shop.latte_mistlamp.name",
+      "location": "location.uni.latte",
+      "stock": [
+        {
+          "item": "item.oat_latte",
+          "quantity": 30,
+          "restock_per_day": 30
+        },
+        {
+          "item": "item.black_coffee",
+          "quantity": 30,
+          "restock_per_day": 30
+        },
+        {
+          "item": "item.croissant",
+          "quantity": 15,
+          "restock_per_day": 12
+        },
+        {
+          "item": "item.herb_tea",
+          "quantity": 15,
+          "restock_per_day": 10
+        }
+      ],
+      "buys_at": 0.5,
+      "buys_categories": [],
+      "keeper": "npc.latte_manager"
+    },
+    {
+      "id": "shop.latte_central",
+      "name_key": "shop.latte_central.name",
+      "location": "location.central.latte",
+      "stock": [
+        {
+          "item": "item.oat_latte",
+          "quantity": 40,
+          "restock_per_day": 40
+        },
+        {
+          "item": "item.black_coffee",
+          "quantity": 40,
+          "restock_per_day": 40
+        },
+        {
+          "item": "item.croissant",
+          "quantity": 20,
+          "restock_per_day": 15
+        },
+        {
+          "item": "item.sea_salt_caramel",
+          "quantity": 6,
+          "restock_per_day": 4
+        }
+      ],
+      "buys_at": 0.5,
+      "buys_categories": [],
+      "keeper": "npc.barista_kai"
+    },
+    {
+      "id": "shop.silver_badge",
+      "name_key": "shop.silver_badge.name",
+      "location": "location.port.silver_badge",
+      "stock": [
+        {
+          "item": "item.grilled_fish",
+          "quantity": 10,
+          "restock_per_day": 10
+        },
+        {
+          "item": "item.fish_soup",
+          "quantity": 8,
+          "restock_per_day": 8
+        },
+        {
+          "item": "item.craft_beer",
+          "quantity": 24,
+          "restock_per_day": 24
+        },
+        {
+          "item": "item.smoked_jerky",
+          "quantity": 10,
+          "restock_per_day": 6
+        }
+      ],
+      "buys_at": 0.5,
+      "buys_categories": [
+        "food"
+      ],
+      "keeper": "npc.eve_rossi",
+      "funds": 3000
+    },
+    {
+      "id": "shop.fish_market",
+      "name_key": "shop.fish_market.name",
+      "location": "location.port.fish_market",
+      "stock": [
+        {
+          "item": "item.mullet",
+          "quantity": 12,
+          "restock_per_day": 8
+        },
+        {
+          "item": "item.sea_bass",
+          "quantity": 6,
+          "restock_per_day": 4
+        },
+        {
+          "item": "item.reef_crab",
+          "quantity": 6,
+          "restock_per_day": 4
+        },
+        {
+          "item": "item.sea_glass",
+          "quantity": 4,
+          "restock_per_day": 2
+        }
+      ],
+      "buys_at": 0.6,
+      "buys_categories": [
+        "food"
+      ],
+      "keeper": "npc.fish_granny",
+      "funds": 6000
+    },
+    {
+      "id": "shop.mall",
+      "name_key": "shop.mall.name",
+      "location": "location.central.mall",
+      "stock": [
+        {
+          "item": "item.rain_coat",
+          "quantity": 6,
+          "restock_per_day": 2
+        },
+        {
+          "item": "item.padded_hoodie",
+          "quantity": 4,
+          "restock_per_day": 2
+        },
+        {
+          "item": "item.leather_jacket",
+          "quantity": 2,
+          "restock_per_day": 1
+        },
+        {
+          "item": "item.leather_gloves",
+          "quantity": 4,
+          "restock_per_day": 2
+        },
+        {
+          "item": "item.sketchbook",
+          "quantity": 6,
+          "restock_per_day": 3
+        },
+        {
+          "item": "item.vinyl_record",
+          "quantity": 3,
+          "restock_per_day": 1
+        },
+        {
+          "item": "item.beeswax_candle",
+          "quantity": 6,
+          "restock_per_day": 3
+        },
+        {
+          "item": "item.fishing_rod",
+          "quantity": 3,
+          "restock_per_day": 1
+        },
+        {
+          "item": "item.trowel",
+          "quantity": 4,
+          "restock_per_day": 2
+        }
+      ],
+      "buys_at": 0.5,
+      "buys_categories": [],
+      "keeper": "npc.mall_clerk_ming",
+      "markup": 1.1
+    },
+    {
+      "id": "shop.rust_market",
+      "name_key": "shop.rust_market.name",
+      "location": "location.rust.alley",
+      "stock": [
+        {
+          "item": "item.crowbar",
+          "quantity": 3,
+          "restock_per_day": 1
+        },
+        {
+          "item": "item.pocket_knife",
+          "quantity": 4,
+          "restock_per_day": 2
+        },
+        {
+          "item": "item.steel_sabre",
+          "quantity": 1,
+          "restock_per_day": 1
+        },
+        {
+          "item": "item.kevlar_vest",
+          "quantity": 1,
+          "restock_per_day": 1
+        },
+        {
+          "item": "item.engine_part",
+          "quantity": 4,
+          "restock_per_day": 2
+        },
+        {
+          "item": "item.herbal_cigarettes",
+          "quantity": 10,
+          "restock_per_day": 5
+        },
+        {
+          "item": "item.pain_tonic",
+          "quantity": 4,
+          "restock_per_day": 2
+        },
+        {
+          "item": "item.blood_pack",
+          "quantity": 6,
+          "restock_per_day": 3
+        }
+      ],
+      "buys_at": 0.45,
+      "buys_categories": [
+        "material",
+        "misc",
+        "weapon",
+        "armor"
+      ],
+      "keeper": "npc.old_wrench",
+      "funds": 20000
+    },
+    {
+      "id": "shop.clinic",
+      "name_key": "shop.clinic.name",
+      "location": "location.rust.clinic",
+      "stock": [
+        {
+          "item": "item.pain_tonic",
+          "quantity": 6,
+          "restock_per_day": 3
+        },
+        {
+          "item": "item.antivenom",
+          "quantity": 4,
+          "restock_per_day": 2
+        },
+        {
+          "item": "item.bandage",
+          "quantity": 10,
+          "restock_per_day": 5
+        },
+        {
+          "item": "item.focus_draught",
+          "quantity": 3,
+          "restock_per_day": 1
+        }
+      ],
+      "buys_at": 0.5,
+      "buys_categories": [],
+      "keeper": "npc.carmen_reyes"
+    },
+    {
+      "id": "shop.farm_stand",
+      "name_key": "shop.farm_stand.name",
+      "location": "location.lake.farm",
+      "stock": [
+        {
+          "item": "item.honey_jar",
+          "quantity": 6,
+          "restock_per_day": 3
+        },
+        {
+          "item": "item.herb_salad",
+          "quantity": 8,
+          "restock_per_day": 6
+        },
+        {
+          "item": "item.wildflowers",
+          "quantity": 6,
+          "restock_per_day": 4
+        },
+        {
+          "item": "item.beeswax_candle",
+          "quantity": 4,
+          "restock_per_day": 2
+        },
+        {
+          "item": "item.lavender_seeds",
+          "quantity": 10,
+          "restock_per_day": 5
+        },
+        {
+          "item": "item.tomato_seeds",
+          "quantity": 10,
+          "restock_per_day": 5
+        },
+        {
+          "item": "item.moonmint_seeds",
+          "quantity": 6,
+          "restock_per_day": 3
+        },
+        {
+          "item": "item.butter",
+          "quantity": 6,
+          "restock_per_day": 4
+        }
+      ],
+      "buys_at": 0.5,
+      "buys_categories": [
+        "food",
+        "material"
+      ],
+      "keeper": "npc.phoebe_green",
+      "funds": 5000
+    },
+    {
+      "id": "shop.campus_coop",
+      "name_key": "shop.campus_coop.name",
+      "location": "location.campus.student_center",
+      "stock": [
+        {
+          "item": "item.focus_wand",
+          "quantity": 3,
+          "restock_per_day": 1
+        },
+        {
+          "item": "item.practice_sword",
+          "quantity": 2,
+          "restock_per_day": 1
+        },
+        {
+          "item": "item.water_bottle",
+          "quantity": 20,
+          "restock_per_day": 20
+        },
+        {
+          "item": "item.flour",
+          "quantity": 10,
+          "restock_per_day": 5
+        },
+        {
+          "item": "item.sugar",
+          "quantity": 10,
+          "restock_per_day": 5
+        },
+        {
+          "item": "item.butter",
+          "quantity": 6,
+          "restock_per_day": 4
+        },
+        {
+          "item": "item.herb_bundle",
+          "quantity": 10,
+          "restock_per_day": 6
+        },
+        {
+          "item": "item.cute_charm",
+          "quantity": 6,
+          "restock_per_day": 3
+        }
+      ],
+      "buys_at": 0.5,
+      "buys_categories": [],
+      "keeper": "npc.coop_fish"
+    }
+  ]
+}

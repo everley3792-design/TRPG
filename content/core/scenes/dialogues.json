@@ -2,15 +2,15 @@
  "type": "dialogue",
  "definitions": [
   {
-   "id": "dialogue.rand.dropped_notes",
+   "id": "dialogue.rand.flyer_storm",
    "start": "wind",
    "nodes": {
     "wind": {
-     "text_key": "dialogue.rand.dropped_notes.wind",
+     "text_key": "dialogue.rand.flyer_storm.wind",
      "choices": [
       {
        "id": "chase",
-       "text_key": "dialogue.rand.dropped_notes.wind.chase",
+       "text_key": "dialogue.rand.flyer_storm.wind.chase",
        "check": {
         "attribute": "dex",
         "skill": "skill.evasion",
@@ -22,18 +22,13 @@
       },
       {
        "id": "read",
-       "text_key": "dialogue.rand.dropped_notes.wind.read",
+       "text_key": "dialogue.rand.flyer_storm.wind.read",
        "next": "read"
-      },
-      {
-       "id": "ignore",
-       "text_key": "dialogue.rand.dropped_notes.wind.ignore",
-       "next": "ignore"
       }
      ]
     },
     "caught": {
-     "text_key": "dialogue.rand.dropped_notes.caught",
+     "text_key": "dialogue.rand.flyer_storm.caught",
      "effects": [
       {
        "stress": -2
@@ -48,7 +43,7 @@
      "end": true
     },
     "missed": {
-     "text_key": "dialogue.rand.dropped_notes.missed",
+     "text_key": "dialogue.rand.flyer_storm.missed",
      "effects": [
       {
        "stress": 2
@@ -57,56 +52,76 @@
      "end": true
     },
     "read": {
-     "text_key": "dialogue.rand.dropped_notes.read",
+     "text_key": "dialogue.rand.flyer_storm.read",
      "effects": [
       {
-       "practice": {
-        "skill": "skill.elemental_magic",
-        "xp": 8
-       }
+       "learn": "lore:clocktower_rooms"
       }
      ],
-     "end": true
-    },
-    "ignore": {
-     "text_key": "dialogue.rand.dropped_notes.ignore",
      "end": true
     }
    }
   },
   {
-   "id": "dialogue.rand.library_cat",
-   "start": "cat",
+   "id": "dialogue.rand.cafeteria_chicken",
+   "start": "line",
    "nodes": {
-    "cat": {
-     "text_key": "dialogue.rand.library_cat.cat",
+    "line": {
+     "text_key": "dialogue.rand.cafeteria_chicken.line",
      "choices": [
       {
-       "id": "pet",
-       "text_key": "dialogue.rand.library_cat.cat.pet",
-       "next": "pet"
+       "id": "calm",
+       "text_key": "dialogue.rand.cafeteria_chicken.line.calm",
+       "check": {
+        "attribute": "cha",
+        "skill": "skill.persuasion",
+        "dc": 11,
+        "label_key": "story.check.examine",
+        "success": "calm_ok",
+        "failure": "calm_bad"
+       }
       },
       {
-       "id": "move",
-       "text_key": "dialogue.rand.library_cat.cat.move",
-       "next": "move"
+       "id": "watch",
+       "text_key": "dialogue.rand.cafeteria_chicken.line.watch",
+       "next": "watch"
       }
      ]
     },
-    "pet": {
-     "text_key": "dialogue.rand.library_cat.pet",
+    "calm_ok": {
+     "text_key": "dialogue.rand.cafeteria_chicken.calm_ok",
      "effects": [
       {
-       "stress": -5
+       "money": -100
       },
       {
-       "advance": 20
+       "meet": "npc.bull_lee"
+      },
+      {
+       "regard": {
+        "npc": "npc.bull_lee",
+        "deltas": {
+         "affection": 5
+        }
+       }
+      },
+      {
+       "stress": -3
       }
      ],
      "end": true
     },
-    "move": {
-     "text_key": "dialogue.rand.library_cat.move",
+    "calm_bad": {
+     "text_key": "dialogue.rand.cafeteria_chicken.calm_bad",
+     "effects": [
+      {
+       "stress": 3
+      }
+     ],
+     "end": true
+    },
+    "watch": {
+     "text_key": "dialogue.rand.cafeteria_chicken.watch",
      "effects": [
       {
        "stress": -2
@@ -117,59 +132,132 @@
    }
   },
   {
-   "id": "dialogue.rand.yard_duel",
-   "start": "duel",
+   "id": "dialogue.rand.library_nap",
+   "start": "desk",
    "nodes": {
-    "duel": {
-     "text_key": "dialogue.rand.yard_duel.duel",
+    "desk": {
+     "text_key": "dialogue.rand.library_nap.desk",
      "choices": [
       {
        "id": "fight",
-       "text_key": "dialogue.rand.yard_duel.duel.fight",
+       "text_key": "dialogue.rand.library_nap.desk.fight",
        "check": {
-        "attribute": "str",
-        "skill": "skill.swordsmanship",
-        "dc": 11,
+        "attribute": "con",
+        "dc": 12,
         "label_key": "story.check.examine",
-        "success": "held",
-        "failure": "dropped"
+        "success": "awake",
+        "failure": "asleep"
        }
       },
       {
-       "id": "refuse",
-       "text_key": "dialogue.rand.yard_duel.duel.refuse",
-       "next": "refuse"
+       "id": "give_in",
+       "text_key": "dialogue.rand.library_nap.desk.give_in",
+       "next": "asleep"
       }
      ]
     },
-    "held": {
-     "text_key": "dialogue.rand.yard_duel.held",
+    "awake": {
+     "text_key": "dialogue.rand.library_nap.awake",
      "effects": [
       {
        "practice": {
-        "skill": "skill.swordsmanship",
-        "xp": 12
-       }
-      },
-      {
-       "stress": -3
-      },
-      {
-       "need": {
-        "need": "need.energy",
-        "delta": -8
+        "skill": "skill.research",
+        "xp": 10
        }
       }
      ],
      "end": true
     },
-    "dropped": {
-     "text_key": "dialogue.rand.yard_duel.dropped",
+    "asleep": {
+     "text_key": "dialogue.rand.library_nap.asleep",
+     "effects": [
+      {
+       "advance": 90
+      },
+      {
+       "need": {
+        "need": "need.sleep",
+        "delta": 15
+       }
+      },
+      {
+       "regard": {
+        "npc": "npc.vivian_hsu",
+        "deltas": {
+         "familiarity": 3
+        }
+       }
+      }
+     ],
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.rand.duel_challenge",
+   "start": "challenge",
+   "nodes": {
+    "challenge": {
+     "text_key": "dialogue.rand.duel_challenge.challenge",
+     "choices": [
+      {
+       "id": "accept",
+       "text_key": "dialogue.rand.duel_challenge.challenge.accept",
+       "check": {
+        "attribute": "dex",
+        "skill": "skill.swordsmanship",
+        "dc": 12,
+        "label_key": "story.check.examine",
+        "success": "win",
+        "failure": "lose"
+       }
+      },
+      {
+       "id": "refuse",
+       "text_key": "dialogue.rand.duel_challenge.challenge.refuse",
+       "next": "refuse"
+      }
+     ]
+    },
+    "win": {
+     "text_key": "dialogue.rand.duel_challenge.win",
      "effects": [
       {
        "practice": {
         "skill": "skill.swordsmanship",
-        "xp": 6
+        "xp": 20
+       }
+      },
+      {
+       "reputation": {
+        "faction": "faction.academy",
+        "delta": 2
+       }
+      },
+      {
+       "stress": -4
+      },
+      {
+       "regard": {
+        "npc": "npc.kyra_vance",
+        "deltas": {
+         "respect": 4
+        }
+       }
+      }
+     ],
+     "end": true
+    },
+    "lose": {
+     "text_key": "dialogue.rand.duel_challenge.lose",
+     "effects": [
+      {
+       "money": -60
+      },
+      {
+       "practice": {
+        "skill": "skill.swordsmanship",
+        "xp": 12
        }
       },
       {
@@ -179,308 +267,247 @@
      "end": true
     },
     "refuse": {
-     "text_key": "dialogue.rand.yard_duel.refuse",
+     "text_key": "dialogue.rand.duel_challenge.refuse",
+     "effects": [
+      {
+       "regard": {
+        "npc": "npc.kyra_vance",
+        "deltas": {
+         "familiarity": 3
+        }
+       }
+      }
+     ],
      "end": true
     }
    }
   },
   {
-   "id": "dialogue.rand.lost_key",
-   "start": "key",
+   "id": "dialogue.rand.beast_escape",
+   "start": "loose",
    "nodes": {
-    "key": {
-     "text_key": "dialogue.rand.lost_key.key",
+    "loose": {
+     "text_key": "dialogue.rand.beast_escape.loose",
      "choices": [
       {
-       "id": "return",
-       "text_key": "dialogue.rand.lost_key.key.return",
-       "next": "return"
+       "id": "catch",
+       "text_key": "dialogue.rand.beast_escape.loose.catch",
+       "check": {
+        "attribute": "dex",
+        "skill": "skill.animal_care",
+        "dc": 12,
+        "label_key": "story.check.examine",
+        "success": "caught_it",
+        "failure": "missed_it"
+       }
       },
       {
-       "id": "keep",
-       "text_key": "dialogue.rand.lost_key.key.keep",
-       "next": "keep"
+       "id": "lure",
+       "text_key": "dialogue.rand.beast_escape.loose.lure",
+       "check": {
+        "attribute": "wis",
+        "skill": "skill.animal_care",
+        "dc": 10,
+        "label_key": "story.check.examine",
+        "success": "lured",
+        "failure": "missed_it"
+       }
       }
      ]
     },
-    "return": {
-     "text_key": "dialogue.rand.lost_key.return",
+    "caught_it": {
+     "text_key": "dialogue.rand.beast_escape.caught_it",
+     "effects": [
+      {
+       "practice": {
+        "skill": "skill.animal_care",
+        "xp": 15
+       }
+      },
+      {
+       "regard": {
+        "npc": "npc.duoduo_bramble",
+        "deltas": {
+         "affection": 5
+        }
+       }
+      },
+      {
+       "regard": {
+        "npc": "npc.sofia_crawford",
+        "deltas": {
+         "respect": 3
+        }
+       }
+      }
+     ],
+     "end": true
+    },
+    "lured": {
+     "text_key": "dialogue.rand.beast_escape.lured",
+     "effects": [
+      {
+       "practice": {
+        "skill": "skill.animal_care",
+        "xp": 20
+       }
+      },
+      {
+       "regard": {
+        "npc": "npc.sofia_crawford",
+        "deltas": {
+         "respect": 5,
+         "familiarity": 5
+        }
+       }
+      }
+     ],
+     "end": true
+    },
+    "missed_it": {
+     "text_key": "dialogue.rand.beast_escape.missed_it",
+     "effects": [
+      {
+       "money": -300
+      },
+      {
+       "stress": 4
+      }
+     ],
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.rand.exam_rumor",
+   "start": "whisper",
+   "nodes": {
+    "whisper": {
+     "text_key": "dialogue.rand.exam_rumor.whisper",
+     "choices": [
+      {
+       "id": "buy",
+       "text_key": "dialogue.rand.exam_rumor.whisper.buy",
+       "check": {
+        "attribute": "wis",
+        "skill": "skill.insight",
+        "dc": 13,
+        "label_key": "story.check.examine",
+        "success": "scam_spotted",
+        "failure": "scammed"
+       }
+      },
+      {
+       "id": "report",
+       "text_key": "dialogue.rand.exam_rumor.whisper.report",
+       "next": "report"
+      },
+      {
+       "id": "ignore",
+       "text_key": "dialogue.rand.exam_rumor.whisper.ignore",
+       "next": "ignore"
+      }
+     ]
+    },
+    "scam_spotted": {
+     "text_key": "dialogue.rand.exam_rumor.scam_spotted",
+     "effects": [
+      {
+       "practice": {
+        "skill": "skill.insight",
+        "xp": 15
+       }
+      },
+      {
+       "stress": -2
+      }
+     ],
+     "end": true
+    },
+    "scammed": {
+     "text_key": "dialogue.rand.exam_rumor.scammed",
+     "effects": [
+      {
+       "money": -500
+      },
+      {
+       "stress": 6
+      }
+     ],
+     "end": true
+    },
+    "report": {
+     "text_key": "dialogue.rand.exam_rumor.report",
      "effects": [
       {
        "regard": {
-        "npc": "npc.ysolde_varrick",
+        "npc": "npc.charlotte_lin",
         "deltas": {
-         "trust": 4,
-         "respect": 3
+         "respect": 5,
+         "trust": 4
         }
        }
       },
       {
        "reputation": {
         "faction": "faction.academy",
-        "delta": 1
+        "delta": 2
        }
       }
      ],
      "end": true
     },
-    "keep": {
-     "text_key": "dialogue.rand.lost_key.keep",
-     "effects": [
-      {
-       "stress": 3
-      }
-     ],
+    "ignore": {
+     "text_key": "dialogue.rand.exam_rumor.ignore",
      "end": true
     }
    }
   },
   {
-   "id": "dialogue.rand.study_group",
-   "start": "group",
+   "id": "dialogue.rand.dorm_noodles",
+   "start": "hall",
    "nodes": {
-    "group": {
-     "text_key": "dialogue.rand.study_group.group",
+    "hall": {
+     "text_key": "dialogue.rand.dorm_noodles.hall",
      "choices": [
       {
        "id": "join",
-       "text_key": "dialogue.rand.study_group.group.join",
+       "text_key": "dialogue.rand.dorm_noodles.hall.join",
        "next": "join"
       },
       {
-       "id": "snack",
-       "text_key": "dialogue.rand.study_group.group.snack",
-       "next": "snack"
-      }
-     ]
-    },
-    "join": {
-     "text_key": "dialogue.rand.study_group.join",
-     "effects": [
-      {
-       "practice": {
-        "skill": "skill.rune_magic",
-        "xp": 10
-       }
-      },
-      {
-       "stress": -4
-      },
-      {
-       "need": {
-        "need": "need.social",
-        "delta": 20
-       }
-      },
-      {
-       "advance": 90
-      }
-     ],
-     "end": true
-    },
-    "snack": {
-     "text_key": "dialogue.rand.study_group.snack",
-     "effects": [
-      {
-       "stress": -1
-      }
-     ],
-     "end": true
-    }
-   }
-  },
-  {
-   "id": "dialogue.rand.wynne_sparks",
-   "start": "sparks",
-   "nodes": {
-    "sparks": {
-     "text_key": "dialogue.rand.wynne_sparks.sparks",
-     "choices": [
-      {
-       "id": "wake",
-       "text_key": "dialogue.rand.wynne_sparks.sparks.wake",
-       "next": "wake"
-      },
-      {
-       "id": "water",
-       "text_key": "dialogue.rand.wynne_sparks.sparks.water",
-       "next": "water"
-      }
-     ]
-    },
-    "wake": {
-     "text_key": "dialogue.rand.wynne_sparks.wake",
-     "effects": [
-      {
-       "regard": {
-        "npc": "npc.wynne_halder",
-        "deltas": {
-         "trust": 5,
-         "affection": 4
-        }
-       }
-      },
-      {
-       "need": {
-        "need": "need.sleep",
-        "delta": -10
-       }
-      }
-     ],
-     "end": true
-    },
-    "water": {
-     "text_key": "dialogue.rand.wynne_sparks.water",
-     "effects": [
-      {
-       "regard": {
-        "npc": "npc.wynne_halder",
-        "deltas": {
-         "affection": 3,
-         "familiarity": 5
-        }
-       }
-      },
-      {
-       "stress": -3
-      },
-      {
-       "need": {
-        "need": "need.sleep",
-        "delta": -8
-       }
-      }
-     ],
-     "end": true
-    }
-   }
-  },
-  {
-   "id": "dialogue.rand.thea_music",
-   "start": "music",
-   "nodes": {
-    "music": {
-     "text_key": "dialogue.rand.thea_music.music",
-     "choices": [
-      {
-       "id": "listen",
-       "text_key": "dialogue.rand.thea_music.music.listen",
-       "next": "listen"
-      },
-      {
        "id": "sleep",
-       "text_key": "dialogue.rand.thea_music.music.sleep",
+       "text_key": "dialogue.rand.dorm_noodles.hall.sleep",
        "next": "sleep"
       }
      ]
     },
-    "listen": {
-     "text_key": "dialogue.rand.thea_music.listen",
+    "join": {
+     "text_key": "dialogue.rand.dorm_noodles.join",
      "effects": [
       {
-       "regard": {
-        "npc": "npc.thea_marlowe",
-        "deltas": {
-         "affection": 4,
-         "attraction": 3
-        }
+       "need": {
+        "need": "need.hunger",
+        "delta": 25
        }
       },
       {
-       "stress": -4
+       "need": {
+        "need": "need.social",
+        "delta": 30
+       }
+      },
+      {
+       "stress": -6
+      },
+      {
+       "advance": 120
       }
      ],
      "end": true
     },
     "sleep": {
-     "text_key": "dialogue.rand.thea_music.sleep",
-     "effects": [
-      {
-       "regard": {
-        "npc": "npc.thea_marlowe",
-        "deltas": {
-         "familiarity": 3
-        }
-       }
-      },
-      {
-       "give": {
-        "item": "item.honey_cake",
-        "quantity": 1
-       }
-      }
-     ],
-     "end": true
-    }
-   }
-  },
-  {
-   "id": "dialogue.rand.dorm_prank",
-   "start": "prank",
-   "nodes": {
-    "prank": {
-     "text_key": "dialogue.rand.dorm_prank.prank",
-     "choices": [
-      {
-       "id": "laugh",
-       "text_key": "dialogue.rand.dorm_prank.prank.laugh",
-       "next": "laugh"
-      },
-      {
-       "id": "help",
-       "text_key": "dialogue.rand.dorm_prank.prank.help",
-       "check": {
-        "attribute": "int",
-        "skill": "skill.illusion",
-        "dc": 11,
-        "label_key": "story.check.examine",
-        "success": "found",
-        "failure": "lost"
-       }
-      }
-     ]
-    },
-    "laugh": {
-     "text_key": "dialogue.rand.dorm_prank.laugh",
-     "effects": [
-      {
-       "stress": -4
-      },
-      {
-       "regard": {
-        "npc": "npc.liesl_amaranth",
-        "deltas": {
-         "respect": -2,
-         "familiarity": 2
-        }
-       }
-      }
-     ],
-     "end": true
-    },
-    "found": {
-     "text_key": "dialogue.rand.dorm_prank.found",
-     "effects": [
-      {
-       "regard": {
-        "npc": "npc.liesl_amaranth",
-        "deltas": {
-         "trust": 5,
-         "respect": 4
-        }
-       }
-      },
-      {
-       "practice": {
-        "skill": "skill.illusion",
-        "xp": 10
-       }
-      }
-     ],
-     "end": true
-    },
-    "lost": {
-     "text_key": "dialogue.rand.dorm_prank.lost",
+     "text_key": "dialogue.rand.dorm_noodles.sleep",
      "effects": [
       {
        "stress": 2
@@ -491,36 +518,914 @@
    }
   },
   {
-   "id": "dialogue.rand.broke_bread",
-   "start": "broke",
+   "id": "dialogue.rand.lake_confession",
+   "start": "bench",
    "nodes": {
-    "broke": {
-     "text_key": "dialogue.rand.broke_bread.broke",
+    "bench": {
+     "text_key": "dialogue.rand.lake_confession.bench",
      "choices": [
       {
-       "id": "thanks",
-       "text_key": "dialogue.rand.broke_bread.broke.thanks",
-       "next": "thanks"
+       "id": "comfort",
+       "text_key": "dialogue.rand.lake_confession.bench.comfort",
+       "next": "comfort"
       },
       {
-       "id": "pride",
-       "text_key": "dialogue.rand.broke_bread.broke.pride",
-       "next": "pride"
+       "id": "leave",
+       "text_key": "dialogue.rand.lake_confession.bench.leave",
+       "next": "leave"
       }
      ]
     },
-    "thanks": {
-     "text_key": "dialogue.rand.broke_bread.thanks",
+    "comfort": {
+     "text_key": "dialogue.rand.lake_confession.comfort",
      "effects": [
       {
+       "give": {
+        "item": "item.wildflowers"
+       }
+      },
+      {
+       "stress": -2
+      }
+     ],
+     "end": true
+    },
+    "leave": {
+     "text_key": "dialogue.rand.lake_confession.leave",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.rand.boba_lottery",
+   "start": "shop",
+   "nodes": {
+    "shop": {
+     "text_key": "dialogue.rand.boba_lottery.shop",
+     "choices": [
+      {
+       "id": "buy",
+       "text_key": "dialogue.rand.boba_lottery.shop.buy",
+       "check": {
+        "attribute": "cha",
+        "dc": 14,
+        "label_key": "story.check.examine",
+        "success": "jackpot",
+        "failure": "nothing"
+       }
+      },
+      {
+       "id": "pass",
+       "text_key": "dialogue.rand.boba_lottery.shop.pass",
+       "next": "odds"
+      }
+     ]
+    },
+    "jackpot": {
+     "text_key": "dialogue.rand.boba_lottery.jackpot",
+     "effects": [
+      {
+       "money": -60
+      },
+      {
+       "give": {
+        "item": "item.oat_latte"
+       }
+      },
+      {
+       "give": {
+        "item": "item.oat_latte"
+       }
+      },
+      {
+       "stress": -8
+      },
+      {
+       "chronicle": {
+        "text_key": "dialogue.rand.boba_lottery.jackpot",
+        "importance": 2
+       }
+      }
+     ],
+     "end": true
+    },
+    "nothing": {
+     "text_key": "dialogue.rand.boba_lottery.nothing",
+     "effects": [
+      {
+       "money": -60
+      },
+      {
        "need": {
-        "need": "need.hunger",
-        "delta": 30
+        "need": "need.hydration",
+        "delta": 25
+       }
+      }
+     ],
+     "end": true
+    },
+    "odds": {
+     "text_key": "dialogue.rand.boba_lottery.odds",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.rand.fortune_teller",
+   "start": "stall",
+   "nodes": {
+    "stall": {
+     "text_key": "dialogue.rand.fortune_teller.stall",
+     "choices": [
+      {
+       "id": "draw",
+       "text_key": "dialogue.rand.fortune_teller.stall.draw",
+       "next": "draw"
+      },
+      {
+       "id": "walk",
+       "text_key": "dialogue.rand.fortune_teller.stall.walk",
+       "next": "walk"
+      }
+     ]
+    },
+    "draw": {
+     "text_key": "dialogue.rand.fortune_teller.draw",
+     "effects": [
+      {
+       "stress": 3
+      },
+      {
+       "learn": "lore:drowned_bell_card"
+      },
+      {
+       "chronicle": {
+        "text_key": "dialogue.rand.fortune_teller.draw",
+        "importance": 3
+       }
+      }
+     ],
+     "end": true
+    },
+    "walk": {
+     "text_key": "dialogue.rand.fortune_teller.walk",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.rand.delivery_mixup",
+   "start": "courier",
+   "nodes": {
+    "courier": {
+     "text_key": "dialogue.rand.delivery_mixup.courier",
+     "choices": [
+      {
+       "id": "guide",
+       "text_key": "dialogue.rand.delivery_mixup.courier.guide",
+       "next": "guide"
+      },
+      {
+       "id": "point",
+       "text_key": "dialogue.rand.delivery_mixup.courier.point",
+       "next": "point"
+      }
+     ]
+    },
+    "guide": {
+     "text_key": "dialogue.rand.delivery_mixup.guide",
+     "effects": [
+      {
+       "meet": "npc.rider_tash"
+      },
+      {
+       "regard": {
+        "npc": "npc.rider_tash",
+        "deltas": {
+         "affection": 5
+        }
        }
       },
       {
        "regard": {
-        "npc": "npc.tamsin_orrel",
+        "npc": "npc.margaret_chen",
+        "deltas": {
+         "familiarity": 3
+        }
+       }
+      }
+     ],
+     "end": true
+    },
+    "point": {
+     "text_key": "dialogue.rand.delivery_mixup.point",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.rand.rent_hike",
+   "start": "notice",
+   "nodes": {
+    "notice": {
+     "text_key": "dialogue.rand.rent_hike.notice",
+     "choices": [
+      {
+       "id": "negotiate",
+       "text_key": "dialogue.rand.rent_hike.notice.negotiate",
+       "check": {
+        "attribute": "cha",
+        "skill": "skill.negotiation",
+        "dc": 13,
+        "label_key": "story.check.examine",
+        "success": "deal",
+        "failure": "no_deal"
+       }
+      },
+      {
+       "id": "accept",
+       "text_key": "dialogue.rand.rent_hike.notice.accept",
+       "next": "accept"
+      }
+     ]
+    },
+    "deal": {
+     "text_key": "dialogue.rand.rent_hike.deal",
+     "effects": [
+      {
+       "meet": "npc.landlord_kuo"
+      },
+      {
+       "regard": {
+        "npc": "npc.landlord_kuo",
+        "deltas": {
+         "affection": 5,
+         "respect": 5
+        }
+       }
+      },
+      {
+       "practice": {
+        "skill": "skill.negotiation",
+        "xp": 15
+       }
+      }
+     ],
+     "end": true
+    },
+    "no_deal": {
+     "text_key": "dialogue.rand.rent_hike.no_deal",
+     "effects": [
+      {
+       "meet": "npc.landlord_kuo"
+      },
+      {
+       "stress": 3
+      }
+     ],
+     "end": true
+    },
+    "accept": {
+     "text_key": "dialogue.rand.rent_hike.accept",
+     "effects": [
+      {
+       "meet": "npc.landlord_kuo"
+      }
+     ],
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.rand.busker",
+   "start": "song",
+   "nodes": {
+    "song": {
+     "text_key": "dialogue.rand.busker.song",
+     "choices": [
+      {
+       "id": "tip",
+       "text_key": "dialogue.rand.busker.song.tip",
+       "next": "tip"
+      },
+      {
+       "id": "sing",
+       "text_key": "dialogue.rand.busker.song.sing",
+       "check": {
+        "attribute": "cha",
+        "skill": "skill.performance",
+        "dc": 12,
+        "label_key": "story.check.examine",
+        "success": "duet",
+        "failure": "shy"
+       }
+      }
+     ]
+    },
+    "tip": {
+     "text_key": "dialogue.rand.busker.tip",
+     "effects": [
+      {
+       "money": -50
+      },
+      {
+       "stress": -4
+      },
+      {
+       "learn": "lore:bell_bay_song"
+      }
+     ],
+     "end": true
+    },
+    "duet": {
+     "text_key": "dialogue.rand.busker.duet",
+     "effects": [
+      {
+       "money": 180
+      },
+      {
+       "practice": {
+        "skill": "skill.performance",
+        "xp": 20
+       }
+      },
+      {
+       "stress": -6
+      },
+      {
+       "regard": {
+        "npc": "npc.chloe_sterling",
+        "deltas": {
+         "familiarity": 3
+        }
+       }
+      }
+     ],
+     "end": true
+    },
+    "shy": {
+     "text_key": "dialogue.rand.busker.shy",
+     "effects": [
+      {
+       "stress": 2
+      }
+     ],
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.rand.fish_granny_song",
+   "start": "stall",
+   "nodes": {
+    "stall": {
+     "text_key": "dialogue.rand.fish_granny_song.stall",
+     "choices": [
+      {
+       "id": "help",
+       "text_key": "dialogue.rand.fish_granny_song.stall.help",
+       "check": {
+        "attribute": "str",
+        "dc": 11,
+        "label_key": "story.check.examine",
+        "success": "strong",
+        "failure": "weak"
+       }
+      },
+      {
+       "id": "chat",
+       "text_key": "dialogue.rand.fish_granny_song.stall.chat",
+       "next": "song"
+      }
+     ]
+    },
+    "strong": {
+     "text_key": "dialogue.rand.fish_granny_song.strong",
+     "effects": [
+      {
+       "give": {
+        "item": "item.sea_bass"
+       }
+      },
+      {
+       "meet": "npc.fish_granny"
+      },
+      {
+       "regard": {
+        "npc": "npc.fish_granny",
+        "deltas": {
+         "affection": 6
+        }
+       }
+      }
+     ],
+     "end": true
+    },
+    "weak": {
+     "text_key": "dialogue.rand.fish_granny_song.weak",
+     "effects": [
+      {
+       "give": {
+        "item": "item.mullet"
+       }
+      },
+      {
+       "meet": "npc.fish_granny"
+      }
+     ],
+     "end": true
+    },
+    "song": {
+     "text_key": "dialogue.rand.fish_granny_song.song",
+     "effects": [
+      {
+       "meet": "npc.fish_granny"
+      },
+      {
+       "stress": 2
+      }
+     ],
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.rand.lighthouse_flash",
+   "start": "flash",
+   "nodes": {
+    "flash": {
+     "text_key": "dialogue.rand.lighthouse_flash.flash",
+     "choices": [
+      {
+       "id": "go",
+       "text_key": "dialogue.rand.lighthouse_flash.flash.go",
+       "next": "go"
+      },
+      {
+       "id": "stay",
+       "text_key": "dialogue.rand.lighthouse_flash.flash.stay",
+       "next": "stay"
+      }
+     ]
+    },
+    "go": {
+     "text_key": "dialogue.rand.lighthouse_flash.go",
+     "effects": [
+      {
+       "meet": "npc.keeper_oriel"
+      },
+      {
+       "learn": "lore:lighthouse_thirteen"
+      },
+      {
+       "chronicle": {
+        "text_key": "dialogue.rand.lighthouse_flash.go",
+        "importance": 3
+       }
+      }
+     ],
+     "end": true
+    },
+    "stay": {
+     "text_key": "dialogue.rand.lighthouse_flash.stay",
+     "effects": [
+      {
+       "stress": 3
+      }
+     ],
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.rand.protest",
+   "start": "crowd",
+   "nodes": {
+    "crowd": {
+     "text_key": "dialogue.rand.protest.crowd",
+     "choices": [
+      {
+       "id": "support",
+       "text_key": "dialogue.rand.protest.crowd.support",
+       "effects": [
+        {
+         "regard": {
+          "npc": "npc.mira_kovac",
+          "deltas": {
+           "trust": 4,
+           "affection": 3
+          }
+         }
+        },
+        {
+         "reputation": {
+          "faction": "faction.authority",
+          "delta": -1
+         }
+        }
+       ],
+       "next": "support"
+      },
+      {
+       "id": "listen",
+       "text_key": "dialogue.rand.protest.crowd.listen",
+       "next": "listen"
+      }
+     ]
+    },
+    "support": {
+     "text_key": "dialogue.rand.protest.support",
+     "effects": [
+      {
+       "stress": -3
+      }
+     ],
+     "end": true
+    },
+    "listen": {
+     "text_key": "dialogue.rand.protest.listen",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.rand.guild_board",
+   "start": "board",
+   "nodes": {
+    "board": {
+     "text_key": "dialogue.rand.guild_board.board",
+     "choices": [
+      {
+       "id": "ask",
+       "text_key": "dialogue.rand.guild_board.board.ask",
+       "next": "ask"
+      },
+      {
+       "id": "take",
+       "text_key": "dialogue.rand.guild_board.board.take",
+       "next": "take"
+      }
+     ]
+    },
+    "ask": {
+     "text_key": "dialogue.rand.guild_board.ask",
+     "effects": [
+      {
+       "meet": "npc.guild_hilde"
+      },
+      {
+       "stress": 3
+      },
+      {
+       "learn": "lore:missing_eleven"
+      }
+     ],
+     "end": true
+    },
+    "take": {
+     "text_key": "dialogue.rand.guild_board.take",
+     "effects": [
+      {
+       "meet": "npc.guild_hilde"
+      },
+      {
+       "learn": "lore:missing_eleven"
+      }
+     ],
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.rand.city_hall_queue",
+   "start": "queue",
+   "nodes": {
+    "queue": {
+     "text_key": "dialogue.rand.city_hall_queue.queue",
+     "choices": [
+      {
+       "id": "wait",
+       "text_key": "dialogue.rand.city_hall_queue.queue.wait",
+       "next": "wait"
+      },
+      {
+       "id": "chat",
+       "text_key": "dialogue.rand.city_hall_queue.queue.chat",
+       "next": "chat"
+      }
+     ]
+    },
+    "wait": {
+     "text_key": "dialogue.rand.city_hall_queue.wait",
+     "effects": [
+      {
+       "advance": 120
+      },
+      {
+       "stress": 4
+      }
+     ],
+     "end": true
+    },
+    "chat": {
+     "text_key": "dialogue.rand.city_hall_queue.chat",
+     "effects": [
+      {
+       "stress": 3
+      },
+      {
+       "learn": "lore:cold_returnees"
+      }
+     ],
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.rand.rust_pickpocket",
+   "start": "bump",
+   "nodes": {
+    "bump": {
+     "text_key": "dialogue.rand.rust_pickpocket.bump",
+     "choices": [
+      {
+       "id": "chase",
+       "text_key": "dialogue.rand.rust_pickpocket.bump.chase",
+       "check": {
+        "attribute": "dex",
+        "skill": "skill.tracking",
+        "dc": 12,
+        "label_key": "story.check.examine",
+        "success": "caught_kid",
+        "failure": "lost_kid"
+       }
+      },
+      {
+       "id": "sigh",
+       "text_key": "dialogue.rand.rust_pickpocket.bump.sigh",
+       "next": "sigh"
+      }
+     ]
+    },
+    "caught_kid": {
+     "text_key": "dialogue.rand.rust_pickpocket.caught_kid",
+     "effects": [
+      {
+       "money": -100
+      },
+      {
+       "meet": "npc.downhill_kid_pip"
+      },
+      {
+       "regard": {
+        "npc": "npc.downhill_kid_pip",
+        "deltas": {
+         "trust": 8,
+         "affection": 5
+        }
+       }
+      }
+     ],
+     "end": true
+    },
+    "lost_kid": {
+     "text_key": "dialogue.rand.rust_pickpocket.lost_kid",
+     "effects": [
+      {
+       "money": -1200
+      },
+      {
+       "stress": 5
+      }
+     ],
+     "end": true
+    },
+    "sigh": {
+     "text_key": "dialogue.rand.rust_pickpocket.sigh",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.rand.fight_pit_offer",
+   "start": "bookie",
+   "nodes": {
+    "bookie": {
+     "text_key": "dialogue.rand.fight_pit_offer.bookie",
+     "choices": [
+      {
+       "id": "fight",
+       "text_key": "dialogue.rand.fight_pit_offer.bookie.fight",
+       "check": {
+        "attribute": "str",
+        "skill": "skill.unarmed_combat",
+        "dc": 13,
+        "label_key": "story.check.examine",
+        "success": "pit_win",
+        "failure": "pit_lose"
+       }
+      },
+      {
+       "id": "bet",
+       "text_key": "dialogue.rand.fight_pit_offer.bookie.bet",
+       "check": {
+        "attribute": "wis",
+        "skill": "skill.insight",
+        "dc": 12,
+        "label_key": "story.check.examine",
+        "success": "bet_win",
+        "failure": "bet_lose"
+       }
+      },
+      {
+       "id": "leave",
+       "text_key": "dialogue.rand.fight_pit_offer.bookie.leave",
+       "next": "leave"
+      }
+     ]
+    },
+    "pit_win": {
+     "text_key": "dialogue.rand.fight_pit_offer.pit_win",
+     "effects": [
+      {
+       "money": 2000
+      },
+      {
+       "reputation": {
+        "faction": "faction.rust_tooth",
+        "delta": 4
+       }
+      },
+      {
+       "practice": {
+        "skill": "skill.unarmed_combat",
+        "xp": 25
+       }
+      },
+      {
+       "need": {
+        "need": "need.energy",
+        "delta": -30
+       }
+      }
+     ],
+     "end": true
+    },
+    "pit_lose": {
+     "text_key": "dialogue.rand.fight_pit_offer.pit_lose",
+     "effects": [
+      {
+       "stress": 8
+      },
+      {
+       "need": {
+        "need": "need.energy",
+        "delta": -50
+       }
+      },
+      {
+       "regard": {
+        "npc": "npc.carmen_reyes",
+        "deltas": {
+         "familiarity": 5
+        }
+       }
+      }
+     ],
+     "end": true
+    },
+    "bet_win": {
+     "text_key": "dialogue.rand.fight_pit_offer.bet_win",
+     "effects": [
+      {
+       "money": 800
+      },
+      {
+       "reputation": {
+        "faction": "faction.rust_tooth",
+        "delta": 2
+       }
+      }
+     ],
+     "end": true
+    },
+    "bet_lose": {
+     "text_key": "dialogue.rand.fight_pit_offer.bet_lose",
+     "effects": [
+      {
+       "money": -500
+      }
+     ],
+     "end": true
+    },
+    "leave": {
+     "text_key": "dialogue.rand.fight_pit_offer.leave",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.rand.black_market_shard",
+   "start": "stall",
+   "nodes": {
+    "stall": {
+     "text_key": "dialogue.rand.black_market_shard.stall",
+     "choices": [
+      {
+       "id": "buy",
+       "text_key": "dialogue.rand.black_market_shard.stall.buy",
+       "next": "buy"
+      },
+      {
+       "id": "inspect",
+       "text_key": "dialogue.rand.black_market_shard.stall.inspect",
+       "check": {
+        "attribute": "int",
+        "skill": "skill.investigation",
+        "dc": 13,
+        "label_key": "story.check.examine",
+        "success": "fake",
+        "failure": "real"
+       }
+      }
+     ]
+    },
+    "buy": {
+     "text_key": "dialogue.rand.black_market_shard.buy",
+     "effects": [
+      {
+       "money": -800
+      },
+      {
+       "give": {
+        "item": "item.aether_shard"
+       }
+      }
+     ],
+     "end": true
+    },
+    "fake": {
+     "text_key": "dialogue.rand.black_market_shard.fake",
+     "effects": [
+      {
+       "practice": {
+        "skill": "skill.investigation",
+        "xp": 15
+       }
+      },
+      {
+       "reputation": {
+        "faction": "faction.rust_tooth",
+        "delta": 1
+       }
+      }
+     ],
+     "end": true
+    },
+    "real": {
+     "text_key": "dialogue.rand.black_market_shard.real",
+     "effects": [
+      {
+       "money": -800
+      },
+      {
+       "give": {
+        "item": "item.aether_shard"
+       }
+      },
+      {
+       "stress": 2
+      }
+     ],
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.rand.relief_line",
+   "start": "line",
+   "nodes": {
+    "line": {
+     "text_key": "dialogue.rand.relief_line.line",
+     "choices": [
+      {
+       "id": "help",
+       "text_key": "dialogue.rand.relief_line.line.help",
+       "next": "help"
+      },
+      {
+       "id": "buy",
+       "text_key": "dialogue.rand.relief_line.line.buy",
+       "next": "buy"
+      }
+     ]
+    },
+    "help": {
+     "text_key": "dialogue.rand.relief_line.help",
+     "effects": [
+      {
+       "regard": {
+        "npc": "npc.lucia_montero",
         "deltas": {
          "affection": 4,
          "trust": 3
@@ -528,324 +1433,632 @@
        }
       },
       {
+       "reputation": {
+        "faction": "faction.starlight",
+        "delta": 2
+       }
+      },
+      {
        "stress": -3
       }
      ],
      "end": true
     },
-    "pride": {
-     "text_key": "dialogue.rand.broke_bread.pride",
+    "buy": {
+     "text_key": "dialogue.rand.relief_line.buy",
      "effects": [
       {
-       "need": {
-        "need": "need.hunger",
-        "delta": 30
-       }
+       "money": -450
       },
       {
        "regard": {
-        "npc": "npc.tamsin_orrel",
+        "npc": "npc.lucia_montero",
         "deltas": {
-         "respect": 2
+         "affection": 6,
+         "respect": 4
         }
-       }
-      }
-     ],
-     "end": true
-    }
-   }
-  },
-  {
-   "id": "dialogue.rand.overwhelmed",
-   "start": "night",
-   "nodes": {
-    "night": {
-     "text_key": "dialogue.rand.overwhelmed.night",
-     "choices": [
-      {
-       "id": "breathe",
-       "text_key": "dialogue.rand.overwhelmed.night.breathe",
-       "check": {
-        "attribute": "wis",
-        "dc": 11,
-        "label_key": "story.check.examine",
-        "success": "calm",
-        "failure": "restless"
-       }
-      },
-      {
-       "id": "walk",
-       "text_key": "dialogue.rand.overwhelmed.night.walk",
-       "next": "walk"
-      },
-      {
-       "id": "cry",
-       "text_key": "dialogue.rand.overwhelmed.night.cry",
-       "next": "cry"
-      }
-     ]
-    },
-    "calm": {
-     "text_key": "dialogue.rand.overwhelmed.calm",
-     "effects": [
-      {
-       "stress": -12
-      }
-     ],
-     "end": true
-    },
-    "restless": {
-     "text_key": "dialogue.rand.overwhelmed.restless",
-     "effects": [
-      {
-       "stress": -5
-      },
-      {
-       "need": {
-        "need": "need.sleep",
-        "delta": -15
-       }
-      }
-     ],
-     "end": true
-    },
-    "walk": {
-     "text_key": "dialogue.rand.overwhelmed.walk",
-     "effects": [
-      {
-       "stress": -8
-      },
-      {
-       "need": {
-        "need": "need.energy",
-        "delta": -5
-       }
-      }
-     ],
-     "end": true
-    },
-    "cry": {
-     "text_key": "dialogue.rand.overwhelmed.cry",
-     "effects": [
-      {
-       "stress": -10
-      }
-     ],
-     "end": true
-    }
-   }
-  },
-  {
-   "id": "dialogue.rand.market_haggle",
-   "start": "stall",
-   "nodes": {
-    "stall": {
-     "text_key": "dialogue.rand.market_haggle.stall",
-     "choices": [
-      {
-       "id": "haggle",
-       "text_key": "dialogue.rand.market_haggle.stall.haggle",
-       "check": {
-        "attribute": "cha",
-        "skill": "skill.negotiation",
-        "dc": 12,
-        "label_key": "story.check.examine",
-        "success": "bargain",
-        "failure": "scorned"
-       }
-      },
-      {
-       "id": "walk",
-       "text_key": "dialogue.rand.market_haggle.stall.walk",
-       "next": "walk"
-      }
-     ]
-    },
-    "bargain": {
-     "text_key": "dialogue.rand.market_haggle.bargain",
-     "effects": [
-      {
-       "money": -3
-      },
-      {
-       "give": {
-        "item": "item.honeycomb",
-        "quantity": 1
-       }
-      },
-      {
-       "practice": {
-        "skill": "skill.negotiation",
-        "xp": 8
-       }
-      }
-     ],
-     "end": true
-    },
-    "scorned": {
-     "text_key": "dialogue.rand.market_haggle.scorned",
-     "effects": [
-      {
-       "practice": {
-        "skill": "skill.negotiation",
-        "xp": 4
-       }
-      }
-     ],
-     "end": true
-    },
-    "walk": {
-     "text_key": "dialogue.rand.market_haggle.walk",
-     "end": true
-    }
-   }
-  },
-  {
-   "id": "dialogue.rand.bathhouse",
-   "start": "steam",
-   "nodes": {
-    "steam": {
-     "text_key": "dialogue.rand.bathhouse.steam",
-     "choices": [
-      {
-       "id": "soak",
-       "text_key": "dialogue.rand.bathhouse.steam.soak",
-       "next": "soak"
-      },
-      {
-       "id": "chat",
-       "text_key": "dialogue.rand.bathhouse.steam.chat",
-       "next": "chat"
-      }
-     ]
-    },
-    "soak": {
-     "text_key": "dialogue.rand.bathhouse.soak",
-     "effects": [
-      {
-       "stress": -10
-      },
-      {
-       "need": {
-        "need": "need.hygiene",
-        "delta": 50
-       }
-      },
-      {
-       "need": {
-        "need": "need.energy",
-        "delta": 10
-       }
-      },
-      {
-       "advance": 60
-      }
-     ],
-     "end": true
-    },
-    "chat": {
-     "text_key": "dialogue.rand.bathhouse.chat",
-     "effects": [
-      {
-       "meet": "npc.kara_devane"
-      },
-      {
-       "regard": {
-        "npc": "npc.kara_devane",
-        "deltas": {
-         "affection": 4,
-         "familiarity": 6,
-         "attraction": 2
-        }
-       }
-      },
-      {
-       "stress": -5
-      },
-      {
-       "need": {
-        "need": "need.hygiene",
-        "delta": 30
-       }
-      }
-     ],
-     "end": true
-    }
-   }
-  },
-  {
-   "id": "dialogue.rand.tavern_song",
-   "start": "song",
-   "nodes": {
-    "song": {
-     "text_key": "dialogue.rand.tavern_song.song",
-     "choices": [
-      {
-       "id": "sing",
-       "text_key": "dialogue.rand.tavern_song.song.sing",
-       "check": {
-        "attribute": "cha",
-        "skill": "skill.performance",
-        "dc": 10,
-        "label_key": "story.check.examine",
-        "success": "sang",
-        "failure": "croaked"
-       }
-      },
-      {
-       "id": "listen",
-       "text_key": "dialogue.rand.tavern_song.song.listen",
-       "next": "listen"
-      }
-     ]
-    },
-    "sang": {
-     "text_key": "dialogue.rand.tavern_song.sang",
-     "effects": [
-      {
-       "stress": -6
-      },
-      {
-       "give": {
-        "item": "item.apple_cider",
-        "quantity": 1
        }
       },
       {
        "reputation": {
-        "faction": "faction.lowmere",
-        "delta": 2
+        "faction": "faction.starlight",
+        "delta": 3
        }
       },
       {
-       "practice": {
-        "skill": "skill.performance",
-        "xp": 8
+       "reputation": {
+        "faction": "faction.seamist",
+        "delta": 2
+       }
+      }
+     ],
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.rand.downhill_kids",
+   "start": "puddle",
+   "nodes": {
+    "puddle": {
+     "text_key": "dialogue.rand.downhill_kids.puddle",
+     "choices": [
+      {
+       "id": "honest",
+       "text_key": "dialogue.rand.downhill_kids.puddle.honest",
+       "next": "honest"
+      },
+      {
+       "id": "candy",
+       "text_key": "dialogue.rand.downhill_kids.puddle.candy",
+       "next": "candy"
+      }
+     ]
+    },
+    "honest": {
+     "text_key": "dialogue.rand.downhill_kids.honest",
+     "effects": [
+      {
+       "meet": "npc.downhill_kid_pip"
+      },
+      {
+       "regard": {
+        "npc": "npc.downhill_kid_pip",
+        "deltas": {
+         "affection": 4,
+         "trust": 3
+        }
        }
       }
      ],
      "end": true
     },
-    "croaked": {
-     "text_key": "dialogue.rand.tavern_song.croaked",
+    "candy": {
+     "text_key": "dialogue.rand.downhill_kids.candy",
+     "effects": [
+      {
+       "meet": "npc.downhill_kid_pip"
+      },
+      {
+       "regard": {
+        "npc": "npc.downhill_kid_pip",
+        "deltas": {
+         "affection": 3
+        }
+       }
+      }
+     ],
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.rand.cathedral_organ",
+   "start": "organ",
+   "nodes": {
+    "organ": {
+     "text_key": "dialogue.rand.cathedral_organ.organ",
+     "choices": [
+      {
+       "id": "listen",
+       "text_key": "dialogue.rand.cathedral_organ.organ.listen",
+       "check": {
+        "attribute": "wis",
+        "skill": "skill.investigation",
+        "dc": 14,
+        "label_key": "story.check.examine",
+        "success": "crypt",
+        "failure": "nothing_more"
+       }
+      },
+      {
+       "id": "leave",
+       "text_key": "dialogue.rand.cathedral_organ.organ.leave",
+       "next": "leave"
+      }
+     ]
+    },
+    "crypt": {
+     "text_key": "dialogue.rand.cathedral_organ.crypt",
+     "effects": [
+      {
+       "learn": "lore:cathedral_crypt"
+      },
+      {
+       "chronicle": {
+        "text_key": "dialogue.rand.cathedral_organ.crypt",
+        "importance": 3
+       }
+      }
+     ],
+     "end": true
+    },
+    "nothing_more": {
+     "text_key": "dialogue.rand.cathedral_organ.nothing_more",
+     "end": true
+    },
+    "leave": {
+     "text_key": "dialogue.rand.cathedral_organ.leave",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.rand.lake_mist_figure",
+   "start": "mist",
+   "nodes": {
+    "mist": {
+     "text_key": "dialogue.rand.lake_mist_figure.mist",
+     "choices": [
+      {
+       "id": "call",
+       "text_key": "dialogue.rand.lake_mist_figure.mist.call",
+       "next": "call"
+      },
+      {
+       "id": "quiet",
+       "text_key": "dialogue.rand.lake_mist_figure.mist.quiet",
+       "next": "quiet"
+      }
+     ]
+    },
+    "call": {
+     "text_key": "dialogue.rand.lake_mist_figure.call",
+     "effects": [
+      {
+       "regard": {
+        "npc": "npc.phoebe_green",
+        "deltas": {
+         "trust": 5,
+         "familiarity": 5
+        }
+       }
+      },
+      {
+       "stress": 3
+      }
+     ],
+     "end": true
+    },
+    "quiet": {
+     "text_key": "dialogue.rand.lake_mist_figure.quiet",
+     "effects": [
+      {
+       "learn": "lore:lake_figure"
+      },
+      {
+       "discover": "location.lake.island"
+      }
+     ],
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.rand.honey_thief",
+   "start": "hive",
+   "nodes": {
+    "hive": {
+     "text_key": "dialogue.rand.honey_thief.hive",
+     "choices": [
+      {
+       "id": "shoo",
+       "text_key": "dialogue.rand.honey_thief.hive.shoo",
+       "check": {
+        "attribute": "wis",
+        "skill": "skill.animal_care",
+        "dc": 11,
+        "label_key": "story.check.examine",
+        "success": "shoo_ok",
+        "failure": "shoo_bad"
+       }
+      },
+      {
+       "id": "laugh",
+       "text_key": "dialogue.rand.honey_thief.hive.laugh",
+       "next": "laugh"
+      }
+     ]
+    },
+    "shoo_ok": {
+     "text_key": "dialogue.rand.honey_thief.shoo_ok",
+     "effects": [
+      {
+       "give": {
+        "item": "item.honey_jar"
+       }
+      },
+      {
+       "regard": {
+        "npc": "npc.phoebe_green",
+        "deltas": {
+         "affection": 5,
+         "respect": 4
+        }
+       }
+      },
+      {
+       "practice": {
+        "skill": "skill.animal_care",
+        "xp": 15
+       }
+      }
+     ],
+     "end": true
+    },
+    "shoo_bad": {
+     "text_key": "dialogue.rand.honey_thief.shoo_bad",
+     "effects": [
+      {
+       "stress": 3
+      },
+      {
+       "regard": {
+        "npc": "npc.phoebe_green",
+        "deltas": {
+         "affection": 3
+        }
+       }
+      }
+     ],
+     "end": true
+    },
+    "laugh": {
+     "text_key": "dialogue.rand.honey_thief.laugh",
+     "effects": [
+      {
+       "stress": -5
+      },
+      {
+       "regard": {
+        "npc": "npc.phoebe_green",
+        "deltas": {
+         "affection": 4
+        }
+       }
+      }
+     ],
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.rand.mist_lost",
+   "start": "fog",
+   "nodes": {
+    "fog": {
+     "text_key": "dialogue.rand.mist_lost.fog",
+     "choices": [
+      {
+       "id": "navigate",
+       "text_key": "dialogue.rand.mist_lost.fog.navigate",
+       "check": {
+        "attribute": "wis",
+        "skill": "skill.navigation",
+        "dc": 13,
+        "label_key": "story.check.examine",
+        "success": "found",
+        "failure": "lost_more"
+       }
+      },
+      {
+       "id": "follow",
+       "text_key": "dialogue.rand.mist_lost.fog.follow",
+       "next": "voice"
+      }
+     ]
+    },
+    "found": {
+     "text_key": "dialogue.rand.mist_lost.found",
+     "effects": [
+      {
+       "practice": {
+        "skill": "skill.navigation",
+        "xp": 20
+       }
+      },
+      {
+       "meet": "npc.ranger_tobin"
+      }
+     ],
+     "end": true
+    },
+    "lost_more": {
+     "text_key": "dialogue.rand.mist_lost.lost_more",
+     "effects": [
+      {
+       "advance": 180
+      },
+      {
+       "stress": 8
+      },
+      {
+       "need": {
+        "need": "need.energy",
+        "delta": -25
+       }
+      }
+     ],
+     "end": true
+    },
+    "voice": {
+     "text_key": "dialogue.rand.mist_lost.voice",
+     "effects": [
+      {
+       "stress": 6
+      },
+      {
+       "regard": {
+        "npc": "npc.sofia_crawford",
+        "deltas": {
+         "trust": 5,
+         "affection": 3
+        }
+       }
+      }
+     ],
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.rand.wolf_tracks",
+   "start": "tracks",
+   "nodes": {
+    "tracks": {
+     "text_key": "dialogue.rand.wolf_tracks.tracks",
+     "choices": [
+      {
+       "id": "follow",
+       "text_key": "dialogue.rand.wolf_tracks.tracks.follow",
+       "next": "fight"
+      },
+      {
+       "id": "report",
+       "text_key": "dialogue.rand.wolf_tracks.tracks.report",
+       "next": "report"
+      }
+     ]
+    },
+    "fight": {
+     "text_key": "dialogue.rand.wolf_tracks.fight",
+     "effects": [
+      {
+       "combat": "encounter.mist_wolves"
+      }
+     ],
+     "end": true
+    },
+    "report": {
+     "text_key": "dialogue.rand.wolf_tracks.report",
+     "effects": [
+      {
+       "meet": "npc.ranger_tobin"
+      },
+      {
+       "learn": "lore:two_legged_wolves"
+      },
+      {
+       "reputation": {
+        "faction": "faction.authority",
+        "delta": 1
+       }
+      }
+     ],
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.rand.broke",
+   "start": "wallet",
+   "nodes": {
+    "wallet": {
+     "text_key": "dialogue.rand.broke.wallet",
+     "choices": [
+      {
+       "id": "call",
+       "text_key": "dialogue.rand.broke.wallet.call",
+       "next": "home"
+      },
+      {
+       "id": "noodles",
+       "text_key": "dialogue.rand.broke.wallet.noodles",
+       "next": "noodles"
+      }
+     ]
+    },
+    "home": {
+     "text_key": "dialogue.rand.broke.home",
+     "effects": [
+      {
+       "money": 1000
+      },
+      {
+       "stress": -4
+      }
+     ],
+     "end": true
+    },
+    "noodles": {
+     "text_key": "dialogue.rand.broke.noodles",
+     "effects": [
+      {
+       "money": -225
+      },
+      {
+       "give": {
+        "item": "item.instant_noodles"
+       }
+      },
+      {
+       "give": {
+        "item": "item.rice_ball"
+       }
+      },
+      {
+       "stress": 3
+      }
+     ],
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.rand.stress_spiral",
+   "start": "night",
+   "nodes": {
+    "night": {
+     "text_key": "dialogue.rand.stress_spiral.night",
+     "choices": [
+      {
+       "id": "walk",
+       "text_key": "dialogue.rand.stress_spiral.night.walk",
+       "next": "walk"
+      },
+      {
+       "id": "text",
+       "text_key": "dialogue.rand.stress_spiral.night.text",
+       "next": "text"
+      },
+      {
+       "id": "bury",
+       "text_key": "dialogue.rand.stress_spiral.night.bury",
+       "next": "bury"
+      }
+     ]
+    },
+    "walk": {
+     "text_key": "dialogue.rand.stress_spiral.walk",
+     "effects": [
+      {
+       "stress": -10
+      },
+      {
+       "need": {
+        "need": "need.social",
+        "delta": 15
+       }
+      },
+      {
+       "regard": {
+        "npc": "npc.duoduo_bramble",
+        "deltas": {
+         "affection": 4
+        }
+       }
+      }
+     ],
+     "end": true
+    },
+    "text": {
+     "text_key": "dialogue.rand.stress_spiral.text",
+     "effects": [
+      {
+       "stress": -12
+      },
+      {
+       "need": {
+        "need": "need.social",
+        "delta": 25
+       }
+      }
+     ],
+     "end": true
+    },
+    "bury": {
+     "text_key": "dialogue.rand.stress_spiral.bury",
+     "effects": [
+      {
+       "stress": -4
+      },
+      {
+       "need": {
+        "need": "need.sleep",
+        "delta": 20
+       }
+      }
+     ],
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.rand.rain_shelter",
+   "start": "rain",
+   "nodes": {
+    "rain": {
+     "text_key": "dialogue.rand.rain_shelter.rain",
+     "choices": [
+      {
+       "id": "share",
+       "text_key": "dialogue.rand.rain_shelter.rain.share",
+       "next": "share"
+      },
+      {
+       "id": "wait",
+       "text_key": "dialogue.rand.rain_shelter.rain.wait",
+       "next": "wait"
+      }
+     ]
+    },
+    "share": {
+     "text_key": "dialogue.rand.rain_shelter.share",
      "effects": [
       {
        "stress": -4
       },
       {
        "reputation": {
-        "faction": "faction.lowmere",
+        "faction": "faction.seamist",
         "delta": 1
        }
       }
      ],
      "end": true
     },
-    "listen": {
-     "text_key": "dialogue.rand.tavern_song.listen",
+    "wait": {
+     "text_key": "dialogue.rand.rain_shelter.wait",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.main.forum",
+   "start": "phone",
+   "nodes": {
+    "phone": {
+     "text_key": "dialogue.main.forum.phone",
      "effects": [
       {
-       "stress": -3
+       "start_quest": "quest.main.thirteenth_bell"
+      },
+      {
+       "stress": 3
+      }
+     ],
+     "choices": [
+      {
+       "id": "go",
+       "text_key": "dialogue.main.forum.phone.go",
+       "next": "go"
+      },
+      {
+       "id": "later",
+       "text_key": "dialogue.main.forum.phone.later",
+       "next": "later"
+      }
+     ]
+    },
+    "go": {
+     "text_key": "dialogue.main.forum.go",
+     "end": true
+    },
+    "later": {
+     "text_key": "dialogue.main.forum.later",
+     "effects": [
+      {
+       "stress": 2
       }
      ],
      "end": true
@@ -853,149 +2066,515 @@
    }
   },
   {
-   "id": "dialogue.rand.herb_patch",
-   "start": "herbs",
+   "id": "dialogue.main.jay_returned",
+   "start": "cafeteria",
    "nodes": {
-    "herbs": {
-     "text_key": "dialogue.rand.herb_patch.herbs",
+    "cafeteria": {
+     "text_key": "dialogue.main.jay_returned.cafeteria",
      "choices": [
       {
-       "id": "pick",
-       "text_key": "dialogue.rand.herb_patch.herbs.pick",
+       "id": "sit",
+       "text_key": "dialogue.main.jay_returned.cafeteria.sit",
+       "next": "sit"
+      },
+      {
+       "id": "shadow",
+       "text_key": "dialogue.main.jay_returned.cafeteria.shadow",
        "check": {
         "attribute": "wis",
-        "skill": "skill.magical_biology",
-        "dc": 11,
+        "skill": "skill.insight",
+        "dc": 12,
         "label_key": "story.check.examine",
-        "success": "right",
-        "failure": "wrong"
+        "success": "shadow_ok",
+        "failure": "shadow_bad"
        }
       },
       {
-       "id": "leave",
-       "text_key": "dialogue.rand.herb_patch.herbs.leave",
-       "next": "leave"
+       "id": "photo",
+       "text_key": "dialogue.main.jay_returned.cafeteria.photo",
+       "next": "photo"
       }
      ]
     },
-    "right": {
-     "text_key": "dialogue.rand.herb_patch.right",
+    "sit": {
+     "text_key": "dialogue.main.jay_returned.sit",
      "effects": [
       {
-       "give": {
-        "item": "item.comfrey_salve",
-        "quantity": 1
+       "meet": "npc.jay_huang"
+      },
+      {
+       "regard": {
+        "npc": "npc.jay_huang",
+        "deltas": {
+         "trust": 8,
+         "affection": 5
+        }
        }
       },
       {
+       "stress": 3
+      }
+     ],
+     "next": "union"
+    },
+    "shadow_ok": {
+     "text_key": "dialogue.main.jay_returned.shadow_ok",
+     "effects": [
+      {
        "practice": {
-        "skill": "skill.magical_biology",
-        "xp": 8
+        "skill": "skill.insight",
+        "xp": 15
+       }
+      },
+      {
+       "give": {
+        "item": "item.bell_rubbing"
+       }
+      },
+      {
+       "chronicle": {
+        "text_key": "chronicle.main.shadow",
+        "importance": 4
+       }
+      }
+     ],
+     "next": "sit"
+    },
+    "shadow_bad": {
+     "text_key": "dialogue.main.jay_returned.shadow_bad",
+     "next": "sit"
+    },
+    "photo": {
+     "text_key": "dialogue.main.jay_returned.photo",
+     "effects": [
+      {
+       "stress": 4
+      },
+      {
+       "give": {
+        "item": "item.bell_rubbing"
+       }
+      }
+     ],
+     "next": "sit"
+    },
+    "union": {
+     "text_key": "dialogue.main.jay_returned.union",
+     "choices": [
+      {
+       "id": "lie",
+       "text_key": "dialogue.main.jay_returned.union.lie",
+       "effects": [
+        {
+         "regard": {
+          "npc": "npc.charlotte_lin",
+          "deltas": {
+           "trust": 5
+          }
+         }
+        },
+        {
+         "stress": 2
+        }
+       ],
+       "next": "charlotte_lie"
+      },
+      {
+       "id": "truth",
+       "text_key": "dialogue.main.jay_returned.union.truth",
+       "effects": [
+        {
+         "regard": {
+          "npc": "npc.charlotte_lin",
+          "deltas": {
+           "respect": 6,
+           "trust": -2
+          }
+         }
+        }
+       ],
+       "next": "charlotte_truth"
+      }
+     ]
+    },
+    "charlotte_lie": {
+     "text_key": "dialogue.main.jay_returned.charlotte_lie",
+     "next": "after"
+    },
+    "charlotte_truth": {
+     "text_key": "dialogue.main.jay_returned.charlotte_truth",
+     "effects": [
+      {
+       "chronicle": {
+        "text_key": "chronicle.main.charlotte_knows",
+        "importance": 3
+       }
+      }
+     ],
+     "next": "after"
+    },
+    "after": {
+     "text_key": "dialogue.main.jay_returned.after",
+     "effects": [
+      {
+       "quest_stage": {
+        "quest": "quest.main.thirteenth_bell",
+        "stage": "stacks"
        }
       }
      ],
      "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.main.agnes_first",
+   "npc": "npc.agnes_moreau",
+   "start": "desk",
+   "offer": {
+    "label_key": "dialogue.main.agnes_first.offer",
+    "conditions": {
+     "all": [
+      {
+       "quest": "quest.main.thirteenth_bell",
+       "stage": "stacks"
+      },
+      {
+       "hours": [
+        19,
+        24
+       ]
+      }
+     ]
     },
-    "wrong": {
-     "text_key": "dialogue.rand.herb_patch.wrong",
+    "priority": 20,
+    "once": true
+   },
+   "nodes": {
+    "desk": {
+     "text_key": "dialogue.main.agnes_first.desk",
+     "choices": [
+      {
+       "id": "left",
+       "text_key": "dialogue.main.agnes_first.desk.left",
+       "effects": [
+        {
+         "regard": {
+          "npc": "npc.agnes_moreau",
+          "deltas": {
+           "trust": 6
+          }
+         }
+        }
+       ],
+       "next": "talk"
+      },
+      {
+       "id": "lie",
+       "text_key": "dialogue.main.agnes_first.desk.lie",
+       "check": {
+        "attribute": "cha",
+        "skill": "skill.deception",
+        "dc": 13,
+        "label_key": "story.check.examine",
+        "success": "lie_ok",
+        "failure": "lie_bad"
+       }
+      }
+     ]
+    },
+    "lie_ok": {
+     "text_key": "dialogue.main.agnes_first.lie_ok",
+     "next": "talk"
+    },
+    "lie_bad": {
+     "text_key": "dialogue.main.agnes_first.lie_bad",
      "effects": [
       {
-       "stress": 3
-      },
-      {
-       "meet": "npc.kestrel_aubade"
-      },
-      {
        "regard": {
-        "npc": "npc.kestrel_aubade",
+        "npc": "npc.agnes_moreau",
         "deltas": {
-         "familiarity": 4,
-         "affection": 2
+         "trust": -3,
+         "familiarity": 3
         }
        }
       }
      ],
-     "end": true
+     "next": "talk"
     },
-    "leave": {
-     "text_key": "dialogue.rand.herb_patch.leave",
+    "talk": {
+     "text_key": "dialogue.main.agnes_first.talk",
+     "effects": [
+      {
+       "meet": "npc.agnes_moreau"
+      },
+      {
+       "regard": {
+        "npc": "npc.agnes_moreau",
+        "deltas": {
+         "familiarity": 15,
+         "respect": 5
+        }
+       }
+      },
+      {
+       "give": {
+        "item": "item.stacks_pass"
+       }
+      },
+      {
+       "learn": "lore:thirteenth_bell"
+      }
+     ],
+     "choices": [
+      {
+       "id": "why",
+       "text_key": "dialogue.main.agnes_first.talk.why",
+       "next": "why"
+      },
+      {
+       "id": "bell",
+       "text_key": "dialogue.main.agnes_first.talk.bell",
+       "conditions": {
+        "item": "item.bell_rubbing"
+       },
+       "effects": [
+        {
+         "regard": {
+          "npc": "npc.agnes_moreau",
+          "deltas": {
+           "trust": 6,
+           "respect": 4
+          }
+         }
+        }
+       ],
+       "next": "bell"
+      }
+     ]
+    },
+    "why": {
+     "text_key": "dialogue.main.agnes_first.why",
+     "next": "legends"
+    },
+    "bell": {
+     "text_key": "dialogue.main.agnes_first.bell",
+     "next": "legends"
+    },
+    "legends": {
+     "text_key": "dialogue.main.agnes_first.legends",
+     "effects": [
+      {
+       "quest_stage": {
+        "quest": "quest.main.thirteenth_bell",
+        "stage": "legends"
+       }
+      }
+     ],
      "end": true
     }
    }
   },
   {
-   "id": "dialogue.rand.moonwell",
-   "start": "well",
+   "id": "dialogue.main.elena_first",
+   "npc": "npc.elena_valentine",
+   "start": "meet",
+   "offer": {
+    "label_key": "dialogue.main.elena_first.offer",
+    "conditions": {
+     "quest": "quest.main.thirteenth_bell",
+     "stage": "legends"
+    },
+    "priority": 20,
+    "once": true
+   },
    "nodes": {
-    "well": {
-     "text_key": "dialogue.rand.moonwell.well",
+    "meet": {
+     "text_key": "dialogue.main.elena_first.meet",
+     "effects": [
+      {
+       "meet": "npc.elena_valentine"
+      },
+      {
+       "regard": {
+        "npc": "npc.elena_valentine",
+        "deltas": {
+         "familiarity": 15,
+         "affection": 3
+        }
+       }
+      }
+     ],
+     "next": "legend"
+    },
+    "legend": {
+     "text_key": "dialogue.main.elena_first.legend",
      "choices": [
       {
-       "id": "listen",
-       "text_key": "dialogue.rand.moonwell.well.listen",
+       "id": "ask",
+       "text_key": "dialogue.main.elena_first.legend.ask",
        "check": {
-        "attribute": "wis",
-        "skill": "skill.arcane_theory",
-        "dc": 13,
+        "attribute": "cha",
+        "skill": "skill.persuasion",
+        "dc": 14,
         "label_key": "story.check.examine",
-        "success": "heard",
-        "failure": "dizzy"
+        "success": "ask_ok",
+        "failure": "ask_bad"
        }
       },
       {
-       "id": "back",
-       "text_key": "dialogue.rand.moonwell.well.back",
-       "next": "back"
+       "id": "scar",
+       "text_key": "dialogue.main.elena_first.legend.scar",
+       "next": "scar"
+      },
+      {
+       "id": "thank",
+       "text_key": "dialogue.main.elena_first.legend.thank",
+       "effects": [
+        {
+         "regard": {
+          "npc": "npc.elena_valentine",
+          "deltas": {
+           "affection": 4
+          }
+         }
+        }
+       ],
+       "next": "end_scene"
       }
      ]
     },
-    "heard": {
-     "text_key": "dialogue.rand.moonwell.heard",
+    "ask_ok": {
+     "text_key": "dialogue.main.elena_first.ask_ok",
      "effects": [
       {
-       "learn": "lore:north_waits"
+       "regard": {
+        "npc": "npc.elena_valentine",
+        "deltas": {
+         "trust": 8
+        }
+       }
+      },
+      {
+       "learn": "lore:bell_keepers"
       },
       {
        "chronicle": {
-        "text_key": "dialogue.rand.moonwell.heard",
-        "importance": 3
+        "text_key": "chronicle.main.bell_keepers",
+        "importance": 4
        }
-      },
-      {
-       "stress": 3
       }
      ],
-     "end": true
+     "next": "end_scene"
     },
-    "dizzy": {
-     "text_key": "dialogue.rand.moonwell.dizzy",
+    "ask_bad": {
+     "text_key": "dialogue.main.elena_first.ask_bad",
+     "next": "end_scene"
+    },
+    "scar": {
+     "text_key": "dialogue.main.elena_first.scar",
      "effects": [
       {
-       "stress": 5
+       "regard": {
+        "npc": "npc.elena_valentine",
+        "deltas": {
+         "trust": 5,
+         "attraction": 3
+        }
+       }
+      }
+     ],
+     "next": "end_scene"
+    },
+    "end_scene": {
+     "text_key": "dialogue.main.elena_first.end_scene",
+     "effects": [
+      {
+       "complete_quest": "quest.main.thirteenth_bell"
       },
       {
-       "need": {
-        "need": "need.energy",
-        "delta": -15
+       "chronicle": {
+        "text_key": "chronicle.main.chapter_one",
+        "importance": 5
        }
       }
      ],
      "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.fy.arrival",
+   "start": "train",
+   "nodes": {
+    "train": {
+     "text_key": "dialogue.fy.arrival.train",
+     "effects": [
+      {
+       "start_quest": "quest.fy.welcome"
+      },
+      {
+       "give": {
+        "item": "item.acceptance_message"
+       }
+      }
+     ],
+     "choices": [
+      {
+       "id": "phone",
+       "text_key": "dialogue.fy.arrival.train.phone",
+       "next": "phone"
+      },
+      {
+       "id": "walk",
+       "text_key": "dialogue.fy.arrival.train.walk",
+       "next": "walk"
+      }
+     ]
     },
-    "back": {
-     "text_key": "dialogue.rand.moonwell.back",
+    "phone": {
+     "text_key": "dialogue.fy.arrival.phone",
+     "next": "walk"
+    },
+    "walk": {
+     "text_key": "dialogue.fy.arrival.walk",
      "end": true
     }
    }
   },
   {
    "id": "dialogue.fy.ceremony",
-   "start": "hall",
+   "npc": "npc.charlotte_lin",
+   "start": "square",
    "nodes": {
-    "hall": {
-     "speaker": "narrator",
-     "text_key": "dialogue.fy.ceremony.hall",
-     "next": "lamps"
+    "square": {
+     "text_key": "dialogue.fy.ceremony.square",
+     "effects": [
+      {
+       "meet": "npc.charlotte_lin"
+      },
+      {
+       "give": {
+        "item": "item.ceremony_lamp"
+       }
+      }
+     ],
+     "next": "speech"
+    },
+    "speech": {
+     "text_key": "dialogue.fy.ceremony.speech",
+     "choices": [
+      {
+       "id": "answer",
+       "text_key": "dialogue.fy.ceremony.speech.answer",
+       "next": "lamps"
+      },
+      {
+       "id": "quiet",
+       "text_key": "dialogue.fy.ceremony.speech.quiet",
+       "next": "lamps"
+      }
+     ]
     },
     "lamps": {
      "text_key": "dialogue.fy.ceremony.lamps",
@@ -1051,7 +2630,7 @@
       },
       {
        "regard": {
-        "npc": "npc.wynne_halder",
+        "npc": "npc.kyra_vance",
         "deltas": {
          "affection": 3,
          "familiarity": 5
@@ -1065,183 +2644,285 @@
      "text_key": "dialogue.fy.ceremony.major",
      "choices": [
       {
-       "id": "arcane",
-       "text_key": "dialogue.fy.ceremony.major.arcane",
+       "id": "evocation",
+       "text_key": "dialogue.fy.ceremony.major.evocation",
        "effects": [
         {
          "set_flag": {
           "flag": "STORY_MAJOR",
-          "value": "arcane"
-         }
-        },
-        {
-         "practice": {
-          "skill": "skill.arcane_theory",
-          "xp": 20
-         }
-        }
-       ],
-       "chronicle_key": "dialogue.fy.ceremony.major.arcane.chronicle",
-       "next": "after"
-      },
-      {
-       "id": "elemental",
-       "text_key": "dialogue.fy.ceremony.major.elemental",
-       "effects": [
-        {
-         "set_flag": {
-          "flag": "STORY_MAJOR",
-          "value": "elemental"
+          "value": "evocation"
          }
         },
         {
          "practice": {
           "skill": "skill.elemental_magic",
-          "xp": 20
+          "xp": 10
          }
         }
        ],
-       "chronicle_key": "dialogue.fy.ceremony.major.elemental.chronicle",
-       "next": "after"
+       "next": "bell"
       },
       {
-       "id": "healing",
-       "text_key": "dialogue.fy.ceremony.major.healing",
+       "id": "soul",
+       "text_key": "dialogue.fy.ceremony.major.soul",
        "effects": [
         {
          "set_flag": {
           "flag": "STORY_MAJOR",
-          "value": "healing"
+          "value": "soul"
          }
         },
         {
          "practice": {
-          "skill": "skill.healing",
-          "xp": 20
+          "skill": "skill.necromancy",
+          "xp": 10
          }
         }
        ],
-       "chronicle_key": "dialogue.fy.ceremony.major.healing.chronicle",
-       "next": "after"
+       "next": "bell"
       },
       {
-       "id": "runes",
-       "text_key": "dialogue.fy.ceremony.major.runes",
+       "id": "alchemy",
+       "text_key": "dialogue.fy.ceremony.major.alchemy",
        "effects": [
         {
          "set_flag": {
           "flag": "STORY_MAJOR",
-          "value": "runes"
+          "value": "alchemy"
          }
         },
         {
          "practice": {
-          "skill": "skill.rune_magic",
-          "xp": 20
+          "skill": "skill.alchemy",
+          "xp": 10
          }
         }
        ],
-       "chronicle_key": "dialogue.fy.ceremony.major.runes.chronicle",
-       "next": "after"
+       "next": "bell"
       },
       {
-       "id": "natural",
-       "text_key": "dialogue.fy.ceremony.major.natural",
+       "id": "illusion",
+       "text_key": "dialogue.fy.ceremony.major.illusion",
        "effects": [
         {
          "set_flag": {
           "flag": "STORY_MAJOR",
-          "value": "natural"
+          "value": "illusion"
          }
         },
         {
          "practice": {
-          "skill": "skill.magical_biology",
-          "xp": 20
+          "skill": "skill.illusion",
+          "xp": 10
          }
         }
        ],
-       "chronicle_key": "dialogue.fy.ceremony.major.natural.chronicle",
-       "next": "after"
+       "next": "bell"
       },
       {
-       "id": "letters",
-       "text_key": "dialogue.fy.ceremony.major.letters",
+       "id": "divination",
+       "text_key": "dialogue.fy.ceremony.major.divination",
        "effects": [
         {
          "set_flag": {
           "flag": "STORY_MAJOR",
-          "value": "letters"
+          "value": "divination"
          }
         },
         {
          "practice": {
-          "skill": "skill.history",
-          "xp": 20
+          "skill": "skill.investigation",
+          "xp": 10
+         }
+        },
+        {
+         "regard": {
+          "npc": "npc.charlotte_lin",
+          "deltas": {
+           "respect": 3
+          }
          }
         }
        ],
-       "chronicle_key": "dialogue.fy.ceremony.major.letters.chronicle",
-       "next": "after"
+       "next": "bell"
+      },
+      {
+       "id": "artifice",
+       "text_key": "dialogue.fy.ceremony.major.artifice",
+       "effects": [
+        {
+         "set_flag": {
+          "flag": "STORY_MAJOR",
+          "value": "artifice"
+         }
+        },
+        {
+         "practice": {
+          "skill": "skill.crafting",
+          "xp": 10
+         }
+        }
+       ],
+       "next": "bell"
+      },
+      {
+       "id": "beasts",
+       "text_key": "dialogue.fy.ceremony.major.beasts",
+       "effects": [
+        {
+         "set_flag": {
+          "flag": "STORY_MAJOR",
+          "value": "beasts"
+         }
+        },
+        {
+         "practice": {
+          "skill": "skill.animal_care",
+          "xp": 10
+         }
+        }
+       ],
+       "next": "bell"
       }
      ]
+    },
+    "bell": {
+     "text_key": "dialogue.fy.ceremony.bell",
+     "next": "fog"
+    },
+    "fog": {
+     "text_key": "dialogue.fy.ceremony.fog",
+     "choices": [
+      {
+       "id": "stay",
+       "text_key": "dialogue.fy.ceremony.fog.stay",
+       "next": "stay"
+      },
+      {
+       "id": "reach",
+       "text_key": "dialogue.fy.ceremony.fog.reach",
+       "check": {
+        "attribute": "wis",
+        "skill": "skill.investigation",
+        "dc": 12,
+        "label_key": "story.check.examine",
+        "success": "reach_ok",
+        "failure": "reach_bad"
+       }
+      },
+      {
+       "id": "light",
+       "text_key": "dialogue.fy.ceremony.fog.light",
+       "check": {
+        "attribute": "int",
+        "skill": "skill.arcane_theory",
+        "dc": 12,
+        "label_key": "story.check.examine",
+        "success": "light_ok",
+        "failure": "light_bad"
+       }
+      }
+     ]
+    },
+    "stay": {
+     "text_key": "dialogue.fy.ceremony.stay",
+     "effects": [
+      {
+       "meet": "npc.kyra_vance"
+      },
+      {
+       "regard": {
+        "npc": "npc.kyra_vance",
+        "deltas": {
+         "trust": 5,
+         "familiarity": 10
+        }
+       }
+      }
+     ],
+     "next": "after"
+    },
+    "reach_ok": {
+     "text_key": "dialogue.fy.ceremony.reach_ok",
+     "effects": [
+      {
+       "stress": 6
+      },
+      {
+       "give": {
+        "item": "item.bell_rubbing"
+       }
+      },
+      {
+       "chronicle": {
+        "text_key": "chronicle.fy.zipper",
+        "importance": 4
+       }
+      }
+     ],
+     "next": "stay"
+    },
+    "reach_bad": {
+     "text_key": "dialogue.fy.ceremony.reach_bad",
+     "effects": [
+      {
+       "stress": 8
+      }
+     ],
+     "next": "stay"
+    },
+    "light_ok": {
+     "text_key": "dialogue.fy.ceremony.light_ok",
+     "effects": [
+      {
+       "practice": {
+        "skill": "skill.arcane_theory",
+        "xp": 15
+       }
+      },
+      {
+       "regard": {
+        "npc": "npc.agnes_moreau",
+        "deltas": {
+         "familiarity": 5,
+         "respect": 5
+        }
+       }
+      }
+     ],
+     "next": "stay"
+    },
+    "light_bad": {
+     "text_key": "dialogue.fy.ceremony.light_bad",
+     "effects": [
+      {
+       "stress": 4
+      }
+     ],
+     "next": "stay"
     },
     "after": {
      "text_key": "dialogue.fy.ceremony.after",
      "effects": [
       {
-       "meet": "npc.wynne_halder"
-      }
-     ],
-     "choices": [
-      {
-       "id": "laugh",
-       "text_key": "dialogue.fy.ceremony.after.laugh",
-       "effects": [
-        {
-         "regard": {
-          "npc": "npc.wynne_halder",
-          "deltas": {
-           "affection": 4,
-           "familiarity": 4
-          }
-         }
-        }
-       ],
-       "next": "wynne_laugh"
+       "quest_stage": {
+        "quest": "quest.fy.welcome",
+        "stage": "dorm"
+       }
       },
       {
-       "id": "kind",
-       "text_key": "dialogue.fy.ceremony.after.kind",
-       "effects": [
-        {
-         "regard": {
-          "npc": "npc.wynne_halder",
-          "deltas": {
-           "affection": 6,
-           "trust": 2
-          }
-         }
-        }
-       ],
-       "next": "wynne_kind"
-      }
-     ]
-    },
-    "wynne_laugh": {
-     "text_key": "dialogue.fy.ceremony.wynne_laugh",
-     "effects": [
+       "give": {
+        "item": "item.student_card"
+       }
+      },
       {
-       "stress": -2
-      }
-     ],
-     "end": true
-    },
-    "wynne_kind": {
-     "text_key": "dialogue.fy.ceremony.wynne_kind",
-     "effects": [
+       "stress": 5
+      },
       {
-       "stress": -2
+       "chronicle": {
+        "text_key": "chronicle.fy.thirteenth_bell",
+        "importance": 5
+       }
       }
      ],
      "end": true
@@ -1250,25 +2931,32 @@
   },
   {
    "id": "dialogue.fy.ceremony_missed",
-   "start": "missed",
+   "start": "late",
    "nodes": {
-    "missed": {
-     "speaker": "npc",
-     "text_key": "dialogue.fy.ceremony_missed.missed",
+    "late": {
+     "text_key": "dialogue.fy.ceremony_missed.late",
      "effects": [
       {
-       "stress": 4
+       "quest_stage": {
+        "quest": "quest.fy.welcome",
+        "stage": "dorm"
+       }
       },
       {
-       "reputation": {
-        "faction": "faction.academy",
-        "delta": -2
+       "give": {
+        "item": "item.student_card"
        }
       },
       {
        "set_flag": {
         "flag": "STORY_MAJOR",
-        "value": "arcane"
+        "value": "undeclared"
+       }
+      },
+      {
+       "reputation": {
+        "faction": "faction.academy",
+        "delta": -2
        }
       }
      ],
@@ -1277,469 +2965,1536 @@
    }
   },
   {
-   "id": "dialogue.fy.roommate",
+   "id": "dialogue.fy.dorm",
    "start": "hall",
    "nodes": {
     "hall": {
-     "speaker": "npc",
-     "text_key": "dialogue.fy.roommate.hall",
+     "text_key": "dialogue.fy.dorm.hall",
+     "effects": [
+      {
+       "meet": "npc.duoduo_bramble"
+      },
+      {
+       "meet": "npc.mira_kovac"
+      },
+      {
+       "regard": {
+        "npc": "npc.duoduo_bramble",
+        "deltas": {
+         "affection": 5,
+         "familiarity": 15
+        }
+       }
+      },
+      {
+       "regard": {
+        "npc": "npc.mira_kovac",
+        "deltas": {
+         "familiarity": 15
+        }
+       }
+      },
+      {
+       "regard": {
+        "npc": "npc.vivian_hsu",
+        "deltas": {
+         "familiarity": 10
+        }
+       }
+      }
+     ],
      "choices": [
       {
-       "id": "wynne",
-       "text_key": "dialogue.fy.roommate.hall.wynne",
+       "id": "snack",
+       "text_key": "dialogue.fy.dorm.hall.snack",
        "effects": [
         {
-         "set_flag": {
-          "flag": "STORY_ROOMMATE",
-          "value": "wynne"
-         }
-        },
-        {
          "regard": {
-          "npc": "npc.wynne_halder",
+          "npc": "npc.duoduo_bramble",
           "deltas": {
-           "affection": 6,
-           "familiarity": 12
+           "affection": 4
           }
          }
         }
        ],
-       "next": "wynne"
+       "next": "fog_talk"
       },
       {
-       "id": "thea",
-       "text_key": "dialogue.fy.roommate.hall.thea",
+       "id": "mira",
+       "text_key": "dialogue.fy.dorm.hall.mira",
        "effects": [
         {
-         "set_flag": {
-          "flag": "STORY_ROOMMATE",
-          "value": "thea"
-         }
-        },
-        {
-         "meet": "npc.thea_marlowe"
-        },
-        {
          "regard": {
-          "npc": "npc.thea_marlowe",
+          "npc": "npc.mira_kovac",
           "deltas": {
-           "affection": 6,
-           "familiarity": 12
+           "affection": 4,
+           "trust": 3
           }
          }
         }
        ],
-       "next": "thea"
+       "next": "fog_talk"
       },
       {
-       "id": "single",
-       "text_key": "dialogue.fy.roommate.hall.single",
+       "id": "vivian",
+       "text_key": "dialogue.fy.dorm.hall.vivian",
        "effects": [
         {
-         "set_flag": {
-          "flag": "STORY_ROOMMATE",
-          "value": "single"
+         "regard": {
+          "npc": "npc.vivian_hsu",
+          "deltas": {
+           "affection": 3,
+           "trust": 3
+          }
+         }
+        }
+       ],
+       "next": "vivian"
+      }
+     ]
+    },
+    "vivian": {
+     "text_key": "dialogue.fy.dorm.vivian",
+     "effects": [
+      {
+       "meet": "npc.vivian_hsu"
+      }
+     ],
+     "next": "fog_talk"
+    },
+    "fog_talk": {
+     "text_key": "dialogue.fy.dorm.fog_talk",
+     "choices": [
+      {
+       "id": "comfort",
+       "text_key": "dialogue.fy.dorm.fog_talk.comfort",
+       "effects": [
+        {
+         "money": -320
+        },
+        {
+         "regard": {
+          "npc": "npc.duoduo_bramble",
+          "deltas": {
+           "affection": 6
+          }
          }
         },
         {
-         "stress": -3
+         "regard": {
+          "npc": "npc.mira_kovac",
+          "deltas": {
+           "affection": 4
+          }
+         }
+        },
+        {
+         "regard": {
+          "npc": "npc.vivian_hsu",
+          "deltas": {
+           "affection": 4
+          }
+         }
+        },
+        {
+         "stress": -6
         }
        ],
-       "next": "single"
+       "next": "food"
+      },
+      {
+       "id": "honest",
+       "text_key": "dialogue.fy.dorm.fog_talk.honest",
+       "effects": [
+        {
+         "regard": {
+          "npc": "npc.vivian_hsu",
+          "deltas": {
+           "trust": 6
+          }
+         }
+        },
+        {
+         "regard": {
+          "npc": "npc.mira_kovac",
+          "deltas": {
+           "trust": 4
+          }
+         }
+        }
+       ],
+       "next": "honest"
       }
      ]
     },
-    "wynne": {
-     "text_key": "dialogue.fy.roommate.wynne",
-     "next": "settle"
+    "food": {
+     "text_key": "dialogue.fy.dorm.food",
+     "effects": [
+      {
+       "quest_stage": {
+        "quest": "quest.fy.welcome",
+        "stage": "courses"
+       }
+      }
+     ],
+     "end": true
     },
-    "thea": {
-     "text_key": "dialogue.fy.roommate.thea",
-     "next": "settle"
-    },
-    "single": {
-     "text_key": "dialogue.fy.roommate.single",
-     "next": "settle"
-    },
-    "settle": {
-     "text_key": "dialogue.fy.roommate.settle",
+    "honest": {
+     "text_key": "dialogue.fy.dorm.honest",
+     "effects": [
+      {
+       "quest_stage": {
+        "quest": "quest.fy.welcome",
+        "stage": "courses"
+       }
+      },
+      {
+       "stress": 3
+      }
+     ],
      "end": true
     }
    }
   },
   {
-   "id": "dialogue.intimacy.liesl",
-   "start": "start",
+   "id": "dialogue.meet.charlotte",
+   "npc": "npc.charlotte_lin",
+   "start": "office",
+   "offer": {
+    "label_key": "dialogue.meet.charlotte.offer",
+    "priority": 6,
+    "once": true
+   },
    "nodes": {
-    "start": {
-     "text_key": "dialogue.intimacy.liesl.start",
+    "office": {
+     "text_key": "dialogue.meet.charlotte.office",
      "choices": [
       {
-       "id": "ask",
-       "text_key": "dialogue.intimacy.liesl.start.ask",
-       "next": "yes"
+       "id": "budget",
+       "text_key": "dialogue.meet.charlotte.office.budget",
+       "next": "busy"
       },
       {
-       "id": "slow",
-       "text_key": "dialogue.intimacy.liesl.start.slow",
-       "next": "slow"
+       "id": "charm",
+       "text_key": "dialogue.meet.charlotte.office.charm",
+       "next": "charm"
       }
      ]
     },
-    "yes": {
-     "text_key": "dialogue.intimacy.liesl.yes",
+    "busy": {
+     "text_key": "dialogue.meet.charlotte.busy",
+     "effects": [
+      {
+       "meet": "npc.charlotte_lin"
+      },
+      {
+       "regard": {
+        "npc": "npc.charlotte_lin",
+        "deltas": {
+         "familiarity": 8,
+         "respect": 3
+        }
+       }
+      }
+     ],
      "end": true
     },
-    "slow": {
-     "text_key": "dialogue.intimacy.liesl.slow",
+    "charm": {
+     "text_key": "dialogue.meet.charlotte.charm",
+     "effects": [
+      {
+       "meet": "npc.charlotte_lin"
+      },
+      {
+       "regard": {
+        "npc": "npc.charlotte_lin",
+        "deltas": {
+         "familiarity": 8,
+         "affection": 5,
+         "trust": 3
+        }
+       }
+      }
+     ],
      "end": true
     }
    }
   },
   {
-   "id": "dialogue.intimacy.ines",
-   "start": "start",
+   "id": "dialogue.meet.margaret",
+   "npc": "npc.margaret_chen",
+   "start": "lab",
+   "offer": {
+    "label_key": "dialogue.meet.margaret.offer",
+    "priority": 6,
+    "once": true
+   },
    "nodes": {
-    "start": {
-     "text_key": "dialogue.intimacy.ines.start",
+    "lab": {
+     "text_key": "dialogue.meet.margaret.lab",
      "choices": [
       {
-       "id": "ask",
-       "text_key": "dialogue.intimacy.ines.start.ask",
-       "next": "yes"
+       "id": "eat",
+       "text_key": "dialogue.meet.margaret.lab.eat",
+       "next": "eat"
       },
       {
-       "id": "slow",
-       "text_key": "dialogue.intimacy.ines.start.slow",
-       "next": "slow"
+       "id": "polite",
+       "text_key": "dialogue.meet.margaret.lab.polite",
+       "next": "polite"
       }
      ]
     },
-    "yes": {
-     "text_key": "dialogue.intimacy.ines.yes",
+    "eat": {
+     "text_key": "dialogue.meet.margaret.eat",
+     "effects": [
+      {
+       "meet": "npc.margaret_chen"
+      },
+      {
+       "regard": {
+        "npc": "npc.margaret_chen",
+        "deltas": {
+         "familiarity": 8,
+         "affection": 6
+        }
+       }
+      },
+      {
+       "need": {
+        "need": "need.hunger",
+        "delta": 8
+       }
+      }
+     ],
      "end": true
     },
-    "slow": {
-     "text_key": "dialogue.intimacy.ines.slow",
+    "polite": {
+     "text_key": "dialogue.meet.margaret.polite",
+     "effects": [
+      {
+       "meet": "npc.margaret_chen"
+      },
+      {
+       "regard": {
+        "npc": "npc.margaret_chen",
+        "deltas": {
+         "familiarity": 8,
+         "affection": 3
+        }
+       }
+      },
+      {
+       "give": {
+        "item": "item.croissant"
+       }
+      }
+     ],
      "end": true
     }
    }
   },
   {
-   "id": "dialogue.intimacy.odile",
-   "start": "start",
+   "id": "dialogue.meet.kyra",
+   "npc": "npc.kyra_vance",
+   "start": "bike",
+   "offer": {
+    "label_key": "dialogue.meet.kyra.offer",
+    "priority": 6,
+    "once": true
+   },
    "nodes": {
-    "start": {
-     "text_key": "dialogue.intimacy.odile.start",
+    "bike": {
+     "text_key": "dialogue.meet.kyra.bike",
      "choices": [
       {
-       "id": "ask",
-       "text_key": "dialogue.intimacy.odile.start.ask",
-       "next": "yes"
+       "id": "hand",
+       "text_key": "dialogue.meet.kyra.bike.hand",
+       "check": {
+        "attribute": "int",
+        "skill": "skill.repair",
+        "dc": 10,
+        "label_key": "story.check.examine",
+        "success": "hand_ok",
+        "failure": "hand_bad"
+       }
       },
       {
-       "id": "slow",
-       "text_key": "dialogue.intimacy.odile.start.slow",
-       "next": "slow"
+       "id": "joke",
+       "text_key": "dialogue.meet.kyra.bike.joke",
+       "next": "joke"
       }
      ]
     },
-    "yes": {
-     "text_key": "dialogue.intimacy.odile.yes",
+    "hand_ok": {
+     "text_key": "dialogue.meet.kyra.hand_ok",
+     "effects": [
+      {
+       "meet": "npc.kyra_vance"
+      },
+      {
+       "regard": {
+        "npc": "npc.kyra_vance",
+        "deltas": {
+         "familiarity": 10,
+         "respect": 5,
+         "affection": 3
+        }
+       }
+      }
+     ],
      "end": true
     },
-    "slow": {
-     "text_key": "dialogue.intimacy.odile.slow",
+    "hand_bad": {
+     "text_key": "dialogue.meet.kyra.hand_bad",
+     "effects": [
+      {
+       "meet": "npc.kyra_vance"
+      },
+      {
+       "regard": {
+        "npc": "npc.kyra_vance",
+        "deltas": {
+         "familiarity": 8,
+         "affection": 2
+        }
+       }
+      }
+     ],
+     "end": true
+    },
+    "joke": {
+     "text_key": "dialogue.meet.kyra.joke",
+     "effects": [
+      {
+       "meet": "npc.kyra_vance"
+      },
+      {
+       "regard": {
+        "npc": "npc.kyra_vance",
+        "deltas": {
+         "familiarity": 8,
+         "attraction": 3
+        }
+       }
+      }
+     ],
      "end": true
     }
    }
   },
   {
-   "id": "dialogue.intimacy.tamsin",
-   "start": "start",
+   "id": "dialogue.meet.agnes",
+   "npc": "npc.agnes_moreau",
+   "start": "coffee",
+   "offer": {
+    "label_key": "dialogue.meet.agnes.offer",
+    "conditions": {
+     "money": 55
+    },
+    "priority": 6,
+    "once": true
+   },
    "nodes": {
-    "start": {
-     "text_key": "dialogue.intimacy.tamsin.start",
-     "choices": [
+    "coffee": {
+     "text_key": "dialogue.meet.agnes.coffee",
+     "effects": [
       {
-       "id": "ask",
-       "text_key": "dialogue.intimacy.tamsin.start.ask",
-       "next": "yes"
+       "money": -55
       },
       {
-       "id": "slow",
-       "text_key": "dialogue.intimacy.tamsin.start.slow",
-       "next": "slow"
+       "meet": "npc.agnes_moreau"
+      },
+      {
+       "regard": {
+        "npc": "npc.agnes_moreau",
+        "deltas": {
+         "familiarity": 10,
+         "affection": 5,
+         "trust": 3
+        }
+       }
+      }
+     ],
+     "choices": [
+      {
+       "id": "read",
+       "text_key": "dialogue.meet.agnes.coffee.read",
+       "next": "read"
+      },
+      {
+       "id": "ask",
+       "text_key": "dialogue.meet.agnes.coffee.ask",
+       "next": "ask"
       }
      ]
     },
-    "yes": {
-     "text_key": "dialogue.intimacy.tamsin.yes",
+    "read": {
+     "text_key": "dialogue.meet.agnes.read",
+     "effects": [
+      {
+       "regard": {
+        "npc": "npc.agnes_moreau",
+        "deltas": {
+         "affection": 4,
+         "attraction": 2
+        }
+       }
+      },
+      {
+       "stress": -4
+      }
+     ],
      "end": true
     },
-    "slow": {
-     "text_key": "dialogue.intimacy.tamsin.slow",
+    "ask": {
+     "text_key": "dialogue.meet.agnes.ask",
+     "effects": [
+      {
+       "regard": {
+        "npc": "npc.agnes_moreau",
+        "deltas": {
+         "familiarity": 4
+        }
+       }
+      }
+     ],
      "end": true
     }
    }
   },
   {
-   "id": "dialogue.intimacy.maren",
-   "start": "start",
+   "id": "dialogue.meet.sofia",
+   "npc": "npc.sofia_crawford",
+   "start": "park",
+   "offer": {
+    "label_key": "dialogue.meet.sofia.offer",
+    "priority": 6,
+    "once": true
+   },
    "nodes": {
-    "start": {
-     "text_key": "dialogue.intimacy.maren.start",
+    "park": {
+     "text_key": "dialogue.meet.sofia.park",
      "choices": [
       {
-       "id": "ask",
-       "text_key": "dialogue.intimacy.maren.start.ask",
-       "next": "yes"
+       "id": "impressed",
+       "text_key": "dialogue.meet.sofia.park.impressed",
+       "next": "nose"
       },
       {
-       "id": "slow",
-       "text_key": "dialogue.intimacy.maren.start.slow",
-       "next": "slow"
+       "id": "help",
+       "text_key": "dialogue.meet.sofia.park.help",
+       "check": {
+        "attribute": "wis",
+        "skill": "skill.animal_care",
+        "dc": 10,
+        "label_key": "story.check.examine",
+        "success": "help_ok",
+        "failure": "help_bad"
+       }
       }
      ]
     },
-    "yes": {
-     "text_key": "dialogue.intimacy.maren.yes",
+    "nose": {
+     "text_key": "dialogue.meet.sofia.nose",
+     "effects": [
+      {
+       "meet": "npc.sofia_crawford"
+      },
+      {
+       "regard": {
+        "npc": "npc.sofia_crawford",
+        "deltas": {
+         "familiarity": 10,
+         "trust": 3
+        }
+       }
+      }
+     ],
      "end": true
     },
-    "slow": {
-     "text_key": "dialogue.intimacy.maren.slow",
+    "help_ok": {
+     "text_key": "dialogue.meet.sofia.help_ok",
+     "effects": [
+      {
+       "meet": "npc.sofia_crawford"
+      },
+      {
+       "regard": {
+        "npc": "npc.sofia_crawford",
+        "deltas": {
+         "familiarity": 10,
+         "respect": 6,
+         "affection": 3
+        }
+       }
+      },
+      {
+       "practice": {
+        "skill": "skill.animal_care",
+        "xp": 10
+       }
+      }
+     ],
+     "end": true
+    },
+    "help_bad": {
+     "text_key": "dialogue.meet.sofia.help_bad",
+     "effects": [
+      {
+       "meet": "npc.sofia_crawford"
+      },
+      {
+       "regard": {
+        "npc": "npc.sofia_crawford",
+        "deltas": {
+         "familiarity": 10,
+         "attraction": 4
+        }
+       }
+      }
+     ],
      "end": true
     }
    }
   },
   {
-   "id": "dialogue.intimacy.seren",
-   "start": "start",
+   "id": "dialogue.meet.serena",
+   "npc": "npc.serena_vesper",
+   "start": "studio",
+   "offer": {
+    "label_key": "dialogue.meet.serena.offer",
+    "priority": 6,
+    "once": true
+   },
    "nodes": {
-    "start": {
-     "text_key": "dialogue.intimacy.seren.start",
+    "studio": {
+     "text_key": "dialogue.meet.serena.studio",
      "choices": [
       {
-       "id": "ask",
-       "text_key": "dialogue.intimacy.seren.start.ask",
-       "next": "yes"
+       "id": "painting",
+       "text_key": "dialogue.meet.serena.studio.painting",
+       "next": "painting"
       },
       {
-       "id": "slow",
-       "text_key": "dialogue.intimacy.seren.start.slow",
-       "next": "slow"
+       "id": "her",
+       "text_key": "dialogue.meet.serena.studio.her",
+       "next": "her"
       }
      ]
     },
-    "yes": {
-     "text_key": "dialogue.intimacy.seren.yes",
+    "painting": {
+     "text_key": "dialogue.meet.serena.painting",
+     "effects": [
+      {
+       "meet": "npc.serena_vesper"
+      },
+      {
+       "regard": {
+        "npc": "npc.serena_vesper",
+        "deltas": {
+         "familiarity": 8,
+         "respect": 5,
+         "attraction": 3
+        }
+       }
+      }
+     ],
      "end": true
     },
-    "slow": {
-     "text_key": "dialogue.intimacy.seren.slow",
+    "her": {
+     "text_key": "dialogue.meet.serena.her",
+     "effects": [
+      {
+       "meet": "npc.serena_vesper"
+      },
+      {
+       "regard": {
+        "npc": "npc.serena_vesper",
+        "deltas": {
+         "familiarity": 8,
+         "attraction": 6
+        }
+       }
+      }
+     ],
      "end": true
     }
    }
   },
   {
-   "id": "dialogue.intimacy.nell",
-   "start": "start",
+   "id": "dialogue.meet.vivian",
+   "npc": "npc.vivian_hsu",
+   "start": "library",
+   "offer": {
+    "label_key": "dialogue.meet.vivian.offer",
+    "priority": 6,
+    "once": true
+   },
    "nodes": {
-    "start": {
-     "text_key": "dialogue.intimacy.nell.start",
+    "library": {
+     "text_key": "dialogue.meet.vivian.library",
      "choices": [
       {
-       "id": "ask",
-       "text_key": "dialogue.intimacy.nell.start.ask",
-       "next": "yes"
+       "id": "music",
+       "text_key": "dialogue.meet.vivian.library.music",
+       "next": "music"
       },
       {
-       "id": "slow",
-       "text_key": "dialogue.intimacy.nell.start.slow",
-       "next": "slow"
+       "id": "quiet",
+       "text_key": "dialogue.meet.vivian.library.quiet",
+       "next": "quiet"
       }
      ]
     },
-    "yes": {
-     "text_key": "dialogue.intimacy.nell.yes",
+    "music": {
+     "text_key": "dialogue.meet.vivian.music",
+     "effects": [
+      {
+       "meet": "npc.vivian_hsu"
+      },
+      {
+       "regard": {
+        "npc": "npc.vivian_hsu",
+        "deltas": {
+         "familiarity": 10,
+         "affection": 5,
+         "trust": 3
+        }
+       }
+      }
+     ],
      "end": true
     },
-    "slow": {
-     "text_key": "dialogue.intimacy.nell.slow",
+    "quiet": {
+     "text_key": "dialogue.meet.vivian.quiet",
+     "effects": [
+      {
+       "meet": "npc.vivian_hsu"
+      },
+      {
+       "regard": {
+        "npc": "npc.vivian_hsu",
+        "deltas": {
+         "familiarity": 10,
+         "trust": 6,
+         "affection": 3
+        }
+       }
+      },
+      {
+       "stress": -3
+      }
+     ],
      "end": true
     }
    }
   },
   {
-   "id": "dialogue.intimacy.isaura",
-   "start": "start",
+   "id": "dialogue.meet.evelyn",
+   "npc": "npc.evelyn_hart",
+   "start": "after_class",
+   "offer": {
+    "label_key": "dialogue.meet.evelyn.offer",
+    "priority": 6,
+    "once": true
+   },
    "nodes": {
-    "start": {
-     "text_key": "dialogue.intimacy.isaura.start",
+    "after_class": {
+     "text_key": "dialogue.meet.evelyn.after_class",
      "choices": [
       {
-       "id": "ask",
-       "text_key": "dialogue.intimacy.isaura.start.ask",
-       "next": "yes"
+       "id": "real",
+       "text_key": "dialogue.meet.evelyn.after_class.real",
+       "check": {
+        "attribute": "int",
+        "skill": "skill.illusion",
+        "dc": 11,
+        "label_key": "story.check.examine",
+        "success": "good",
+        "failure": "bad"
+       }
       },
       {
-       "id": "slow",
-       "text_key": "dialogue.intimacy.isaura.start.slow",
-       "next": "slow"
+       "id": "honest",
+       "text_key": "dialogue.meet.evelyn.after_class.honest",
+       "next": "honest"
       }
      ]
     },
-    "yes": {
-     "text_key": "dialogue.intimacy.isaura.yes",
+    "good": {
+     "text_key": "dialogue.meet.evelyn.good",
+     "effects": [
+      {
+       "meet": "npc.evelyn_hart"
+      },
+      {
+       "regard": {
+        "npc": "npc.evelyn_hart",
+        "deltas": {
+         "familiarity": 8,
+         "respect": 8
+        }
+       }
+      },
+      {
+       "practice": {
+        "skill": "skill.illusion",
+        "xp": 10
+       }
+      }
+     ],
      "end": true
     },
-    "slow": {
-     "text_key": "dialogue.intimacy.isaura.slow",
+    "bad": {
+     "text_key": "dialogue.meet.evelyn.bad",
+     "effects": [
+      {
+       "meet": "npc.evelyn_hart"
+      },
+      {
+       "regard": {
+        "npc": "npc.evelyn_hart",
+        "deltas": {
+         "familiarity": 6
+        }
+       }
+      }
+     ],
+     "end": true
+    },
+    "honest": {
+     "text_key": "dialogue.meet.evelyn.honest",
+     "effects": [
+      {
+       "meet": "npc.evelyn_hart"
+      },
+      {
+       "regard": {
+        "npc": "npc.evelyn_hart",
+        "deltas": {
+         "familiarity": 6,
+         "affection": 2
+        }
+       }
+      }
+     ],
      "end": true
     }
    }
   },
   {
-   "id": "dialogue.intimacy.thea",
-   "start": "start",
+   "id": "dialogue.meet.nora",
+   "npc": "npc.nora_baker",
+   "start": "oven",
+   "offer": {
+    "label_key": "dialogue.meet.nora.offer",
+    "priority": 6,
+    "once": true
+   },
    "nodes": {
-    "start": {
-     "text_key": "dialogue.intimacy.thea.start",
+    "oven": {
+     "text_key": "dialogue.meet.nora.oven",
      "choices": [
       {
-       "id": "ask",
-       "text_key": "dialogue.intimacy.thea.start.ask",
-       "next": "yes"
+       "id": "eat",
+       "text_key": "dialogue.meet.nora.oven.eat",
+       "next": "eat"
       },
       {
-       "id": "slow",
-       "text_key": "dialogue.intimacy.thea.start.slow",
-       "next": "slow"
+       "id": "worry",
+       "text_key": "dialogue.meet.nora.oven.worry",
+       "next": "worry"
       }
      ]
     },
-    "yes": {
-     "text_key": "dialogue.intimacy.thea.yes",
+    "eat": {
+     "text_key": "dialogue.meet.nora.eat",
+     "effects": [
+      {
+       "meet": "npc.nora_baker"
+      },
+      {
+       "regard": {
+        "npc": "npc.nora_baker",
+        "deltas": {
+         "familiarity": 10,
+         "affection": 6
+        }
+       }
+      },
+      {
+       "need": {
+        "need": "need.hunger",
+        "delta": 15
+       }
+      },
+      {
+       "stress": -3
+      }
+     ],
      "end": true
     },
-    "slow": {
-     "text_key": "dialogue.intimacy.thea.slow",
+    "worry": {
+     "text_key": "dialogue.meet.nora.worry",
+     "effects": [
+      {
+       "meet": "npc.nora_baker"
+      },
+      {
+       "regard": {
+        "npc": "npc.nora_baker",
+        "deltas": {
+         "familiarity": 10,
+         "affection": 4,
+         "trust": 3
+        }
+       }
+      },
+      {
+       "need": {
+        "need": "need.hunger",
+        "delta": 15
+       }
+      }
+     ],
      "end": true
     }
    }
   },
   {
-   "id": "dialogue.intimacy.brannagh",
-   "start": "start",
+   "id": "dialogue.meet.chloe",
+   "npc": "npc.chloe_sterling",
+   "start": "live",
+   "offer": {
+    "label_key": "dialogue.meet.chloe.offer",
+    "priority": 6,
+    "once": true
+   },
    "nodes": {
-    "start": {
-     "text_key": "dialogue.intimacy.brannagh.start",
+    "live": {
+     "text_key": "dialogue.meet.chloe.live",
      "choices": [
       {
-       "id": "ask",
-       "text_key": "dialogue.intimacy.brannagh.start.ask",
-       "next": "yes"
+       "id": "sign",
+       "text_key": "dialogue.meet.chloe.live.sign",
+       "next": "sign"
       },
       {
-       "id": "slow",
-       "text_key": "dialogue.intimacy.brannagh.start.slow",
-       "next": "slow"
+       "id": "info",
+       "text_key": "dialogue.meet.chloe.live.info",
+       "next": "info"
       }
      ]
     },
-    "yes": {
-     "text_key": "dialogue.intimacy.brannagh.yes",
+    "sign": {
+     "text_key": "dialogue.meet.chloe.sign",
+     "effects": [
+      {
+       "meet": "npc.chloe_sterling"
+      },
+      {
+       "regard": {
+        "npc": "npc.chloe_sterling",
+        "deltas": {
+         "familiarity": 8,
+         "affection": 5
+        }
+       }
+      }
+     ],
      "end": true
     },
-    "slow": {
-     "text_key": "dialogue.intimacy.brannagh.slow",
+    "info": {
+     "text_key": "dialogue.meet.chloe.info",
+     "effects": [
+      {
+       "meet": "npc.chloe_sterling"
+      },
+      {
+       "regard": {
+        "npc": "npc.chloe_sterling",
+        "deltas": {
+         "familiarity": 8,
+         "trust": 3,
+         "respect": 4
+        }
+       }
+      }
+     ],
      "end": true
     }
    }
   },
   {
-   "id": "dialogue.intimacy.lysande",
-   "start": "start",
+   "id": "dialogue.meet.elena",
+   "npc": "npc.elena_valentine",
+   "start": "hello",
+   "offer": {
+    "label_key": "dialogue.meet.elena.offer",
+    "conditions": {
+     "not": {
+      "seen": "dialogue.main.elena_first"
+     }
+    },
+    "priority": 5,
+    "once": true
+   },
    "nodes": {
-    "start": {
-     "text_key": "dialogue.intimacy.lysande.start",
+    "hello": {
+     "text_key": "dialogue.meet.elena.hello",
      "choices": [
       {
-       "id": "ask",
-       "text_key": "dialogue.intimacy.lysande.start.ask",
-       "next": "yes"
+       "id": "honest",
+       "text_key": "dialogue.meet.elena.hello.honest",
+       "next": "honest"
       },
       {
-       "id": "slow",
-       "text_key": "dialogue.intimacy.lysande.start.slow",
-       "next": "slow"
+       "id": "compliment",
+       "text_key": "dialogue.meet.elena.hello.compliment",
+       "next": "book"
       }
      ]
     },
-    "yes": {
-     "text_key": "dialogue.intimacy.lysande.yes",
+    "honest": {
+     "text_key": "dialogue.meet.elena.honest",
+     "effects": [
+      {
+       "meet": "npc.elena_valentine"
+      },
+      {
+       "regard": {
+        "npc": "npc.elena_valentine",
+        "deltas": {
+         "familiarity": 8,
+         "affection": 3
+        }
+       }
+      }
+     ],
      "end": true
     },
-    "slow": {
-     "text_key": "dialogue.intimacy.lysande.slow",
+    "book": {
+     "text_key": "dialogue.meet.elena.book",
+     "effects": [
+      {
+       "meet": "npc.elena_valentine"
+      },
+      {
+       "regard": {
+        "npc": "npc.elena_valentine",
+        "deltas": {
+         "familiarity": 8,
+         "respect": 4,
+         "attraction": 2
+        }
+       }
+      }
+     ],
      "end": true
     }
    }
   },
   {
-   "id": "dialogue.intimacy.kestrel",
-   "start": "start",
+   "id": "dialogue.meet.mira",
+   "npc": "npc.mira_kovac",
+   "start": "street",
+   "offer": {
+    "label_key": "dialogue.meet.mira.offer",
+    "priority": 6,
+    "once": true
+   },
    "nodes": {
-    "start": {
-     "text_key": "dialogue.intimacy.kestrel.start",
+    "street": {
+     "text_key": "dialogue.meet.mira.street",
      "choices": [
       {
-       "id": "ask",
-       "text_key": "dialogue.intimacy.kestrel.start.ask",
-       "next": "yes"
+       "id": "help",
+       "text_key": "dialogue.meet.mira.street.help",
+       "next": "boba"
       },
       {
-       "id": "slow",
-       "text_key": "dialogue.intimacy.kestrel.start.slow",
-       "next": "slow"
+       "id": "tease",
+       "text_key": "dialogue.meet.mira.street.tease",
+       "next": "years"
       }
      ]
     },
-    "yes": {
-     "text_key": "dialogue.intimacy.kestrel.yes",
+    "boba": {
+     "text_key": "dialogue.meet.mira.boba",
+     "effects": [
+      {
+       "meet": "npc.mira_kovac"
+      },
+      {
+       "regard": {
+        "npc": "npc.mira_kovac",
+        "deltas": {
+         "familiarity": 10,
+         "affection": 6
+        }
+       }
+      },
+      {
+       "money": -65
+      }
+     ],
      "end": true
     },
-    "slow": {
-     "text_key": "dialogue.intimacy.kestrel.slow",
+    "years": {
+     "text_key": "dialogue.meet.mira.years",
+     "effects": [
+      {
+       "meet": "npc.mira_kovac"
+      },
+      {
+       "regard": {
+        "npc": "npc.mira_kovac",
+        "deltas": {
+         "familiarity": 10,
+         "affection": 4,
+         "trust": 3
+        }
+       }
+      }
+     ],
      "end": true
     }
    }
   },
   {
-   "id": "dialogue.intimacy.wynne",
+   "id": "dialogue.meet.eve",
+   "npc": "npc.eve_rossi",
+   "start": "bar",
+   "offer": {
+    "label_key": "dialogue.meet.eve.offer",
+    "priority": 6,
+    "once": true
+   },
+   "nodes": {
+    "bar": {
+     "text_key": "dialogue.meet.eve.bar",
+     "choices": [
+      {
+       "id": "eat",
+       "text_key": "dialogue.meet.eve.bar.eat",
+       "next": "eat"
+      },
+      {
+       "id": "badge",
+       "text_key": "dialogue.meet.eve.bar.badge",
+       "next": "badge"
+      }
+     ]
+    },
+    "eat": {
+     "text_key": "dialogue.meet.eve.eat",
+     "effects": [
+      {
+       "meet": "npc.eve_rossi"
+      },
+      {
+       "regard": {
+        "npc": "npc.eve_rossi",
+        "deltas": {
+         "familiarity": 8,
+         "affection": 5
+        }
+       }
+      },
+      {
+       "need": {
+        "need": "need.hunger",
+        "delta": 30
+       }
+      }
+     ],
+     "end": true
+    },
+    "badge": {
+     "text_key": "dialogue.meet.eve.badge",
+     "effects": [
+      {
+       "meet": "npc.eve_rossi"
+      },
+      {
+       "regard": {
+        "npc": "npc.eve_rossi",
+        "deltas": {
+         "familiarity": 8,
+         "trust": 5
+        }
+       }
+      },
+      {
+       "need": {
+        "need": "need.hunger",
+        "delta": 20
+       }
+      }
+     ],
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.meet.carmen",
+   "npc": "npc.carmen_reyes",
+   "start": "clinic",
+   "offer": {
+    "label_key": "dialogue.meet.carmen.offer",
+    "priority": 6,
+    "once": true
+   },
+   "nodes": {
+    "clinic": {
+     "text_key": "dialogue.meet.carmen.clinic",
+     "choices": [
+      {
+       "id": "no",
+       "text_key": "dialogue.meet.carmen.clinic.no",
+       "next": "no"
+      },
+      {
+       "id": "help",
+       "text_key": "dialogue.meet.carmen.clinic.help",
+       "check": {
+        "attribute": "wis",
+        "skill": "skill.healing",
+        "dc": 12,
+        "label_key": "story.check.examine",
+        "success": "help_ok",
+        "failure": "help_bad"
+       }
+      }
+     ]
+    },
+    "no": {
+     "text_key": "dialogue.meet.carmen.no",
+     "effects": [
+      {
+       "meet": "npc.carmen_reyes"
+      },
+      {
+       "regard": {
+        "npc": "npc.carmen_reyes",
+        "deltas": {
+         "familiarity": 8,
+         "respect": 3
+        }
+       }
+      }
+     ],
+     "end": true
+    },
+    "help_ok": {
+     "text_key": "dialogue.meet.carmen.help_ok",
+     "effects": [
+      {
+       "meet": "npc.carmen_reyes"
+      },
+      {
+       "regard": {
+        "npc": "npc.carmen_reyes",
+        "deltas": {
+         "familiarity": 8,
+         "respect": 8
+        }
+       }
+      },
+      {
+       "practice": {
+        "skill": "skill.healing",
+        "xp": 10
+       }
+      }
+     ],
+     "end": true
+    },
+    "help_bad": {
+     "text_key": "dialogue.meet.carmen.help_bad",
+     "effects": [
+      {
+       "meet": "npc.carmen_reyes"
+      },
+      {
+       "regard": {
+        "npc": "npc.carmen_reyes",
+        "deltas": {
+         "familiarity": 8,
+         "affection": 2
+        }
+       }
+      }
+     ],
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.meet.phoebe",
+   "npc": "npc.phoebe_green",
+   "start": "farm",
+   "offer": {
+    "label_key": "dialogue.meet.phoebe.offer",
+    "priority": 6,
+    "once": true
+   },
+   "nodes": {
+    "farm": {
+     "text_key": "dialogue.meet.phoebe.farm",
+     "choices": [
+      {
+       "id": "help",
+       "text_key": "dialogue.meet.phoebe.farm.help",
+       "next": "help"
+      },
+      {
+       "id": "honey",
+       "text_key": "dialogue.meet.phoebe.farm.honey",
+       "next": "honey"
+      }
+     ]
+    },
+    "help": {
+     "text_key": "dialogue.meet.phoebe.help",
+     "effects": [
+      {
+       "meet": "npc.phoebe_green"
+      },
+      {
+       "regard": {
+        "npc": "npc.phoebe_green",
+        "deltas": {
+         "familiarity": 10,
+         "affection": 6
+        }
+       }
+      },
+      {
+       "give": {
+        "item": "item.honey_jar"
+       }
+      },
+      {
+       "stress": -5
+      }
+     ],
+     "end": true
+    },
+    "honey": {
+     "text_key": "dialogue.meet.phoebe.honey",
+     "effects": [
+      {
+       "meet": "npc.phoebe_green"
+      },
+      {
+       "regard": {
+        "npc": "npc.phoebe_green",
+        "deltas": {
+         "familiarity": 10,
+         "affection": 5
+        }
+       }
+      }
+     ],
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.meet.lucia",
+   "npc": "npc.lucia_montero",
+   "start": "relief",
+   "offer": {
+    "label_key": "dialogue.meet.lucia.offer",
+    "priority": 6,
+    "once": true
+   },
+   "nodes": {
+    "relief": {
+     "text_key": "dialogue.meet.lucia.relief",
+     "choices": [
+      {
+       "id": "work",
+       "text_key": "dialogue.meet.lucia.relief.work",
+       "next": "work"
+      },
+      {
+       "id": "ask",
+       "text_key": "dialogue.meet.lucia.relief.ask",
+       "next": "ask"
+      }
+     ]
+    },
+    "work": {
+     "text_key": "dialogue.meet.lucia.work",
+     "effects": [
+      {
+       "meet": "npc.lucia_montero"
+      },
+      {
+       "regard": {
+        "npc": "npc.lucia_montero",
+        "deltas": {
+         "familiarity": 10,
+         "affection": 5,
+         "trust": 3
+        }
+       }
+      },
+      {
+       "reputation": {
+        "faction": "faction.starlight",
+        "delta": 2
+       }
+      }
+     ],
+     "end": true
+    },
+    "ask": {
+     "text_key": "dialogue.meet.lucia.ask",
+     "effects": [
+      {
+       "meet": "npc.lucia_montero"
+      },
+      {
+       "regard": {
+        "npc": "npc.lucia_montero",
+        "deltas": {
+         "familiarity": 10,
+         "trust": 6
+        }
+       }
+      }
+     ],
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.evening.charlotte",
    "start": "start",
    "nodes": {
     "start": {
-     "text_key": "dialogue.intimacy.wynne.start",
+     "text_key": "dialogue.evening.charlotte.start",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.intimacy.charlotte",
+   "start": "start",
+   "nodes": {
+    "start": {
+     "text_key": "dialogue.intimacy.charlotte.start",
      "choices": [
       {
-       "id": "ask",
-       "text_key": "dialogue.intimacy.wynne.start.ask",
+       "id": "yes",
+       "text_key": "dialogue.intimacy.charlotte.start.yes",
        "next": "yes"
       },
       {
        "id": "slow",
-       "text_key": "dialogue.intimacy.wynne.start.slow",
+       "text_key": "dialogue.intimacy.charlotte.start.slow",
        "next": "slow"
       }
      ]
     },
     "yes": {
-     "text_key": "dialogue.intimacy.wynne.yes",
+     "text_key": "dialogue.intimacy.charlotte.yes",
      "end": true
     },
     "slow": {
-     "text_key": "dialogue.intimacy.wynne.slow",
+     "text_key": "dialogue.intimacy.charlotte.slow",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.evening.margaret",
+   "start": "start",
+   "nodes": {
+    "start": {
+     "text_key": "dialogue.evening.margaret.start",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.intimacy.margaret",
+   "start": "start",
+   "nodes": {
+    "start": {
+     "text_key": "dialogue.intimacy.margaret.start",
+     "choices": [
+      {
+       "id": "yes",
+       "text_key": "dialogue.intimacy.margaret.start.yes",
+       "next": "yes"
+      },
+      {
+       "id": "slow",
+       "text_key": "dialogue.intimacy.margaret.start.slow",
+       "next": "slow"
+      }
+     ]
+    },
+    "yes": {
+     "text_key": "dialogue.intimacy.margaret.yes",
+     "end": true
+    },
+    "slow": {
+     "text_key": "dialogue.intimacy.margaret.slow",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.evening.kyra",
+   "start": "start",
+   "nodes": {
+    "start": {
+     "text_key": "dialogue.evening.kyra.start",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.intimacy.kyra",
+   "start": "start",
+   "nodes": {
+    "start": {
+     "text_key": "dialogue.intimacy.kyra.start",
+     "choices": [
+      {
+       "id": "yes",
+       "text_key": "dialogue.intimacy.kyra.start.yes",
+       "next": "yes"
+      },
+      {
+       "id": "slow",
+       "text_key": "dialogue.intimacy.kyra.start.slow",
+       "next": "slow"
+      }
+     ]
+    },
+    "yes": {
+     "text_key": "dialogue.intimacy.kyra.yes",
+     "end": true
+    },
+    "slow": {
+     "text_key": "dialogue.intimacy.kyra.slow",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.evening.agnes",
+   "start": "start",
+   "nodes": {
+    "start": {
+     "text_key": "dialogue.evening.agnes.start",
      "end": true
     }
    }
@@ -1752,8 +4507,8 @@
      "text_key": "dialogue.intimacy.agnes.start",
      "choices": [
       {
-       "id": "ask",
-       "text_key": "dialogue.intimacy.agnes.start.ask",
+       "id": "yes",
+       "text_key": "dialogue.intimacy.agnes.start.yes",
        "next": "yes"
       },
       {
@@ -1774,45 +4529,502 @@
    }
   },
   {
-   "id": "dialogue.intimacy.kara",
+   "id": "dialogue.evening.sofia",
    "start": "start",
    "nodes": {
     "start": {
-     "text_key": "dialogue.intimacy.kara.start",
-     "choices": [
-      {
-       "id": "ask",
-       "text_key": "dialogue.intimacy.kara.start.ask",
-       "next": "yes"
-      },
-      {
-       "id": "slow",
-       "text_key": "dialogue.intimacy.kara.start.slow",
-       "next": "slow"
-      }
-     ]
-    },
-    "yes": {
-     "text_key": "dialogue.intimacy.kara.yes",
-     "end": true
-    },
-    "slow": {
-     "text_key": "dialogue.intimacy.kara.slow",
+     "text_key": "dialogue.evening.sofia.start",
      "end": true
     }
    }
   },
   {
-   "id": "dialogue.romance.wynne.spark",
-   "npc": "npc.wynne_halder",
-   "start": "moment",
+   "id": "dialogue.intimacy.sofia",
+   "start": "start",
+   "nodes": {
+    "start": {
+     "text_key": "dialogue.intimacy.sofia.start",
+     "choices": [
+      {
+       "id": "yes",
+       "text_key": "dialogue.intimacy.sofia.start.yes",
+       "next": "yes"
+      },
+      {
+       "id": "slow",
+       "text_key": "dialogue.intimacy.sofia.start.slow",
+       "next": "slow"
+      }
+     ]
+    },
+    "yes": {
+     "text_key": "dialogue.intimacy.sofia.yes",
+     "end": true
+    },
+    "slow": {
+     "text_key": "dialogue.intimacy.sofia.slow",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.evening.serena",
+   "start": "start",
+   "nodes": {
+    "start": {
+     "text_key": "dialogue.evening.serena.start",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.intimacy.serena",
+   "start": "start",
+   "nodes": {
+    "start": {
+     "text_key": "dialogue.intimacy.serena.start",
+     "choices": [
+      {
+       "id": "yes",
+       "text_key": "dialogue.intimacy.serena.start.yes",
+       "next": "yes"
+      },
+      {
+       "id": "slow",
+       "text_key": "dialogue.intimacy.serena.start.slow",
+       "next": "slow"
+      }
+     ]
+    },
+    "yes": {
+     "text_key": "dialogue.intimacy.serena.yes",
+     "end": true
+    },
+    "slow": {
+     "text_key": "dialogue.intimacy.serena.slow",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.evening.vivian",
+   "start": "start",
+   "nodes": {
+    "start": {
+     "text_key": "dialogue.evening.vivian.start",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.intimacy.vivian",
+   "start": "start",
+   "nodes": {
+    "start": {
+     "text_key": "dialogue.intimacy.vivian.start",
+     "choices": [
+      {
+       "id": "yes",
+       "text_key": "dialogue.intimacy.vivian.start.yes",
+       "next": "yes"
+      },
+      {
+       "id": "other",
+       "text_key": "dialogue.intimacy.vivian.start.other",
+       "next": "other"
+      },
+      {
+       "id": "slow",
+       "text_key": "dialogue.intimacy.vivian.start.slow",
+       "next": "slow"
+      }
+     ]
+    },
+    "yes": {
+     "text_key": "dialogue.intimacy.vivian.yes",
+     "end": true
+    },
+    "other": {
+     "text_key": "dialogue.intimacy.vivian.other",
+     "end": true
+    },
+    "slow": {
+     "text_key": "dialogue.intimacy.vivian.slow",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.evening.evelyn",
+   "start": "start",
+   "nodes": {
+    "start": {
+     "text_key": "dialogue.evening.evelyn.start",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.intimacy.evelyn",
+   "start": "start",
+   "nodes": {
+    "start": {
+     "text_key": "dialogue.intimacy.evelyn.start",
+     "choices": [
+      {
+       "id": "yes",
+       "text_key": "dialogue.intimacy.evelyn.start.yes",
+       "next": "yes"
+      },
+      {
+       "id": "slow",
+       "text_key": "dialogue.intimacy.evelyn.start.slow",
+       "next": "slow"
+      }
+     ]
+    },
+    "yes": {
+     "text_key": "dialogue.intimacy.evelyn.yes",
+     "end": true
+    },
+    "slow": {
+     "text_key": "dialogue.intimacy.evelyn.slow",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.evening.nora",
+   "start": "start",
+   "nodes": {
+    "start": {
+     "text_key": "dialogue.evening.nora.start",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.intimacy.nora",
+   "start": "start",
+   "nodes": {
+    "start": {
+     "text_key": "dialogue.intimacy.nora.start",
+     "choices": [
+      {
+       "id": "yes",
+       "text_key": "dialogue.intimacy.nora.start.yes",
+       "next": "yes"
+      },
+      {
+       "id": "slow",
+       "text_key": "dialogue.intimacy.nora.start.slow",
+       "next": "slow"
+      }
+     ]
+    },
+    "yes": {
+     "text_key": "dialogue.intimacy.nora.yes",
+     "end": true
+    },
+    "slow": {
+     "text_key": "dialogue.intimacy.nora.slow",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.evening.chloe",
+   "start": "start",
+   "nodes": {
+    "start": {
+     "text_key": "dialogue.evening.chloe.start",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.intimacy.chloe",
+   "start": "start",
+   "nodes": {
+    "start": {
+     "text_key": "dialogue.intimacy.chloe.start",
+     "choices": [
+      {
+       "id": "yes",
+       "text_key": "dialogue.intimacy.chloe.start.yes",
+       "next": "yes"
+      },
+      {
+       "id": "slow",
+       "text_key": "dialogue.intimacy.chloe.start.slow",
+       "next": "slow"
+      }
+     ]
+    },
+    "yes": {
+     "text_key": "dialogue.intimacy.chloe.yes",
+     "end": true
+    },
+    "slow": {
+     "text_key": "dialogue.intimacy.chloe.slow",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.evening.elena",
+   "start": "start",
+   "nodes": {
+    "start": {
+     "text_key": "dialogue.evening.elena.start",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.intimacy.elena",
+   "start": "start",
+   "nodes": {
+    "start": {
+     "text_key": "dialogue.intimacy.elena.start",
+     "choices": [
+      {
+       "id": "yes",
+       "text_key": "dialogue.intimacy.elena.start.yes",
+       "next": "yes"
+      },
+      {
+       "id": "slow",
+       "text_key": "dialogue.intimacy.elena.start.slow",
+       "next": "slow"
+      }
+     ]
+    },
+    "yes": {
+     "text_key": "dialogue.intimacy.elena.yes",
+     "end": true
+    },
+    "slow": {
+     "text_key": "dialogue.intimacy.elena.slow",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.evening.mira",
+   "start": "start",
+   "nodes": {
+    "start": {
+     "text_key": "dialogue.evening.mira.start",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.intimacy.mira",
+   "start": "start",
+   "nodes": {
+    "start": {
+     "text_key": "dialogue.intimacy.mira.start",
+     "choices": [
+      {
+       "id": "yes",
+       "text_key": "dialogue.intimacy.mira.start.yes",
+       "next": "yes"
+      },
+      {
+       "id": "slow",
+       "text_key": "dialogue.intimacy.mira.start.slow",
+       "next": "slow"
+      }
+     ]
+    },
+    "yes": {
+     "text_key": "dialogue.intimacy.mira.yes",
+     "end": true
+    },
+    "slow": {
+     "text_key": "dialogue.intimacy.mira.slow",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.evening.eve",
+   "start": "start",
+   "nodes": {
+    "start": {
+     "text_key": "dialogue.evening.eve.start",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.intimacy.eve",
+   "start": "start",
+   "nodes": {
+    "start": {
+     "text_key": "dialogue.intimacy.eve.start",
+     "choices": [
+      {
+       "id": "yes",
+       "text_key": "dialogue.intimacy.eve.start.yes",
+       "next": "yes"
+      },
+      {
+       "id": "slow",
+       "text_key": "dialogue.intimacy.eve.start.slow",
+       "next": "slow"
+      }
+     ]
+    },
+    "yes": {
+     "text_key": "dialogue.intimacy.eve.yes",
+     "end": true
+    },
+    "slow": {
+     "text_key": "dialogue.intimacy.eve.slow",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.evening.carmen",
+   "start": "start",
+   "nodes": {
+    "start": {
+     "text_key": "dialogue.evening.carmen.start",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.intimacy.carmen",
+   "start": "start",
+   "nodes": {
+    "start": {
+     "text_key": "dialogue.intimacy.carmen.start",
+     "choices": [
+      {
+       "id": "yes",
+       "text_key": "dialogue.intimacy.carmen.start.yes",
+       "next": "yes"
+      },
+      {
+       "id": "reverse",
+       "text_key": "dialogue.intimacy.carmen.start.reverse",
+       "next": "reverse"
+      },
+      {
+       "id": "slow",
+       "text_key": "dialogue.intimacy.carmen.start.slow",
+       "next": "slow"
+      }
+     ]
+    },
+    "yes": {
+     "text_key": "dialogue.intimacy.carmen.yes",
+     "end": true
+    },
+    "reverse": {
+     "text_key": "dialogue.intimacy.carmen.reverse",
+     "end": true
+    },
+    "slow": {
+     "text_key": "dialogue.intimacy.carmen.slow",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.evening.phoebe",
+   "start": "start",
+   "nodes": {
+    "start": {
+     "text_key": "dialogue.evening.phoebe.start",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.intimacy.phoebe",
+   "start": "start",
+   "nodes": {
+    "start": {
+     "text_key": "dialogue.intimacy.phoebe.start",
+     "choices": [
+      {
+       "id": "yes",
+       "text_key": "dialogue.intimacy.phoebe.start.yes",
+       "next": "yes"
+      },
+      {
+       "id": "slow",
+       "text_key": "dialogue.intimacy.phoebe.start.slow",
+       "next": "slow"
+      }
+     ]
+    },
+    "yes": {
+     "text_key": "dialogue.intimacy.phoebe.yes",
+     "end": true
+    },
+    "slow": {
+     "text_key": "dialogue.intimacy.phoebe.slow",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.evening.lucia",
+   "start": "start",
+   "nodes": {
+    "start": {
+     "text_key": "dialogue.evening.lucia.start",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.intimacy.lucia",
+   "start": "start",
+   "nodes": {
+    "start": {
+     "text_key": "dialogue.intimacy.lucia.start",
+     "choices": [
+      {
+       "id": "yes",
+       "text_key": "dialogue.intimacy.lucia.start.yes",
+       "next": "yes"
+      },
+      {
+       "id": "slow",
+       "text_key": "dialogue.intimacy.lucia.start.slow",
+       "next": "slow"
+      }
+     ]
+    },
+    "yes": {
+     "text_key": "dialogue.intimacy.lucia.yes",
+     "end": true
+    },
+    "slow": {
+     "text_key": "dialogue.intimacy.lucia.slow",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.romance.charlotte.spark",
+   "npc": "npc.charlotte_lin",
+   "start": "late",
    "offer": {
-    "label_key": "dialogue.romance.wynne.spark.offer",
+    "label_key": "dialogue.romance.charlotte.spark.offer",
     "conditions": {
      "all": [
       {
        "romance": {
-        "npc": "npc.wynne_halder",
+        "npc": "npc.charlotte_lin",
         "state": [
          "noticed"
         ]
@@ -1827,17 +5039,17 @@
     "once": true
    },
    "nodes": {
-    "moment": {
-     "text_key": "dialogue.romance.wynne.spark.moment",
+    "late": {
+     "text_key": "dialogue.romance.charlotte.spark.late",
      "choices": [
       {
        "id": "warm",
-       "text_key": "dialogue.romance.wynne.spark.moment.warm",
+       "text_key": "dialogue.romance.charlotte.spark.late.warm",
        "branches": [
         {
          "if": {
           "romance_ready": {
-           "npc": "npc.wynne_halder",
+           "npc": "npc.charlotte_lin",
            "step": "courting"
           }
          },
@@ -1848,17 +5060,17 @@
       },
       {
        "id": "friendly",
-       "text_key": "dialogue.romance.wynne.spark.moment.friendly",
+       "text_key": "dialogue.romance.charlotte.spark.late.friendly",
        "next": "friendly"
       }
      ]
     },
     "yes": {
-     "text_key": "dialogue.romance.wynne.spark.yes",
+     "text_key": "dialogue.romance.charlotte.spark.yes",
      "effects": [
       {
        "romance": {
-        "npc": "npc.wynne_halder",
+        "npc": "npc.charlotte_lin",
         "step": "courting"
        }
       }
@@ -1866,119 +5078,37 @@
      "end": true
     },
     "notyet": {
-     "text_key": "dialogue.romance.wynne.spark.notyet",
+     "text_key": "dialogue.romance.charlotte.spark.notyet",
      "end": true
     },
     "friendly": {
-     "text_key": "dialogue.romance.wynne.spark.friendly",
-     "end": true
-    }
-   }
-  },
-  {
-   "id": "dialogue.romance.wynne.heart",
-   "npc": "npc.wynne_halder",
-   "start": "story",
-   "offer": {
-    "label_key": "dialogue.romance.wynne.heart.offer",
-    "conditions": {
-     "all": [
-      {
-       "romance": {
-        "npc": "npc.wynne_halder",
-        "state": [
-         "courting",
-         "dating",
-         "partners"
-        ]
-       }
-      },
+     "text_key": "dialogue.romance.charlotte.spark.friendly",
+     "effects": [
       {
        "regard": {
-        "npc": "npc.wynne_halder",
-        "variable": "trust",
-        "gte": 20
+        "npc": "npc.charlotte_lin",
+        "deltas": {
+         "affection": 3,
+         "trust": 2
+        }
        }
       }
-     ]
-    },
-    "priority": 12,
-    "once": true
-   },
-   "nodes": {
-    "story": {
-     "text_key": "dialogue.romance.wynne.heart.story",
-     "choices": [
-      {
-       "id": "support",
-       "text_key": "dialogue.romance.wynne.heart.story.support",
-       "effects": [
-        {
-         "regard": {
-          "npc": "npc.wynne_halder",
-          "deltas": {
-           "trust": 6,
-           "affection": 4
-          }
-         }
-        }
-       ],
-       "next": "after"
-      },
-      {
-       "id": "tease",
-       "text_key": "dialogue.romance.wynne.heart.story.tease",
-       "effects": [
-        {
-         "regard": {
-          "npc": "npc.wynne_halder",
-          "deltas": {
-           "trust": 4,
-           "familiarity": 5
-          }
-         }
-        }
-       ],
-       "next": "after"
-      },
-      {
-       "id": "hold",
-       "text_key": "dialogue.romance.wynne.heart.story.hold",
-       "conditions": {
-        "content": "romantic"
-       },
-       "effects": [
-        {
-         "regard": {
-          "npc": "npc.wynne_halder",
-          "deltas": {
-           "trust": 3,
-           "attraction": 4
-          }
-         }
-        }
-       ],
-       "next": "after"
-      }
-     ]
-    },
-    "after": {
-     "text_key": "dialogue.romance.wynne.heart.after",
+     ],
      "end": true
     }
    }
   },
   {
-   "id": "dialogue.romance.wynne.confess",
-   "npc": "npc.wynne_halder",
-   "start": "ask",
+   "id": "dialogue.romance.charlotte.confess",
+   "npc": "npc.charlotte_lin",
+   "start": "stars",
    "offer": {
-    "label_key": "dialogue.romance.wynne.confess.offer",
+    "label_key": "dialogue.romance.charlotte.confess.offer",
     "conditions": {
      "all": [
       {
        "romance": {
-        "npc": "npc.wynne_halder",
+        "npc": "npc.charlotte_lin",
         "state": [
          "courting"
         ]
@@ -1986,29 +5116,24 @@
       },
       {
        "content": "romantic"
-      },
-      {
-       "not": {
-        "seen": "dialogue.romance.wynne.confess",
-        "within_days": 2
-       }
       }
      ]
     },
-    "priority": 14
+    "priority": 15,
+    "once": true
    },
    "nodes": {
-    "ask": {
-     "text_key": "dialogue.romance.wynne.confess.ask",
+    "stars": {
+     "text_key": "dialogue.romance.charlotte.confess.stars",
      "choices": [
       {
-       "id": "confess",
-       "text_key": "dialogue.romance.wynne.confess.ask.confess",
+       "id": "ask",
+       "text_key": "dialogue.romance.charlotte.confess.stars.ask",
        "branches": [
         {
          "if": {
           "romance_ready": {
-           "npc": "npc.wynne_halder",
+           "npc": "npc.charlotte_lin",
            "step": "dating"
           }
          },
@@ -2018,123 +5143,62 @@
        "next": "notyet"
       },
       {
-       "id": "later",
-       "text_key": "dialogue.romance.wynne.confess.ask.later",
-       "next": "later"
+       "id": "wait",
+       "text_key": "dialogue.romance.charlotte.confess.stars.wait",
+       "next": "wait"
       }
      ]
     },
     "yes": {
-     "text_key": "dialogue.romance.wynne.confess.yes",
+     "text_key": "dialogue.romance.charlotte.confess.yes",
      "effects": [
       {
        "romance": {
-        "npc": "npc.wynne_halder",
+        "npc": "npc.charlotte_lin",
         "step": "dating"
        }
+      },
+      {
+       "chronicle": {
+        "text_key": "dialogue.romance.charlotte.confess.yes",
+        "importance": 4
+       }
       }
      ],
      "end": true
     },
     "notyet": {
-     "text_key": "dialogue.romance.wynne.confess.notyet",
+     "text_key": "dialogue.romance.charlotte.confess.notyet",
      "end": true
     },
-    "later": {
-     "text_key": "dialogue.romance.wynne.confess.later",
-     "end": true
-    }
-   }
-  },
-  {
-   "id": "dialogue.romance.wynne.promise",
-   "npc": "npc.wynne_halder",
-   "start": "ask",
-   "offer": {
-    "label_key": "dialogue.romance.wynne.promise.offer",
-    "conditions": {
-     "all": [
-      {
-       "romance": {
-        "npc": "npc.wynne_halder",
-        "state": [
-         "dating"
-        ]
-       }
-      },
-      {
-       "content": "romantic"
-      },
-      {
-       "not": {
-        "seen": "dialogue.romance.wynne.promise",
-        "within_days": 3
-       }
-      }
-     ]
-    },
-    "priority": 14
-   },
-   "nodes": {
-    "ask": {
-     "text_key": "dialogue.romance.wynne.promise.ask",
-     "choices": [
-      {
-       "id": "promise",
-       "text_key": "dialogue.romance.wynne.promise.ask.promise",
-       "branches": [
-        {
-         "if": {
-          "romance_ready": {
-           "npc": "npc.wynne_halder",
-           "step": "partners"
-          }
-         },
-         "next": "yes"
-        }
-       ],
-       "next": "notyet"
-      },
-      {
-       "id": "later",
-       "text_key": "dialogue.romance.wynne.promise.ask.later",
-       "next": "later"
-      }
-     ]
-    },
-    "yes": {
-     "text_key": "dialogue.romance.wynne.promise.yes",
+    "wait": {
+     "text_key": "dialogue.romance.charlotte.confess.wait",
      "effects": [
       {
-       "romance": {
-        "npc": "npc.wynne_halder",
-        "step": "partners"
+       "regard": {
+        "npc": "npc.charlotte_lin",
+        "deltas": {
+         "trust": 4,
+         "affection": 3
+        }
        }
       }
      ],
-     "end": true
-    },
-    "notyet": {
-     "text_key": "dialogue.romance.wynne.promise.notyet",
-     "end": true
-    },
-    "later": {
-     "text_key": "dialogue.romance.wynne.promise.later",
      "end": true
     }
    }
   },
   {
-   "id": "dialogue.romance.agnes.spark",
-   "npc": "npc.agnes_rowan",
-   "start": "moment",
+   "id": "dialogue.romance.margaret.spark",
+   "npc": "npc.margaret_chen",
+   "start": "tidy",
    "offer": {
-    "label_key": "dialogue.romance.agnes.spark.offer",
+    "label_key": "dialogue.romance.margaret.spark.offer",
     "conditions": {
      "all": [
       {
        "romance": {
-        "npc": "npc.agnes_rowan",
+        "npc": "npc.margaret_chen",
         "state": [
          "noticed"
         ]
@@ -2149,17 +5213,17 @@
     "once": true
    },
    "nodes": {
-    "moment": {
-     "text_key": "dialogue.romance.agnes.spark.moment",
+    "tidy": {
+     "text_key": "dialogue.romance.margaret.spark.tidy",
      "choices": [
       {
        "id": "warm",
-       "text_key": "dialogue.romance.agnes.spark.moment.warm",
+       "text_key": "dialogue.romance.margaret.spark.tidy.warm",
        "branches": [
         {
          "if": {
           "romance_ready": {
-           "npc": "npc.agnes_rowan",
+           "npc": "npc.margaret_chen",
            "step": "courting"
           }
          },
@@ -2170,7 +5234,384 @@
       },
       {
        "id": "friendly",
-       "text_key": "dialogue.romance.agnes.spark.moment.friendly",
+       "text_key": "dialogue.romance.margaret.spark.tidy.friendly",
+       "next": "friendly"
+      }
+     ]
+    },
+    "yes": {
+     "text_key": "dialogue.romance.margaret.spark.yes",
+     "effects": [
+      {
+       "romance": {
+        "npc": "npc.margaret_chen",
+        "step": "courting"
+       }
+      }
+     ],
+     "end": true
+    },
+    "notyet": {
+     "text_key": "dialogue.romance.margaret.spark.notyet",
+     "end": true
+    },
+    "friendly": {
+     "text_key": "dialogue.romance.margaret.spark.friendly",
+     "effects": [
+      {
+       "regard": {
+        "npc": "npc.margaret_chen",
+        "deltas": {
+         "affection": 3
+        }
+       }
+      }
+     ],
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.romance.margaret.confess",
+   "npc": "npc.margaret_chen",
+   "start": "greenhouse",
+   "offer": {
+    "label_key": "dialogue.romance.margaret.confess.offer",
+    "conditions": {
+     "all": [
+      {
+       "romance": {
+        "npc": "npc.margaret_chen",
+        "state": [
+         "courting"
+        ]
+       }
+      },
+      {
+       "content": "romantic"
+      }
+     ]
+    },
+    "priority": 15,
+    "once": true
+   },
+   "nodes": {
+    "greenhouse": {
+     "text_key": "dialogue.romance.margaret.confess.greenhouse",
+     "choices": [
+      {
+       "id": "ask",
+       "text_key": "dialogue.romance.margaret.confess.greenhouse.ask",
+       "branches": [
+        {
+         "if": {
+          "romance_ready": {
+           "npc": "npc.margaret_chen",
+           "step": "dating"
+          }
+         },
+         "next": "yes"
+        }
+       ],
+       "next": "notyet"
+      },
+      {
+       "id": "boundary",
+       "text_key": "dialogue.romance.margaret.confess.greenhouse.boundary",
+       "effects": [
+        {
+         "regard": {
+          "npc": "npc.margaret_chen",
+          "deltas": {
+           "trust": 8,
+           "respect": 5
+          }
+         }
+        }
+       ],
+       "branches": [
+        {
+         "if": {
+          "romance_ready": {
+           "npc": "npc.margaret_chen",
+           "step": "dating"
+          }
+         },
+         "next": "yes_boundary"
+        }
+       ],
+       "next": "notyet"
+      }
+     ]
+    },
+    "yes": {
+     "text_key": "dialogue.romance.margaret.confess.yes",
+     "effects": [
+      {
+       "romance": {
+        "npc": "npc.margaret_chen",
+        "step": "dating"
+       }
+      },
+      {
+       "chronicle": {
+        "text_key": "dialogue.romance.margaret.confess.yes",
+        "importance": 4
+       }
+      }
+     ],
+     "end": true
+    },
+    "yes_boundary": {
+     "text_key": "dialogue.romance.margaret.confess.yes_boundary",
+     "effects": [
+      {
+       "romance": {
+        "npc": "npc.margaret_chen",
+        "step": "dating"
+       }
+      },
+      {
+       "chronicle": {
+        "text_key": "dialogue.romance.margaret.confess.yes_boundary",
+        "importance": 4
+       }
+      }
+     ],
+     "end": true
+    },
+    "notyet": {
+     "text_key": "dialogue.romance.margaret.confess.notyet",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.romance.kyra.spark",
+   "npc": "npc.kyra_vance",
+   "start": "ride",
+   "offer": {
+    "label_key": "dialogue.romance.kyra.spark.offer",
+    "conditions": {
+     "all": [
+      {
+       "romance": {
+        "npc": "npc.kyra_vance",
+        "state": [
+         "noticed"
+        ]
+       }
+      },
+      {
+       "content": "affectionate"
+      }
+     ]
+    },
+    "priority": 15,
+    "once": true
+   },
+   "nodes": {
+    "ride": {
+     "text_key": "dialogue.romance.kyra.spark.ride",
+     "choices": [
+      {
+       "id": "warm",
+       "text_key": "dialogue.romance.kyra.spark.ride.warm",
+       "branches": [
+        {
+         "if": {
+          "romance_ready": {
+           "npc": "npc.kyra_vance",
+           "step": "courting"
+          }
+         },
+         "next": "yes"
+        }
+       ],
+       "next": "notyet"
+      },
+      {
+       "id": "friendly",
+       "text_key": "dialogue.romance.kyra.spark.ride.friendly",
+       "next": "friendly"
+      }
+     ]
+    },
+    "yes": {
+     "text_key": "dialogue.romance.kyra.spark.yes",
+     "effects": [
+      {
+       "romance": {
+        "npc": "npc.kyra_vance",
+        "step": "courting"
+       }
+      }
+     ],
+     "end": true
+    },
+    "notyet": {
+     "text_key": "dialogue.romance.kyra.spark.notyet",
+     "end": true
+    },
+    "friendly": {
+     "text_key": "dialogue.romance.kyra.spark.friendly",
+     "effects": [
+      {
+       "regard": {
+        "npc": "npc.kyra_vance",
+        "deltas": {
+         "affection": 3,
+         "familiarity": 3
+        }
+       }
+      }
+     ],
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.romance.kyra.confess",
+   "npc": "npc.kyra_vance",
+   "start": "arena",
+   "offer": {
+    "label_key": "dialogue.romance.kyra.confess.offer",
+    "conditions": {
+     "all": [
+      {
+       "romance": {
+        "npc": "npc.kyra_vance",
+        "state": [
+         "courting"
+        ]
+       }
+      },
+      {
+       "content": "romantic"
+      }
+     ]
+    },
+    "priority": 15,
+    "once": true
+   },
+   "nodes": {
+    "arena": {
+     "text_key": "dialogue.romance.kyra.confess.arena",
+     "choices": [
+      {
+       "id": "ask",
+       "text_key": "dialogue.romance.kyra.confess.arena.ask",
+       "branches": [
+        {
+         "if": {
+          "romance_ready": {
+           "npc": "npc.kyra_vance",
+           "step": "dating"
+          }
+         },
+         "next": "yes"
+        }
+       ],
+       "next": "notyet"
+      },
+      {
+       "id": "worry",
+       "text_key": "dialogue.romance.kyra.confess.arena.worry",
+       "effects": [
+        {
+         "regard": {
+          "npc": "npc.kyra_vance",
+          "deltas": {
+           "trust": 6
+          }
+         }
+        }
+       ],
+       "next": "worry"
+      }
+     ]
+    },
+    "yes": {
+     "text_key": "dialogue.romance.kyra.confess.yes",
+     "effects": [
+      {
+       "romance": {
+        "npc": "npc.kyra_vance",
+        "step": "dating"
+       }
+      },
+      {
+       "chronicle": {
+        "text_key": "dialogue.romance.kyra.confess.yes",
+        "importance": 4
+       }
+      }
+     ],
+     "end": true
+    },
+    "notyet": {
+     "text_key": "dialogue.romance.kyra.confess.notyet",
+     "end": true
+    },
+    "worry": {
+     "text_key": "dialogue.romance.kyra.confess.worry",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.romance.agnes.spark",
+   "npc": "npc.agnes_moreau",
+   "start": "dawn",
+   "offer": {
+    "label_key": "dialogue.romance.agnes.spark.offer",
+    "conditions": {
+     "all": [
+      {
+       "romance": {
+        "npc": "npc.agnes_moreau",
+        "state": [
+         "noticed"
+        ]
+       }
+      },
+      {
+       "content": "affectionate"
+      },
+      {
+       "hours": [
+        0,
+        6
+       ]
+      }
+     ]
+    },
+    "priority": 15,
+    "once": true
+   },
+   "nodes": {
+    "dawn": {
+     "text_key": "dialogue.romance.agnes.spark.dawn",
+     "choices": [
+      {
+       "id": "warm",
+       "text_key": "dialogue.romance.agnes.spark.dawn.warm",
+       "branches": [
+        {
+         "if": {
+          "romance_ready": {
+           "npc": "npc.agnes_moreau",
+           "step": "courting"
+          }
+         },
+         "next": "yes"
+        }
+       ],
+       "next": "notyet"
+      },
+      {
+       "id": "friendly",
+       "text_key": "dialogue.romance.agnes.spark.dawn.friendly",
        "next": "friendly"
       }
      ]
@@ -2180,7 +5621,7 @@
      "effects": [
       {
        "romance": {
-        "npc": "npc.agnes_rowan",
+        "npc": "npc.agnes_moreau",
         "step": "courting"
        }
       }
@@ -2193,114 +5634,32 @@
     },
     "friendly": {
      "text_key": "dialogue.romance.agnes.spark.friendly",
-     "end": true
-    }
-   }
-  },
-  {
-   "id": "dialogue.romance.agnes.heart",
-   "npc": "npc.agnes_rowan",
-   "start": "story",
-   "offer": {
-    "label_key": "dialogue.romance.agnes.heart.offer",
-    "conditions": {
-     "all": [
-      {
-       "romance": {
-        "npc": "npc.agnes_rowan",
-        "state": [
-         "courting",
-         "dating",
-         "partners"
-        ]
-       }
-      },
+     "effects": [
       {
        "regard": {
-        "npc": "npc.agnes_rowan",
-        "variable": "trust",
-        "gte": 20
+        "npc": "npc.agnes_moreau",
+        "deltas": {
+         "affection": 3,
+         "trust": 2
+        }
        }
       }
-     ]
-    },
-    "priority": 12,
-    "once": true
-   },
-   "nodes": {
-    "story": {
-     "text_key": "dialogue.romance.agnes.heart.story",
-     "choices": [
-      {
-       "id": "support",
-       "text_key": "dialogue.romance.agnes.heart.story.support",
-       "effects": [
-        {
-         "regard": {
-          "npc": "npc.agnes_rowan",
-          "deltas": {
-           "trust": 7,
-           "affection": 3
-          }
-         }
-        }
-       ],
-       "next": "after"
-      },
-      {
-       "id": "ask",
-       "text_key": "dialogue.romance.agnes.heart.story.ask",
-       "effects": [
-        {
-         "regard": {
-          "npc": "npc.agnes_rowan",
-          "deltas": {
-           "trust": 3,
-           "familiarity": 5
-          }
-         }
-        }
-       ],
-       "next": "after"
-      },
-      {
-       "id": "hold",
-       "text_key": "dialogue.romance.agnes.heart.story.hold",
-       "conditions": {
-        "content": "romantic"
-       },
-       "effects": [
-        {
-         "regard": {
-          "npc": "npc.agnes_rowan",
-          "deltas": {
-           "trust": 4,
-           "attraction": 3
-          }
-         }
-        }
-       ],
-       "next": "after"
-      }
-     ]
-    },
-    "after": {
-     "text_key": "dialogue.romance.agnes.heart.after",
+     ],
      "end": true
     }
    }
   },
   {
    "id": "dialogue.romance.agnes.confess",
-   "npc": "npc.agnes_rowan",
-   "start": "ask",
+   "npc": "npc.agnes_moreau",
+   "start": "stacks",
    "offer": {
     "label_key": "dialogue.romance.agnes.confess.offer",
     "conditions": {
      "all": [
       {
        "romance": {
-        "npc": "npc.agnes_rowan",
+        "npc": "npc.agnes_moreau",
         "state": [
          "courting"
         ]
@@ -2308,29 +5667,24 @@
       },
       {
        "content": "romantic"
-      },
-      {
-       "not": {
-        "seen": "dialogue.romance.agnes.confess",
-        "within_days": 2
-       }
       }
      ]
     },
-    "priority": 14
+    "priority": 15,
+    "once": true
    },
    "nodes": {
-    "ask": {
-     "text_key": "dialogue.romance.agnes.confess.ask",
+    "stacks": {
+     "text_key": "dialogue.romance.agnes.confess.stacks",
      "choices": [
       {
-       "id": "confess",
-       "text_key": "dialogue.romance.agnes.confess.ask.confess",
+       "id": "ask",
+       "text_key": "dialogue.romance.agnes.confess.stacks.ask",
        "branches": [
         {
          "if": {
           "romance_ready": {
-           "npc": "npc.agnes_rowan",
+           "npc": "npc.agnes_moreau",
            "step": "dating"
           }
          },
@@ -2340,9 +5694,9 @@
        "next": "notyet"
       },
       {
-       "id": "later",
-       "text_key": "dialogue.romance.agnes.confess.ask.later",
-       "next": "later"
+       "id": "tease",
+       "text_key": "dialogue.romance.agnes.confess.stacks.tease",
+       "next": "tease"
       }
      ]
     },
@@ -2351,8 +5705,14 @@
      "effects": [
       {
        "romance": {
-        "npc": "npc.agnes_rowan",
+        "npc": "npc.agnes_moreau",
         "step": "dating"
+       }
+      },
+      {
+       "chronicle": {
+        "text_key": "dialogue.romance.agnes.confess.yes",
+        "importance": 4
        }
       }
      ],
@@ -2362,101 +5722,33 @@
      "text_key": "dialogue.romance.agnes.confess.notyet",
      "end": true
     },
-    "later": {
-     "text_key": "dialogue.romance.agnes.confess.later",
-     "end": true
-    }
-   }
-  },
-  {
-   "id": "dialogue.romance.agnes.promise",
-   "npc": "npc.agnes_rowan",
-   "start": "ask",
-   "offer": {
-    "label_key": "dialogue.romance.agnes.promise.offer",
-    "conditions": {
-     "all": [
-      {
-       "romance": {
-        "npc": "npc.agnes_rowan",
-        "state": [
-         "dating"
-        ]
-       }
-      },
-      {
-       "content": "romantic"
-      },
-      {
-       "not": {
-        "seen": "dialogue.romance.agnes.promise",
-        "within_days": 3
-       }
-      }
-     ]
-    },
-    "priority": 14
-   },
-   "nodes": {
-    "ask": {
-     "text_key": "dialogue.romance.agnes.promise.ask",
-     "choices": [
-      {
-       "id": "promise",
-       "text_key": "dialogue.romance.agnes.promise.ask.promise",
-       "branches": [
-        {
-         "if": {
-          "romance_ready": {
-           "npc": "npc.agnes_rowan",
-           "step": "partners"
-          }
-         },
-         "next": "yes"
-        }
-       ],
-       "next": "notyet"
-      },
-      {
-       "id": "later",
-       "text_key": "dialogue.romance.agnes.promise.ask.later",
-       "next": "later"
-      }
-     ]
-    },
-    "yes": {
-     "text_key": "dialogue.romance.agnes.promise.yes",
+    "tease": {
+     "text_key": "dialogue.romance.agnes.confess.tease",
      "effects": [
       {
-       "romance": {
-        "npc": "npc.agnes_rowan",
-        "step": "partners"
+       "regard": {
+        "npc": "npc.agnes_moreau",
+        "deltas": {
+         "affection": 3
+        }
        }
       }
      ],
      "end": true
-    },
-    "notyet": {
-     "text_key": "dialogue.romance.agnes.promise.notyet",
-     "end": true
-    },
-    "later": {
-     "text_key": "dialogue.romance.agnes.promise.later",
-     "end": true
     }
    }
   },
   {
-   "id": "dialogue.romance.kara.spark",
-   "npc": "npc.kara_devane",
-   "start": "moment",
+   "id": "dialogue.romance.sofia.spark",
+   "npc": "npc.sofia_crawford",
+   "start": "patrol",
    "offer": {
-    "label_key": "dialogue.romance.kara.spark.offer",
+    "label_key": "dialogue.romance.sofia.spark.offer",
     "conditions": {
      "all": [
       {
        "romance": {
-        "npc": "npc.kara_devane",
+        "npc": "npc.sofia_crawford",
         "state": [
          "noticed"
         ]
@@ -2471,17 +5763,17 @@
     "once": true
    },
    "nodes": {
-    "moment": {
-     "text_key": "dialogue.romance.kara.spark.moment",
+    "patrol": {
+     "text_key": "dialogue.romance.sofia.spark.patrol",
      "choices": [
       {
        "id": "warm",
-       "text_key": "dialogue.romance.kara.spark.moment.warm",
+       "text_key": "dialogue.romance.sofia.spark.patrol.warm",
        "branches": [
         {
          "if": {
           "romance_ready": {
-           "npc": "npc.kara_devane",
+           "npc": "npc.sofia_crawford",
            "step": "courting"
           }
          },
@@ -2492,17 +5784,17 @@
       },
       {
        "id": "friendly",
-       "text_key": "dialogue.romance.kara.spark.moment.friendly",
+       "text_key": "dialogue.romance.sofia.spark.patrol.friendly",
        "next": "friendly"
       }
      ]
     },
     "yes": {
-     "text_key": "dialogue.romance.kara.spark.yes",
+     "text_key": "dialogue.romance.sofia.spark.yes",
      "effects": [
       {
        "romance": {
-        "npc": "npc.kara_devane",
+        "npc": "npc.sofia_crawford",
         "step": "courting"
        }
       }
@@ -2510,119 +5802,564 @@
      "end": true
     },
     "notyet": {
-     "text_key": "dialogue.romance.kara.spark.notyet",
+     "text_key": "dialogue.romance.sofia.spark.notyet",
      "end": true
     },
     "friendly": {
-     "text_key": "dialogue.romance.kara.spark.friendly",
+     "text_key": "dialogue.romance.sofia.spark.friendly",
+     "effects": [
+      {
+       "regard": {
+        "npc": "npc.sofia_crawford",
+        "deltas": {
+         "affection": 3,
+         "trust": 3
+        }
+       }
+      }
+     ],
      "end": true
     }
    }
   },
   {
-   "id": "dialogue.romance.kara.heart",
-   "npc": "npc.kara_devane",
-   "start": "story",
+   "id": "dialogue.romance.sofia.confess",
+   "npc": "npc.sofia_crawford",
+   "start": "cub",
    "offer": {
-    "label_key": "dialogue.romance.kara.heart.offer",
+    "label_key": "dialogue.romance.sofia.confess.offer",
     "conditions": {
      "all": [
       {
        "romance": {
-        "npc": "npc.kara_devane",
+        "npc": "npc.sofia_crawford",
         "state": [
-         "courting",
-         "dating",
-         "partners"
+         "courting"
         ]
        }
       },
       {
-       "regard": {
-        "npc": "npc.kara_devane",
-        "variable": "trust",
-        "gte": 20
-       }
+       "content": "romantic"
       }
      ]
     },
-    "priority": 12,
+    "priority": 15,
     "once": true
    },
    "nodes": {
-    "story": {
-     "text_key": "dialogue.romance.kara.heart.story",
+    "cub": {
+     "text_key": "dialogue.romance.sofia.confess.cub",
      "choices": [
       {
-       "id": "support",
-       "text_key": "dialogue.romance.kara.heart.story.support",
-       "effects": [
-        {
-         "regard": {
-          "npc": "npc.kara_devane",
-          "deltas": {
-           "trust": 6,
-           "affection": 3
-          }
-         }
-        }
-       ],
-       "next": "after"
-      },
-      {
        "id": "ask",
-       "text_key": "dialogue.romance.kara.heart.story.ask",
-       "effects": [
+       "text_key": "dialogue.romance.sofia.confess.cub.ask",
+       "branches": [
         {
-         "regard": {
-          "npc": "npc.kara_devane",
-          "deltas": {
-           "trust": 4,
-           "attraction": 3
+         "if": {
+          "romance_ready": {
+           "npc": "npc.sofia_crawford",
+           "step": "dating"
           }
-         }
+         },
+         "next": "yes"
         }
        ],
-       "next": "after"
+       "next": "notyet"
       },
       {
-       "id": "hold",
-       "text_key": "dialogue.romance.kara.heart.story.hold",
-       "conditions": {
-        "content": "romantic"
-       },
+       "id": "promise",
+       "text_key": "dialogue.romance.sofia.confess.cub.promise",
        "effects": [
         {
          "regard": {
-          "npc": "npc.kara_devane",
+          "npc": "npc.sofia_crawford",
           "deltas": {
-           "trust": 3,
-           "attraction": 4
+           "trust": 8
           }
          }
         }
        ],
-       "next": "after"
+       "next": "promise"
       }
      ]
     },
-    "after": {
-     "text_key": "dialogue.romance.kara.heart.after",
+    "yes": {
+     "text_key": "dialogue.romance.sofia.confess.yes",
+     "effects": [
+      {
+       "romance": {
+        "npc": "npc.sofia_crawford",
+        "step": "dating"
+       }
+      },
+      {
+       "chronicle": {
+        "text_key": "dialogue.romance.sofia.confess.yes",
+        "importance": 4
+       }
+      }
+     ],
+     "end": true
+    },
+    "notyet": {
+     "text_key": "dialogue.romance.sofia.confess.notyet",
+     "end": true
+    },
+    "promise": {
+     "text_key": "dialogue.romance.sofia.confess.promise",
      "end": true
     }
    }
   },
   {
-   "id": "dialogue.romance.kara.confess",
-   "npc": "npc.kara_devane",
-   "start": "ask",
+   "id": "dialogue.romance.serena.spark",
+   "npc": "npc.serena_vesper",
+   "start": "portrait",
    "offer": {
-    "label_key": "dialogue.romance.kara.confess.offer",
+    "label_key": "dialogue.romance.serena.spark.offer",
     "conditions": {
      "all": [
       {
        "romance": {
-        "npc": "npc.kara_devane",
+        "npc": "npc.serena_vesper",
+        "state": [
+         "noticed"
+        ]
+       }
+      },
+      {
+       "content": "affectionate"
+      }
+     ]
+    },
+    "priority": 15,
+    "once": true
+   },
+   "nodes": {
+    "portrait": {
+     "text_key": "dialogue.romance.serena.spark.portrait",
+     "choices": [
+      {
+       "id": "warm",
+       "text_key": "dialogue.romance.serena.spark.portrait.warm",
+       "branches": [
+        {
+         "if": {
+          "romance_ready": {
+           "npc": "npc.serena_vesper",
+           "step": "courting"
+          }
+         },
+         "next": "yes"
+        }
+       ],
+       "next": "notyet"
+      },
+      {
+       "id": "friendly",
+       "text_key": "dialogue.romance.serena.spark.portrait.friendly",
+       "next": "friendly"
+      }
+     ]
+    },
+    "yes": {
+     "text_key": "dialogue.romance.serena.spark.yes",
+     "effects": [
+      {
+       "romance": {
+        "npc": "npc.serena_vesper",
+        "step": "courting"
+       }
+      }
+     ],
+     "end": true
+    },
+    "notyet": {
+     "text_key": "dialogue.romance.serena.spark.notyet",
+     "end": true
+    },
+    "friendly": {
+     "text_key": "dialogue.romance.serena.spark.friendly",
+     "effects": [
+      {
+       "regard": {
+        "npc": "npc.serena_vesper",
+        "deltas": {
+         "affection": 3,
+         "attraction": 3
+        }
+       }
+      }
+     ],
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.romance.serena.confess",
+   "npc": "npc.serena_vesper",
+   "start": "bar",
+   "offer": {
+    "label_key": "dialogue.romance.serena.confess.offer",
+    "conditions": {
+     "all": [
+      {
+       "romance": {
+        "npc": "npc.serena_vesper",
+        "state": [
+         "courting"
+        ]
+       }
+      },
+      {
+       "content": "romantic"
+      }
+     ]
+    },
+    "priority": 15,
+    "once": true
+   },
+   "nodes": {
+    "bar": {
+     "text_key": "dialogue.romance.serena.confess.bar",
+     "choices": [
+      {
+       "id": "ask",
+       "text_key": "dialogue.romance.serena.confess.bar.ask",
+       "branches": [
+        {
+         "if": {
+          "romance_ready": {
+           "npc": "npc.serena_vesper",
+           "step": "dating"
+          }
+         },
+         "next": "yes"
+        }
+       ],
+       "next": "notyet"
+      },
+      {
+       "id": "open",
+       "text_key": "dialogue.romance.serena.confess.bar.open",
+       "effects": [
+        {
+         "regard": {
+          "npc": "npc.serena_vesper",
+          "deltas": {
+           "trust": 6,
+           "affection": 4
+          }
+         }
+        }
+       ],
+       "next": "open"
+      }
+     ]
+    },
+    "yes": {
+     "text_key": "dialogue.romance.serena.confess.yes",
+     "effects": [
+      {
+       "romance": {
+        "npc": "npc.serena_vesper",
+        "step": "dating"
+       }
+      },
+      {
+       "chronicle": {
+        "text_key": "dialogue.romance.serena.confess.yes",
+        "importance": 4
+       }
+      }
+     ],
+     "end": true
+    },
+    "notyet": {
+     "text_key": "dialogue.romance.serena.confess.notyet",
+     "end": true
+    },
+    "open": {
+     "text_key": "dialogue.romance.serena.confess.open",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.romance.vivian.spark",
+   "npc": "npc.vivian_hsu",
+   "start": "bed",
+   "offer": {
+    "label_key": "dialogue.romance.vivian.spark.offer",
+    "conditions": {
+     "all": [
+      {
+       "romance": {
+        "npc": "npc.vivian_hsu",
+        "state": [
+         "noticed"
+        ]
+       }
+      },
+      {
+       "content": "affectionate"
+      }
+     ]
+    },
+    "priority": 15,
+    "once": true
+   },
+   "nodes": {
+    "bed": {
+     "text_key": "dialogue.romance.vivian.spark.bed",
+     "choices": [
+      {
+       "id": "warm",
+       "text_key": "dialogue.romance.vivian.spark.bed.warm",
+       "branches": [
+        {
+         "if": {
+          "romance_ready": {
+           "npc": "npc.vivian_hsu",
+           "step": "courting"
+          }
+         },
+         "next": "yes"
+        }
+       ],
+       "next": "notyet"
+      },
+      {
+       "id": "friendly",
+       "text_key": "dialogue.romance.vivian.spark.bed.friendly",
+       "next": "friendly"
+      }
+     ]
+    },
+    "yes": {
+     "text_key": "dialogue.romance.vivian.spark.yes",
+     "effects": [
+      {
+       "romance": {
+        "npc": "npc.vivian_hsu",
+        "step": "courting"
+       }
+      }
+     ],
+     "end": true
+    },
+    "notyet": {
+     "text_key": "dialogue.romance.vivian.spark.notyet",
+     "end": true
+    },
+    "friendly": {
+     "text_key": "dialogue.romance.vivian.spark.friendly",
+     "effects": [
+      {
+       "regard": {
+        "npc": "npc.vivian_hsu",
+        "deltas": {
+         "affection": 3,
+         "trust": 3
+        }
+       }
+      }
+     ],
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.romance.vivian.confess",
+   "npc": "npc.vivian_hsu",
+   "start": "lake",
+   "offer": {
+    "label_key": "dialogue.romance.vivian.confess.offer",
+    "conditions": {
+     "all": [
+      {
+       "romance": {
+        "npc": "npc.vivian_hsu",
+        "state": [
+         "courting"
+        ]
+       }
+      },
+      {
+       "content": "romantic"
+      },
+      {
+       "hours": [
+        21,
+        24
+       ]
+      }
+     ]
+    },
+    "priority": 15,
+    "once": true
+   },
+   "nodes": {
+    "lake": {
+     "text_key": "dialogue.romance.vivian.confess.lake",
+     "choices": [
+      {
+       "id": "ask",
+       "text_key": "dialogue.romance.vivian.confess.lake.ask",
+       "branches": [
+        {
+         "if": {
+          "romance_ready": {
+           "npc": "npc.vivian_hsu",
+           "step": "dating"
+          }
+         },
+         "next": "yes"
+        }
+       ],
+       "next": "notyet"
+      },
+      {
+       "id": "help",
+       "text_key": "dialogue.romance.vivian.confess.lake.help",
+       "effects": [
+        {
+         "regard": {
+          "npc": "npc.vivian_hsu",
+          "deltas": {
+           "trust": 8,
+           "affection": 4
+          }
+         }
+        }
+       ],
+       "next": "help"
+      }
+     ]
+    },
+    "yes": {
+     "text_key": "dialogue.romance.vivian.confess.yes",
+     "effects": [
+      {
+       "romance": {
+        "npc": "npc.vivian_hsu",
+        "step": "dating"
+       }
+      },
+      {
+       "chronicle": {
+        "text_key": "dialogue.romance.vivian.confess.yes",
+        "importance": 4
+       }
+      }
+     ],
+     "end": true
+    },
+    "notyet": {
+     "text_key": "dialogue.romance.vivian.confess.notyet",
+     "end": true
+    },
+    "help": {
+     "text_key": "dialogue.romance.vivian.confess.help",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.romance.evelyn.spark",
+   "npc": "npc.evelyn_hart",
+   "start": "microwave",
+   "offer": {
+    "label_key": "dialogue.romance.evelyn.spark.offer",
+    "conditions": {
+     "all": [
+      {
+       "romance": {
+        "npc": "npc.evelyn_hart",
+        "state": [
+         "noticed"
+        ]
+       }
+      },
+      {
+       "content": "affectionate"
+      }
+     ]
+    },
+    "priority": 15,
+    "once": true
+   },
+   "nodes": {
+    "microwave": {
+     "text_key": "dialogue.romance.evelyn.spark.microwave",
+     "choices": [
+      {
+       "id": "warm",
+       "text_key": "dialogue.romance.evelyn.spark.microwave.warm",
+       "branches": [
+        {
+         "if": {
+          "romance_ready": {
+           "npc": "npc.evelyn_hart",
+           "step": "courting"
+          }
+         },
+         "next": "yes"
+        }
+       ],
+       "next": "notyet"
+      },
+      {
+       "id": "friendly",
+       "text_key": "dialogue.romance.evelyn.spark.microwave.friendly",
+       "next": "friendly"
+      }
+     ]
+    },
+    "yes": {
+     "text_key": "dialogue.romance.evelyn.spark.yes",
+     "effects": [
+      {
+       "romance": {
+        "npc": "npc.evelyn_hart",
+        "step": "courting"
+       }
+      }
+     ],
+     "end": true
+    },
+    "notyet": {
+     "text_key": "dialogue.romance.evelyn.spark.notyet",
+     "end": true
+    },
+    "friendly": {
+     "text_key": "dialogue.romance.evelyn.spark.friendly",
+     "effects": [
+      {
+       "regard": {
+        "npc": "npc.evelyn_hart",
+        "deltas": {
+         "affection": 3,
+         "familiarity": 4
+        }
+       }
+      }
+     ],
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.romance.evelyn.confess",
+   "npc": "npc.evelyn_hart",
+   "start": "afterwards",
+   "offer": {
+    "label_key": "dialogue.romance.evelyn.confess.offer",
+    "conditions": {
+     "all": [
+      {
+       "romance": {
+        "npc": "npc.evelyn_hart",
         "state": [
          "courting"
         ]
@@ -2633,26 +6370,41 @@
       },
       {
        "not": {
-        "seen": "dialogue.romance.kara.confess",
-        "within_days": 2
+        "course": {
+         "id": "course.illusion_intro",
+         "status": [
+          "enrolled"
+         ]
+        }
+       }
+      },
+      {
+       "not": {
+        "course": {
+         "id": "course.enchantment_ethics",
+         "status": [
+          "enrolled"
+         ]
+        }
        }
       }
      ]
     },
-    "priority": 14
+    "priority": 15,
+    "once": true
    },
    "nodes": {
-    "ask": {
-     "text_key": "dialogue.romance.kara.confess.ask",
+    "afterwards": {
+     "text_key": "dialogue.romance.evelyn.confess.afterwards",
      "choices": [
       {
-       "id": "confess",
-       "text_key": "dialogue.romance.kara.confess.ask.confess",
+       "id": "ask",
+       "text_key": "dialogue.romance.evelyn.confess.afterwards.ask",
        "branches": [
         {
          "if": {
           "romance_ready": {
-           "npc": "npc.kara_devane",
+           "npc": "npc.evelyn_hart",
            "step": "dating"
           }
          },
@@ -2662,76 +6414,88 @@
        "next": "notyet"
       },
       {
-       "id": "later",
-       "text_key": "dialogue.romance.kara.confess.ask.later",
-       "next": "later"
+       "id": "gentle",
+       "text_key": "dialogue.romance.evelyn.confess.afterwards.gentle",
+       "effects": [
+        {
+         "regard": {
+          "npc": "npc.evelyn_hart",
+          "deltas": {
+           "trust": 6,
+           "respect": 4
+          }
+         }
+        }
+       ],
+       "next": "gentle"
       }
      ]
     },
     "yes": {
-     "text_key": "dialogue.romance.kara.confess.yes",
+     "text_key": "dialogue.romance.evelyn.confess.yes",
      "effects": [
       {
        "romance": {
-        "npc": "npc.kara_devane",
+        "npc": "npc.evelyn_hart",
         "step": "dating"
+       }
+      },
+      {
+       "chronicle": {
+        "text_key": "dialogue.romance.evelyn.confess.yes",
+        "importance": 4
        }
       }
      ],
      "end": true
     },
     "notyet": {
-     "text_key": "dialogue.romance.kara.confess.notyet",
+     "text_key": "dialogue.romance.evelyn.confess.notyet",
      "end": true
     },
-    "later": {
-     "text_key": "dialogue.romance.kara.confess.later",
+    "gentle": {
+     "text_key": "dialogue.romance.evelyn.confess.gentle",
      "end": true
     }
    }
   },
   {
-   "id": "dialogue.romance.kara.promise",
-   "npc": "npc.kara_devane",
-   "start": "ask",
+   "id": "dialogue.romance.nora.spark",
+   "npc": "npc.nora_baker",
+   "start": "flour",
    "offer": {
-    "label_key": "dialogue.romance.kara.promise.offer",
+    "label_key": "dialogue.romance.nora.spark.offer",
     "conditions": {
      "all": [
       {
        "romance": {
-        "npc": "npc.kara_devane",
+        "npc": "npc.nora_baker",
         "state": [
-         "dating"
+         "noticed"
         ]
        }
       },
       {
-       "content": "romantic"
-      },
-      {
-       "not": {
-        "seen": "dialogue.romance.kara.promise",
-        "within_days": 3
-       }
+       "content": "affectionate"
       }
      ]
     },
-    "priority": 14
+    "priority": 15,
+    "once": true
    },
    "nodes": {
-    "ask": {
-     "text_key": "dialogue.romance.kara.promise.ask",
+    "flour": {
+     "text_key": "dialogue.romance.nora.spark.flour",
      "choices": [
       {
-       "id": "promise",
-       "text_key": "dialogue.romance.kara.promise.ask.promise",
+       "id": "warm",
+       "text_key": "dialogue.romance.nora.spark.flour.warm",
        "branches": [
         {
          "if": {
           "romance_ready": {
-           "npc": "npc.kara_devane",
-           "step": "partners"
+           "npc": "npc.nora_baker",
+           "step": "courting"
           }
          },
          "next": "yes"
@@ -2740,30 +6504,1395 @@
        "next": "notyet"
       },
       {
-       "id": "later",
-       "text_key": "dialogue.romance.kara.promise.ask.later",
-       "next": "later"
+       "id": "friendly",
+       "text_key": "dialogue.romance.nora.spark.flour.friendly",
+       "next": "friendly"
       }
      ]
     },
     "yes": {
-     "text_key": "dialogue.romance.kara.promise.yes",
+     "text_key": "dialogue.romance.nora.spark.yes",
      "effects": [
       {
        "romance": {
-        "npc": "npc.kara_devane",
-        "step": "partners"
+        "npc": "npc.nora_baker",
+        "step": "courting"
        }
       }
      ],
      "end": true
     },
     "notyet": {
-     "text_key": "dialogue.romance.kara.promise.notyet",
+     "text_key": "dialogue.romance.nora.spark.notyet",
      "end": true
     },
-    "later": {
-     "text_key": "dialogue.romance.kara.promise.later",
+    "friendly": {
+     "text_key": "dialogue.romance.nora.spark.friendly",
+     "effects": [
+      {
+       "regard": {
+        "npc": "npc.nora_baker",
+        "deltas": {
+         "affection": 3,
+         "trust": 2
+        }
+       }
+      }
+     ],
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.romance.nora.confess",
+   "npc": "npc.nora_baker",
+   "start": "moon",
+   "offer": {
+    "label_key": "dialogue.romance.nora.confess.offer",
+    "conditions": {
+     "all": [
+      {
+       "romance": {
+        "npc": "npc.nora_baker",
+        "state": [
+         "courting"
+        ]
+       }
+      },
+      {
+       "content": "romantic"
+      }
+     ]
+    },
+    "priority": 15,
+    "once": true
+   },
+   "nodes": {
+    "moon": {
+     "text_key": "dialogue.romance.nora.confess.moon",
+     "choices": [
+      {
+       "id": "ask",
+       "text_key": "dialogue.romance.nora.confess.moon.ask",
+       "branches": [
+        {
+         "if": {
+          "romance_ready": {
+           "npc": "npc.nora_baker",
+           "step": "dating"
+          }
+         },
+         "next": "yes"
+        }
+       ],
+       "next": "notyet"
+      },
+      {
+       "id": "hold",
+       "text_key": "dialogue.romance.nora.confess.moon.hold",
+       "effects": [
+        {
+         "regard": {
+          "npc": "npc.nora_baker",
+          "deltas": {
+           "trust": 8,
+           "affection": 4
+          }
+         }
+        },
+        {
+         "stress": -4
+        }
+       ],
+       "next": "hold"
+      }
+     ]
+    },
+    "yes": {
+     "text_key": "dialogue.romance.nora.confess.yes",
+     "effects": [
+      {
+       "romance": {
+        "npc": "npc.nora_baker",
+        "step": "dating"
+       }
+      },
+      {
+       "chronicle": {
+        "text_key": "dialogue.romance.nora.confess.yes",
+        "importance": 4
+       }
+      }
+     ],
+     "end": true
+    },
+    "notyet": {
+     "text_key": "dialogue.romance.nora.confess.notyet",
+     "end": true
+    },
+    "hold": {
+     "text_key": "dialogue.romance.nora.confess.hold",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.romance.chloe.spark",
+   "npc": "npc.chloe_sterling",
+   "start": "walk",
+   "offer": {
+    "label_key": "dialogue.romance.chloe.spark.offer",
+    "conditions": {
+     "all": [
+      {
+       "romance": {
+        "npc": "npc.chloe_sterling",
+        "state": [
+         "noticed"
+        ]
+       }
+      },
+      {
+       "content": "affectionate"
+      }
+     ]
+    },
+    "priority": 15,
+    "once": true
+   },
+   "nodes": {
+    "walk": {
+     "text_key": "dialogue.romance.chloe.spark.walk",
+     "choices": [
+      {
+       "id": "warm",
+       "text_key": "dialogue.romance.chloe.spark.walk.warm",
+       "branches": [
+        {
+         "if": {
+          "romance_ready": {
+           "npc": "npc.chloe_sterling",
+           "step": "courting"
+          }
+         },
+         "next": "yes"
+        }
+       ],
+       "next": "notyet"
+      },
+      {
+       "id": "friendly",
+       "text_key": "dialogue.romance.chloe.spark.walk.friendly",
+       "next": "friendly"
+      }
+     ]
+    },
+    "yes": {
+     "text_key": "dialogue.romance.chloe.spark.yes",
+     "effects": [
+      {
+       "romance": {
+        "npc": "npc.chloe_sterling",
+        "step": "courting"
+       }
+      }
+     ],
+     "end": true
+    },
+    "notyet": {
+     "text_key": "dialogue.romance.chloe.spark.notyet",
+     "end": true
+    },
+    "friendly": {
+     "text_key": "dialogue.romance.chloe.spark.friendly",
+     "effects": [
+      {
+       "regard": {
+        "npc": "npc.chloe_sterling",
+        "deltas": {
+         "affection": 3
+        }
+       }
+      }
+     ],
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.romance.chloe.confess",
+   "npc": "npc.chloe_sterling",
+   "start": "loft",
+   "offer": {
+    "label_key": "dialogue.romance.chloe.confess.offer",
+    "conditions": {
+     "all": [
+      {
+       "romance": {
+        "npc": "npc.chloe_sterling",
+        "state": [
+         "courting"
+        ]
+       }
+      },
+      {
+       "content": "romantic"
+      }
+     ]
+    },
+    "priority": 15,
+    "once": true
+   },
+   "nodes": {
+    "loft": {
+     "text_key": "dialogue.romance.chloe.confess.loft",
+     "choices": [
+      {
+       "id": "ask",
+       "text_key": "dialogue.romance.chloe.confess.loft.ask",
+       "branches": [
+        {
+         "if": {
+          "romance_ready": {
+           "npc": "npc.chloe_sterling",
+           "step": "dating"
+          }
+         },
+         "next": "yes"
+        }
+       ],
+       "next": "notyet"
+      },
+      {
+       "id": "open",
+       "text_key": "dialogue.romance.chloe.confess.loft.open",
+       "effects": [
+        {
+         "regard": {
+          "npc": "npc.chloe_sterling",
+          "deltas": {
+           "trust": 8,
+           "affection": 4
+          }
+         }
+        }
+       ],
+       "branches": [
+        {
+         "if": {
+          "romance_ready": {
+           "npc": "npc.chloe_sterling",
+           "step": "dating"
+          }
+         },
+         "next": "yes_open"
+        }
+       ],
+       "next": "notyet"
+      }
+     ]
+    },
+    "yes": {
+     "text_key": "dialogue.romance.chloe.confess.yes",
+     "effects": [
+      {
+       "romance": {
+        "npc": "npc.chloe_sterling",
+        "step": "dating"
+       }
+      },
+      {
+       "chronicle": {
+        "text_key": "dialogue.romance.chloe.confess.yes",
+        "importance": 4
+       }
+      }
+     ],
+     "end": true
+    },
+    "yes_open": {
+     "text_key": "dialogue.romance.chloe.confess.yes_open",
+     "effects": [
+      {
+       "romance": {
+        "npc": "npc.chloe_sterling",
+        "step": "dating"
+       }
+      },
+      {
+       "chronicle": {
+        "text_key": "dialogue.romance.chloe.confess.yes_open",
+        "importance": 4
+       }
+      }
+     ],
+     "end": true
+    },
+    "notyet": {
+     "text_key": "dialogue.romance.chloe.confess.notyet",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.romance.elena.spark",
+   "npc": "npc.elena_valentine",
+   "start": "roses",
+   "offer": {
+    "label_key": "dialogue.romance.elena.spark.offer",
+    "conditions": {
+     "all": [
+      {
+       "romance": {
+        "npc": "npc.elena_valentine",
+        "state": [
+         "noticed"
+        ]
+       }
+      },
+      {
+       "content": "affectionate"
+      }
+     ]
+    },
+    "priority": 15,
+    "once": true
+   },
+   "nodes": {
+    "roses": {
+     "text_key": "dialogue.romance.elena.spark.roses",
+     "choices": [
+      {
+       "id": "warm",
+       "text_key": "dialogue.romance.elena.spark.roses.warm",
+       "branches": [
+        {
+         "if": {
+          "romance_ready": {
+           "npc": "npc.elena_valentine",
+           "step": "courting"
+          }
+         },
+         "next": "yes"
+        }
+       ],
+       "next": "notyet"
+      },
+      {
+       "id": "friendly",
+       "text_key": "dialogue.romance.elena.spark.roses.friendly",
+       "next": "friendly"
+      }
+     ]
+    },
+    "yes": {
+     "text_key": "dialogue.romance.elena.spark.yes",
+     "effects": [
+      {
+       "romance": {
+        "npc": "npc.elena_valentine",
+        "step": "courting"
+       }
+      }
+     ],
+     "end": true
+    },
+    "notyet": {
+     "text_key": "dialogue.romance.elena.spark.notyet",
+     "end": true
+    },
+    "friendly": {
+     "text_key": "dialogue.romance.elena.spark.friendly",
+     "effects": [
+      {
+       "regard": {
+        "npc": "npc.elena_valentine",
+        "deltas": {
+         "affection": 3,
+         "trust": 2
+        }
+       }
+      }
+     ],
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.romance.elena.confess",
+   "npc": "npc.elena_valentine",
+   "start": "study",
+   "offer": {
+    "label_key": "dialogue.romance.elena.confess.offer",
+    "conditions": {
+     "all": [
+      {
+       "romance": {
+        "npc": "npc.elena_valentine",
+        "state": [
+         "courting"
+        ]
+       }
+      },
+      {
+       "content": "romantic"
+      }
+     ]
+    },
+    "priority": 15,
+    "once": true
+   },
+   "nodes": {
+    "study": {
+     "text_key": "dialogue.romance.elena.confess.study",
+     "choices": [
+      {
+       "id": "ask",
+       "text_key": "dialogue.romance.elena.confess.study.ask",
+       "branches": [
+        {
+         "if": {
+          "romance_ready": {
+           "npc": "npc.elena_valentine",
+           "step": "dating"
+          }
+         },
+         "next": "yes"
+        }
+       ],
+       "next": "notyet"
+      },
+      {
+       "id": "protect",
+       "text_key": "dialogue.romance.elena.confess.study.protect",
+       "effects": [
+        {
+         "regard": {
+          "npc": "npc.elena_valentine",
+          "deltas": {
+           "trust": 8,
+           "respect": 4
+          }
+         }
+        }
+       ],
+       "next": "protect"
+      }
+     ]
+    },
+    "yes": {
+     "text_key": "dialogue.romance.elena.confess.yes",
+     "effects": [
+      {
+       "romance": {
+        "npc": "npc.elena_valentine",
+        "step": "dating"
+       }
+      },
+      {
+       "chronicle": {
+        "text_key": "dialogue.romance.elena.confess.yes",
+        "importance": 4
+       }
+      }
+     ],
+     "end": true
+    },
+    "notyet": {
+     "text_key": "dialogue.romance.elena.confess.notyet",
+     "end": true
+    },
+    "protect": {
+     "text_key": "dialogue.romance.elena.confess.protect",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.romance.mira.spark",
+   "npc": "npc.mira_kovac",
+   "start": "log",
+   "offer": {
+    "label_key": "dialogue.romance.mira.spark.offer",
+    "conditions": {
+     "all": [
+      {
+       "romance": {
+        "npc": "npc.mira_kovac",
+        "state": [
+         "noticed"
+        ]
+       }
+      },
+      {
+       "content": "affectionate"
+      }
+     ]
+    },
+    "priority": 15,
+    "once": true
+   },
+   "nodes": {
+    "log": {
+     "text_key": "dialogue.romance.mira.spark.log",
+     "choices": [
+      {
+       "id": "warm",
+       "text_key": "dialogue.romance.mira.spark.log.warm",
+       "branches": [
+        {
+         "if": {
+          "romance_ready": {
+           "npc": "npc.mira_kovac",
+           "step": "courting"
+          }
+         },
+         "next": "yes"
+        }
+       ],
+       "next": "notyet"
+      },
+      {
+       "id": "friendly",
+       "text_key": "dialogue.romance.mira.spark.log.friendly",
+       "next": "friendly"
+      }
+     ]
+    },
+    "yes": {
+     "text_key": "dialogue.romance.mira.spark.yes",
+     "effects": [
+      {
+       "romance": {
+        "npc": "npc.mira_kovac",
+        "step": "courting"
+       }
+      }
+     ],
+     "end": true
+    },
+    "notyet": {
+     "text_key": "dialogue.romance.mira.spark.notyet",
+     "end": true
+    },
+    "friendly": {
+     "text_key": "dialogue.romance.mira.spark.friendly",
+     "effects": [
+      {
+       "regard": {
+        "npc": "npc.mira_kovac",
+        "deltas": {
+         "affection": 3,
+         "familiarity": 3
+        }
+       }
+      }
+     ],
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.romance.mira.confess",
+   "npc": "npc.mira_kovac",
+   "start": "rain",
+   "offer": {
+    "label_key": "dialogue.romance.mira.confess.offer",
+    "conditions": {
+     "all": [
+      {
+       "romance": {
+        "npc": "npc.mira_kovac",
+        "state": [
+         "courting"
+        ]
+       }
+      },
+      {
+       "content": "romantic"
+      }
+     ]
+    },
+    "priority": 15,
+    "once": true
+   },
+   "nodes": {
+    "rain": {
+     "text_key": "dialogue.romance.mira.confess.rain",
+     "choices": [
+      {
+       "id": "ask",
+       "text_key": "dialogue.romance.mira.confess.rain.ask",
+       "branches": [
+        {
+         "if": {
+          "romance_ready": {
+           "npc": "npc.mira_kovac",
+           "step": "dating"
+          }
+         },
+         "next": "yes"
+        }
+       ],
+       "next": "notyet"
+      },
+      {
+       "id": "fight",
+       "text_key": "dialogue.romance.mira.confess.rain.fight",
+       "effects": [
+        {
+         "regard": {
+          "npc": "npc.mira_kovac",
+          "deltas": {
+           "trust": 8,
+           "respect": 4
+          }
+         }
+        }
+       ],
+       "next": "fight"
+      }
+     ]
+    },
+    "yes": {
+     "text_key": "dialogue.romance.mira.confess.yes",
+     "effects": [
+      {
+       "romance": {
+        "npc": "npc.mira_kovac",
+        "step": "dating"
+       }
+      },
+      {
+       "chronicle": {
+        "text_key": "dialogue.romance.mira.confess.yes",
+        "importance": 4
+       }
+      }
+     ],
+     "end": true
+    },
+    "notyet": {
+     "text_key": "dialogue.romance.mira.confess.notyet",
+     "end": true
+    },
+    "fight": {
+     "text_key": "dialogue.romance.mira.confess.fight",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.romance.eve.spark",
+   "npc": "npc.eve_rossi",
+   "start": "closing",
+   "offer": {
+    "label_key": "dialogue.romance.eve.spark.offer",
+    "conditions": {
+     "all": [
+      {
+       "romance": {
+        "npc": "npc.eve_rossi",
+        "state": [
+         "noticed"
+        ]
+       }
+      },
+      {
+       "content": "affectionate"
+      },
+      {
+       "any": [
+        {
+         "hours": [
+          0,
+          4
+         ]
+        },
+        {
+         "weekday": [
+          "weekday.mon",
+          "weekday.sun"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "priority": 15,
+    "once": true
+   },
+   "nodes": {
+    "closing": {
+     "text_key": "dialogue.romance.eve.spark.closing",
+     "choices": [
+      {
+       "id": "warm",
+       "text_key": "dialogue.romance.eve.spark.closing.warm",
+       "branches": [
+        {
+         "if": {
+          "romance_ready": {
+           "npc": "npc.eve_rossi",
+           "step": "courting"
+          }
+         },
+         "next": "yes"
+        }
+       ],
+       "next": "notyet"
+      },
+      {
+       "id": "friendly",
+       "text_key": "dialogue.romance.eve.spark.closing.friendly",
+       "next": "friendly"
+      }
+     ]
+    },
+    "yes": {
+     "text_key": "dialogue.romance.eve.spark.yes",
+     "effects": [
+      {
+       "romance": {
+        "npc": "npc.eve_rossi",
+        "step": "courting"
+       }
+      }
+     ],
+     "end": true
+    },
+    "notyet": {
+     "text_key": "dialogue.romance.eve.spark.notyet",
+     "end": true
+    },
+    "friendly": {
+     "text_key": "dialogue.romance.eve.spark.friendly",
+     "effects": [
+      {
+       "regard": {
+        "npc": "npc.eve_rossi",
+        "deltas": {
+         "affection": 3,
+         "trust": 2
+        }
+       }
+      }
+     ],
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.romance.eve.confess",
+   "npc": "npc.eve_rossi",
+   "start": "pier",
+   "offer": {
+    "label_key": "dialogue.romance.eve.confess.offer",
+    "conditions": {
+     "all": [
+      {
+       "romance": {
+        "npc": "npc.eve_rossi",
+        "state": [
+         "courting"
+        ]
+       }
+      },
+      {
+       "content": "romantic"
+      }
+     ]
+    },
+    "priority": 15,
+    "once": true
+   },
+   "nodes": {
+    "pier": {
+     "text_key": "dialogue.romance.eve.confess.pier",
+     "choices": [
+      {
+       "id": "ask",
+       "text_key": "dialogue.romance.eve.confess.pier.ask",
+       "branches": [
+        {
+         "if": {
+          "romance_ready": {
+           "npc": "npc.eve_rossi",
+           "step": "dating"
+          }
+         },
+         "next": "yes"
+        }
+       ],
+       "next": "notyet"
+      },
+      {
+       "id": "listen",
+       "text_key": "dialogue.romance.eve.confess.pier.listen",
+       "effects": [
+        {
+         "regard": {
+          "npc": "npc.eve_rossi",
+          "deltas": {
+           "trust": 8
+          }
+         }
+        }
+       ],
+       "next": "listen"
+      }
+     ]
+    },
+    "yes": {
+     "text_key": "dialogue.romance.eve.confess.yes",
+     "effects": [
+      {
+       "romance": {
+        "npc": "npc.eve_rossi",
+        "step": "dating"
+       }
+      },
+      {
+       "chronicle": {
+        "text_key": "dialogue.romance.eve.confess.yes",
+        "importance": 4
+       }
+      }
+     ],
+     "end": true
+    },
+    "notyet": {
+     "text_key": "dialogue.romance.eve.confess.notyet",
+     "end": true
+    },
+    "listen": {
+     "text_key": "dialogue.romance.eve.confess.listen",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.romance.carmen.spark",
+   "npc": "npc.carmen_reyes",
+   "start": "dawn",
+   "offer": {
+    "label_key": "dialogue.romance.carmen.spark.offer",
+    "conditions": {
+     "all": [
+      {
+       "romance": {
+        "npc": "npc.carmen_reyes",
+        "state": [
+         "noticed"
+        ]
+       }
+      },
+      {
+       "content": "affectionate"
+      },
+      {
+       "hours": [
+        4,
+        7
+       ]
+      }
+     ]
+    },
+    "priority": 15,
+    "once": true
+   },
+   "nodes": {
+    "dawn": {
+     "text_key": "dialogue.romance.carmen.spark.dawn",
+     "choices": [
+      {
+       "id": "warm",
+       "text_key": "dialogue.romance.carmen.spark.dawn.warm",
+       "branches": [
+        {
+         "if": {
+          "romance_ready": {
+           "npc": "npc.carmen_reyes",
+           "step": "courting"
+          }
+         },
+         "next": "yes"
+        }
+       ],
+       "next": "notyet"
+      },
+      {
+       "id": "friendly",
+       "text_key": "dialogue.romance.carmen.spark.dawn.friendly",
+       "next": "friendly"
+      }
+     ]
+    },
+    "yes": {
+     "text_key": "dialogue.romance.carmen.spark.yes",
+     "effects": [
+      {
+       "romance": {
+        "npc": "npc.carmen_reyes",
+        "step": "courting"
+       }
+      }
+     ],
+     "end": true
+    },
+    "notyet": {
+     "text_key": "dialogue.romance.carmen.spark.notyet",
+     "end": true
+    },
+    "friendly": {
+     "text_key": "dialogue.romance.carmen.spark.friendly",
+     "effects": [
+      {
+       "regard": {
+        "npc": "npc.carmen_reyes",
+        "deltas": {
+         "affection": 3,
+         "trust": 2
+        }
+       }
+      }
+     ],
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.romance.carmen.confess",
+   "npc": "npc.carmen_reyes",
+   "start": "why",
+   "offer": {
+    "label_key": "dialogue.romance.carmen.confess.offer",
+    "conditions": {
+     "all": [
+      {
+       "romance": {
+        "npc": "npc.carmen_reyes",
+        "state": [
+         "courting"
+        ]
+       }
+      },
+      {
+       "content": "romantic"
+      }
+     ]
+    },
+    "priority": 15,
+    "once": true
+   },
+   "nodes": {
+    "why": {
+     "text_key": "dialogue.romance.carmen.confess.why",
+     "choices": [
+      {
+       "id": "ask",
+       "text_key": "dialogue.romance.carmen.confess.why.ask",
+       "branches": [
+        {
+         "if": {
+          "romance_ready": {
+           "npc": "npc.carmen_reyes",
+           "step": "dating"
+          }
+         },
+         "next": "yes"
+        }
+       ],
+       "next": "notyet"
+      },
+      {
+       "id": "respect",
+       "text_key": "dialogue.romance.carmen.confess.why.respect",
+       "effects": [
+        {
+         "regard": {
+          "npc": "npc.carmen_reyes",
+          "deltas": {
+           "trust": 8,
+           "respect": 6
+          }
+         }
+        }
+       ],
+       "next": "respect"
+      }
+     ]
+    },
+    "yes": {
+     "text_key": "dialogue.romance.carmen.confess.yes",
+     "effects": [
+      {
+       "romance": {
+        "npc": "npc.carmen_reyes",
+        "step": "dating"
+       }
+      },
+      {
+       "chronicle": {
+        "text_key": "dialogue.romance.carmen.confess.yes",
+        "importance": 4
+       }
+      }
+     ],
+     "end": true
+    },
+    "notyet": {
+     "text_key": "dialogue.romance.carmen.confess.notyet",
+     "end": true
+    },
+    "respect": {
+     "text_key": "dialogue.romance.carmen.confess.respect",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.romance.phoebe.spark",
+   "npc": "npc.phoebe_green",
+   "start": "sunset",
+   "offer": {
+    "label_key": "dialogue.romance.phoebe.spark.offer",
+    "conditions": {
+     "all": [
+      {
+       "romance": {
+        "npc": "npc.phoebe_green",
+        "state": [
+         "noticed"
+        ]
+       }
+      },
+      {
+       "content": "affectionate"
+      }
+     ]
+    },
+    "priority": 15,
+    "once": true
+   },
+   "nodes": {
+    "sunset": {
+     "text_key": "dialogue.romance.phoebe.spark.sunset",
+     "choices": [
+      {
+       "id": "warm",
+       "text_key": "dialogue.romance.phoebe.spark.sunset.warm",
+       "branches": [
+        {
+         "if": {
+          "romance_ready": {
+           "npc": "npc.phoebe_green",
+           "step": "courting"
+          }
+         },
+         "next": "yes"
+        }
+       ],
+       "next": "notyet"
+      },
+      {
+       "id": "friendly",
+       "text_key": "dialogue.romance.phoebe.spark.sunset.friendly",
+       "next": "friendly"
+      }
+     ]
+    },
+    "yes": {
+     "text_key": "dialogue.romance.phoebe.spark.yes",
+     "effects": [
+      {
+       "romance": {
+        "npc": "npc.phoebe_green",
+        "step": "courting"
+       }
+      }
+     ],
+     "end": true
+    },
+    "notyet": {
+     "text_key": "dialogue.romance.phoebe.spark.notyet",
+     "end": true
+    },
+    "friendly": {
+     "text_key": "dialogue.romance.phoebe.spark.friendly",
+     "effects": [
+      {
+       "regard": {
+        "npc": "npc.phoebe_green",
+        "deltas": {
+         "affection": 3
+        }
+       }
+      }
+     ],
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.romance.phoebe.confess",
+   "npc": "npc.phoebe_green",
+   "start": "debt",
+   "offer": {
+    "label_key": "dialogue.romance.phoebe.confess.offer",
+    "conditions": {
+     "all": [
+      {
+       "romance": {
+        "npc": "npc.phoebe_green",
+        "state": [
+         "courting"
+        ]
+       }
+      },
+      {
+       "content": "romantic"
+      }
+     ]
+    },
+    "priority": 15,
+    "once": true
+   },
+   "nodes": {
+    "debt": {
+     "text_key": "dialogue.romance.phoebe.confess.debt",
+     "choices": [
+      {
+       "id": "ask",
+       "text_key": "dialogue.romance.phoebe.confess.debt.ask",
+       "branches": [
+        {
+         "if": {
+          "romance_ready": {
+           "npc": "npc.phoebe_green",
+           "step": "dating"
+          }
+         },
+         "next": "yes"
+        }
+       ],
+       "next": "notyet"
+      },
+      {
+       "id": "help",
+       "text_key": "dialogue.romance.phoebe.confess.debt.help",
+       "effects": [
+        {
+         "regard": {
+          "npc": "npc.phoebe_green",
+          "deltas": {
+           "trust": 8
+          }
+         }
+        }
+       ],
+       "next": "help"
+      }
+     ]
+    },
+    "yes": {
+     "text_key": "dialogue.romance.phoebe.confess.yes",
+     "effects": [
+      {
+       "romance": {
+        "npc": "npc.phoebe_green",
+        "step": "dating"
+       }
+      },
+      {
+       "chronicle": {
+        "text_key": "dialogue.romance.phoebe.confess.yes",
+        "importance": 4
+       }
+      }
+     ],
+     "end": true
+    },
+    "notyet": {
+     "text_key": "dialogue.romance.phoebe.confess.notyet",
+     "end": true
+    },
+    "help": {
+     "text_key": "dialogue.romance.phoebe.confess.help",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.romance.lucia.spark",
+   "npc": "npc.lucia_montero",
+   "start": "street",
+   "offer": {
+    "label_key": "dialogue.romance.lucia.spark.offer",
+    "conditions": {
+     "all": [
+      {
+       "romance": {
+        "npc": "npc.lucia_montero",
+        "state": [
+         "noticed"
+        ]
+       }
+      },
+      {
+       "content": "affectionate"
+      }
+     ]
+    },
+    "priority": 15,
+    "once": true
+   },
+   "nodes": {
+    "street": {
+     "text_key": "dialogue.romance.lucia.spark.street",
+     "choices": [
+      {
+       "id": "warm",
+       "text_key": "dialogue.romance.lucia.spark.street.warm",
+       "branches": [
+        {
+         "if": {
+          "romance_ready": {
+           "npc": "npc.lucia_montero",
+           "step": "courting"
+          }
+         },
+         "next": "yes"
+        }
+       ],
+       "next": "notyet"
+      },
+      {
+       "id": "friendly",
+       "text_key": "dialogue.romance.lucia.spark.street.friendly",
+       "next": "friendly"
+      }
+     ]
+    },
+    "yes": {
+     "text_key": "dialogue.romance.lucia.spark.yes",
+     "effects": [
+      {
+       "romance": {
+        "npc": "npc.lucia_montero",
+        "step": "courting"
+       }
+      }
+     ],
+     "end": true
+    },
+    "notyet": {
+     "text_key": "dialogue.romance.lucia.spark.notyet",
+     "end": true
+    },
+    "friendly": {
+     "text_key": "dialogue.romance.lucia.spark.friendly",
+     "effects": [
+      {
+       "regard": {
+        "npc": "npc.lucia_montero",
+        "deltas": {
+         "affection": 3,
+         "trust": 2
+        }
+       }
+      }
+     ],
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.romance.lucia.confess",
+   "npc": "npc.lucia_montero",
+   "start": "confession",
+   "offer": {
+    "label_key": "dialogue.romance.lucia.confess.offer",
+    "conditions": {
+     "all": [
+      {
+       "romance": {
+        "npc": "npc.lucia_montero",
+        "state": [
+         "courting"
+        ]
+       }
+      },
+      {
+       "content": "romantic"
+      }
+     ]
+    },
+    "priority": 15,
+    "once": true
+   },
+   "nodes": {
+    "confession": {
+     "text_key": "dialogue.romance.lucia.confess.confession",
+     "choices": [
+      {
+       "id": "ask",
+       "text_key": "dialogue.romance.lucia.confess.confession.ask",
+       "branches": [
+        {
+         "if": {
+          "romance_ready": {
+           "npc": "npc.lucia_montero",
+           "step": "dating"
+          }
+         },
+         "next": "yes"
+        }
+       ],
+       "next": "notyet"
+      },
+      {
+       "id": "faith",
+       "text_key": "dialogue.romance.lucia.confess.confession.faith",
+       "effects": [
+        {
+         "regard": {
+          "npc": "npc.lucia_montero",
+          "deltas": {
+           "trust": 8,
+           "respect": 6
+          }
+         }
+        }
+       ],
+       "next": "faith"
+      }
+     ]
+    },
+    "yes": {
+     "text_key": "dialogue.romance.lucia.confess.yes",
+     "effects": [
+      {
+       "romance": {
+        "npc": "npc.lucia_montero",
+        "step": "dating"
+       }
+      },
+      {
+       "chronicle": {
+        "text_key": "dialogue.romance.lucia.confess.yes",
+        "importance": 4
+       }
+      }
+     ],
+     "end": true
+    },
+    "notyet": {
+     "text_key": "dialogue.romance.lucia.confess.notyet",
+     "end": true
+    },
+    "faith": {
+     "text_key": "dialogue.romance.lucia.confess.faith",
      "end": true
     }
    }

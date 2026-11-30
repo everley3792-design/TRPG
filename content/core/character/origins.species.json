@@ -1,0 +1,277 @@
+{
+  "type": "species",
+  "definitions": [
+    {
+      "id": "species.human",
+      "name_key": "species.human.name",
+      "description_key": "species.human.desc",
+      "biology_key": "species.human.biology",
+      "lifespan": 85,
+      "maturity_age": 18,
+      "min_player_age": 18,
+      "max_player_age": 70,
+      "attribute_modifiers": {},
+      "need_multipliers": {},
+      "temperature_tolerance": {
+        "cold": 0,
+        "heat": 0
+      }
+    },
+    {
+      "id": "species.elf",
+      "name_key": "species.elf.name",
+      "description_key": "species.elf.desc",
+      "biology_key": "species.elf.biology",
+      "lifespan": 600,
+      "maturity_age": 25,
+      "min_player_age": 25,
+      "max_player_age": 400,
+      "attribute_modifiers": {
+        "dex": 1,
+        "con": -1
+      },
+      "need_multipliers": {
+        "need.sleep": 0.8
+      },
+      "temperature_tolerance": {
+        "cold": 0,
+        "heat": 0
+      }
+    },
+    {
+      "id": "species.half_elf",
+      "name_key": "species.half_elf.name",
+      "description_key": "species.half_elf.desc",
+      "biology_key": "species.half_elf.biology",
+      "lifespan": 160,
+      "maturity_age": 20,
+      "min_player_age": 20,
+      "max_player_age": 140,
+      "attribute_modifiers": {
+        "cha": 1,
+        "str": -1
+      },
+      "need_multipliers": {},
+      "temperature_tolerance": {
+        "cold": 0,
+        "heat": 0
+      }
+    },
+    {
+      "id": "species.drow",
+      "name_key": "species.drow.name",
+      "description_key": "species.drow.desc",
+      "biology_key": "species.drow.biology",
+      "lifespan": 400,
+      "maturity_age": 25,
+      "min_player_age": 25,
+      "max_player_age": 300,
+      "attribute_modifiers": {
+        "dex": 1,
+        "wis": 1,
+        "con": -1
+      },
+      "need_multipliers": {
+        "need.energy": 1.1
+      },
+      "temperature_tolerance": {
+        "cold": 2,
+        "heat": -2
+      }
+    },
+    {
+      "id": "species.tiefling",
+      "name_key": "species.tiefling.name",
+      "description_key": "species.tiefling.desc",
+      "biology_key": "species.tiefling.biology",
+      "lifespan": 100,
+      "maturity_age": 18,
+      "min_player_age": 18,
+      "max_player_age": 85,
+      "attribute_modifiers": {
+        "cha": 2,
+        "wis": -1
+      },
+      "need_multipliers": {},
+      "temperature_tolerance": {
+        "cold": 0,
+        "heat": 6
+      }
+    },
+    {
+      "id": "species.dragonborn",
+      "name_key": "species.dragonborn.name",
+      "description_key": "species.dragonborn.desc",
+      "biology_key": "species.dragonborn.biology",
+      "lifespan": 90,
+      "maturity_age": 18,
+      "min_player_age": 18,
+      "max_player_age": 80,
+      "attribute_modifiers": {
+        "str": 2,
+        "dex": -1
+      },
+      "need_multipliers": {
+        "need.hunger": 1.2
+      },
+      "temperature_tolerance": {
+        "cold": 6,
+        "heat": -2
+      }
+    },
+    {
+      "id": "species.dhampir",
+      "name_key": "species.dhampir.name",
+      "description_key": "species.dhampir.desc",
+      "biology_key": "species.dhampir.biology",
+      "lifespan": 200,
+      "maturity_age": 18,
+      "min_player_age": 18,
+      "max_player_age": 160,
+      "attribute_modifiers": {
+        "dex": 1,
+        "cha": 1,
+        "con": -1
+      },
+      "need_multipliers": {
+        "need.hunger": 1.1,
+        "need.sleep": 0.9
+      },
+      "temperature_tolerance": {
+        "cold": 4,
+        "heat": -4
+      }
+    },
+    {
+      "id": "species.fae",
+      "name_key": "species.fae.name",
+      "description_key": "species.fae.desc",
+      "biology_key": "species.fae.biology",
+      "lifespan": 120,
+      "maturity_age": 18,
+      "min_player_age": 18,
+      "max_player_age": 100,
+      "attribute_modifiers": {
+        "dex": 2,
+        "str": -2
+      },
+      "need_multipliers": {
+        "need.social": 1.2
+      },
+      "temperature_tolerance": {
+        "cold": 0,
+        "heat": 0
+      }
+    },
+    {
+      "id": "species.beastfolk",
+      "name_key": "species.beastfolk.name",
+      "description_key": "species.beastfolk.desc",
+      "biology_key": "species.beastfolk.biology",
+      "lifespan": 80,
+      "maturity_age": 18,
+      "min_player_age": 18,
+      "max_player_age": 70,
+      "attribute_modifiers": {
+        "str": 1,
+        "wis": 1,
+        "int": -1
+      },
+      "need_multipliers": {
+        "need.hunger": 1.1
+      },
+      "temperature_tolerance": {
+        "cold": 6,
+        "heat": -3
+      }
+    },
+    {
+      "id": "species.siren",
+      "name_key": "species.siren.name",
+      "description_key": "species.siren.desc",
+      "biology_key": "species.siren.biology",
+      "lifespan": 110,
+      "maturity_age": 18,
+      "min_player_age": 18,
+      "max_player_age": 95,
+      "attribute_modifiers": {
+        "cha": 2,
+        "str": -1
+      },
+      "need_multipliers": {
+        "need.hydration": 1.3
+      },
+      "temperature_tolerance": {
+        "cold": 0,
+        "heat": 0
+      }
+    },
+    {
+      "id": "species.construct",
+      "name_key": "species.construct.name",
+      "description_key": "species.construct.desc",
+      "biology_key": "species.construct.biology",
+      "lifespan": 500,
+      "maturity_age": 21,
+      "min_player_age": 21,
+      "max_player_age": 300,
+      "attribute_modifiers": {
+        "con": 2,
+        "cha": -1,
+        "dex": -1
+      },
+      "need_multipliers": {
+        "need.hunger": 0.5,
+        "need.hydration": 0.5,
+        "need.sleep": 0.6
+      },
+      "temperature_tolerance": {
+        "cold": 5,
+        "heat": 5
+      }
+    },
+    {
+      "id": "species.dwarf",
+      "name_key": "species.dwarf.name",
+      "description_key": "species.dwarf.desc",
+      "biology_key": "species.dwarf.biology",
+      "lifespan": 350,
+      "maturity_age": 25,
+      "min_player_age": 25,
+      "max_player_age": 250,
+      "attribute_modifiers": {
+        "con": 2,
+        "cha": -1
+      },
+      "need_multipliers": {
+        "need.energy": 0.9
+      },
+      "temperature_tolerance": {
+        "cold": 3,
+        "heat": 0
+      }
+    },
+    {
+      "id": "species.dryad",
+      "name_key": "species.dryad.name",
+      "description_key": "species.dryad.desc",
+      "biology_key": "species.dryad.biology",
+      "lifespan": 300,
+      "maturity_age": 20,
+      "min_player_age": 20,
+      "max_player_age": 250,
+      "attribute_modifiers": {
+        "wis": 2,
+        "dex": -1
+      },
+      "need_multipliers": {
+        "need.hunger": 0.8,
+        "need.social": 0.8
+      },
+      "temperature_tolerance": {
+        "cold": 0,
+        "heat": 0
+      }
+    }
+  ]
+}

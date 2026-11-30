@@ -1,0 +1,27 @@
+{
+  "type": "enemy",
+  "definitions": [
+    {
+      "id": "enemy.aether_familiar",
+      "name_key": "enemy.aether_familiar.name",
+      "description_key": "enemy.aether_familiar.desc",
+      "creature_type": "spirit",
+      "level": 2,
+      "hp": 9,
+      "ac": 13,
+      "initiative": 3,
+      "attacks": [
+        {
+          "id": "attack.aether_familiar.spark_bite",
+          "name_key": "attack.aether_familiar.spark_bite",
+          "to_hit": 4,
+          "damage": "1d6+1",
+          "damage_type": "arcane"
+        }
+      ],
+      "resistances": {},
+      "temperament": "relentless",
+      "experience": 0
+    }
+  ]
+}

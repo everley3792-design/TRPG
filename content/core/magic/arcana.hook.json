@@ -1,0 +1,192 @@
+{
+  "type": "hook",
+  "definitions": [
+    {
+      "id": "hook.core.learn_aether_basics",
+      "on": "academy.attended",
+      "match": {
+        "course": "course.aether_basics",
+        "counted": true
+      },
+      "once": true,
+      "effects": [
+        {
+          "learn": "spell:spell.mage_light"
+        },
+        {
+          "learn": "spell:spell.arcane_bolt"
+        },
+        {
+          "chronicle": {
+            "text_key": "hook.core.learn_aether_basics",
+            "importance": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "hook.core.passed_aether_basics",
+      "on": "academy.exam_taken",
+      "match": {
+        "course": "course.aether_basics",
+        "passed": true
+      },
+      "once": true,
+      "effects": [
+        {
+          "learn": "spell:spell.arcane_ward"
+        }
+      ]
+    },
+    {
+      "id": "hook.core.learn_evocation_intro",
+      "on": "academy.attended",
+      "match": {
+        "course": "course.evocation_intro",
+        "counted": true
+      },
+      "once": true,
+      "effects": [
+        {
+          "learn": "spell:spell.flame_lance"
+        },
+        {
+          "chronicle": {
+            "text_key": "hook.core.learn_evocation_intro",
+            "importance": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "hook.core.passed_evocation_intro",
+      "on": "academy.exam_taken",
+      "match": {
+        "course": "course.evocation_intro",
+        "passed": true
+      },
+      "once": true,
+      "effects": [
+        {
+          "learn": "spell:spell.frost_bind"
+        }
+      ]
+    },
+    {
+      "id": "hook.core.learn_rune_circuits",
+      "on": "academy.attended",
+      "match": {
+        "course": "course.rune_circuits",
+        "counted": true
+      },
+      "once": true,
+      "effects": [
+        {
+          "learn": "spell:spell.ward_glyph"
+        },
+        {
+          "chronicle": {
+            "text_key": "hook.core.learn_rune_circuits",
+            "importance": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "hook.core.passed_rune_circuits",
+      "on": "academy.exam_taken",
+      "match": {
+        "course": "course.rune_circuits",
+        "passed": true
+      },
+      "once": true,
+      "effects": [
+        {
+          "learn": "spell:spell.binding_rune"
+        }
+      ]
+    },
+    {
+      "id": "hook.core.learn_pharmacology",
+      "on": "academy.attended",
+      "match": {
+        "course": "course.pharmacology",
+        "counted": true
+      },
+      "once": true,
+      "effects": [
+        {
+          "learn": "spell:spell.mend_wounds"
+        },
+        {
+          "chronicle": {
+            "text_key": "hook.core.learn_pharmacology",
+            "importance": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "hook.core.passed_pharmacology",
+      "on": "academy.exam_taken",
+      "match": {
+        "course": "course.pharmacology",
+        "passed": true
+      },
+      "once": true,
+      "effects": [
+        {
+          "learn": "spell:spell.purge"
+        }
+      ]
+    },
+    {
+      "id": "hook.core.learn_illusion_intro",
+      "on": "academy.attended",
+      "match": {
+        "course": "course.illusion_intro",
+        "counted": true
+      },
+      "once": true,
+      "effects": [
+        {
+          "learn": "spell:spell.veil"
+        },
+        {
+          "chronicle": {
+            "text_key": "hook.core.learn_illusion_intro",
+            "importance": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "hook.core.passed_illusion_intro",
+      "on": "academy.exam_taken",
+      "match": {
+        "course": "course.illusion_intro",
+        "passed": true
+      },
+      "once": true,
+      "effects": [
+        {
+          "learn": "spell:spell.phantasm"
+        }
+      ]
+    },
+    {
+      "id": "hook.core.passed_summoning",
+      "on": "academy.exam_taken",
+      "match": {
+        "course": "course.summoning",
+        "passed": true
+      },
+      "once": true,
+      "effects": [
+        {
+          "learn": "spell:spell.call_familiar"
+        }
+      ]
+    }
+  ]
+}

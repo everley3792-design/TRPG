@@ -1,0 +1,971 @@
+{
+  "type": "item",
+  "definitions": [
+    {
+      "id": "item.rice_ball",
+      "name_key": "item.rice_ball.name",
+      "description_key": "item.rice_ball.desc",
+      "category": "food",
+      "weight": 0.15,
+      "value": 35,
+      "consumable": {
+        "minutes": 5,
+        "need_deltas": {
+          "need.hunger": 22
+        }
+      }
+    },
+    {
+      "id": "item.instant_noodles",
+      "name_key": "item.instant_noodles.name",
+      "description_key": "item.instant_noodles.desc",
+      "category": "food",
+      "weight": 0.1,
+      "value": 45,
+      "consumable": {
+        "minutes": 10,
+        "need_deltas": {
+          "need.hunger": 30,
+          "need.hydration": 5
+        }
+      }
+    },
+    {
+      "id": "item.fried_chicken",
+      "name_key": "item.fried_chicken.name",
+      "description_key": "item.fried_chicken.desc",
+      "category": "food",
+      "weight": 0.3,
+      "value": 80,
+      "consumable": {
+        "minutes": 10,
+        "need_deltas": {
+          "need.hunger": 35,
+          "need.social": 4
+        }
+      }
+    },
+    {
+      "id": "item.bento",
+      "name_key": "item.bento.name",
+      "description_key": "item.bento.desc",
+      "category": "food",
+      "weight": 0.5,
+      "value": 95,
+      "consumable": {
+        "minutes": 15,
+        "need_deltas": {
+          "need.hunger": 55
+        }
+      }
+    },
+    {
+      "id": "item.croissant",
+      "name_key": "item.croissant.name",
+      "description_key": "item.croissant.desc",
+      "category": "food",
+      "weight": 0.1,
+      "value": 60,
+      "consumable": {
+        "minutes": 5,
+        "need_deltas": {
+          "need.hunger": 18,
+          "need.energy": 3
+        }
+      }
+    },
+    {
+      "id": "item.garlic_bread",
+      "name_key": "item.garlic_bread.name",
+      "description_key": "item.garlic_bread.desc",
+      "category": "food",
+      "weight": 0.2,
+      "value": 40,
+      "consumable": {
+        "minutes": 5,
+        "need_deltas": {
+          "need.hunger": 20
+        }
+      }
+    },
+    {
+      "id": "item.sea_salt_caramel",
+      "name_key": "item.sea_salt_caramel.name",
+      "description_key": "item.sea_salt_caramel.desc",
+      "category": "food",
+      "weight": 0.1,
+      "value": 70,
+      "consumable": {
+        "minutes": 5,
+        "need_deltas": {
+          "need.hunger": 20,
+          "need.social": 3
+        }
+      }
+    },
+    {
+      "id": "item.smoked_jerky",
+      "name_key": "item.smoked_jerky.name",
+      "description_key": "item.smoked_jerky.desc",
+      "category": "food",
+      "weight": 0.1,
+      "value": 90,
+      "consumable": {
+        "minutes": 10,
+        "need_deltas": {
+          "need.hunger": 25
+        }
+      }
+    },
+    {
+      "id": "item.honey_jar",
+      "name_key": "item.honey_jar.name",
+      "description_key": "item.honey_jar.desc",
+      "category": "food",
+      "weight": 0.5,
+      "value": 220,
+      "consumable": {
+        "minutes": 5,
+        "need_deltas": {
+          "need.hunger": 12,
+          "need.energy": 4
+        }
+      }
+    },
+    {
+      "id": "item.grilled_fish",
+      "name_key": "item.grilled_fish.name",
+      "description_key": "item.grilled_fish.desc",
+      "category": "food",
+      "weight": 0.3,
+      "value": 120,
+      "consumable": {
+        "minutes": 15,
+        "need_deltas": {
+          "need.hunger": 45
+        }
+      }
+    },
+    {
+      "id": "item.fish_soup",
+      "name_key": "item.fish_soup.name",
+      "description_key": "item.fish_soup.desc",
+      "category": "food",
+      "weight": 0.6,
+      "value": 150,
+      "consumable": {
+        "minutes": 15,
+        "need_deltas": {
+          "need.hunger": 50,
+          "need.hydration": 20
+        }
+      }
+    },
+    {
+      "id": "item.herb_salad",
+      "name_key": "item.herb_salad.name",
+      "description_key": "item.herb_salad.desc",
+      "category": "food",
+      "weight": 0.2,
+      "value": 90,
+      "consumable": {
+        "minutes": 10,
+        "need_deltas": {
+          "need.hunger": 22,
+          "need.hydration": 5
+        }
+      }
+    },
+    {
+      "id": "item.veg_stew",
+      "name_key": "item.veg_stew.name",
+      "description_key": "item.veg_stew.desc",
+      "category": "food",
+      "weight": 0.6,
+      "value": 130,
+      "consumable": {
+        "minutes": 15,
+        "need_deltas": {
+          "need.hunger": 55,
+          "need.hydration": 10
+        }
+      }
+    },
+    {
+      "id": "item.water_bottle",
+      "name_key": "item.water_bottle.name",
+      "description_key": "item.water_bottle.desc",
+      "category": "drink",
+      "weight": 0.6,
+      "value": 25,
+      "consumable": {
+        "minutes": 5,
+        "need_deltas": {
+          "need.hydration": 45
+        }
+      }
+    },
+    {
+      "id": "item.oat_latte",
+      "name_key": "item.oat_latte.name",
+      "description_key": "item.oat_latte.desc",
+      "category": "drink",
+      "weight": 0.4,
+      "value": 80,
+      "consumable": {
+        "minutes": 5,
+        "need_deltas": {
+          "need.hydration": 25,
+          "need.energy": 10
+        }
+      }
+    },
+    {
+      "id": "item.black_coffee",
+      "name_key": "item.black_coffee.name",
+      "description_key": "item.black_coffee.desc",
+      "category": "drink",
+      "weight": 0.3,
+      "value": 55,
+      "consumable": {
+        "minutes": 5,
+        "need_deltas": {
+          "need.hydration": 20,
+          "need.energy": 12
+        }
+      }
+    },
+    {
+      "id": "item.energy_drink",
+      "name_key": "item.energy_drink.name",
+      "description_key": "item.energy_drink.desc",
+      "category": "drink",
+      "weight": 0.3,
+      "value": 50,
+      "consumable": {
+        "minutes": 5,
+        "need_deltas": {
+          "need.hydration": 15,
+          "need.energy": 25,
+          "need.sleep": -10
+        }
+      }
+    },
+    {
+      "id": "item.herb_tea",
+      "name_key": "item.herb_tea.name",
+      "description_key": "item.herb_tea.desc",
+      "category": "drink",
+      "weight": 0.2,
+      "value": 70,
+      "consumable": {
+        "minutes": 10,
+        "need_deltas": {
+          "need.hydration": 30,
+          "need.energy": 4
+        }
+      }
+    },
+    {
+      "id": "item.craft_beer",
+      "name_key": "item.craft_beer.name",
+      "description_key": "item.craft_beer.desc",
+      "category": "drink",
+      "weight": 0.5,
+      "value": 160,
+      "consumable": {
+        "minutes": 10,
+        "need_deltas": {
+          "need.hydration": 20,
+          "need.social": 8,
+          "need.energy": -3
+        }
+      }
+    },
+    {
+      "id": "item.cocktail_bitters",
+      "name_key": "item.cocktail_bitters.name",
+      "description_key": "item.cocktail_bitters.desc",
+      "category": "misc",
+      "weight": 0.2,
+      "value": 240
+    },
+    {
+      "id": "item.bandage",
+      "name_key": "item.bandage.name",
+      "description_key": "item.bandage.desc",
+      "category": "medicine",
+      "weight": 0.1,
+      "value": 60,
+      "consumable": {
+        "minutes": 10,
+        "heal": "1d4",
+        "remove_conditions": [
+          "condition.bleeding"
+        ],
+        "usable_in_combat": true
+      }
+    },
+    {
+      "id": "item.pain_tonic",
+      "name_key": "item.pain_tonic.name",
+      "description_key": "item.pain_tonic.desc",
+      "category": "medicine",
+      "weight": 0.1,
+      "value": 280,
+      "consumable": {
+        "minutes": 5,
+        "heal": "2d4+2",
+        "remove_conditions": [
+          "condition.battered"
+        ],
+        "usable_in_combat": true
+      }
+    },
+    {
+      "id": "item.antivenom",
+      "name_key": "item.antivenom.name",
+      "description_key": "item.antivenom.desc",
+      "category": "medicine",
+      "weight": 0.1,
+      "value": 240,
+      "consumable": {
+        "minutes": 10,
+        "heal": "1d4",
+        "remove_conditions": [
+          "condition.poison"
+        ],
+        "usable_in_combat": true
+      }
+    },
+    {
+      "id": "item.herbal_salve",
+      "name_key": "item.herbal_salve.name",
+      "description_key": "item.herbal_salve.desc",
+      "category": "medicine",
+      "weight": 0.1,
+      "value": 150,
+      "consumable": {
+        "minutes": 5,
+        "heal": "1d6+1",
+        "usable_in_combat": true
+      }
+    },
+    {
+      "id": "item.focus_draught",
+      "name_key": "item.focus_draught.name",
+      "description_key": "item.focus_draught.desc",
+      "category": "medicine",
+      "weight": 0.2,
+      "value": 200,
+      "consumable": {
+        "minutes": 5,
+        "need_deltas": {
+          "need.energy": 35,
+          "need.sleep": 10
+        }
+      }
+    },
+    {
+      "id": "item.pocket_knife",
+      "name_key": "item.pocket_knife.name",
+      "description_key": "item.pocket_knife.desc",
+      "category": "weapon",
+      "weight": 0.2,
+      "value": 350,
+      "equipment": {
+        "slot": "main_hand",
+        "weapon": {
+          "damage": "1d4",
+          "damage_type": "piercing",
+          "attribute": "dex",
+          "skill": "skill.swordsmanship",
+          "reach": "melee"
+        }
+      }
+    },
+    {
+      "id": "item.practice_sword",
+      "name_key": "item.practice_sword.name",
+      "description_key": "item.practice_sword.desc",
+      "category": "weapon",
+      "weight": 1.0,
+      "value": 1800,
+      "equipment": {
+        "slot": "main_hand",
+        "weapon": {
+          "damage": "1d6",
+          "damage_type": "slashing",
+          "attribute": "dex",
+          "skill": "skill.swordsmanship",
+          "reach": "melee"
+        }
+      }
+    },
+    {
+      "id": "item.steel_sabre",
+      "name_key": "item.steel_sabre.name",
+      "description_key": "item.steel_sabre.desc",
+      "category": "weapon",
+      "weight": 1.4,
+      "value": 4800,
+      "equipment": {
+        "slot": "main_hand",
+        "weapon": {
+          "damage": "1d8",
+          "damage_type": "slashing",
+          "attribute": "str",
+          "skill": "skill.swordsmanship",
+          "reach": "melee"
+        }
+      }
+    },
+    {
+      "id": "item.compound_bow",
+      "name_key": "item.compound_bow.name",
+      "description_key": "item.compound_bow.desc",
+      "category": "weapon",
+      "weight": 1.0,
+      "value": 3200,
+      "equipment": {
+        "slot": "main_hand",
+        "two_handed": true,
+        "weapon": {
+          "damage": "1d6",
+          "damage_type": "piercing",
+          "attribute": "dex",
+          "skill": "skill.archery",
+          "reach": "ranged"
+        }
+      }
+    },
+    {
+      "id": "item.crowbar",
+      "name_key": "item.crowbar.name",
+      "description_key": "item.crowbar.desc",
+      "category": "weapon",
+      "weight": 1.5,
+      "value": 600,
+      "equipment": {
+        "slot": "main_hand",
+        "weapon": {
+          "damage": "1d6",
+          "damage_type": "bludgeoning",
+          "attribute": "str",
+          "skill": "skill.unarmed_combat",
+          "reach": "melee"
+        }
+      }
+    },
+    {
+      "id": "item.riot_shield",
+      "name_key": "item.riot_shield.name",
+      "description_key": "item.riot_shield.desc",
+      "category": "armor",
+      "weight": 2.0,
+      "value": 1500,
+      "equipment": {
+        "slot": "off_hand",
+        "armor": {
+          "ac": 1
+        }
+      }
+    },
+    {
+      "id": "item.padded_hoodie",
+      "name_key": "item.padded_hoodie.name",
+      "description_key": "item.padded_hoodie.desc",
+      "category": "armor",
+      "weight": 1.5,
+      "value": 1200,
+      "equipment": {
+        "slot": "body",
+        "armor": {
+          "ac": 1
+        }
+      }
+    },
+    {
+      "id": "item.leather_jacket",
+      "name_key": "item.leather_jacket.name",
+      "description_key": "item.leather_jacket.desc",
+      "category": "armor",
+      "weight": 3.0,
+      "value": 3600,
+      "equipment": {
+        "slot": "body",
+        "armor": {
+          "ac": 2,
+          "max_dex": 4
+        }
+      }
+    },
+    {
+      "id": "item.kevlar_vest",
+      "name_key": "item.kevlar_vest.name",
+      "description_key": "item.kevlar_vest.desc",
+      "category": "armor",
+      "weight": 6.0,
+      "value": 8800,
+      "equipment": {
+        "slot": "body",
+        "armor": {
+          "ac": 4,
+          "max_dex": 2
+        }
+      }
+    },
+    {
+      "id": "item.rain_coat",
+      "name_key": "item.rain_coat.name",
+      "description_key": "item.rain_coat.desc",
+      "category": "clothing",
+      "weight": 0.8,
+      "value": 900,
+      "equipment": {
+        "slot": "cloak",
+        "temperature_tolerance": {
+          "cold": 4,
+          "heat": 0
+        }
+      }
+    },
+    {
+      "id": "item.focus_wand",
+      "name_key": "item.focus_wand.name",
+      "description_key": "item.focus_wand.desc",
+      "category": "tool",
+      "weight": 0.2,
+      "value": 2400,
+      "equipment": {
+        "slot": "off_hand",
+        "focus": {
+          "casting": 1,
+          "mana": 0
+        }
+      }
+    },
+    {
+      "id": "item.conductor_staff",
+      "name_key": "item.conductor_staff.name",
+      "description_key": "item.conductor_staff.desc",
+      "category": "weapon",
+      "weight": 1.6,
+      "value": 5200,
+      "equipment": {
+        "slot": "main_hand",
+        "two_handed": true,
+        "focus": {
+          "casting": 2,
+          "mana": 2
+        },
+        "weapon": {
+          "damage": "1d6",
+          "damage_type": "bludgeoning",
+          "attribute": "str",
+          "skill": "skill.unarmed_combat",
+          "reach": "melee"
+        }
+      }
+    },
+    {
+      "id": "item.aether_scarf",
+      "name_key": "item.aether_scarf.name",
+      "description_key": "item.aether_scarf.desc",
+      "category": "clothing",
+      "weight": 0.3,
+      "value": 4200,
+      "equipment": {
+        "slot": "cloak",
+        "temperature_tolerance": {
+          "cold": 3,
+          "heat": 0
+        },
+        "focus": {
+          "casting": 0,
+          "mana": 3
+        }
+      }
+    },
+    {
+      "id": "item.cute_charm",
+      "name_key": "item.cute_charm.name",
+      "description_key": "item.cute_charm.desc",
+      "category": "misc",
+      "weight": 0.02,
+      "value": 60
+    },
+    {
+      "id": "item.sleep_mask",
+      "name_key": "item.sleep_mask.name",
+      "description_key": "item.sleep_mask.desc",
+      "category": "clothing",
+      "weight": 0.05,
+      "value": 180
+    },
+    {
+      "id": "item.wildflowers",
+      "name_key": "item.wildflowers.name",
+      "description_key": "item.wildflowers.desc",
+      "category": "misc",
+      "weight": 0.2,
+      "value": 150
+    },
+    {
+      "id": "item.beeswax_candle",
+      "name_key": "item.beeswax_candle.name",
+      "description_key": "item.beeswax_candle.desc",
+      "category": "misc",
+      "weight": 0.3,
+      "value": 200
+    },
+    {
+      "id": "item.engine_part",
+      "name_key": "item.engine_part.name",
+      "description_key": "item.engine_part.desc",
+      "category": "material",
+      "weight": 0.8,
+      "value": 480
+    },
+    {
+      "id": "item.folklore_book",
+      "name_key": "item.folklore_book.name",
+      "description_key": "item.folklore_book.desc",
+      "category": "misc",
+      "weight": 0.5,
+      "value": 380
+    },
+    {
+      "id": "item.leather_gloves",
+      "name_key": "item.leather_gloves.name",
+      "description_key": "item.leather_gloves.desc",
+      "category": "clothing",
+      "weight": 0.2,
+      "value": 450
+    },
+    {
+      "id": "item.sketchbook",
+      "name_key": "item.sketchbook.name",
+      "description_key": "item.sketchbook.desc",
+      "category": "misc",
+      "weight": 0.4,
+      "value": 260
+    },
+    {
+      "id": "item.vinyl_record",
+      "name_key": "item.vinyl_record.name",
+      "description_key": "item.vinyl_record.desc",
+      "category": "misc",
+      "weight": 0.3,
+      "value": 900
+    },
+    {
+      "id": "item.guitar_picks",
+      "name_key": "item.guitar_picks.name",
+      "description_key": "item.guitar_picks.desc",
+      "category": "misc",
+      "weight": 0.01,
+      "value": 120
+    },
+    {
+      "id": "item.herbal_cigarettes",
+      "name_key": "item.herbal_cigarettes.name",
+      "description_key": "item.herbal_cigarettes.desc",
+      "category": "misc",
+      "weight": 0.05,
+      "value": 220
+    },
+    {
+      "id": "item.lip_balm",
+      "name_key": "item.lip_balm.name",
+      "description_key": "item.lip_balm.desc",
+      "category": "misc",
+      "weight": 0.02,
+      "value": 130
+    },
+    {
+      "id": "item.blood_pack",
+      "name_key": "item.blood_pack.name",
+      "description_key": "item.blood_pack.desc",
+      "category": "misc",
+      "weight": 0.3,
+      "value": 300
+    },
+    {
+      "id": "item.lucky_coin",
+      "name_key": "item.lucky_coin.name",
+      "description_key": "item.lucky_coin.desc",
+      "category": "misc",
+      "weight": 0.01,
+      "value": 80
+    },
+    {
+      "id": "item.aether_shard",
+      "name_key": "item.aether_shard.name",
+      "description_key": "item.aether_shard.desc",
+      "category": "material",
+      "weight": 0.02,
+      "value": 600
+    },
+    {
+      "id": "item.beast_feather",
+      "name_key": "item.beast_feather.name",
+      "description_key": "item.beast_feather.desc",
+      "category": "material",
+      "weight": 0.05,
+      "value": 350
+    },
+    {
+      "id": "item.rust_scrap",
+      "name_key": "item.rust_scrap.name",
+      "description_key": "item.rust_scrap.desc",
+      "category": "material",
+      "weight": 1.0,
+      "value": 90
+    },
+    {
+      "id": "item.sea_glass",
+      "name_key": "item.sea_glass.name",
+      "description_key": "item.sea_glass.desc",
+      "category": "misc",
+      "weight": 0.05,
+      "value": 120
+    },
+    {
+      "id": "item.fishing_rod",
+      "name_key": "item.fishing_rod.name",
+      "description_key": "item.fishing_rod.desc",
+      "category": "tool",
+      "weight": 0.8,
+      "value": 900
+    },
+    {
+      "id": "item.trowel",
+      "name_key": "item.trowel.name",
+      "description_key": "item.trowel.desc",
+      "category": "tool",
+      "weight": 0.4,
+      "value": 300
+    },
+    {
+      "id": "item.flour",
+      "name_key": "item.flour.name",
+      "description_key": "item.flour.desc",
+      "category": "material",
+      "weight": 1.0,
+      "value": 60
+    },
+    {
+      "id": "item.butter",
+      "name_key": "item.butter.name",
+      "description_key": "item.butter.desc",
+      "category": "material",
+      "weight": 0.25,
+      "value": 120
+    },
+    {
+      "id": "item.sugar",
+      "name_key": "item.sugar.name",
+      "description_key": "item.sugar.desc",
+      "category": "material",
+      "weight": 0.5,
+      "value": 40
+    },
+    {
+      "id": "item.herb_bundle",
+      "name_key": "item.herb_bundle.name",
+      "description_key": "item.herb_bundle.desc",
+      "category": "material",
+      "weight": 0.05,
+      "value": 50
+    },
+    {
+      "id": "item.mist_moss",
+      "name_key": "item.mist_moss.name",
+      "description_key": "item.mist_moss.desc",
+      "category": "material",
+      "weight": 0.05,
+      "value": 180
+    },
+    {
+      "id": "item.glow_cap",
+      "name_key": "item.glow_cap.name",
+      "description_key": "item.glow_cap.desc",
+      "category": "material",
+      "weight": 0.05,
+      "value": 140
+    },
+    {
+      "id": "item.iron_scrap",
+      "name_key": "item.iron_scrap.name",
+      "description_key": "item.iron_scrap.desc",
+      "category": "material",
+      "weight": 1.5,
+      "value": 120
+    },
+    {
+      "id": "item.lavender_seeds",
+      "name_key": "item.lavender_seeds.name",
+      "description_key": "item.lavender_seeds.desc",
+      "category": "material",
+      "weight": 0.05,
+      "value": 60
+    },
+    {
+      "id": "item.tomato_seeds",
+      "name_key": "item.tomato_seeds.name",
+      "description_key": "item.tomato_seeds.desc",
+      "category": "material",
+      "weight": 0.05,
+      "value": 50
+    },
+    {
+      "id": "item.moonmint_seeds",
+      "name_key": "item.moonmint_seeds.name",
+      "description_key": "item.moonmint_seeds.desc",
+      "category": "material",
+      "weight": 0.05,
+      "value": 80
+    },
+    {
+      "id": "item.lavender",
+      "name_key": "item.lavender.name",
+      "description_key": "item.lavender.desc",
+      "category": "material",
+      "weight": 0.05,
+      "value": 60
+    },
+    {
+      "id": "item.tomato",
+      "name_key": "item.tomato.name",
+      "description_key": "item.tomato.desc",
+      "category": "food",
+      "weight": 0.1,
+      "value": 30,
+      "consumable": {
+        "minutes": 5,
+        "need_deltas": {
+          "need.hunger": 6,
+          "need.hydration": 4
+        }
+      }
+    },
+    {
+      "id": "item.moonmint",
+      "name_key": "item.moonmint.name",
+      "description_key": "item.moonmint.desc",
+      "category": "material",
+      "weight": 0.05,
+      "value": 90
+    },
+    {
+      "id": "item.mullet",
+      "name_key": "item.mullet.name",
+      "description_key": "item.mullet.desc",
+      "category": "food",
+      "weight": 0.5,
+      "value": 120
+    },
+    {
+      "id": "item.sea_bass",
+      "name_key": "item.sea_bass.name",
+      "description_key": "item.sea_bass.desc",
+      "category": "food",
+      "weight": 0.9,
+      "value": 260
+    },
+    {
+      "id": "item.lake_carp",
+      "name_key": "item.lake_carp.name",
+      "description_key": "item.lake_carp.desc",
+      "category": "food",
+      "weight": 0.8,
+      "value": 90
+    },
+    {
+      "id": "item.mist_trout",
+      "name_key": "item.mist_trout.name",
+      "description_key": "item.mist_trout.desc",
+      "category": "food",
+      "weight": 0.6,
+      "value": 220
+    },
+    {
+      "id": "item.glass_eel",
+      "name_key": "item.glass_eel.name",
+      "description_key": "item.glass_eel.desc",
+      "category": "food",
+      "weight": 0.3,
+      "value": 300
+    },
+    {
+      "id": "item.rift_angler",
+      "name_key": "item.rift_angler.name",
+      "description_key": "item.rift_angler.desc",
+      "category": "material",
+      "weight": 1.2,
+      "value": 900
+    },
+    {
+      "id": "item.reef_crab",
+      "name_key": "item.reef_crab.name",
+      "description_key": "item.reef_crab.desc",
+      "category": "food",
+      "weight": 0.4,
+      "value": 180
+    },
+    {
+      "id": "item.tide_pearl",
+      "name_key": "item.tide_pearl.name",
+      "description_key": "item.tide_pearl.desc",
+      "category": "misc",
+      "weight": 0.01,
+      "value": 1500
+    },
+    {
+      "id": "item.acceptance_message",
+      "name_key": "item.acceptance_message.name",
+      "description_key": "item.acceptance_message.desc",
+      "category": "misc",
+      "weight": 0.02,
+      "value": 0,
+      "bound": true
+    },
+    {
+      "id": "item.student_card",
+      "name_key": "item.student_card.name",
+      "description_key": "item.student_card.desc",
+      "category": "misc",
+      "weight": 0.02,
+      "value": 0,
+      "bound": true
+    },
+    {
+      "id": "item.ceremony_lamp",
+      "name_key": "item.ceremony_lamp.name",
+      "description_key": "item.ceremony_lamp.desc",
+      "category": "misc",
+      "weight": 0.02,
+      "value": 0,
+      "bound": true
+    },
+    {
+      "id": "item.stacks_pass",
+      "name_key": "item.stacks_pass.name",
+      "description_key": "item.stacks_pass.desc",
+      "category": "misc",
+      "weight": 0.02,
+      "value": 0,
+      "bound": true
+    },
+    {
+      "id": "item.bell_rubbing",
+      "name_key": "item.bell_rubbing.name",
+      "description_key": "item.bell_rubbing.desc",
+      "category": "misc",
+      "weight": 0.02,
+      "value": 0,
+      "bound": true
+    }
+  ]
+}

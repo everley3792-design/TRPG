@@ -217,7 +217,7 @@ describe('events, interruptions and consequences', () => {
 
   it('a conversation survives saving and loading mid-scene', async () => {
     const { engine } = await newEngine(undefined, [], { story: true });
-    await engine.newGame({ seed: 'mid', presetId: 'world_preset.aetherion_first_term', rules: {}, character: HERO });
+    await engine.newGame({ seed: 'mid', presetId: 'world_preset.seamist_first_term', rules: {}, character: HERO });
     ok(await engine.dispatch('story.continue', {}));
     const before = await engine.query<ConversationView>('story.active');
     await engine.save('slot');

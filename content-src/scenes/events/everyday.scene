@@ -1,0 +1,828 @@
+// 隨機事件（第一批，三十件）：校園、學府區、舊港、中央區、鏽齒巷、星輝區、湖畔、林帶。
+// 由 story 模組按權重抽選（同一時間最多一件，中間至少隔三小時）。
+
+// ───────── 校園 ─────────
+@event story_event.rand.flyer_storm
+trigger: hour
+pool: random
+weight: 3
+cooldown: 4
+when: {"all": [{"at": "location.campus.bell_square"}, {"hours": [9, 18]}]}
+dialogue: dialogue.rand.flyer_storm
+@dialogue dialogue.rand.flyer_storm
+== wind
+一陣風掃過鐘塔廣場，社團攤位的傳單像一群受驚的鴿子往天上飛。發傳單的學長一邊追一邊哀嚎：「那是三百張！印了三千塊啊！」
+* chase 幫他追。 || Help him chase them.
+  check: dex skill.evasion 10 caught missed
+* read 撿起飄到你腳邊的那一張。 || Pick up the one at your feet.
+  -> read
+== caught
+你在廣場上左撲右抓，把最後一疊從噴水池邊緣救回來。學長感動得差點跪下：「同學！你叫什麼名字！你要不要加入桌上跑團社！不用社費！」
+do: [{"stress": -2}, {"reputation": {"faction": "faction.academy", "delta": 1}}]
+end
+== missed
+你撲了個空，膝蓋撞在石板上，一疊傳單飄進了噴水池。學長看著水面，表情像在參加葬禮。至少你努力過。
+do: {"stress": 2}
+end
+== read
+「都市怪談研究社・招生中！本週探險：鐘塔的第十三個房間。報名請洽艾琳娜學姐。※ 本社不負責任何靈異損害。」
+傳單的背面，有人用原子筆寫了一行小字：「鐘塔只有十二個房間。」
+do: {"learn": "lore:clocktower_rooms"}
+end
+
+@event story_event.rand.cafeteria_chicken
+trigger: hour
+pool: random
+weight: 3
+cooldown: 5
+when: {"all": [{"at": "location.campus.cafeteria"}, {"hours": [11, 14]}]}
+dialogue: dialogue.rand.cafeteria_chicken
+@dialogue dialogue.rand.cafeteria_chicken
+== line
+學餐的隊伍排到門口。前面兩個人在為最後一隻雞腿吵架，越吵越大聲，其中一個人的手上已經冒出火星了。打菜的老李大叔慢慢放下杓子，嘆了一口氣。
+* calm 插進去打圓場：「我請你們喝飲料，雞腿你們一人一半？」 || Step in: "Drinks on me — split the leg?"
+  check: cha skill.persuasion 11 calm_ok calm_bad
+* watch 退後，看戲。 || Step back and watch.
+  -> watch
+== calm_ok
+兩個人愣住了，然後同時笑出來，覺得自己很蠢。老李大叔默默從後面拿出兩隻雞腿，一人一隻。「我藏的。」他說，「看你們吵得那麼可憐。」他看了你一眼，又多給你一勺菜。
+do: [{"money": -100}, {"meet": "npc.bull_lee"}, {"regard": {"npc": "npc.bull_lee", "deltas": {"affection": 5}}}, {"stress": -3}]
+end
+== calm_bad
+你一開口，兩個人同時轉過來瞪你：「關你什麼事？」火星飛到你的袖子上，燒出一個小洞。老李大叔把雞腿切成兩半，丟到兩個人盤子裡，然後看著你，搖搖頭。
+do: {"stress": 3}
+end
+== watch
+吵到最後，老李大叔把雞腿自己吃掉了。全場鼓掌。
+do: {"stress": -2}
+end
+
+@event story_event.rand.library_nap
+trigger: hour
+pool: random
+weight: 2
+cooldown: 6
+when: {"all": [{"at": "location.campus.library"}, {"hours": [13, 18]}]}
+dialogue: dialogue.rand.library_nap
+@dialogue dialogue.rand.library_nap
+== desk
+冷氣太強，書太厚，午餐吃太飽。你的頭一點一點地往下垂——
+* fight 掐自己大腿，撐住。 || Pinch your thigh and stay awake.
+  check: con 12 awake asleep
+* give_in 算了，睡十分鐘。 || Give in. Ten minutes.
+  -> asleep
+== awake
+你撐過了最睏的那一段，讀完了整整一章。旁邊的人已經睡得口水流到書上了。你覺得自己很了不起。
+do: [{"practice": {"skill": "skill.research", "xp": 10}}]
+end
+== asleep
+你醒來的時候，已經過了一個半小時。臉上印著書頁的字，口水沾濕了第四十二頁。對面一個戴降噪耳機的女生正在看你，看到你醒了，馬上低頭。
+do: [{"advance": 90}, {"need": {"need": "need.sleep", "delta": 15}}, {"regard": {"npc": "npc.vivian_hsu", "deltas": {"familiarity": 3}}}]
+end
+
+@event story_event.rand.duel_challenge
+trigger: hour
+pool: random
+weight: 2
+cooldown: 8
+when: {"all": [{"at": "location.campus.duel_arena"}, {"hours": [15, 21]}]}
+dialogue: dialogue.rand.duel_challenge
+@dialogue dialogue.rand.duel_challenge
+== challenge
+決鬥社的一個大二學長擋在你面前，劍尖點地，笑得很欠揍。「新生？要不要來一場？三招定勝負，輸的請飲料。」
+看台上已經有人在起鬨了。
+* accept 「來啊。」 || "You're on."
+  check: dex skill.swordsmanship 12 win lose
+* refuse 「我只是路過。」 || "Just passing through."
+  -> refuse
+== win
+第一招你閃開了，第二招你格住了，第三招你的練習劍敲在他的手腕上。他的劍掉了。看台上一片安靜，然後爆出歡呼。學長揉著手腕，表情很精彩。「……靠，」他說，「什麼飲料？」
+do: [{"practice": {"skill": "skill.swordsmanship", "xp": 20}}, {"reputation": {"faction": "faction.academy", "delta": 2}}, {"stress": -4}, {"regard": {"npc": "npc.kyra_vance", "deltas": {"respect": 4}}}]
+end
+== lose
+三招之後，你坐在地上，練習劍在三公尺外。學長笑著把你拉起來：「不錯啦，新生能撐三招算厲害了。」你請了他一杯珍珠奶茶。他跟你說了很多決鬥的技巧，大部分都很有用。
+do: [{"money": -60}, {"practice": {"skill": "skill.swordsmanship", "xp": 12}}, {"stress": 2}]
+end
+== refuse
+「沒種！」他說。看台上有人噓。你沒理他。走出決鬥場的時候，有個龍裔學姐靠在牆邊，冷冷地說：「不打是對的。他會偷招。」
+do: {"regard": {"npc": "npc.kyra_vance", "deltas": {"familiarity": 3}}}
+end
+
+@event story_event.rand.beast_escape
+trigger: hour
+pool: random
+weight: 2
+cooldown: 8
+when: {"all": [{"in_region": "region.campus"}, {"hours": [8, 18]}]}
+dialogue: dialogue.rand.beast_escape
+@dialogue dialogue.rand.beast_escape
+== loose
+一隻毛茸茸、長著六條腿的東西從你腳邊竄過去，後面跟著三個奇獸系學生和一隻氣喘吁吁的熊獸人：「抓、抓住牠！牠是六腳貂！牠會偷東西！」
+你低頭一看，你的鑰匙不見了。
+* catch 撲過去抓。 || Dive for it.
+  check: dex skill.animal_care 12 caught_it missed_it
+* lure 從口袋裡掏出零食，蹲下來。 || Crouch with a snack in your hand.
+  check: wis skill.animal_care 10 lured missed_it
+== caught_it
+你撲過去，在牠鑽進排水溝的前一秒抓住了牠的尾巴。牠回頭瞪你，然後很不情願地把你的鑰匙吐出來——還有三支別人的手機、一條項鍊和一顆假牙。
+朵朵衝過來把牠抱走，激動得一直鞠躬：「謝謝你謝謝你！牠叫小賊！牠平常很乖的！」
+do: [{"practice": {"skill": "skill.animal_care", "xp": 15}}, {"regard": {"npc": "npc.duoduo_bramble", "deltas": {"affection": 5}}}, {"regard": {"npc": "npc.sofia_crawford", "deltas": {"respect": 3}}}]
+end
+== lured
+六腳貂停下來，鼻子動了動，然後小心翼翼地走過來，叼走你手上的零食——同時把你的鑰匙放在地上，好像在做交易。
+「哇，」一個雪豹獸人助教從後面走過來，「牠從來不跟人交換東西。」她看了你一眼，「你有天分。」
+do: [{"practice": {"skill": "skill.animal_care", "xp": 20}}, {"regard": {"npc": "npc.sofia_crawford", "deltas": {"respect": 5, "familiarity": 5}}}]
+end
+== missed_it
+你撲了個空，臉朝下摔在草地上。六腳貂鑽進排水溝，不見了。你的鑰匙也是。宿舍的備用鑰匙要三百塊。
+do: [{"money": -300}, {"stress": 4}]
+end
+
+@event story_event.rand.exam_rumor
+trigger: hour
+pool: random
+weight: 2
+cooldown: 10
+when: {"all": [{"in_region": "region.campus"}, {"hours": [10, 22]}, {"day": {"gte": 7}}]}
+dialogue: dialogue.rand.exam_rumor
+@dialogue dialogue.rand.exam_rumor
+== whisper
+霧聊上，有個你不認識的帳號私訊你：「期中考考古題，全科，一份五百。保證準。要的回 1。」
+附了一張截圖。看起來很像真的。
+* buy 回 1。 || Reply 1.
+  check: wis skill.insight 13 scam_spotted scammed
+* report 截圖，轉給學生會。 || Screenshot it and forward it to the student council.
+  -> report
+* ignore 已讀不回。 || Leave them on read.
+  -> ignore
+== scam_spotted
+你仔細看了截圖——日期是去年的，教授的名字拼錯了，而且「考古題」的字體跟學校官方的完全不一樣。你回了一句：「你考古題的教授名字拼錯了喔。」對方秒封鎖你。
+do: [{"practice": {"skill": "skill.insight", "xp": 15}}, {"stress": -2}]
+end
+== scammed
+你轉了五百塊過去。對方傳來一個壓縮檔，解壓縮之後是一張貓的照片，貓在比中指。帳號已經不存在了。
+do: [{"money": -500}, {"stress": 6}]
+end
+== report
+半小時後，夏洛特・林回訊息給你：「收到。謝謝。這個帳號我們追了一個月了。」過了一分鐘，又一則：「妳很有原則。我喜歡有原則的人。」又過了一分鐘：「我是說，學生會喜歡。」
+do: [{"regard": {"npc": "npc.charlotte_lin", "deltas": {"respect": 5, "trust": 4}}}, {"reputation": {"faction": "faction.academy", "delta": 2}}]
+end
+== ignore
+對方又傳了三次，價錢從五百降到兩百。你把對方封鎖了。
+end
+
+@event story_event.rand.dorm_noodles
+trigger: hour
+pool: random
+weight: 3
+cooldown: 6
+when: {"all": [{"at": "location.campus.north_dorm"}, {"hours": [22, 24]}]}
+dialogue: dialogue.rand.dorm_noodles
+@dialogue dialogue.rand.dorm_noodles
+== hall
+走廊傳來泡麵的香味，還有一群人在笑。隔壁寢的人在交誼廳開泡麵派對，有人帶了一大袋滷味，有人在用火系法術幫大家加熱。「欸！412 的！要不要一起！」
+* join 加入。 || Join in.
+  -> join
+* sleep 「明天早八。」 || "Early class tomorrow."
+  -> sleep
+== join
+你們吃到凌晨一點，聊遍了所有教授的八卦、所有學長姐的戀愛史，還有那天典禮的霧。有人說霧裡有歌聲，有人說霧裡有鐘，有人說那是學校在做人體實驗。大家笑完了，又安靜了一下。
+「欸，」有人小聲說，「你們有沒有覺得，最近宿舍的影子比較多？」
+沒有人回答。泡麵吃完了。
+do: [{"need": {"need": "need.hunger", "delta": 25}}, {"need": {"need": "need.social", "delta": 30}}, {"stress": -6}, {"advance": 120}]
+end
+== sleep
+你回房間躺下。隔壁的笑聲一直傳過來，你睡不著，翻來覆去到兩點。
+do: {"stress": 2}
+end
+
+@event story_event.rand.lake_confession
+trigger: hour
+pool: random
+weight: 2
+cooldown: 8
+when: {"all": [{"at": "location.campus.lakeside_walk"}, {"hours": [19, 24]}]}
+dialogue: dialogue.rand.lake_confession
+@dialogue dialogue.rand.lake_confession
+== bench
+湖濱步道的長椅上，一個男生拿著一束花，對著一個女生講了很長一段告白。你不小心聽完了全部。女生聽完，沉默了很久，然後說：「……你是誰？」
+男生的表情碎掉了。
+* comfort 女生走掉之後，過去拍拍男生的肩膀。 || When she leaves, pat the boy on the shoulder.
+  -> comfort
+* leave 假裝什麼都沒看到，繼續散步。 || Pretend you saw nothing.
+  -> leave
+== comfort
+他抬頭看你，眼睛紅紅的。「我們同一堂通識課……坐她後面一整個學期……」他把花塞給你，「送你。反正沒用了。」
+你拿著一束不屬於你的花，在湖邊站了一會兒。月亮很亮。
+do: [{"give": {"item": "item.wildflowers"}}, {"stress": -2}]
+end
+== leave
+你繼續散步。身後傳來一聲很長的嘆氣，然後是一聲「噗通」——花被丟進湖裡了。
+end
+
+// ───────── 學府區 ─────────
+@event story_event.rand.boba_lottery
+trigger: hour
+pool: random
+weight: 3
+cooldown: 6
+when: {"all": [{"at": "location.uni.mistlamp_street"}, {"hours": [10, 22]}]}
+dialogue: dialogue.rand.boba_lottery
+@dialogue dialogue.rand.boba_lottery
+== shop
+手搖飲店在辦活動：「刮刮樂！每杯送一張！頭獎：一年份免費飲料！」店員一邊搖飲料一邊用很沒誠意的聲音喊：「刮刮樂喔——」
+* buy 買一杯，刮。 || Buy one and scratch.
+  check: cha 14 jackpot nothing
+* pass 「中獎機率是多少？」 || "What are the odds?"
+  -> odds
+== jackpot
+刮開。三個一樣的珍珠圖案。店員看了很久，揉揉眼睛，又看了一次，然後轉頭對內場大喊：「店長——有人中了——」
+一年份。你拿到一張會員卡，上面寫著「每日一杯，限本人」。
+do: [{"money": -60}, {"give": {"item": "item.oat_latte"}}, {"give": {"item": "item.oat_latte"}}, {"stress": -8}, {"chronicle": {"text_key": "dialogue.rand.boba_lottery.jackpot", "importance": 2}}]
+end
+== nothing
+刮開。「謝謝惠顧」。下面一行小字：「再接再厲」。飲料是好喝的。
+do: [{"money": -60}, {"need": {"need": "need.hydration", "delta": 25}}]
+end
+== odds
+店員停下手上的動作，看著你，很認真地說：「老闆說是保密。」她靠過來，壓低聲音，「但我做半年了，沒看過頭獎。」
+end
+
+@event story_event.rand.fortune_teller
+trigger: hour
+pool: random
+weight: 2
+cooldown: 10
+when: {"all": [{"at": "location.uni.mistlamp_street"}, {"hours": [18, 24]}]}
+dialogue: dialogue.rand.fortune_teller
+@dialogue dialogue.rand.fortune_teller
+== stall
+霧燈街轉角的塔羅攤，一個戴頭巾的老婆婆對你招手。「孩子，來，抽一張。不準不用錢。」
+* draw 抽一張。 || Draw a card.
+  -> draw
+* walk 搖頭走開。 || Shake your head and walk on.
+  -> walk
+== draw
+你抽了一張。她翻過來：一張你從來沒看過的牌，畫著一口沉在水裡的鐘。
+老婆婆的臉色變了。她把牌搶回去，塞進袖子裡，從頭到尾重新洗了一次牌。「再抽。」她說，聲音在抖，「剛剛那張不算。我的牌裡沒有那張。」
+你又抽了一張。「戀人」。她鬆了一口氣，笑得很勉強。「很好的牌。很好的牌。走吧，孩子。」她沒有收你的錢。
+do: [{"stress": 3}, {"learn": "lore:drowned_bell_card"}, {"chronicle": {"text_key": "dialogue.rand.fortune_teller.draw", "importance": 3}}]
+end
+== walk
+你走了兩步，聽到她在背後說：「霧來之前，記得往高處走。」你回頭，攤子已經收起來了。
+end
+
+@event story_event.rand.delivery_mixup
+trigger: hour
+pool: random
+weight: 2
+cooldown: 8
+when: {"all": [{"in_region": "region.uni_district"}, {"hours": [11, 22]}]}
+dialogue: dialogue.rand.delivery_mixup
+@dialogue dialogue.rand.delivery_mixup
+== courier
+一個龍裔外送員差點撞到你，急剎車的時候保溫箱裡的東西在晃。「對不起對不起！」她摘下安全帽，滿頭大汗，「欸，你知道霧燈街公寓五樓怎麼走嗎？導航一直叫我往湖裡騎。」
+* guide 「我帶妳去。」 || "I'll show you."
+  -> guide
+* point 指給她看。 || Point the way.
+  -> point
+== guide
+你帶她爬了五層樓。開門的是一個煉金系學姐，接過一大盒薑和肉桂，對你們微笑：「謝謝，辛苦了。」外送員下樓的時候小聲說：「那個學姐每週都訂十公斤的薑。十公斤耶。」她給了你一張優惠券。「塔希。下次叫外送，指定我。」
+do: [{"meet": "npc.rider_tash"}, {"regard": {"npc": "npc.rider_tash", "deltas": {"affection": 5}}}, {"regard": {"npc": "npc.margaret_chen", "deltas": {"familiarity": 3}}}]
+end
+== point
+「謝啦！」她又戴上安全帽，催油門，消失在霧裡。三秒後，你聽到很遠的地方傳來「噗通」一聲，然後是一串髒話。
+end
+
+@event story_event.rand.rent_hike
+trigger: hour
+pool: random
+weight: 1
+cooldown: 20
+when: {"all": [{"at": "location.uni.flats"}, {"hours": [9, 20]}]}
+dialogue: dialogue.rand.rent_hike
+@dialogue dialogue.rand.rent_hike
+== notice
+公寓樓梯間貼了一張新公告：「親愛的房客，因物價上漲、以太電費調整、本人心情不佳，下月起房租調漲百分之五。房東 敬上」
+郭房東坐在一樓門口泡茶，看到你，笑得很和藹：「年輕人，有看到公告嗎？」
+* negotiate 「郭伯伯，心情不佳不能算漲價理由吧？」 || "Mr Kuo, a bad mood isn't grounds for a rise."
+  check: cha skill.negotiation 13 deal no_deal
+* accept 「看到了。」 || "I saw."
+  -> accept
+== deal
+郭房東哈哈大笑，倒了一杯茶給你。「你這孩子嘴巴很利。」他說，「好啦，你那間就不漲了。不要跟別人說。」他喝了一口茶，「我心情現在好了。」
+do: [{"meet": "npc.landlord_kuo"}, {"regard": {"npc": "npc.landlord_kuo", "deltas": {"affection": 5, "respect": 5}}}, {"practice": {"skill": "skill.negotiation", "xp": 15}}]
+end
+== no_deal
+「物價上漲是真的，電費調整是真的，」郭房東說，「心情不佳也是真的。」他喝了一口茶，「年輕人，要不要喝茶？喝了心情會好。」
+do: [{"meet": "npc.landlord_kuo"}, {"stress": 3}]
+end
+== accept
+「好孩子。」他說，倒了一杯茶給你。茶很好喝。漲價還是要漲。
+do: {"meet": "npc.landlord_kuo"}
+end
+
+// ───────── 舊港 ─────────
+@event story_event.rand.busker
+trigger: hour
+pool: random
+weight: 3
+cooldown: 6
+when: {"all": [{"at": "location.port.warehouse_row"}, {"hours": [16, 24]}]}
+dialogue: dialogue.rand.busker
+@dialogue dialogue.rand.busker
+== song
+倉庫街的路口，一個街頭藝人在拉手風琴，唱一首很老的漁歌。歌詞是古語，你聽不懂，可是旋律讓你心裡發酸。圍觀的人越來越多，有人在擦眼淚。
+* tip 丟五十塊進琴盒。 || Drop fifty dollars in the case.
+  -> tip
+* sing 跟著哼。 || Hum along.
+  check: cha skill.performance 12 duet shy
+== tip
+他對你點頭，唱完最後一句。人群散開的時候，他叫住你：「這首歌叫〈鐘灣的女兒〉。」他說，「交匯潮汐之前，這裡的漁夫每次出海前都會唱。唱給海底的鐘聽，叫它繼續睡。」
+do: [{"money": -50}, {"stress": -4}, {"learn": "lore:bell_bay_song"}]
+end
+== duet
+你一開口，他就笑了，換了一個調配合你。你們唱完，圍觀的人鼓掌，琴盒裡多了好多零錢。他把一半分給你。「你嗓子不錯。」他說，「有沒有考慮來潮聲駐唱？克洛伊在缺和聲。」
+do: [{"money": 180}, {"practice": {"skill": "skill.performance", "xp": 20}}, {"stress": -6}, {"regard": {"npc": "npc.chloe_sterling", "deltas": {"familiarity": 3}}}]
+end
+== shy
+你一開口就破音了。旁邊的人轉頭看你。你假裝在咳嗽。手風琴手對你眨了一下眼睛，很仁慈地把音樂拉得更大聲，蓋過你。
+do: {"stress": 2}
+end
+
+@event story_event.rand.fish_granny_song
+trigger: hour
+pool: random
+weight: 2
+cooldown: 10
+when: {"all": [{"at": "location.port.fish_market"}, {"hours": [3, 10]}]}
+dialogue: dialogue.rand.fish_granny_song
+@dialogue dialogue.rand.fish_granny_song
+== stall
+海妖阿嬤一邊殺魚一邊唱歌。唱到一半，她停下來，用刀尖指著你：「你，過來。幫阿嬤搬這箱冰。」
+* help 搬。 || Lift it.
+  check: str 11 strong weak
+* chat 「阿嬤，妳唱的是什麼歌？」 || "Granny, what are you singing?"
+  -> song
+== strong
+你把冰箱搬到攤位後面，手凍得發紅。阿嬤點點頭，塞給你一整條鱸魚。「乖。」她說，「拿回去煮湯。叫你女朋友一起喝。」你還沒來得及說你沒有女朋友，她已經開始唱下一段了。
+do: [{"give": {"item": "item.sea_bass"}}, {"meet": "npc.fish_granny"}, {"regard": {"npc": "npc.fish_granny", "deltas": {"affection": 6}}}]
+end
+== weak
+你搬到一半，冰塊整箱倒在地上，滑得到處都是。阿嬤看了你一眼，搖搖頭，一隻手把箱子扶起來。「現在的年輕人，」她說，「吃太少。」她塞給你一條小魚，「吃多一點。」
+do: [{"give": {"item": "item.mullet"}}, {"meet": "npc.fish_granny"}]
+end
+== song
+「年輕時候的歌。」她說，「唱給海聽的。海聽得懂，人聽不懂。」她看著你，眼神突然變得很銳利，「你身上有鐘的味道，孩子。小心霧。」然後她又開始殺魚，好像什麼都沒說過。
+do: [{"meet": "npc.fish_granny"}, {"stress": 2}]
+end
+
+@event story_event.rand.lighthouse_flash
+trigger: hour
+pool: random
+weight: 1
+cooldown: 20
+when: {"all": [{"in_region": "region.old_port"}, {"hours": [20, 24]}]}
+dialogue: dialogue.rand.lighthouse_flash
+@dialogue dialogue.rand.lighthouse_flash
+== flash
+霧很濃。遠處，舊燈塔亮了——一下，兩下，三下。可是那座燈塔已經五十年沒有燈泡了。
+倉庫街上的人都停下來看。有人拿出手機在拍，拍到的畫面全是雜訊。
+燈光閃到第十三下，熄了。
+* go 往燈塔走。 || Walk towards the lighthouse.
+  -> go
+* stay 站在原地，等它再亮。 || Stay and wait for it to light again.
+  -> stay
+== go
+燈塔的門口，守塔的老人坐在台階上，抽著菸斗，看到你來，一點都不驚訝。「每次霧夠濃的時候，它就會亮。」他說，「給海底的東西看的。」他吐出一口煙，「十三下。最近越來越常了。」
+do: [{"meet": "npc.keeper_oriel"}, {"learn": "lore:lighthouse_thirteen"}, {"chronicle": {"text_key": "dialogue.rand.lighthouse_flash.go", "importance": 3}}]
+end
+== stay
+燈塔沒有再亮。霧慢慢散了。你看了一下手機，剛剛那十分鐘，時間顯示的是同一分鐘。
+do: {"stress": 3}
+end
+
+// ───────── 中央區 ─────────
+@event story_event.rand.protest
+trigger: hour
+pool: random
+weight: 2
+cooldown: 10
+when: {"all": [{"at": "location.central.plaza"}, {"hours": [10, 18]}]}
+dialogue: dialogue.rand.protest
+@dialogue dialogue.rand.protest
+== crowd
+市政廣場上有人在抗議，標語寫著：「構裝人偶也是人！」「廢除回收條款！」一個構裝人偶在台上演講，聲音透過擴音器有點失真：「我有記憶，我有偏好，我有不想忘記的人——」
+對面，另一群人舉著「機器就是機器」的牌子。警察站在中間，表情很無聊。
+* support 站到構裝人偶那一邊。 || Stand with the constructs.
+  do: [{"regard": {"npc": "npc.mira_kovac", "deltas": {"trust": 4, "affection": 3}}}, {"reputation": {"faction": "faction.authority", "delta": -1}}]
+  -> support
+* listen 站在旁邊聽。 || Stand aside and listen.
+  -> listen
+== support
+你在人群裡看到米拉。她舉著一塊手寫的牌子，上面寫著：「我喜歡珍珠奶茶。這是我自己決定的。」她看到你，光圈放大了。「妳來了。」她說，聲音很穩，「我記錄下來了。」
+do: {"stress": -3}
+end
+== listen
+台上的構裝人偶講完了，台下很安靜。然後有人開始鼓掌，一個，兩個，越來越多。你也鼓掌了。
+end
+
+@event story_event.rand.guild_board
+trigger: hour
+pool: random
+weight: 2
+cooldown: 8
+when: {"all": [{"at": "location.central.guild"}, {"hours": [9, 20]}]}
+dialogue: dialogue.rand.guild_board
+@dialogue dialogue.rand.guild_board
+== board
+冒險者公會的委託看板上，有一張很新的單子被釘在最中間：
+「懸賞：尋找失蹤者。過去三十天內，海霧市共有十一人在起霧時失蹤，其中九人已返家，但家屬表示『不太對勁』。委託人：匿名。報酬：面議。」
+矮人櫃台員看到你在看，敲了敲桌子：「學生？那張單子不適合你。」她頓了一下，「也不適合任何人。」
+* ask 「為什麼？」 || "Why?"
+  -> ask
+* take 撕下單子。 || Tear the notice down.
+  -> take
+== ask
+「因為接了那張單子的兩個銀牌獵人，昨天也沒回來。」希爾妲說。她把單子撕下來，鎖進抽屜裡。「保險買了嗎？沒有的話，回家。」
+do: [{"meet": "npc.guild_hilde"}, {"stress": 3}, {"learn": "lore:missing_eleven"}]
+end
+== take
+你伸手去撕，矮人櫃台員的手已經按在上面了。「沒有公會證，不能接單。」她看著你，眼神很銳利，「而且你不會想接這張的。」她把單子收走了。
+do: [{"meet": "npc.guild_hilde"}, {"learn": "lore:missing_eleven"}]
+end
+
+@event story_event.rand.city_hall_queue
+trigger: hour
+pool: random
+weight: 2
+cooldown: 12
+when: {"all": [{"at": "location.central.city_hall"}, {"hours": [9, 16]}]}
+dialogue: dialogue.rand.city_hall_queue
+@dialogue dialogue.rand.city_hall_queue
+== queue
+抽號碼牌的機器用精靈語說「請耐心等候」。你手上是 247 號，現在叫到 189 號。旁邊一個老奶奶在織毛衣，看起來已經織了一整件了。
+* wait 等。 || Wait.
+  -> wait
+* chat 跟老奶奶聊天。 || Chat with the old lady.
+  -> chat
+== wait
+兩個小時後，終於叫到你了。窗口的戶政員抬起頭：「你要辦什麼？」你忘了。
+do: [{"advance": 120}, {"stress": 4}]
+end
+== chat
+老奶奶織的是一件很小的毛衣。「給我孫子的，」她說，「他上個月在霧裡不見了一天，回來之後一直說冷。」她抬頭看你，眼睛很亮，「你說，夏天的時候，怎麼會冷呢？」
+do: [{"stress": 3}, {"learn": "lore:cold_returnees"}]
+end
+
+// ───────── 鏽齒巷 ─────────
+@event story_event.rand.rust_pickpocket
+trigger: hour
+pool: random
+weight: 3
+cooldown: 6
+when: {"in_region": "region.rust_tooth"}
+dialogue: dialogue.rand.rust_pickpocket
+@dialogue dialogue.rand.rust_pickpocket
+== bump
+一個小孩撞了你一下，說了聲「對不起」，跑走了。你摸了一下口袋——錢包還在。可是手機不見了。
+* chase 追！ || After him!
+  check: dex skill.tracking 12 caught_kid lost_kid
+* sigh 算了，那支手機本來就很舊。 || Let it go — the phone was old anyway.
+  -> sigh
+== caught_kid
+你在第三個轉角抓住了他。他很瘦，耳朵缺了一角，看起來大概十二歲。他把手機還給你，瞪著你：「要報警就報啊。」
+你沒報警。你給了他一百塊，叫他去吃飯。他愣了很久，把錢收進口袋，然後跑掉了。跑到一半，他回頭大喊：「我叫小皮！下坡的！」
+do: [{"money": -100}, {"meet": "npc.downhill_kid_pip"}, {"regard": {"npc": "npc.downhill_kid_pip", "deltas": {"trust": 8, "affection": 5}}}]
+end
+== lost_kid
+你追了兩條巷子就跟丟了。鏽齒巷的巷子像迷宮。你站在一個賣二手手機的攤位前面，看到你的手機正擺在架上，標價一千兩百。
+do: [{"money": -1200}, {"stress": 5}]
+end
+== sigh
+你嘆了一口氣。三天後，你的手機出現在宿舍信箱裡，附了一張紙條，字寫得很醜：「對不起。手機太舊了賣不掉。」
+end
+
+@event story_event.rand.fight_pit_offer
+trigger: hour
+pool: random
+weight: 2
+cooldown: 12
+when: {"all": [{"at": "location.rust.fight_pit"}, {"hours": [20, 24]}]}
+dialogue: dialogue.rand.fight_pit_offer
+@dialogue dialogue.rand.fight_pit_offer
+== bookie
+金牙的莊家把手搭在你肩膀上，笑得很親切。「新面孔。要不要賺點零用錢？今晚的第三場，對手是個菜鳥，你只要撐三回合，就有兩千塊。」
+* fight 「好。」 || "Fine."
+  check: str skill.unarmed_combat 13 pit_win pit_lose
+* bet 「我押注就好。」 || "I'll just bet."
+  check: wis skill.insight 12 bet_win bet_lose
+* leave 「沒興趣。」 || "Not interested."
+  -> leave
+== pit_win
+「菜鳥」是一個兩公尺高的半獸人。你撐了三回合，第四回合的時候，你一個肘擊打中他的下巴，他倒了。全場瘋了。莊家數錢給你的時候，笑容有點僵。
+do: [{"money": 2000}, {"reputation": {"faction": "faction.rust_tooth", "delta": 4}}, {"practice": {"skill": "skill.unarmed_combat", "xp": 25}}, {"need": {"need": "need.energy", "delta": -30}}]
+end
+== pit_lose
+「菜鳥」是一個兩公尺高的半獸人。你撐了一回合半。你醒來的時候躺在鏽齒診所的床上，卡門叼著煙看你：「你是白痴嗎？」
+do: [{"stress": 8}, {"need": {"need": "need.energy", "delta": -50}}, {"regard": {"npc": "npc.carmen_reyes", "deltas": {"familiarity": 5}}}]
+end
+== bet_win
+你看了兩個選手熱身的樣子，押了那個看起來比較瘦的。瘦的那個贏了。莊家看你的眼神變了。「你眼睛很利。」他說，數給你八百塊。
+do: [{"money": 800}, {"reputation": {"faction": "faction.rust_tooth", "delta": 2}}]
+end
+== bet_lose
+你押了五百塊。你押的那個在第一回合就倒了。莊家笑得很開心。
+do: {"money": -500}
+end
+== leave
+「可惜。」莊家說，「你有一張很適合輸錢的臉。」
+end
+
+@event story_event.rand.black_market_shard
+trigger: hour
+pool: random
+weight: 2
+cooldown: 10
+when: {"all": [{"at": "location.rust.alley"}, {"hours": [18, 24]}]}
+dialogue: dialogue.rand.black_market_shard
+@dialogue dialogue.rand.black_market_shard
+== stall
+一個攤販攔住你，打開一個小鐵盒。裡面是一顆發著淡紫色光的碎晶。「霧心裡挖出來的。」他小聲說，「管理局在收，我便宜賣你。八百。」
+* buy 買。 || Buy it.
+  -> buy
+* inspect 先看清楚。 || Look closer first.
+  check: int skill.investigation 13 fake real
+== buy
+你付了錢。碎晶摸起來是涼的。
+do: [{"money": -800}, {"give": {"item": "item.aether_shard"}}]
+end
+== fake
+你把碎晶拿到燈下看——裡面有氣泡，是玻璃加螢光漆。攤販看到你的表情，笑著把鐵盒收起來：「識貨。你是聖羅蘭的吧？」他壓低聲音，「真的在這裡。」他從另一個口袋拿出一顆，「這顆要兩千。」
+do: [{"practice": {"skill": "skill.investigation", "xp": 15}}, {"reputation": {"faction": "faction.rust_tooth", "delta": 1}}]
+end
+== real
+你看不出什麼問題，所以買了。回宿舍之後，它在黑暗裡亮了一整晚，亮得你睡不著。是真的。
+do: [{"money": -800}, {"give": {"item": "item.aether_shard"}}, {"stress": 2}]
+end
+
+// ───────── 星輝區 ─────────
+@event story_event.rand.relief_line
+trigger: hour
+pool: random
+weight: 2
+cooldown: 10
+when: {"all": [{"at": "location.starlight.relief"}, {"hours": [8, 14]}]}
+dialogue: dialogue.rand.relief_line
+@dialogue dialogue.rand.relief_line
+== line
+救濟站的隊伍裡，一個抱著嬰兒的女人排到了，見習神官遞給她一袋米。米袋破了，米灑了一地。女人蹲下去撿，撿著撿著就哭了。
+* help 蹲下來幫她撿。 || Crouch down and help her.
+  -> help
+* buy 去旁邊的超商，買一袋新的給她。 || Buy her a new bag from the shop next door.
+  -> buy
+== help
+你們一粒一粒地撿。見習神官也蹲下來，三個人撿了半個小時。女人一直說謝謝。神官看了你一眼，眼睛有點紅，「星輝之母保佑你。」她說，這一次說得很輕，很真。
+do: [{"regard": {"npc": "npc.lucia_montero", "deltas": {"affection": 4, "trust": 3}}}, {"reputation": {"faction": "faction.starlight", "delta": 2}}, {"stress": -3}]
+end
+== buy
+你買了一袋米，還有一罐奶粉。女人不肯收，你硬塞給她。見習神官看著你，張了張嘴，什麼都沒說，只是對你深深鞠了一躬。
+do: [{"money": -450}, {"regard": {"npc": "npc.lucia_montero", "deltas": {"affection": 6, "respect": 4}}}, {"reputation": {"faction": "faction.starlight", "delta": 3}}, {"reputation": {"faction": "faction.seamist", "delta": 2}}]
+end
+
+@event story_event.rand.downhill_kids
+trigger: hour
+pool: random
+weight: 2
+cooldown: 10
+when: {"all": [{"at": "location.starlight.downhill"}, {"hours": [8, 20]}]}
+dialogue: dialogue.rand.downhill_kids
+@dialogue dialogue.rand.downhill_kids
+== puddle
+下坡的巷子裡，一群小孩在積水裡跳，每踩一下，水裡就冒出一點以太的光。他們看到你，全部停下來，盯著你看。
+一個耳朵缺了一角的半獸人小孩走出來，雙手插口袋：「你是誰？來幹嘛？」
+* honest 「路過。這裡好漂亮。」 || "Passing by. It's beautiful here."
+  -> honest
+* candy 從口袋裡掏出糖果。 || Pull sweets from your pocket.
+  -> candy
+== honest
+他瞇起眼睛看你，好像在確認你是不是在說謊。「漂亮？」他說，「這裡是下坡耶。」然後他笑了，「你很奇怪。」他踩了一下積水，水花濺到你的鞋子上，閃著光。「你看，水會發光。別的地方沒有。」
+do: [{"meet": "npc.downhill_kid_pip"}, {"regard": {"npc": "npc.downhill_kid_pip", "deltas": {"affection": 4, "trust": 3}}}]
+end
+== candy
+小孩們一擁而上，糖果三秒就分完了。缺耳朵的那個沒有拿，他看著你，很認真地說：「大人給糖果，通常都有目的。」
+「我沒有目的。」
+他想了一下，拿了最後一顆。「……謝謝。」他說，「我叫小皮。」
+do: [{"meet": "npc.downhill_kid_pip"}, {"regard": {"npc": "npc.downhill_kid_pip", "deltas": {"affection": 3}}}]
+end
+
+@event story_event.rand.cathedral_organ
+trigger: hour
+pool: random
+weight: 2
+cooldown: 12
+when: {"all": [{"at": "location.starlight.cathedral"}, {"hours": [11, 14]}]}
+dialogue: dialogue.rand.cathedral_organ
+@dialogue dialogue.rand.cathedral_organ
+== organ
+正午，聖堂的管風琴響了。音樂很美，美得讓整座聖堂的人都安靜下來。你閉上眼睛聽——
+然後你聽到，在管風琴的最低音底下，還有另一個聲音。很遠、很深，像從地底傳上來的。一口鐘，在很慢很慢地晃。
+* listen 繼續聽，試著找出聲音的來源。 || Keep listening; try to place it.
+  check: wis skill.investigation 14 crypt nothing_more
+* leave 睜開眼睛，離開聖堂。 || Open your eyes and leave.
+  -> leave
+== crypt
+你順著聲音走，走到聖堂側邊一扇上鎖的鐵門前。門後面是往下的樓梯。聲音就是從下面傳上來的。門上掛著一塊牌子：「地窖・非請勿入」。牌子的角落刻著一個很小的圖案：一口沒有鐘舌的鐘。
+do: [{"learn": "lore:cathedral_crypt"}, {"chronicle": {"text_key": "dialogue.rand.cathedral_organ.crypt", "importance": 3}}]
+end
+== nothing_more
+管風琴停了。那個聲音也停了。你不確定剛剛是不是聽錯了。
+end
+== leave
+你走出聖堂，陽光很刺眼。身後，管風琴還在響。
+end
+
+// ───────── 湖畔與林帶 ─────────
+@event story_event.rand.lake_mist_figure
+trigger: hour
+pool: random
+weight: 2
+cooldown: 12
+when: {"all": [{"in_region": "region.mirror_lake"}, {"hours": [5, 8]}]}
+dialogue: dialogue.rand.lake_mist_figure
+@dialogue dialogue.rand.lake_mist_figure
+== mist
+清晨的湖面上浮著一層薄霧。霧的中間，有一個人影站在水面上——不是在船上，是站在水面上。
+人影轉過來，好像在看你。然後它慢慢沉下去，像走下一道看不見的樓梯。
+* call 大喊：「喂！」 || Shout: "Hey!"
+  -> call
+* quiet 不出聲，記住位置。 || Stay quiet; remember the spot.
+  -> quiet
+== call
+你的聲音在湖面上迴盪。霧散了，湖面上什麼都沒有。不遠處，農場的方向傳來皮卡發動的聲音，一個尖耳朵的女人跳下車，往湖邊跑過來：「你剛剛也看到了嗎？」
+do: [{"regard": {"npc": "npc.phoebe_green", "deltas": {"trust": 5, "familiarity": 5}}}, {"stress": 3}]
+end
+== quiet
+你記住了位置：湖心小島的東邊，大概一百公尺。霧散了以後，那裡的水面有一圈很淡很淡的漣漪，一直沒有停。
+do: [{"learn": "lore:lake_figure"}, {"discover": "location.lake.island"}]
+end
+
+@event story_event.rand.honey_thief
+trigger: hour
+pool: random
+weight: 2
+cooldown: 10
+when: {"all": [{"at": "location.lake.farm"}, {"hours": [6, 18]}]}
+dialogue: dialogue.rand.honey_thief
+@dialogue dialogue.rand.honey_thief
+== hive
+蜂箱那邊傳來一陣騷動。一隻圓滾滾的、長著翅膀的小熊正把整個頭塞進蜂箱裡，蜜蜂氣瘋了，可是叮不穿牠的毛。
+「又是你——！」菲比從田裡衝過來，揮著草帽，「那是我的蜂蜜——！」
+* shoo 幫她趕。 || Help shoo it off.
+  check: wis skill.animal_care 11 shoo_ok shoo_bad
+* laugh 笑到停不下來。 || Laugh until you can't stop.
+  -> laugh
+== shoo_ok
+你學著奇獸系的方法，蹲低、慢慢靠近、發出低低的聲音。小熊把頭從蜂箱裡拔出來，滿臉蜂蜜，看了你一眼，然後很委屈地飛走了。
+菲比喘著氣，看看你，又看看蜂箱。「你、你怎麼辦到的？」她用力拍你的背，「你太厲害了！來，蜂蜜分你一罐！」
+do: [{"give": {"item": "item.honey_jar"}}, {"regard": {"npc": "npc.phoebe_green", "deltas": {"affection": 5, "respect": 4}}}, {"practice": {"skill": "skill.animal_care", "xp": 15}}]
+end
+== shoo_bad
+你一靠近，小熊就轉過來，對你打了一個充滿蜂蜜的噴嚏。蜜蜂轉移了目標。你被叮了三下。菲比一邊幫你拔刺，一邊笑到流眼淚。
+do: [{"stress": 3}, {"regard": {"npc": "npc.phoebe_green", "deltas": {"affection": 3}}}]
+end
+== laugh
+菲比本來在生氣，看到你笑成那樣，自己也忍不住笑了。最後你們兩個坐在田埂上，看著小熊吃完一整格蜂巢，打了一個嗝，飛走了。
+「算了，」菲比說，「牠也很努力在生活。」
+do: [{"stress": -5}, {"regard": {"npc": "npc.phoebe_green", "deltas": {"affection": 4}}}]
+end
+
+@event story_event.rand.mist_lost
+trigger: hour
+pool: random
+weight: 2
+cooldown: 10
+when: {"in_region": "region.mist_belt"}
+dialogue: dialogue.rand.mist_lost
+@dialogue dialogue.rand.mist_lost
+== fog
+霧一下子變濃了。你轉了一圈，來時的路不見了。指南針在轉圈，手機沒有訊號。樹林裡有聲音——像有人在很遠的地方叫你的名字。
+* navigate 冷靜下來，看樹上的苔蘚判斷方向。 || Stay calm; read the moss on the trees.
+  check: wis skill.navigation 13 found lost_more
+* follow 循著叫你名字的聲音走。 || Follow the voice calling your name.
+  -> voice
+== found
+苔蘚長在北邊。巡林站在南邊。你往南走了二十分鐘，霧慢慢變淡，巡林站的木屋出現在前面。門口的老巡林員看到你，鬆了一口氣：「運氣不錯。剛剛那陣霧，帶走了兩隻鹿。」
+do: [{"practice": {"skill": "skill.navigation", "xp": 20}}, {"meet": "npc.ranger_tobin"}]
+end
+== lost_more
+你走了很久，越走越深。霧裡的樹長得不像樹。等你終於走出來，已經是三個小時以後了，你在禁區鐵網的另一邊。
+do: [{"advance": 180}, {"stress": 8}, {"need": {"need": "need.energy", "delta": -25}}]
+end
+== voice
+聲音越來越近。它在叫你的名字，用你媽的聲音，用你最好的朋友的聲音，用一個你不認識、卻覺得很熟悉的聲音。
+一隻手抓住你的手腕，很燙。「別過去。」是蘇菲亞，雪豹的耳朵壓得很低。「那不是人。那是霧在學。」她把你拉回去，一路沒有放開。
+do: [{"stress": 6}, {"regard": {"npc": "npc.sofia_crawford", "deltas": {"trust": 5, "affection": 3}}}]
+end
+
+@event story_event.rand.wolf_tracks
+trigger: hour
+pool: random
+weight: 2
+cooldown: 12
+when: {"all": [{"at": "location.mist.oak_camp"}, {"hours": [16, 24]}]}
+dialogue: dialogue.rand.wolf_tracks
+@dialogue dialogue.rand.wolf_tracks
+== tracks
+營地的泥地上，有一串很新的腳印。狼的腳印，可是只有前腳，沒有後腳——好像那東西是用兩條腿走路的。腳印一路延伸進霧裡。
+* follow 跟上去。 || Follow them.
+  -> fight
+* report 回巡林站報告。 || Report to the ranger station.
+  -> report
+== fight
+你跟著腳印走進霧裡。走了五分鐘，腳印消失了。你停下來，聽到身後有呼吸聲。
+do: {"combat": "encounter.mist_wolves"}
+end
+== report
+老巡林員聽完，臉色變了。他拿出一本很舊的記錄本，翻到某一頁，指給你看：「五十三年前，」他說，「也有人看到這種腳印。那一年，鐘響了十三下。」
+do: [{"meet": "npc.ranger_tobin"}, {"learn": "lore:two_legged_wolves"}, {"reputation": {"faction": "faction.authority", "delta": 1}}]
+end
+
+// ───────── 錢與生活壓力 ─────────
+@event story_event.rand.broke
+trigger: hour
+pool: random
+weight: 3
+cooldown: 24
+when: {"all": [{"money_lte": 300}, {"hours": [9, 21]}]}
+dialogue: dialogue.rand.broke
+@dialogue dialogue.rand.broke
+== wallet
+你打開錢包，裡面剩三張皺巴巴的鈔票和一張過期的優惠券。手機跳出通知：「您的學貸本月應繳金額……」你把通知滑掉了。
+* call 打電話回家。 || Call home.
+  -> home
+* noodles 去超商買最便宜的泡麵，撐到發薪日。 || Buy the cheapest noodles and hold out till payday.
+  -> noodles
+== home
+媽媽接了電話，聲音很開心。你本來想開口要錢，可是聽到她在講家裡的狗又胖了、隔壁的阿姨又在吵架，你突然說不出口。最後你只說：「沒事啦，打來問妳好不好。」
+掛掉電話之後，你收到一筆轉帳：一千塊。附註：「多吃點。媽。」
+do: [{"money": 1000}, {"stress": -4}]
+end
+== noodles
+你買了五包泡麵。超商的構裝人偶店員結帳的時候，默默多塞了一個過期十分鐘的御飯糰。「還是很好吃的。」他說。
+do: [{"money": -225}, {"give": {"item": "item.instant_noodles"}}, {"give": {"item": "item.rice_ball"}}, {"stress": 3}]
+end
+
+@event story_event.rand.stress_spiral
+trigger: hour
+pool: random
+weight: 3
+cooldown: 24
+when: {"all": [{"stress": {"gte": 70}}, {"hours": [21, 24]}]}
+dialogue: dialogue.rand.stress_spiral
+@dialogue dialogue.rand.stress_spiral
+== night
+已經很晚了，你還醒著。腦子裡一直在跑同樣的東西：考試、錢、那天的霧、阿杰的影子、還沒回的訊息。你的心跳很快，快到你覺得自己可能生病了。
+* walk 出去走走。 || Go out for a walk.
+  -> walk
+* text 打開霧聊，傳訊息給某個人。 || Open Mistchat and message someone.
+  -> text
+* bury 戴上耳機，把音樂開到最大。 || Headphones on, volume all the way up.
+  -> bury
+== walk
+你下樓，走到湖濱步道。風很冷。你走了很久，走到心跳慢下來。回來的時候，宿舍的交誼廳還亮著燈，朵朵在裡面煮泡麵。「睡不著？」她說，「我也是。要不要吃？」
+do: [{"stress": -10}, {"need": {"need": "need.social", "delta": 15}}, {"regard": {"npc": "npc.duoduo_bramble", "deltas": {"affection": 4}}}]
+end
+== text
+你傳了一句：「睡了嗎？」
+三秒後，對話框出現了「輸入中……」。然後是：「還沒。怎麼了？」
+你們聊到凌晨三點。你不記得聊了什麼，只記得最後一句是：「明天一起吃早餐。」
+do: [{"stress": -12}, {"need": {"need": "need.social", "delta": 25}}]
+end
+== bury
+音樂很大聲，大到你聽不見自己在想什麼。這樣也好。你戴著耳機睡著了，醒來的時候耳朵很痛。
+do: [{"stress": -4}, {"need": {"need": "need.sleep", "delta": 20}}]
+end
+
+@event story_event.rand.rain_shelter
+trigger: hour
+pool: random
+weight: 3
+cooldown: 6
+when: {"all": [{"any": [{"in_region": "region.uni_district"}, {"in_region": "region.campus"}, {"in_region": "region.central"}]}, {"hours": [8, 22]}]}
+dialogue: dialogue.rand.rain_shelter
+@dialogue dialogue.rand.rain_shelter
+== rain
+雨說下就下。你衝進最近的騎樓，裡面已經擠滿了人。你旁邊站著一個陌生人，正在看手機上的天氣預報，表情很絕望：「說好降雨機率百分之十的。」
+* share 「我有傘，一起撐？」 || "I've got an umbrella — share?"
+  -> share
+* wait 一起等雨停。 || Wait for the rain to stop together.
+  -> wait
+== share
+陌生人愣了一下，然後笑了。你們撐著一把小小的傘，兩個人的肩膀都濕了一半。走到路口，對方說了謝謝，往另一個方向走了。
+晚上，海霧論壇上多了一篇文：「今天有個人借我撐傘，我沒問名字，好後悔。」底下有人留言：「海霧市還是有好人的。」
+do: [{"stress": -4}, {"reputation": {"faction": "faction.seamist", "delta": 1}}]
+end
+== wait
+你們等了半個小時。雨停了。陌生人說：「降雨機率百分之十，你知道那代表什麼嗎？代表十次裡面有一次。」他嘆氣，「我每次都是那一次。」
+end

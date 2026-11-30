@@ -33,7 +33,7 @@ export function AcademyScreen(props: { onBack: () => void }) {
     const [a, b, c, d, e, locs, sheet] = await Promise.all([
       kernel.api.query<Term>('academy.term'), kernel.api.query<Course[]>('academy.courses'), kernel.api.query<Transcript>('academy.transcript'),
       kernel.api.query<Club[]>('academy.clubs'), kernel.api.query<Project[]>('academy.projects'),
-      Promise.all([kernel.api.query<{ nodes: { id: string; name_key: string }[] }>('world.map', { region: 'region.aetherion' }), kernel.api.query<{ nodes: { id: string; name_key: string }[] }>('world.map', { region: 'region.lowmere' })]),
+      kernel.api.query<{ id: string }[]>('world.regions').then((rs) => Promise.all(rs.map((r) => kernel.api.query<{ nodes: { id: string; name_key: string }[] }>('world.map', { region: r.id })))),
       kernel.api.query<{ skills: { id: string; name_key: string }[] } | null>('character.sheet'),
     ]);
     setTerm(a); setCourses(b); setRec(c); setClubs(d); setProjects(e);

@@ -1,0 +1,53 @@
+{
+  "type": "department",
+  "definitions": [
+    {
+      "id": "department.evocation",
+      "name_key": "department.evocation.name",
+      "description_key": "department.evocation.desc",
+      "location": "location.campus.forge"
+    },
+    {
+      "id": "department.soul",
+      "name_key": "department.soul.name",
+      "description_key": "department.soul.desc",
+      "location": "location.campus.soul_forensics"
+    },
+    {
+      "id": "department.alchemy",
+      "name_key": "department.alchemy.name",
+      "description_key": "department.alchemy.desc",
+      "location": "location.campus.alchemy_hall"
+    },
+    {
+      "id": "department.illusion",
+      "name_key": "department.illusion.name",
+      "description_key": "department.illusion.desc",
+      "location": "location.campus.lecture_hall"
+    },
+    {
+      "id": "department.divination",
+      "name_key": "department.divination.name",
+      "description_key": "department.divination.desc",
+      "location": "location.campus.observatory"
+    },
+    {
+      "id": "department.artifice",
+      "name_key": "department.artifice.name",
+      "description_key": "department.artifice.desc",
+      "location": "location.campus.forge"
+    },
+    {
+      "id": "department.beasts",
+      "name_key": "department.beasts.name",
+      "description_key": "department.beasts.desc",
+      "location": "location.campus.beast_park"
+    },
+    {
+      "id": "department.general",
+      "name_key": "department.general.name",
+      "description_key": "department.general.desc",
+      "location": "location.campus.lecture_hall"
+    }
+  ]
+}

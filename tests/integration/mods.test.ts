@@ -141,7 +141,7 @@ describe('saves and mods (Part 21.7): turning a mod off never deletes what it ma
     expect((await e.mods()).pendingRestart).toBe(true);
     e = await engine(storage); // restart
     expect((await e.mods()).pendingRestart).toBe(false);
-    await e.newGame({ seed: 'mods', presetId: 'world_preset.aetherion_first_term', rules: {}, character: HERO });
+    await e.newGame({ seed: 'mods', presetId: 'world_preset.seamist_first_term', rules: {}, character: HERO });
     const ok = async (type: string, payload: unknown) => { const r = await e.dispatch(type, payload, { actor: 'system', source: 'system' }); if (!r.ok) throw new Error(`${type}: ${r.error.message}`); return r; };
     // Make the mod's things part of the world: its quest, its item, its person, its place.
     await ok('story.apply', { effects: [{ start_quest: 'quest.lakeside_tales.supper' }, { give: { item: 'item.lakeside_tales.carved_float', quantity: 2 } }, { meet: 'npc.lakeside_tales.wynn' }, { regard: { npc: 'npc.lakeside_tales.wynn', deltas: { affection: 20 } } }] });
@@ -177,7 +177,7 @@ describe('saves and mods (Part 21.7): turning a mod off never deletes what it ma
     let e = await engine(storage);
     await e.installMod(example());
     e = await engine(storage);
-    await e.newGame({ seed: 'wynn', presetId: 'world_preset.aetherion_first_term', rules: {}, character: HERO });
+    await e.newGame({ seed: 'wynn', presetId: 'world_preset.seamist_first_term', rules: {}, character: HERO });
     const sys = (type: string, payload: unknown) => e.dispatch(type, payload, { actor: 'system', source: 'system' });
     await sys('world.place', { entity: 'player', location: 'location.lowmere.boatyard' });
     await sys('world.place', { entity: 'npc.lakeside_tales.wynn', location: 'location.lowmere.boatyard' });

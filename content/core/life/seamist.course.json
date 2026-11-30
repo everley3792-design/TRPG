@@ -1,0 +1,407 @@
+{
+  "type": "course",
+  "definitions": [
+    {
+      "id": "course.confluence_history",
+      "department": "department.general",
+      "name_key": "course.confluence_history.name",
+      "description_key": "course.confluence_history.desc",
+      "instructor_key": "course.confluence_history.instructor",
+      "skill": "skill.history",
+      "location": "location.campus.lecture_hall",
+      "sessions": [
+        {
+          "weekday": "weekday.mon",
+          "from": 9,
+          "to": 11
+        }
+      ],
+      "credits": 2,
+      "xp_per_session": 14,
+      "exam": {
+        "attribute": "int",
+        "dc": 12,
+        "label_key": "course.confluence_history.exam"
+      }
+    },
+    {
+      "id": "course.aether_basics",
+      "department": "department.general",
+      "name_key": "course.aether_basics.name",
+      "description_key": "course.aether_basics.desc",
+      "instructor_key": "course.aether_basics.instructor",
+      "skill": "skill.arcane_theory",
+      "location": "location.campus.lecture_hall",
+      "sessions": [
+        {
+          "weekday": "weekday.tue",
+          "from": 9,
+          "to": 11
+        },
+        {
+          "weekday": "weekday.thu",
+          "from": 9,
+          "to": 11
+        }
+      ],
+      "credits": 2,
+      "xp_per_session": 14,
+      "exam": {
+        "attribute": "int",
+        "dc": 13,
+        "label_key": "course.aether_basics.exam"
+      }
+    },
+    {
+      "id": "course.uni_writing",
+      "department": "department.general",
+      "name_key": "course.uni_writing.name",
+      "description_key": "course.uni_writing.desc",
+      "instructor_key": "course.uni_writing.instructor",
+      "skill": "skill.linguistics",
+      "location": "location.campus.library",
+      "sessions": [
+        {
+          "weekday": "weekday.fri",
+          "from": 13,
+          "to": 15
+        }
+      ],
+      "credits": 2,
+      "xp_per_session": 14,
+      "exam": {
+        "attribute": "int",
+        "dc": 11,
+        "label_key": "course.uni_writing.exam"
+      }
+    },
+    {
+      "id": "course.evocation_intro",
+      "department": "department.evocation",
+      "name_key": "course.evocation_intro.name",
+      "description_key": "course.evocation_intro.desc",
+      "instructor_key": "course.evocation_intro.instructor",
+      "skill": "skill.elemental_magic",
+      "location": "location.campus.forge",
+      "sessions": [
+        {
+          "weekday": "weekday.mon",
+          "from": 13,
+          "to": 15
+        },
+        {
+          "weekday": "weekday.wed",
+          "from": 13,
+          "to": 15
+        }
+      ],
+      "credits": 3,
+      "xp_per_session": 14,
+      "exam": {
+        "attribute": "int",
+        "dc": 13,
+        "label_key": "course.evocation_intro.exam"
+      }
+    },
+    {
+      "id": "course.soul_intro",
+      "department": "department.soul",
+      "name_key": "course.soul_intro.name",
+      "description_key": "course.soul_intro.desc",
+      "instructor_key": "course.soul_intro.instructor",
+      "skill": "skill.necromancy",
+      "location": "location.campus.soul_forensics",
+      "sessions": [
+        {
+          "weekday": "weekday.tue",
+          "from": 13,
+          "to": 15
+        },
+        {
+          "weekday": "weekday.thu",
+          "from": 13,
+          "to": 15
+        }
+      ],
+      "credits": 3,
+      "xp_per_session": 14,
+      "exam": {
+        "attribute": "wis",
+        "dc": 13,
+        "label_key": "course.soul_intro.exam"
+      }
+    },
+    {
+      "id": "course.alchemy_intro",
+      "department": "department.alchemy",
+      "name_key": "course.alchemy_intro.name",
+      "description_key": "course.alchemy_intro.desc",
+      "instructor_key": "course.alchemy_intro.instructor",
+      "skill": "skill.alchemy",
+      "location": "location.campus.alchemy_hall",
+      "sessions": [
+        {
+          "weekday": "weekday.mon",
+          "from": 9,
+          "to": 11
+        },
+        {
+          "weekday": "weekday.wed",
+          "from": 9,
+          "to": 11
+        }
+      ],
+      "credits": 3,
+      "xp_per_session": 14,
+      "exam": {
+        "attribute": "int",
+        "dc": 12,
+        "label_key": "course.alchemy_intro.exam"
+      }
+    },
+    {
+      "id": "course.pharmacology",
+      "department": "department.alchemy",
+      "name_key": "course.pharmacology.name",
+      "description_key": "course.pharmacology.desc",
+      "instructor_key": "course.pharmacology.instructor",
+      "skill": "skill.healing",
+      "location": "location.campus.alchemy_hall",
+      "sessions": [
+        {
+          "weekday": "weekday.fri",
+          "from": 9,
+          "to": 12
+        }
+      ],
+      "credits": 2,
+      "xp_per_session": 14,
+      "exam": {
+        "attribute": "wis",
+        "dc": 13,
+        "label_key": "course.pharmacology.exam"
+      },
+      "requires": {
+        "skill": "skill.alchemy",
+        "level": 0
+      }
+    },
+    {
+      "id": "course.illusion_intro",
+      "department": "department.illusion",
+      "name_key": "course.illusion_intro.name",
+      "description_key": "course.illusion_intro.desc",
+      "instructor_key": "course.illusion_intro.instructor",
+      "skill": "skill.illusion",
+      "location": "location.campus.lecture_hall",
+      "sessions": [
+        {
+          "weekday": "weekday.mon",
+          "from": 15,
+          "to": 17
+        },
+        {
+          "weekday": "weekday.wed",
+          "from": 15,
+          "to": 17
+        }
+      ],
+      "credits": 3,
+      "xp_per_session": 14,
+      "exam": {
+        "attribute": "cha",
+        "dc": 13,
+        "label_key": "course.illusion_intro.exam"
+      }
+    },
+    {
+      "id": "course.enchantment_ethics",
+      "department": "department.illusion",
+      "name_key": "course.enchantment_ethics.name",
+      "description_key": "course.enchantment_ethics.desc",
+      "instructor_key": "course.enchantment_ethics.instructor",
+      "skill": "skill.enchantment",
+      "location": "location.campus.lecture_hall",
+      "sessions": [
+        {
+          "weekday": "weekday.fri",
+          "from": 9,
+          "to": 11
+        }
+      ],
+      "credits": 2,
+      "xp_per_session": 14,
+      "exam": {
+        "attribute": "wis",
+        "dc": 12,
+        "label_key": "course.enchantment_ethics.exam"
+      }
+    },
+    {
+      "id": "course.divination_intro",
+      "department": "department.divination",
+      "name_key": "course.divination_intro.name",
+      "description_key": "course.divination_intro.desc",
+      "instructor_key": "course.divination_intro.instructor",
+      "skill": "skill.investigation",
+      "location": "location.campus.observatory",
+      "sessions": [
+        {
+          "weekday": "weekday.tue",
+          "from": 15,
+          "to": 17
+        },
+        {
+          "weekday": "weekday.thu",
+          "from": 15,
+          "to": 17
+        }
+      ],
+      "credits": 3,
+      "xp_per_session": 14,
+      "exam": {
+        "attribute": "wis",
+        "dc": 13,
+        "label_key": "course.divination_intro.exam"
+      }
+    },
+    {
+      "id": "course.artifice_intro",
+      "department": "department.artifice",
+      "name_key": "course.artifice_intro.name",
+      "description_key": "course.artifice_intro.desc",
+      "instructor_key": "course.artifice_intro.instructor",
+      "skill": "skill.crafting",
+      "location": "location.campus.forge",
+      "sessions": [
+        {
+          "weekday": "weekday.tue",
+          "from": 9,
+          "to": 11
+        },
+        {
+          "weekday": "weekday.thu",
+          "from": 9,
+          "to": 11
+        }
+      ],
+      "credits": 3,
+      "xp_per_session": 14,
+      "exam": {
+        "attribute": "int",
+        "dc": 13,
+        "label_key": "course.artifice_intro.exam"
+      }
+    },
+    {
+      "id": "course.rune_circuits",
+      "department": "department.artifice",
+      "name_key": "course.rune_circuits.name",
+      "description_key": "course.rune_circuits.desc",
+      "instructor_key": "course.rune_circuits.instructor",
+      "skill": "skill.rune_magic",
+      "location": "location.campus.forge",
+      "sessions": [
+        {
+          "weekday": "weekday.wed",
+          "from": 15,
+          "to": 17
+        }
+      ],
+      "credits": 2,
+      "xp_per_session": 14,
+      "exam": {
+        "attribute": "int",
+        "dc": 14,
+        "label_key": "course.rune_circuits.exam"
+      },
+      "requires": {
+        "skill": "skill.crafting",
+        "level": 0
+      }
+    },
+    {
+      "id": "course.beasts_intro",
+      "department": "department.beasts",
+      "name_key": "course.beasts_intro.name",
+      "description_key": "course.beasts_intro.desc",
+      "instructor_key": "course.beasts_intro.instructor",
+      "skill": "skill.animal_care",
+      "location": "location.campus.beast_park",
+      "sessions": [
+        {
+          "weekday": "weekday.mon",
+          "from": 9,
+          "to": 11
+        },
+        {
+          "weekday": "weekday.fri",
+          "from": 13,
+          "to": 15
+        }
+      ],
+      "credits": 3,
+      "xp_per_session": 14,
+      "exam": {
+        "attribute": "wis",
+        "dc": 12,
+        "label_key": "course.beasts_intro.exam"
+      }
+    },
+    {
+      "id": "course.summoning",
+      "department": "department.beasts",
+      "name_key": "course.summoning.name",
+      "description_key": "course.summoning.desc",
+      "instructor_key": "course.summoning.instructor",
+      "skill": "skill.summoning",
+      "location": "location.campus.beast_park",
+      "sessions": [
+        {
+          "weekday": "weekday.thu",
+          "from": 15,
+          "to": 18
+        }
+      ],
+      "credits": 2,
+      "xp_per_session": 14,
+      "exam": {
+        "attribute": "cha",
+        "dc": 14,
+        "label_key": "course.summoning.exam"
+      },
+      "requires": {
+        "skill": "skill.animal_care",
+        "level": 0
+      }
+    },
+    {
+      "id": "course.combat_practicum",
+      "department": "department.evocation",
+      "name_key": "course.combat_practicum.name",
+      "description_key": "course.combat_practicum.desc",
+      "instructor_key": "course.combat_practicum.instructor",
+      "skill": "skill.swordsmanship",
+      "location": "location.campus.duel_arena",
+      "sessions": [
+        {
+          "weekday": "weekday.wed",
+          "from": 18,
+          "to": 20
+        },
+        {
+          "weekday": "weekday.sat",
+          "from": 10,
+          "to": 12
+        }
+      ],
+      "credits": 2,
+      "xp_per_session": 14,
+      "exam": {
+        "attribute": "dex",
+        "dc": 12,
+        "label_key": "course.combat_practicum.exam"
+      }
+    }
+  ]
+}

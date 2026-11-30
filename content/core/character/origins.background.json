@@ -1,0 +1,193 @@
+{
+  "type": "background",
+  "definitions": [
+    {
+      "id": "background.fallen_noble",
+      "name_key": "background.fallen_noble.name",
+      "description_key": "background.fallen_noble.desc",
+      "skills": [
+        "skill.history",
+        "skill.persuasion"
+      ],
+      "starting_money": 6000,
+      "starting_items": [
+        {
+          "item": "item.folklore_book",
+          "quantity": 1
+        },
+        {
+          "item": "item.water_bottle",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "background.heretic_scholar",
+      "name_key": "background.heretic_scholar.name",
+      "description_key": "background.heretic_scholar.desc",
+      "skills": [
+        "skill.research",
+        "skill.ancient_civilizations"
+      ],
+      "starting_money": 4000,
+      "starting_items": [
+        {
+          "item": "item.folklore_book",
+          "quantity": 1
+        },
+        {
+          "item": "item.black_coffee",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "background.street_orphan",
+      "name_key": "background.street_orphan.name",
+      "description_key": "background.street_orphan.desc",
+      "skills": [
+        "skill.stealth",
+        "skill.insight"
+      ],
+      "starting_money": 1500,
+      "starting_items": [
+        {
+          "item": "item.pocket_knife",
+          "quantity": 1
+        },
+        {
+          "item": "item.rice_ball",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "background.cult_runaway",
+      "name_key": "background.cult_runaway.name",
+      "description_key": "background.cult_runaway.desc",
+      "skills": [
+        "skill.deception",
+        "skill.survival"
+      ],
+      "starting_money": 2500,
+      "starting_items": [
+        {
+          "item": "item.bandage",
+          "quantity": 1
+        },
+        {
+          "item": "item.water_bottle",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "background.herbalist_family",
+      "name_key": "background.herbalist_family.name",
+      "description_key": "background.herbalist_family.desc",
+      "skills": [
+        "skill.alchemy",
+        "skill.farming"
+      ],
+      "starting_money": 5000,
+      "starting_items": [
+        {
+          "item": "item.herbal_salve",
+          "quantity": 2
+        },
+        {
+          "item": "item.herb_tea",
+          "quantity": 2
+        },
+        {
+          "item": "item.trowel",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "background.bounty_hunter",
+      "name_key": "background.bounty_hunter.name",
+      "description_key": "background.bounty_hunter.desc",
+      "skills": [
+        "skill.tracking",
+        "skill.swordsmanship"
+      ],
+      "starting_money": 7000,
+      "starting_items": [
+        {
+          "item": "item.pocket_knife",
+          "quantity": 1
+        },
+        {
+          "item": "item.padded_hoodie",
+          "quantity": 1
+        },
+        {
+          "item": "item.bandage",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "background.temple_castoff",
+      "name_key": "background.temple_castoff.name",
+      "description_key": "background.temple_castoff.desc",
+      "skills": [
+        "skill.healing",
+        "skill.insight"
+      ],
+      "starting_money": 3000,
+      "starting_items": [
+        {
+          "item": "item.beeswax_candle",
+          "quantity": 1
+        },
+        {
+          "item": "item.bandage",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "background.courier",
+      "name_key": "background.courier.name",
+      "description_key": "background.courier.desc",
+      "skills": [
+        "skill.navigation",
+        "skill.repair"
+      ],
+      "starting_money": 4500,
+      "starting_items": [
+        {
+          "item": "item.rain_coat",
+          "quantity": 1
+        },
+        {
+          "item": "item.energy_drink",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "background.net_diviner",
+      "name_key": "background.net_diviner.name",
+      "description_key": "background.net_diviner.desc",
+      "skills": [
+        "skill.performance",
+        "skill.deception"
+      ],
+      "starting_money": 6500,
+      "starting_items": [
+        {
+          "item": "item.cute_charm",
+          "quantity": 2
+        },
+        {
+          "item": "item.oat_latte",
+          "quantity": 1
+        }
+      ]
+    }
+  ]
+}

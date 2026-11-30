@@ -1,0 +1,346 @@
+{
+  "type": "social_tie",
+  "definitions": [
+    {
+      "id": "tie.charlotte_lin.simon_clay",
+      "a": "npc.charlotte_lin",
+      "b": "npc.simon_clay",
+      "type": "colleague",
+      "values": {
+        "respect": 30,
+        "familiarity": 50,
+        "affection": 5
+      }
+    },
+    {
+      "id": "tie.charlotte_lin.chloe_sterling",
+      "a": "npc.charlotte_lin",
+      "b": "npc.chloe_sterling",
+      "type": "rival",
+      "values": {
+        "familiarity": 30,
+        "trust": -20,
+        "affection": -5
+      }
+    },
+    {
+      "id": "tie.margaret_chen.prof_chen",
+      "a": "npc.margaret_chen",
+      "b": "npc.prof_chen",
+      "type": "family",
+      "values": {
+        "familiarity": 80,
+        "trust": -10,
+        "affection": 20,
+        "respect": 30
+      }
+    },
+    {
+      "id": "tie.margaret_chen.nora_baker",
+      "a": "npc.margaret_chen",
+      "b": "npc.nora_baker",
+      "type": "rival",
+      "values": {
+        "familiarity": 45,
+        "affection": 15,
+        "trust": 10
+      }
+    },
+    {
+      "id": "tie.kyra_vance.roderick_flint",
+      "a": "npc.kyra_vance",
+      "b": "npc.roderick_flint",
+      "type": "rival",
+      "values": {
+        "familiarity": 50,
+        "respect": 20,
+        "affection": -10
+      }
+    },
+    {
+      "id": "tie.kyra_vance.sofia_crawford",
+      "a": "npc.kyra_vance",
+      "b": "npc.sofia_crawford",
+      "type": "friend",
+      "values": {
+        "familiarity": 30,
+        "affection": 15,
+        "trust": 5
+      }
+    },
+    {
+      "id": "tie.kyra_vance.prof_duncan",
+      "a": "npc.kyra_vance",
+      "b": "npc.prof_duncan",
+      "type": "mentor",
+      "values": {
+        "familiarity": 50,
+        "respect": 40,
+        "affection": 20
+      }
+    },
+    {
+      "id": "tie.agnes_moreau.elena_valentine",
+      "a": "npc.agnes_moreau",
+      "b": "npc.elena_valentine",
+      "type": "colleague",
+      "values": {
+        "familiarity": 45,
+        "trust": 5,
+        "respect": 25
+      }
+    },
+    {
+      "id": "tie.sofia_crawford.ranger_tobin",
+      "a": "npc.sofia_crawford",
+      "b": "npc.ranger_tobin",
+      "type": "mentor",
+      "values": {
+        "familiarity": 70,
+        "respect": 50,
+        "affection": 40,
+        "trust": 50
+      }
+    },
+    {
+      "id": "tie.sofia_crawford.prof_emba",
+      "a": "npc.sofia_crawford",
+      "b": "npc.prof_emba",
+      "type": "colleague",
+      "values": {
+        "familiarity": 60,
+        "respect": 40,
+        "affection": 25
+      }
+    },
+    {
+      "id": "tie.serena_vesper.evelyn_hart",
+      "a": "npc.serena_vesper",
+      "b": "npc.evelyn_hart",
+      "type": "mentor",
+      "values": {
+        "familiarity": 60,
+        "affection": 20,
+        "trust": -10,
+        "attraction": 15
+      }
+    },
+    {
+      "id": "tie.serena_vesper.chloe_sterling",
+      "a": "npc.serena_vesper",
+      "b": "npc.chloe_sterling",
+      "type": "friend",
+      "values": {
+        "familiarity": 55,
+        "affection": 35,
+        "trust": 25
+      }
+    },
+    {
+      "id": "tie.vivian_hsu.prof_hall",
+      "a": "npc.vivian_hsu",
+      "b": "npc.prof_hall",
+      "type": "mentor",
+      "values": {
+        "familiarity": 30,
+        "respect": 40,
+        "affection": 20
+      }
+    },
+    {
+      "id": "tie.evelyn_hart.prof_price",
+      "a": "npc.evelyn_hart",
+      "b": "npc.prof_price",
+      "type": "colleague",
+      "values": {
+        "familiarity": 50,
+        "respect": 30
+      }
+    },
+    {
+      "id": "tie.nora_baker.fish_granny",
+      "a": "npc.nora_baker",
+      "b": "npc.fish_granny",
+      "type": "family",
+      "values": {
+        "familiarity": 90,
+        "affection": 70,
+        "trust": 70
+      }
+    },
+    {
+      "id": "tie.nora_baker.phoebe_green",
+      "a": "npc.nora_baker",
+      "b": "npc.phoebe_green",
+      "type": "friend",
+      "values": {
+        "familiarity": 40,
+        "affection": 30,
+        "trust": 25
+      }
+    },
+    {
+      "id": "tie.chloe_sterling.broker_moth",
+      "a": "npc.chloe_sterling",
+      "b": "npc.broker_moth",
+      "type": "colleague",
+      "values": {
+        "familiarity": 50,
+        "trust": -15
+      }
+    },
+    {
+      "id": "tie.chloe_sterling.old_wrench",
+      "a": "npc.chloe_sterling",
+      "b": "npc.old_wrench",
+      "type": "colleague",
+      "values": {
+        "familiarity": 40,
+        "trust": -30,
+        "respect": 20
+      }
+    },
+    {
+      "id": "tie.elena_valentine.butler_aldous",
+      "a": "npc.elena_valentine",
+      "b": "npc.butler_aldous",
+      "type": "family",
+      "values": {
+        "familiarity": 95,
+        "affection": 50,
+        "trust": 40
+      }
+    },
+    {
+      "id": "tie.elena_valentine.recruiter_ash",
+      "a": "npc.elena_valentine",
+      "b": "npc.recruiter_ash",
+      "type": "colleague",
+      "values": {
+        "familiarity": 35,
+        "trust": -20
+      }
+    },
+    {
+      "id": "tie.mira_kovac.mart_unit",
+      "a": "npc.mira_kovac",
+      "b": "npc.mart_unit",
+      "type": "friend",
+      "values": {
+        "familiarity": 40,
+        "affection": 30,
+        "trust": 30
+      }
+    },
+    {
+      "id": "tie.eve_rossi.phoebe_green",
+      "a": "npc.eve_rossi",
+      "b": "npc.phoebe_green",
+      "type": "friend",
+      "values": {
+        "familiarity": 85,
+        "affection": 60,
+        "trust": 55
+      }
+    },
+    {
+      "id": "tie.eve_rossi.guild_hilde",
+      "a": "npc.eve_rossi",
+      "b": "npc.guild_hilde",
+      "type": "friend",
+      "values": {
+        "familiarity": 70,
+        "affection": 30,
+        "trust": 40
+      }
+    },
+    {
+      "id": "tie.eve_rossi.carmen_reyes",
+      "a": "npc.eve_rossi",
+      "b": "npc.carmen_reyes",
+      "type": "friend",
+      "values": {
+        "familiarity": 55,
+        "affection": 30,
+        "trust": 35
+      }
+    },
+    {
+      "id": "tie.carmen_reyes.grey_dove",
+      "a": "npc.carmen_reyes",
+      "b": "npc.grey_dove",
+      "type": "friend",
+      "values": {
+        "familiarity": 40,
+        "trust": 30,
+        "affection": 15
+      }
+    },
+    {
+      "id": "tie.carmen_reyes.lucia_montero",
+      "a": "npc.carmen_reyes",
+      "b": "npc.lucia_montero",
+      "type": "rival",
+      "values": {
+        "familiarity": 25,
+        "trust": -10,
+        "attraction": 10
+      }
+    },
+    {
+      "id": "tie.lucia_montero.bishop_vasquez",
+      "a": "npc.lucia_montero",
+      "b": "npc.bishop_vasquez",
+      "type": "mentor",
+      "values": {
+        "familiarity": 80,
+        "respect": 20,
+        "trust": -25,
+        "affection": 5
+      }
+    },
+    {
+      "id": "tie.lucia_montero.downhill_kid_pip",
+      "a": "npc.lucia_montero",
+      "b": "npc.downhill_kid_pip",
+      "type": "friend",
+      "values": {
+        "familiarity": 70,
+        "affection": 60,
+        "trust": 50
+      }
+    },
+    {
+      "id": "tie.phoebe_green.agent_cohen",
+      "a": "npc.phoebe_green",
+      "b": "npc.agent_cohen",
+      "type": "rival",
+      "values": {
+        "familiarity": 30,
+        "trust": -40,
+        "affection": -30
+      }
+    },
+    {
+      "id": "tie.jay_huang.duoduo_bramble",
+      "a": "npc.jay_huang",
+      "b": "npc.duoduo_bramble",
+      "type": "friend",
+      "values": {
+        "familiarity": 20,
+        "affection": 15
+      }
+    },
+    {
+      "id": "tie.captain_mara.fish_granny",
+      "a": "npc.captain_mara",
+      "b": "npc.fish_granny",
+      "type": "friend",
+      "values": {
+        "familiarity": 70,
+        "affection": 40,
+        "trust": 50
+      }
+    }
+  ]
+}

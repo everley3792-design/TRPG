@@ -1,0 +1,236 @@
+{
+  "type": "job",
+  "definitions": [
+    {
+      "id": "job.cafeteria",
+      "name_key": "job.cafeteria.name",
+      "description_key": "job.cafeteria.desc",
+      "location": "location.campus.cafeteria",
+      "shifts": [
+        {
+          "weekdays": [],
+          "from": 11,
+          "to": 14
+        },
+        {
+          "weekdays": [],
+          "from": 17,
+          "to": 19
+        }
+      ],
+      "wage": 190,
+      "skill": "skill.cooking",
+      "attribute": "con",
+      "dc": 10,
+      "faction": "faction.academy",
+      "employer": "npc.bull_lee"
+    },
+    {
+      "id": "job.library",
+      "name_key": "job.library.name",
+      "description_key": "job.library.desc",
+      "location": "location.campus.library",
+      "shifts": [
+        {
+          "weekdays": [],
+          "from": 13,
+          "to": 17
+        },
+        {
+          "weekdays": [],
+          "from": 19,
+          "to": 22
+        }
+      ],
+      "wage": 200,
+      "skill": "skill.research",
+      "attribute": "int",
+      "dc": 11,
+      "faction": "faction.academy"
+    },
+    {
+      "id": "job.barista",
+      "name_key": "job.barista.name",
+      "description_key": "job.barista.desc",
+      "location": "location.uni.latte",
+      "shifts": [
+        {
+          "weekdays": [],
+          "from": 7,
+          "to": 11
+        },
+        {
+          "weekdays": [],
+          "from": 15,
+          "to": 20
+        }
+      ],
+      "wage": 210,
+      "skill": "skill.performance",
+      "attribute": "cha",
+      "dc": 11,
+      "faction": "faction.seamist",
+      "employer": "npc.latte_manager"
+    },
+    {
+      "id": "job.courier",
+      "name_key": "job.courier.name",
+      "description_key": "job.courier.desc",
+      "location": "location.uni.mistlamp_street",
+      "shifts": [
+        {
+          "weekdays": [],
+          "from": 11,
+          "to": 14
+        },
+        {
+          "weekdays": [],
+          "from": 17,
+          "to": 22
+        }
+      ],
+      "wage": 240,
+      "skill": "skill.navigation",
+      "attribute": "dex",
+      "dc": 12,
+      "faction": "faction.seamist"
+    },
+    {
+      "id": "job.fish_market",
+      "name_key": "job.fish_market.name",
+      "description_key": "job.fish_market.desc",
+      "location": "location.port.fish_market",
+      "shifts": [
+        {
+          "weekdays": [],
+          "from": 3,
+          "to": 8
+        }
+      ],
+      "wage": 230,
+      "skill": "skill.fishing",
+      "attribute": "str",
+      "dc": 11,
+      "faction": "faction.seamist",
+      "employer": "npc.fish_granny"
+    },
+    {
+      "id": "job.livehouse",
+      "name_key": "job.livehouse.name",
+      "description_key": "job.livehouse.desc",
+      "location": "location.port.livehouse",
+      "shifts": [
+        {
+          "weekdays": [
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri",
+            "weekday.sat"
+          ],
+          "from": 19,
+          "to": 24
+        }
+      ],
+      "wage": 230,
+      "skill": "skill.performance",
+      "attribute": "cha",
+      "dc": 12,
+      "faction": "faction.seamist"
+    },
+    {
+      "id": "job.farm",
+      "name_key": "job.farm.name",
+      "description_key": "job.farm.desc",
+      "location": "location.lake.farm",
+      "shifts": [
+        {
+          "weekdays": [
+            "weekday.sat",
+            "weekday.sun"
+          ],
+          "from": 6,
+          "to": 12
+        }
+      ],
+      "wage": 200,
+      "skill": "skill.farming",
+      "attribute": "con",
+      "dc": 10,
+      "faction": "faction.seamist",
+      "employer": "npc.phoebe_green"
+    },
+    {
+      "id": "job.pit_runner",
+      "name_key": "job.pit_runner.name",
+      "description_key": "job.pit_runner.desc",
+      "location": "location.rust.fight_pit",
+      "shifts": [
+        {
+          "weekdays": [],
+          "from": 20,
+          "to": 24
+        }
+      ],
+      "wage": 320,
+      "skill": "skill.deception",
+      "attribute": "dex",
+      "dc": 13,
+      "faction": "faction.rust_tooth",
+      "employer": "npc.pit_bookie",
+      "requires": {
+        "reputation": {
+          "faction": "faction.rust_tooth",
+          "min": 0
+        }
+      }
+    },
+    {
+      "id": "job.clinic",
+      "name_key": "job.clinic.name",
+      "description_key": "job.clinic.desc",
+      "location": "location.rust.clinic",
+      "shifts": [
+        {
+          "weekdays": [],
+          "from": 18,
+          "to": 23
+        }
+      ],
+      "wage": 280,
+      "skill": "skill.healing",
+      "attribute": "wis",
+      "dc": 13,
+      "faction": "faction.rust_tooth",
+      "employer": "npc.carmen_reyes",
+      "requires": {
+        "skill": "skill.healing",
+        "level": 1
+      }
+    },
+    {
+      "id": "job.guild_clerk",
+      "name_key": "job.guild_clerk.name",
+      "description_key": "job.guild_clerk.desc",
+      "location": "location.central.guild",
+      "shifts": [
+        {
+          "weekdays": [
+            "weekday.mon",
+            "weekday.tue",
+            "weekday.wed",
+            "weekday.thu",
+            "weekday.fri"
+          ],
+          "from": 9,
+          "to": 13
+        }
+      ],
+      "wage": 220,
+      "skill": "skill.investigation",
+      "attribute": "int",
+      "dc": 11,
+      "faction": "faction.guild",
+      "employer": "npc.guild_hilde"
+    }
+  ]
+}

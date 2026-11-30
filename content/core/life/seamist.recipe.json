@@ -1,0 +1,371 @@
+{
+  "type": "recipe",
+  "definitions": [
+    {
+      "id": "recipe.grilled_fish",
+      "name_key": "recipe.grilled_fish.name",
+      "kind": "cooking",
+      "inputs": [
+        {
+          "item": "item.mullet",
+          "quantity": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "item.grilled_fish",
+          "quantity": 1
+        }
+      ],
+      "skill": "skill.cooking",
+      "attribute": "wis",
+      "dc": 9,
+      "minutes": 20,
+      "station_tags": [
+        "kitchen"
+      ],
+      "level": 0
+    },
+    {
+      "id": "recipe.fish_soup",
+      "name_key": "recipe.fish_soup.name",
+      "kind": "cooking",
+      "inputs": [
+        {
+          "item": "item.sea_bass",
+          "quantity": 1
+        },
+        {
+          "item": "item.herb_bundle",
+          "quantity": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "item.fish_soup",
+          "quantity": 2
+        }
+      ],
+      "skill": "skill.cooking",
+      "attribute": "wis",
+      "dc": 11,
+      "minutes": 40,
+      "station_tags": [
+        "kitchen"
+      ],
+      "level": 0
+    },
+    {
+      "id": "recipe.veg_stew",
+      "name_key": "recipe.veg_stew.name",
+      "kind": "cooking",
+      "inputs": [
+        {
+          "item": "item.tomato",
+          "quantity": 2
+        },
+        {
+          "item": "item.herb_bundle",
+          "quantity": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "item.veg_stew",
+          "quantity": 2
+        }
+      ],
+      "skill": "skill.cooking",
+      "attribute": "wis",
+      "dc": 10,
+      "minutes": 60,
+      "station_tags": [
+        "kitchen"
+      ],
+      "level": 0
+    },
+    {
+      "id": "recipe.croissant",
+      "name_key": "recipe.croissant.name",
+      "kind": "cooking",
+      "inputs": [
+        {
+          "item": "item.flour",
+          "quantity": 1
+        },
+        {
+          "item": "item.butter",
+          "quantity": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "item.croissant",
+          "quantity": 4
+        }
+      ],
+      "skill": "skill.cooking",
+      "attribute": "dex",
+      "dc": 12,
+      "minutes": 90,
+      "station_tags": [
+        "kitchen"
+      ],
+      "level": 0
+    },
+    {
+      "id": "recipe.sea_salt_caramel",
+      "name_key": "recipe.sea_salt_caramel.name",
+      "kind": "cooking",
+      "inputs": [
+        {
+          "item": "item.flour",
+          "quantity": 1
+        },
+        {
+          "item": "item.butter",
+          "quantity": 1
+        },
+        {
+          "item": "item.sugar",
+          "quantity": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "item.sea_salt_caramel",
+          "quantity": 3
+        }
+      ],
+      "skill": "skill.cooking",
+      "attribute": "dex",
+      "dc": 14,
+      "minutes": 120,
+      "station_tags": [
+        "kitchen"
+      ],
+      "level": 1
+    },
+    {
+      "id": "recipe.herb_tea",
+      "name_key": "recipe.herb_tea.name",
+      "kind": "cooking",
+      "inputs": [
+        {
+          "item": "item.lavender",
+          "quantity": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "item.herb_tea",
+          "quantity": 2
+        }
+      ],
+      "skill": "skill.cooking",
+      "attribute": "wis",
+      "dc": 8,
+      "minutes": 15,
+      "station_tags": [
+        "kitchen"
+      ],
+      "level": 0
+    },
+    {
+      "id": "recipe.herbal_salve",
+      "name_key": "recipe.herbal_salve.name",
+      "kind": "alchemy",
+      "inputs": [
+        {
+          "item": "item.herb_bundle",
+          "quantity": 2
+        },
+        {
+          "item": "item.moonmint",
+          "quantity": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "item.herbal_salve",
+          "quantity": 2
+        }
+      ],
+      "skill": "skill.alchemy",
+      "attribute": "int",
+      "dc": 11,
+      "minutes": 45,
+      "station_tags": [
+        "alchemy"
+      ],
+      "level": 0
+    },
+    {
+      "id": "recipe.pain_tonic",
+      "name_key": "recipe.pain_tonic.name",
+      "kind": "alchemy",
+      "inputs": [
+        {
+          "item": "item.moonmint",
+          "quantity": 2
+        },
+        {
+          "item": "item.glow_cap",
+          "quantity": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "item.pain_tonic",
+          "quantity": 1
+        }
+      ],
+      "skill": "skill.alchemy",
+      "attribute": "int",
+      "dc": 13,
+      "minutes": 60,
+      "station_tags": [
+        "alchemy"
+      ],
+      "level": 1
+    },
+    {
+      "id": "recipe.antivenom",
+      "name_key": "recipe.antivenom.name",
+      "kind": "alchemy",
+      "inputs": [
+        {
+          "item": "item.mist_moss",
+          "quantity": 1
+        },
+        {
+          "item": "item.herb_bundle",
+          "quantity": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "item.antivenom",
+          "quantity": 1
+        }
+      ],
+      "skill": "skill.alchemy",
+      "attribute": "int",
+      "dc": 13,
+      "minutes": 60,
+      "station_tags": [
+        "alchemy"
+      ],
+      "level": 1
+    },
+    {
+      "id": "recipe.focus_draught",
+      "name_key": "recipe.focus_draught.name",
+      "kind": "alchemy",
+      "inputs": [
+        {
+          "item": "item.moonmint",
+          "quantity": 1
+        },
+        {
+          "item": "item.black_coffee",
+          "quantity": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "item.focus_draught",
+          "quantity": 1
+        }
+      ],
+      "skill": "skill.alchemy",
+      "attribute": "int",
+      "dc": 12,
+      "minutes": 30,
+      "station_tags": [
+        "alchemy"
+      ],
+      "level": 0
+    },
+    {
+      "id": "recipe.beeswax_candle",
+      "name_key": "recipe.beeswax_candle.name",
+      "kind": "crafting",
+      "inputs": [
+        {
+          "item": "item.honey_jar",
+          "quantity": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "item.beeswax_candle",
+          "quantity": 2
+        }
+      ],
+      "skill": "skill.crafting",
+      "attribute": "dex",
+      "dc": 10,
+      "minutes": 45,
+      "station_tags": [
+        "kitchen",
+        "workbench"
+      ],
+      "level": 0
+    },
+    {
+      "id": "recipe.engine_part",
+      "name_key": "recipe.engine_part.name",
+      "kind": "crafting",
+      "inputs": [
+        {
+          "item": "item.rust_scrap",
+          "quantity": 2
+        }
+      ],
+      "outputs": [
+        {
+          "item": "item.engine_part",
+          "quantity": 1
+        }
+      ],
+      "skill": "skill.repair",
+      "attribute": "int",
+      "dc": 13,
+      "minutes": 120,
+      "station_tags": [
+        "workbench"
+      ],
+      "level": 0
+    },
+    {
+      "id": "recipe.focus_wand",
+      "name_key": "recipe.focus_wand.name",
+      "kind": "crafting",
+      "inputs": [
+        {
+          "item": "item.aether_shard",
+          "quantity": 1
+        },
+        {
+          "item": "item.iron_scrap",
+          "quantity": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "item.focus_wand",
+          "quantity": 1
+        }
+      ],
+      "skill": "skill.crafting",
+      "attribute": "int",
+      "dc": 14,
+      "minutes": 180,
+      "station_tags": [
+        "workbench"
+      ],
+      "level": 1
+    }
+  ]
+}

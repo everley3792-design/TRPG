@@ -1,0 +1,2430 @@
+{
+  "type": "npc",
+  "definitions": [
+    {
+      "id": "npc.charlotte_lin",
+      "name_key": "npc.charlotte_lin.name",
+      "epithet_key": "npc.charlotte_lin.epithet",
+      "description_key": "npc.charlotte_lin.desc",
+      "age": 21,
+      "adult": true,
+      "importance": "important",
+      "home": "location.campus.south_dorm",
+      "schedule": "schedule.charlotte_lin",
+      "tags": [
+        "heroine",
+        "student",
+        "union"
+      ],
+      "personality": {
+        "sociability": -1,
+        "warmth": 0,
+        "curiosity": 2,
+        "discipline": 3,
+        "boldness": 0
+      },
+      "values": [
+        "order",
+        "fairness",
+        "learning"
+      ],
+      "interests": [
+        "topic.stars",
+        "topic.studies",
+        "topic.money"
+      ],
+      "dislikes": [
+        "topic.gossip"
+      ],
+      "gift_likes": [
+        "item.cute_charm",
+        "item.herb_tea",
+        "item.sleep_mask"
+      ],
+      "gift_dislikes": [
+        "item.energy_drink"
+      ],
+      "romance": {
+        "open": true,
+        "pace": "slow",
+        "exclusive": true,
+        "boundaries": [
+          "private",
+          "slow"
+        ]
+      }
+    },
+    {
+      "id": "npc.margaret_chen",
+      "name_key": "npc.margaret_chen.name",
+      "epithet_key": "npc.margaret_chen.epithet",
+      "description_key": "npc.margaret_chen.desc",
+      "age": 22,
+      "adult": true,
+      "importance": "important",
+      "home": "location.uni.flats",
+      "schedule": "schedule.margaret_chen",
+      "tags": [
+        "heroine",
+        "student",
+        "alchemy"
+      ],
+      "personality": {
+        "sociability": 1,
+        "warmth": 3,
+        "curiosity": 1,
+        "discipline": 2,
+        "boldness": -1
+      },
+      "values": [
+        "care",
+        "family",
+        "loyalty"
+      ],
+      "interests": [
+        "topic.food",
+        "topic.nature",
+        "topic.magic"
+      ],
+      "dislikes": [
+        "topic.fighting"
+      ],
+      "gift_likes": [
+        "item.herb_tea",
+        "item.wildflowers",
+        "item.beeswax_candle"
+      ],
+      "gift_dislikes": [
+        "item.energy_drink"
+      ],
+      "romance": {
+        "open": true,
+        "pace": "steady",
+        "exclusive": true,
+        "boundaries": []
+      }
+    },
+    {
+      "id": "npc.kyra_vance",
+      "name_key": "npc.kyra_vance.name",
+      "epithet_key": "npc.kyra_vance.epithet",
+      "description_key": "npc.kyra_vance.desc",
+      "age": 20,
+      "adult": true,
+      "importance": "important",
+      "home": "location.campus.north_dorm",
+      "schedule": "schedule.kyra_vance",
+      "tags": [
+        "heroine",
+        "student",
+        "duelist"
+      ],
+      "personality": {
+        "sociability": 1,
+        "warmth": 0,
+        "curiosity": 1,
+        "discipline": -1,
+        "boldness": 3
+      },
+      "values": [
+        "strength",
+        "freedom",
+        "loyalty"
+      ],
+      "interests": [
+        "topic.machines",
+        "topic.fighting",
+        "topic.food"
+      ],
+      "dislikes": [
+        "topic.studies",
+        "topic.gossip"
+      ],
+      "gift_likes": [
+        "item.engine_part",
+        "item.fried_chicken",
+        "item.energy_drink"
+      ],
+      "gift_dislikes": [
+        "item.wildflowers"
+      ],
+      "romance": {
+        "open": true,
+        "pace": "steady",
+        "exclusive": true,
+        "boundaries": []
+      },
+      "combat": {
+        "level": 3,
+        "hp": 30,
+        "ac": 15,
+        "initiative": 2,
+        "attacks": [
+          {
+            "id": "attack.kyra_blade",
+            "name_key": "attack.kyra_blade.name",
+            "to_hit": 6,
+            "damage": "1d8+3",
+            "damage_type": "slashing"
+          },
+          {
+            "id": "attack.kyra_flame",
+            "name_key": "attack.kyra_flame.name",
+            "to_hit": 5,
+            "damage": "2d6",
+            "damage_type": "fire"
+          }
+        ]
+      }
+    },
+    {
+      "id": "npc.agnes_moreau",
+      "name_key": "npc.agnes_moreau.name",
+      "epithet_key": "npc.agnes_moreau.epithet",
+      "description_key": "npc.agnes_moreau.desc",
+      "age": 27,
+      "adult": true,
+      "importance": "important",
+      "home": "location.uni.flats",
+      "schedule": "schedule.agnes_moreau",
+      "tags": [
+        "heroine",
+        "staff",
+        "night"
+      ],
+      "personality": {
+        "sociability": -2,
+        "warmth": 0,
+        "curiosity": 3,
+        "discipline": 1,
+        "boldness": 0
+      },
+      "values": [
+        "knowledge",
+        "secrecy",
+        "solitude"
+      ],
+      "interests": [
+        "topic.legends",
+        "topic.rift",
+        "topic.magic"
+      ],
+      "dislikes": [
+        "topic.gossip",
+        "topic.money"
+      ],
+      "gift_likes": [
+        "item.black_coffee",
+        "item.folklore_book",
+        "item.cute_charm"
+      ],
+      "gift_dislikes": [
+        "item.energy_drink"
+      ],
+      "romance": {
+        "open": true,
+        "pace": "slow",
+        "exclusive": true,
+        "boundaries": [
+          "not_at_work",
+          "slow"
+        ]
+      }
+    },
+    {
+      "id": "npc.sofia_crawford",
+      "name_key": "npc.sofia_crawford.name",
+      "epithet_key": "npc.sofia_crawford.epithet",
+      "description_key": "npc.sofia_crawford.desc",
+      "age": 26,
+      "adult": true,
+      "importance": "important",
+      "home": "location.campus.grad_apartments",
+      "schedule": "schedule.sofia_crawford",
+      "tags": [
+        "heroine",
+        "staff",
+        "ranger"
+      ],
+      "personality": {
+        "sociability": 0,
+        "warmth": 2,
+        "curiosity": 1,
+        "discipline": 2,
+        "boldness": 2
+      },
+      "values": [
+        "protection",
+        "nature",
+        "honesty"
+      ],
+      "interests": [
+        "topic.beasts",
+        "topic.nature",
+        "topic.fighting"
+      ],
+      "dislikes": [
+        "topic.city",
+        "topic.money"
+      ],
+      "gift_likes": [
+        "item.smoked_jerky",
+        "item.wildflowers",
+        "item.leather_gloves"
+      ],
+      "gift_dislikes": [
+        "item.cute_charm"
+      ],
+      "romance": {
+        "open": true,
+        "pace": "steady",
+        "exclusive": true,
+        "boundaries": [
+          "not_at_work"
+        ]
+      },
+      "combat": {
+        "level": 4,
+        "hp": 38,
+        "ac": 15,
+        "initiative": 3,
+        "attacks": [
+          {
+            "id": "attack.sofia_claws",
+            "name_key": "attack.sofia_claws.name",
+            "to_hit": 6,
+            "damage": "1d8+3",
+            "damage_type": "slashing"
+          },
+          {
+            "id": "attack.sofia_spear",
+            "name_key": "attack.sofia_spear.name",
+            "to_hit": 6,
+            "damage": "1d10+2",
+            "damage_type": "piercing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "npc.serena_vesper",
+      "name_key": "npc.serena_vesper.name",
+      "epithet_key": "npc.serena_vesper.epithet",
+      "description_key": "npc.serena_vesper.desc",
+      "age": 25,
+      "adult": true,
+      "importance": "important",
+      "home": "location.port.lofts",
+      "schedule": "schedule.serena_vesper",
+      "tags": [
+        "heroine",
+        "student",
+        "artist"
+      ],
+      "personality": {
+        "sociability": 2,
+        "warmth": 0,
+        "curiosity": 2,
+        "discipline": -1,
+        "boldness": 2
+      },
+      "values": [
+        "beauty",
+        "freedom",
+        "truth"
+      ],
+      "interests": [
+        "topic.art",
+        "topic.music",
+        "topic.magic"
+      ],
+      "dislikes": [
+        "topic.money",
+        "topic.faith"
+      ],
+      "gift_likes": [
+        "item.sketchbook",
+        "item.cocktail_bitters",
+        "item.vinyl_record"
+      ],
+      "gift_dislikes": [
+        "item.instant_noodles"
+      ],
+      "romance": {
+        "open": true,
+        "pace": "quick",
+        "exclusive": false,
+        "boundaries": []
+      }
+    },
+    {
+      "id": "npc.vivian_hsu",
+      "name_key": "npc.vivian_hsu.name",
+      "epithet_key": "npc.vivian_hsu.epithet",
+      "description_key": "npc.vivian_hsu.desc",
+      "age": 19,
+      "adult": true,
+      "importance": "important",
+      "home": "location.campus.north_dorm",
+      "schedule": "schedule.vivian_hsu",
+      "tags": [
+        "heroine",
+        "student",
+        "freshman",
+        "night"
+      ],
+      "personality": {
+        "sociability": -3,
+        "warmth": 1,
+        "curiosity": 2,
+        "discipline": 1,
+        "boldness": -2
+      },
+      "values": [
+        "privacy",
+        "honesty",
+        "art"
+      ],
+      "interests": [
+        "topic.music",
+        "topic.legends",
+        "topic.studies"
+      ],
+      "dislikes": [
+        "topic.gossip",
+        "topic.fighting"
+      ],
+      "gift_likes": [
+        "item.vinyl_record",
+        "item.blood_pack",
+        "item.black_coffee"
+      ],
+      "gift_dislikes": [
+        "item.garlic_bread"
+      ],
+      "romance": {
+        "open": true,
+        "pace": "slow",
+        "exclusive": true,
+        "boundaries": [
+          "private",
+          "slow"
+        ]
+      }
+    },
+    {
+      "id": "npc.evelyn_hart",
+      "name_key": "npc.evelyn_hart.name",
+      "epithet_key": "npc.evelyn_hart.epithet",
+      "description_key": "npc.evelyn_hart.desc",
+      "age": 29,
+      "adult": true,
+      "importance": "important",
+      "home": "location.central.tower_flats",
+      "schedule": "schedule.evelyn_hart",
+      "tags": [
+        "heroine",
+        "faculty"
+      ],
+      "personality": {
+        "sociability": 0,
+        "warmth": 0,
+        "curiosity": 3,
+        "discipline": 3,
+        "boldness": 1
+      },
+      "values": [
+        "truth",
+        "learning",
+        "ethics"
+      ],
+      "interests": [
+        "topic.magic",
+        "topic.studies",
+        "topic.art"
+      ],
+      "dislikes": [
+        "topic.gossip"
+      ],
+      "gift_likes": [
+        "item.bento",
+        "item.black_coffee",
+        "item.folklore_book"
+      ],
+      "gift_dislikes": [
+        "item.energy_drink"
+      ],
+      "romance": {
+        "open": true,
+        "pace": "slow",
+        "exclusive": true,
+        "boundaries": [
+          "not_at_work",
+          "private"
+        ]
+      }
+    },
+    {
+      "id": "npc.nora_baker",
+      "name_key": "npc.nora_baker.name",
+      "epithet_key": "npc.nora_baker.epithet",
+      "description_key": "npc.nora_baker.desc",
+      "age": 21,
+      "adult": true,
+      "importance": "important",
+      "home": "location.campus.south_dorm",
+      "schedule": "schedule.nora_baker",
+      "tags": [
+        "heroine",
+        "student",
+        "baker"
+      ],
+      "personality": {
+        "sociability": 3,
+        "warmth": 3,
+        "curiosity": 1,
+        "discipline": 0,
+        "boldness": 0
+      },
+      "values": [
+        "care",
+        "joy",
+        "craft"
+      ],
+      "interests": [
+        "topic.food",
+        "topic.sea",
+        "topic.music"
+      ],
+      "dislikes": [
+        "topic.city"
+      ],
+      "gift_likes": [
+        "item.sea_salt_caramel",
+        "item.honey_jar",
+        "item.wildflowers"
+      ],
+      "gift_dislikes": [
+        "item.instant_noodles"
+      ],
+      "romance": {
+        "open": true,
+        "pace": "steady",
+        "exclusive": true,
+        "boundaries": []
+      }
+    },
+    {
+      "id": "npc.chloe_sterling",
+      "name_key": "npc.chloe_sterling.name",
+      "epithet_key": "npc.chloe_sterling.epithet",
+      "description_key": "npc.chloe_sterling.desc",
+      "age": 22,
+      "adult": true,
+      "importance": "important",
+      "home": "location.port.lofts",
+      "schedule": "schedule.chloe_sterling",
+      "tags": [
+        "heroine",
+        "student",
+        "musician",
+        "broker"
+      ],
+      "personality": {
+        "sociability": 3,
+        "warmth": 1,
+        "curiosity": 3,
+        "discipline": -2,
+        "boldness": 3
+      },
+      "values": [
+        "freedom",
+        "fun",
+        "loyalty"
+      ],
+      "interests": [
+        "topic.music",
+        "topic.gossip",
+        "topic.city"
+      ],
+      "dislikes": [
+        "topic.faith",
+        "topic.studies"
+      ],
+      "gift_likes": [
+        "item.guitar_picks",
+        "item.craft_beer",
+        "item.fried_chicken"
+      ],
+      "gift_dislikes": [
+        "item.folklore_book"
+      ],
+      "romance": {
+        "open": true,
+        "pace": "quick",
+        "exclusive": false,
+        "boundaries": []
+      },
+      "combat": {
+        "level": 3,
+        "hp": 22,
+        "ac": 14,
+        "initiative": 4,
+        "attacks": [
+          {
+            "id": "attack.chloe_knife",
+            "name_key": "attack.chloe_knife.name",
+            "to_hit": 6,
+            "damage": "1d4+3",
+            "damage_type": "piercing"
+          },
+          {
+            "id": "attack.chloe_dust",
+            "name_key": "attack.chloe_dust.name",
+            "to_hit": 5,
+            "damage": "1d6",
+            "damage_type": "arcane"
+          }
+        ]
+      }
+    },
+    {
+      "id": "npc.elena_valentine",
+      "name_key": "npc.elena_valentine.name",
+      "epithet_key": "npc.elena_valentine.epithet",
+      "description_key": "npc.elena_valentine.desc",
+      "age": 23,
+      "adult": true,
+      "importance": "important",
+      "home": "location.starlight.valentine_house",
+      "schedule": "schedule.elena_valentine",
+      "tags": [
+        "heroine",
+        "student",
+        "noble"
+      ],
+      "personality": {
+        "sociability": 0,
+        "warmth": 1,
+        "curiosity": 3,
+        "discipline": 2,
+        "boldness": 1
+      },
+      "values": [
+        "knowledge",
+        "duty",
+        "family"
+      ],
+      "interests": [
+        "topic.legends",
+        "topic.faith",
+        "topic.art"
+      ],
+      "dislikes": [
+        "topic.money"
+      ],
+      "gift_likes": [
+        "item.folklore_book",
+        "item.beeswax_candle",
+        "item.wildflowers"
+      ],
+      "gift_dislikes": [
+        "item.energy_drink"
+      ],
+      "romance": {
+        "open": true,
+        "pace": "slow",
+        "exclusive": true,
+        "boundaries": [
+          "private"
+        ]
+      }
+    },
+    {
+      "id": "npc.mira_kovac",
+      "name_key": "npc.mira_kovac.name",
+      "epithet_key": "npc.mira_kovac.epithet",
+      "description_key": "npc.mira_kovac.desc",
+      "age": 21,
+      "adult": true,
+      "importance": "important",
+      "home": "location.campus.north_dorm",
+      "schedule": "schedule.mira_kovac",
+      "tags": [
+        "heroine",
+        "student",
+        "freshman",
+        "construct"
+      ],
+      "personality": {
+        "sociability": 1,
+        "warmth": 2,
+        "curiosity": 3,
+        "discipline": 3,
+        "boldness": 0
+      },
+      "values": [
+        "curiosity",
+        "honesty",
+        "freedom"
+      ],
+      "interests": [
+        "topic.food",
+        "topic.machines",
+        "topic.studies"
+      ],
+      "dislikes": [],
+      "gift_likes": [
+        "item.fried_chicken",
+        "item.croissant",
+        "item.cute_charm"
+      ],
+      "gift_dislikes": [],
+      "romance": {
+        "open": true,
+        "pace": "steady",
+        "exclusive": true,
+        "boundaries": []
+      }
+    },
+    {
+      "id": "npc.eve_rossi",
+      "name_key": "npc.eve_rossi.name",
+      "epithet_key": "npc.eve_rossi.epithet",
+      "description_key": "npc.eve_rossi.desc",
+      "age": 29,
+      "adult": true,
+      "importance": "important",
+      "home": "location.port.silver_badge",
+      "schedule": "schedule.eve_rossi",
+      "tags": [
+        "heroine",
+        "townsfolk",
+        "hunter"
+      ],
+      "personality": {
+        "sociability": 1,
+        "warmth": 2,
+        "curiosity": 0,
+        "discipline": 2,
+        "boldness": 2
+      },
+      "values": [
+        "loyalty",
+        "care",
+        "justice"
+      ],
+      "interests": [
+        "topic.food",
+        "topic.fighting",
+        "topic.city"
+      ],
+      "dislikes": [
+        "topic.faith"
+      ],
+      "gift_likes": [
+        "item.craft_beer",
+        "item.smoked_jerky",
+        "item.honey_jar"
+      ],
+      "gift_dislikes": [
+        "item.cute_charm"
+      ],
+      "romance": {
+        "open": true,
+        "pace": "steady",
+        "exclusive": true,
+        "boundaries": [
+          "not_at_work"
+        ]
+      },
+      "combat": {
+        "level": 5,
+        "hp": 44,
+        "ac": 16,
+        "initiative": 2,
+        "attacks": [
+          {
+            "id": "attack.eve_cleaver",
+            "name_key": "attack.eve_cleaver.name",
+            "to_hit": 7,
+            "damage": "1d8+4",
+            "damage_type": "slashing"
+          },
+          {
+            "id": "attack.eve_crossbow",
+            "name_key": "attack.eve_crossbow.name",
+            "to_hit": 6,
+            "damage": "1d10+2",
+            "damage_type": "piercing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "npc.carmen_reyes",
+      "name_key": "npc.carmen_reyes.name",
+      "epithet_key": "npc.carmen_reyes.epithet",
+      "description_key": "npc.carmen_reyes.desc",
+      "age": 28,
+      "adult": true,
+      "importance": "important",
+      "home": "location.rust.clinic",
+      "schedule": "schedule.carmen_reyes",
+      "tags": [
+        "heroine",
+        "townsfolk",
+        "doctor"
+      ],
+      "personality": {
+        "sociability": 0,
+        "warmth": 1,
+        "curiosity": 2,
+        "discipline": 1,
+        "boldness": 3
+      },
+      "values": [
+        "care",
+        "freedom",
+        "honesty"
+      ],
+      "interests": [
+        "topic.magic",
+        "topic.city",
+        "topic.fighting"
+      ],
+      "dislikes": [
+        "topic.faith"
+      ],
+      "gift_likes": [
+        "item.herbal_cigarettes",
+        "item.black_coffee",
+        "item.craft_beer"
+      ],
+      "gift_dislikes": [
+        "item.wildflowers"
+      ],
+      "romance": {
+        "open": true,
+        "pace": "steady",
+        "exclusive": true,
+        "boundaries": [
+          "not_at_work"
+        ]
+      }
+    },
+    {
+      "id": "npc.phoebe_green",
+      "name_key": "npc.phoebe_green.name",
+      "epithet_key": "npc.phoebe_green.epithet",
+      "description_key": "npc.phoebe_green.desc",
+      "age": 26,
+      "adult": true,
+      "importance": "important",
+      "home": "location.lake.farm",
+      "schedule": "schedule.phoebe_green",
+      "tags": [
+        "heroine",
+        "townsfolk",
+        "farmer"
+      ],
+      "personality": {
+        "sociability": 2,
+        "warmth": 3,
+        "curiosity": 1,
+        "discipline": 1,
+        "boldness": 1
+      },
+      "values": [
+        "nature",
+        "family",
+        "honesty"
+      ],
+      "interests": [
+        "topic.nature",
+        "topic.beasts",
+        "topic.food"
+      ],
+      "dislikes": [
+        "topic.city"
+      ],
+      "gift_likes": [
+        "item.beeswax_candle",
+        "item.croissant",
+        "item.leather_gloves"
+      ],
+      "gift_dislikes": [
+        "item.energy_drink"
+      ],
+      "romance": {
+        "open": true,
+        "pace": "slow",
+        "exclusive": true,
+        "boundaries": []
+      }
+    },
+    {
+      "id": "npc.lucia_montero",
+      "name_key": "npc.lucia_montero.name",
+      "epithet_key": "npc.lucia_montero.epithet",
+      "description_key": "npc.lucia_montero.desc",
+      "age": 22,
+      "adult": true,
+      "importance": "important",
+      "home": "location.starlight.cathedral",
+      "schedule": "schedule.lucia_montero",
+      "tags": [
+        "heroine",
+        "townsfolk",
+        "clergy"
+      ],
+      "personality": {
+        "sociability": 2,
+        "warmth": 3,
+        "curiosity": 1,
+        "discipline": 2,
+        "boldness": -1
+      },
+      "values": [
+        "faith",
+        "care",
+        "justice"
+      ],
+      "interests": [
+        "topic.faith",
+        "topic.city",
+        "topic.food"
+      ],
+      "dislikes": [
+        "topic.money"
+      ],
+      "gift_likes": [
+        "item.beeswax_candle",
+        "item.croissant",
+        "item.lip_balm"
+      ],
+      "gift_dislikes": [
+        "item.craft_beer"
+      ],
+      "romance": {
+        "open": true,
+        "pace": "slow",
+        "exclusive": true,
+        "boundaries": [
+          "private",
+          "not_at_work"
+        ]
+      }
+    },
+    {
+      "id": "npc.jay_huang",
+      "name_key": "npc.jay_huang.name",
+      "epithet_key": "npc.jay_huang.epithet",
+      "description_key": "npc.jay_huang.desc",
+      "age": 19,
+      "adult": true,
+      "importance": "ordinary",
+      "home": "location.campus.north_dorm",
+      "schedule": "schedule.jay_huang",
+      "tags": [
+        "student",
+        "freshman",
+        "roommate_candidate"
+      ],
+      "personality": {
+        "sociability": 3,
+        "warmth": 2,
+        "curiosity": 1,
+        "discipline": -2,
+        "boldness": 3
+      },
+      "values": [
+        "friendship",
+        "strength"
+      ],
+      "interests": [
+        "topic.fighting",
+        "topic.food",
+        "topic.games"
+      ],
+      "dislikes": [],
+      "gift_likes": [
+        "item.fried_chicken",
+        "item.energy_drink"
+      ],
+      "gift_dislikes": []
+    },
+    {
+      "id": "npc.lian_sylvaine",
+      "name_key": "npc.lian_sylvaine.name",
+      "epithet_key": "npc.lian_sylvaine.epithet",
+      "description_key": "npc.lian_sylvaine.desc",
+      "age": 23,
+      "adult": true,
+      "importance": "ordinary",
+      "home": "location.campus.north_dorm",
+      "schedule": "schedule.lian_sylvaine",
+      "tags": [
+        "student",
+        "roommate_candidate"
+      ],
+      "personality": {
+        "sociability": -1,
+        "warmth": 1,
+        "curiosity": 1,
+        "discipline": 2,
+        "boldness": 0
+      },
+      "values": [
+        "beauty",
+        "craft"
+      ],
+      "interests": [
+        "topic.music",
+        "topic.art"
+      ],
+      "dislikes": [],
+      "gift_likes": [
+        "item.vinyl_record",
+        "item.herb_tea"
+      ],
+      "gift_dislikes": []
+    },
+    {
+      "id": "npc.duoduo_bramble",
+      "name_key": "npc.duoduo_bramble.name",
+      "epithet_key": "npc.duoduo_bramble.epithet",
+      "description_key": "npc.duoduo_bramble.desc",
+      "age": 19,
+      "adult": true,
+      "importance": "ordinary",
+      "home": "location.campus.north_dorm",
+      "schedule": "schedule.duoduo_bramble",
+      "tags": [
+        "student",
+        "freshman",
+        "roommate_candidate"
+      ],
+      "personality": {
+        "sociability": 2,
+        "warmth": 3,
+        "curiosity": 0,
+        "discipline": 0,
+        "boldness": 0
+      },
+      "values": [
+        "friendship",
+        "joy"
+      ],
+      "interests": [
+        "topic.food",
+        "topic.beasts",
+        "topic.gossip"
+      ],
+      "dislikes": [],
+      "gift_likes": [
+        "item.honey_jar",
+        "item.fried_chicken",
+        "item.croissant"
+      ],
+      "gift_dislikes": []
+    },
+    {
+      "id": "npc.simon_clay",
+      "name_key": "npc.simon_clay.name",
+      "epithet_key": "npc.simon_clay.epithet",
+      "description_key": "npc.simon_clay.desc",
+      "age": 22,
+      "adult": true,
+      "importance": "important",
+      "home": "location.campus.south_dorm",
+      "schedule": "schedule.simon_clay",
+      "tags": [
+        "student",
+        "union"
+      ],
+      "personality": {
+        "sociability": 2,
+        "warmth": 0,
+        "curiosity": 0,
+        "discipline": 3,
+        "boldness": 1
+      },
+      "values": [
+        "order",
+        "ambition"
+      ],
+      "interests": [
+        "topic.city",
+        "topic.studies"
+      ],
+      "dislikes": [],
+      "gift_likes": [
+        "item.black_coffee"
+      ],
+      "gift_dislikes": []
+    },
+    {
+      "id": "npc.roderick_flint",
+      "name_key": "npc.roderick_flint.name",
+      "epithet_key": "npc.roderick_flint.epithet",
+      "description_key": "npc.roderick_flint.desc",
+      "age": 22,
+      "adult": true,
+      "importance": "ordinary",
+      "home": "location.campus.south_dorm",
+      "schedule": "schedule.roderick_flint",
+      "tags": [
+        "student",
+        "duelist"
+      ],
+      "personality": {
+        "sociability": 2,
+        "warmth": 1,
+        "curiosity": 0,
+        "discipline": 1,
+        "boldness": 3
+      },
+      "values": [
+        "strength",
+        "ambition"
+      ],
+      "interests": [
+        "topic.fighting",
+        "topic.machines"
+      ],
+      "dislikes": [],
+      "gift_likes": [
+        "item.energy_drink",
+        "item.fried_chicken"
+      ],
+      "gift_dislikes": [],
+      "combat": {
+        "level": 4,
+        "hp": 36,
+        "ac": 16,
+        "initiative": 1,
+        "attacks": [
+          {
+            "id": "attack.roderick_sword",
+            "name_key": "attack.roderick_sword.name",
+            "to_hit": 6,
+            "damage": "1d8+3",
+            "damage_type": "slashing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "npc.auntie_huang",
+      "name_key": "npc.auntie_huang.name",
+      "epithet_key": "npc.auntie_huang.epithet",
+      "description_key": "npc.auntie_huang.desc",
+      "age": 58,
+      "adult": true,
+      "importance": "ordinary",
+      "home": "location.campus.south_dorm",
+      "schedule": "schedule.auntie_huang",
+      "tags": [
+        "staff"
+      ],
+      "personality": {
+        "sociability": 1,
+        "warmth": 2,
+        "curiosity": 0,
+        "discipline": 3,
+        "boldness": 1
+      },
+      "values": [
+        "order",
+        "care"
+      ],
+      "interests": [
+        "topic.gossip",
+        "topic.food"
+      ],
+      "dislikes": [],
+      "gift_likes": [
+        "item.herb_tea",
+        "item.croissant"
+      ],
+      "gift_dislikes": []
+    },
+    {
+      "id": "npc.bull_lee",
+      "name_key": "npc.bull_lee.name",
+      "epithet_key": "npc.bull_lee.epithet",
+      "description_key": "npc.bull_lee.desc",
+      "age": 47,
+      "adult": true,
+      "importance": "ordinary",
+      "home": "location.uni.flats",
+      "schedule": "schedule.bull_lee",
+      "tags": [
+        "staff"
+      ],
+      "personality": {
+        "sociability": 0,
+        "warmth": 3,
+        "curiosity": 0,
+        "discipline": 2,
+        "boldness": 0
+      },
+      "values": [
+        "care",
+        "craft"
+      ],
+      "interests": [
+        "topic.food"
+      ],
+      "dislikes": [],
+      "gift_likes": [
+        "item.craft_beer"
+      ],
+      "gift_dislikes": []
+    },
+    {
+      "id": "npc.prof_price",
+      "name_key": "npc.prof_price.name",
+      "epithet_key": "npc.prof_price.epithet",
+      "description_key": "npc.prof_price.desc",
+      "age": 54,
+      "adult": true,
+      "importance": "ordinary",
+      "home": "location.central.tower_flats",
+      "schedule": "schedule.prof_price",
+      "tags": [
+        "faculty"
+      ],
+      "personality": {
+        "sociability": 0,
+        "warmth": 0,
+        "curiosity": 2,
+        "discipline": 3,
+        "boldness": 1
+      },
+      "values": [
+        "learning"
+      ],
+      "interests": [
+        "topic.magic",
+        "topic.fighting"
+      ],
+      "dislikes": [],
+      "gift_likes": [
+        "item.black_coffee"
+      ],
+      "gift_dislikes": []
+    },
+    {
+      "id": "npc.prof_hall",
+      "name_key": "npc.prof_hall.name",
+      "epithet_key": "npc.prof_hall.epithet",
+      "description_key": "npc.prof_hall.desc",
+      "age": 70,
+      "adult": true,
+      "importance": "ordinary",
+      "home": "location.central.tower_flats",
+      "schedule": "schedule.prof_hall",
+      "tags": [
+        "faculty"
+      ],
+      "personality": {
+        "sociability": 0,
+        "warmth": 0,
+        "curiosity": 2,
+        "discipline": 3,
+        "boldness": 1
+      },
+      "values": [
+        "learning"
+      ],
+      "interests": [
+        "topic.legends",
+        "topic.studies"
+      ],
+      "dislikes": [],
+      "gift_likes": [
+        "item.black_coffee"
+      ],
+      "gift_dislikes": []
+    },
+    {
+      "id": "npc.prof_martinez",
+      "name_key": "npc.prof_martinez.name",
+      "epithet_key": "npc.prof_martinez.epithet",
+      "description_key": "npc.prof_martinez.desc",
+      "age": 53,
+      "adult": true,
+      "importance": "ordinary",
+      "home": "location.central.tower_flats",
+      "schedule": "schedule.prof_martinez",
+      "tags": [
+        "faculty"
+      ],
+      "personality": {
+        "sociability": 0,
+        "warmth": 0,
+        "curiosity": 2,
+        "discipline": 3,
+        "boldness": 1
+      },
+      "values": [
+        "learning"
+      ],
+      "interests": [
+        "topic.stars",
+        "topic.studies"
+      ],
+      "dislikes": [],
+      "gift_likes": [
+        "item.black_coffee"
+      ],
+      "gift_dislikes": []
+    },
+    {
+      "id": "npc.prof_duncan",
+      "name_key": "npc.prof_duncan.name",
+      "epithet_key": "npc.prof_duncan.epithet",
+      "description_key": "npc.prof_duncan.desc",
+      "age": 112,
+      "adult": true,
+      "importance": "ordinary",
+      "home": "location.central.tower_flats",
+      "schedule": "schedule.prof_duncan",
+      "tags": [
+        "faculty"
+      ],
+      "personality": {
+        "sociability": 0,
+        "warmth": 0,
+        "curiosity": 2,
+        "discipline": 3,
+        "boldness": 1
+      },
+      "values": [
+        "learning"
+      ],
+      "interests": [
+        "topic.machines"
+      ],
+      "dislikes": [],
+      "gift_likes": [
+        "item.black_coffee"
+      ],
+      "gift_dislikes": []
+    },
+    {
+      "id": "npc.prof_emba",
+      "name_key": "npc.prof_emba.name",
+      "epithet_key": "npc.prof_emba.epithet",
+      "description_key": "npc.prof_emba.desc",
+      "age": 230,
+      "adult": true,
+      "importance": "ordinary",
+      "home": "location.central.tower_flats",
+      "schedule": "schedule.prof_emba",
+      "tags": [
+        "faculty"
+      ],
+      "personality": {
+        "sociability": 0,
+        "warmth": 0,
+        "curiosity": 2,
+        "discipline": 3,
+        "boldness": 1
+      },
+      "values": [
+        "learning"
+      ],
+      "interests": [
+        "topic.beasts",
+        "topic.nature"
+      ],
+      "dislikes": [],
+      "gift_likes": [
+        "item.black_coffee"
+      ],
+      "gift_dislikes": []
+    },
+    {
+      "id": "npc.prof_chen",
+      "name_key": "npc.prof_chen.name",
+      "epithet_key": "npc.prof_chen.epithet",
+      "description_key": "npc.prof_chen.desc",
+      "age": 51,
+      "adult": true,
+      "importance": "ordinary",
+      "home": "location.central.tower_flats",
+      "schedule": "schedule.prof_chen",
+      "tags": [
+        "faculty"
+      ],
+      "personality": {
+        "sociability": 0,
+        "warmth": 0,
+        "curiosity": 2,
+        "discipline": 3,
+        "boldness": 1
+      },
+      "values": [
+        "learning"
+      ],
+      "interests": [
+        "topic.magic",
+        "topic.city"
+      ],
+      "dislikes": [],
+      "gift_likes": [
+        "item.black_coffee"
+      ],
+      "gift_dislikes": []
+    },
+    {
+      "id": "npc.clerk_ilvan",
+      "name_key": "npc.clerk_ilvan.name",
+      "epithet_key": "npc.clerk_ilvan.epithet",
+      "description_key": "npc.clerk_ilvan.desc",
+      "age": 340,
+      "adult": true,
+      "importance": "ordinary",
+      "home": "location.uni.flats",
+      "schedule": "schedule.clerk_ilvan",
+      "tags": [
+        "staff"
+      ],
+      "personality": {
+        "sociability": -2,
+        "warmth": 0,
+        "curiosity": 0,
+        "discipline": 1,
+        "boldness": -1
+      },
+      "values": [
+        "order"
+      ],
+      "interests": [
+        "topic.city"
+      ],
+      "dislikes": [],
+      "gift_likes": [
+        "item.herb_tea"
+      ],
+      "gift_dislikes": []
+    },
+    {
+      "id": "npc.guard_wu",
+      "name_key": "npc.guard_wu.name",
+      "epithet_key": "npc.guard_wu.epithet",
+      "description_key": "npc.guard_wu.desc",
+      "age": 61,
+      "adult": true,
+      "importance": "ordinary",
+      "home": "location.uni.flats",
+      "schedule": "schedule.guard_wu",
+      "tags": [
+        "staff"
+      ],
+      "personality": {
+        "sociability": 1,
+        "warmth": 1,
+        "curiosity": 0,
+        "discipline": 0,
+        "boldness": 0
+      },
+      "values": [
+        "order"
+      ],
+      "interests": [
+        "topic.gossip",
+        "topic.city"
+      ],
+      "dislikes": [],
+      "gift_likes": [
+        "item.bento"
+      ],
+      "gift_dislikes": []
+    },
+    {
+      "id": "npc.mart_unit",
+      "name_key": "npc.mart_unit.name",
+      "epithet_key": "npc.mart_unit.epithet",
+      "description_key": "npc.mart_unit.desc",
+      "age": 34,
+      "adult": true,
+      "importance": "ordinary",
+      "home": "location.uni.moonlight_mart",
+      "schedule": "schedule.mart_unit",
+      "tags": [
+        "townsfolk",
+        "construct"
+      ],
+      "personality": {
+        "sociability": 1,
+        "warmth": 2,
+        "curiosity": 1,
+        "discipline": 3,
+        "boldness": 0
+      },
+      "values": [
+        "order",
+        "care"
+      ],
+      "interests": [
+        "topic.food",
+        "topic.machines"
+      ],
+      "dislikes": [],
+      "gift_likes": [
+        "item.engine_part"
+      ],
+      "gift_dislikes": []
+    },
+    {
+      "id": "npc.rider_tash",
+      "name_key": "npc.rider_tash.name",
+      "epithet_key": "npc.rider_tash.epithet",
+      "description_key": "npc.rider_tash.desc",
+      "age": 24,
+      "adult": true,
+      "importance": "ordinary",
+      "home": "location.uni.flats",
+      "schedule": "schedule.rider_tash",
+      "tags": [
+        "townsfolk"
+      ],
+      "personality": {
+        "sociability": 2,
+        "warmth": 1,
+        "curiosity": 1,
+        "discipline": -1,
+        "boldness": 3
+      },
+      "values": [
+        "freedom",
+        "money"
+      ],
+      "interests": [
+        "topic.machines",
+        "topic.gossip",
+        "topic.food"
+      ],
+      "dislikes": [],
+      "gift_likes": [
+        "item.energy_drink"
+      ],
+      "gift_dislikes": []
+    },
+    {
+      "id": "npc.latte_manager",
+      "name_key": "npc.latte_manager.name",
+      "epithet_key": "npc.latte_manager.epithet",
+      "description_key": "npc.latte_manager.desc",
+      "age": 31,
+      "adult": true,
+      "importance": "ordinary",
+      "home": "location.central.tower_flats",
+      "schedule": "schedule.latte_manager",
+      "tags": [
+        "townsfolk"
+      ],
+      "personality": {
+        "sociability": 1,
+        "warmth": 1,
+        "curiosity": 0,
+        "discipline": 2,
+        "boldness": 0
+      },
+      "values": [
+        "order",
+        "money"
+      ],
+      "interests": [
+        "topic.food",
+        "topic.city"
+      ],
+      "dislikes": [],
+      "gift_likes": [
+        "item.croissant"
+      ],
+      "gift_dislikes": []
+    },
+    {
+      "id": "npc.guild_hilde",
+      "name_key": "npc.guild_hilde.name",
+      "epithet_key": "npc.guild_hilde.epithet",
+      "description_key": "npc.guild_hilde.desc",
+      "age": 88,
+      "adult": true,
+      "importance": "ordinary",
+      "home": "location.central.tower_flats",
+      "schedule": "schedule.guild_hilde",
+      "tags": [
+        "townsfolk",
+        "guild"
+      ],
+      "personality": {
+        "sociability": 0,
+        "warmth": 1,
+        "curiosity": 0,
+        "discipline": 3,
+        "boldness": 1
+      },
+      "values": [
+        "order",
+        "justice"
+      ],
+      "interests": [
+        "topic.fighting",
+        "topic.city",
+        "topic.money"
+      ],
+      "dislikes": [],
+      "gift_likes": [
+        "item.craft_beer"
+      ],
+      "gift_dislikes": []
+    },
+    {
+      "id": "npc.broker_moth",
+      "name_key": "npc.broker_moth.name",
+      "epithet_key": "npc.broker_moth.epithet",
+      "description_key": "npc.broker_moth.desc",
+      "age": 40,
+      "adult": true,
+      "importance": "ordinary",
+      "home": "location.rust.track_two",
+      "schedule": "schedule.broker_moth",
+      "tags": [
+        "rust_tooth"
+      ],
+      "personality": {
+        "sociability": 1,
+        "warmth": -1,
+        "curiosity": 2,
+        "discipline": -1,
+        "boldness": 1
+      },
+      "values": [
+        "money",
+        "secrecy"
+      ],
+      "interests": [
+        "topic.city",
+        "topic.money",
+        "topic.gossip"
+      ],
+      "dislikes": [],
+      "gift_likes": [
+        "item.herbal_cigarettes"
+      ],
+      "gift_dislikes": []
+    },
+    {
+      "id": "npc.old_wrench",
+      "name_key": "npc.old_wrench.name",
+      "epithet_key": "npc.old_wrench.epithet",
+      "description_key": "npc.old_wrench.desc",
+      "age": 160,
+      "adult": true,
+      "importance": "important",
+      "home": "location.rust.track_two",
+      "schedule": "schedule.old_wrench",
+      "tags": [
+        "rust_tooth"
+      ],
+      "personality": {
+        "sociability": 0,
+        "warmth": -1,
+        "curiosity": 1,
+        "discipline": 2,
+        "boldness": 2
+      },
+      "values": [
+        "power",
+        "loyalty"
+      ],
+      "interests": [
+        "topic.money",
+        "topic.machines"
+      ],
+      "dislikes": [],
+      "gift_likes": [
+        "item.craft_beer"
+      ],
+      "gift_dislikes": []
+    },
+    {
+      "id": "npc.pit_bookie",
+      "name_key": "npc.pit_bookie.name",
+      "epithet_key": "npc.pit_bookie.epithet",
+      "description_key": "npc.pit_bookie.desc",
+      "age": 45,
+      "adult": true,
+      "importance": "ordinary",
+      "home": "location.rust.fight_pit",
+      "schedule": "schedule.pit_bookie",
+      "tags": [
+        "rust_tooth"
+      ],
+      "personality": {
+        "sociability": 2,
+        "warmth": -1,
+        "curiosity": 0,
+        "discipline": 1,
+        "boldness": 2
+      },
+      "values": [
+        "money"
+      ],
+      "interests": [
+        "topic.fighting",
+        "topic.money"
+      ],
+      "dislikes": [],
+      "gift_likes": [
+        "item.craft_beer"
+      ],
+      "gift_dislikes": []
+    },
+    {
+      "id": "npc.agent_cohen",
+      "name_key": "npc.agent_cohen.name",
+      "epithet_key": "npc.agent_cohen.epithet",
+      "description_key": "npc.agent_cohen.desc",
+      "age": 38,
+      "adult": true,
+      "importance": "important",
+      "home": "location.central.tower_flats",
+      "schedule": "schedule.agent_cohen",
+      "tags": [
+        "authority"
+      ],
+      "personality": {
+        "sociability": 0,
+        "warmth": -1,
+        "curiosity": 2,
+        "discipline": 3,
+        "boldness": 1
+      },
+      "values": [
+        "order",
+        "secrecy"
+      ],
+      "interests": [
+        "topic.rift",
+        "topic.city"
+      ],
+      "dislikes": [],
+      "gift_likes": [
+        "item.black_coffee"
+      ],
+      "gift_dislikes": []
+    },
+    {
+      "id": "npc.clerk_names",
+      "name_key": "npc.clerk_names.name",
+      "epithet_key": "npc.clerk_names.epithet",
+      "description_key": "npc.clerk_names.desc",
+      "age": 44,
+      "adult": true,
+      "importance": "ordinary",
+      "home": "location.central.tower_flats",
+      "schedule": "schedule.clerk_names",
+      "tags": [
+        "townsfolk"
+      ],
+      "personality": {
+        "sociability": 0,
+        "warmth": 0,
+        "curiosity": 0,
+        "discipline": 3,
+        "boldness": 0
+      },
+      "values": [
+        "order"
+      ],
+      "interests": [
+        "topic.city"
+      ],
+      "dislikes": [],
+      "gift_likes": [
+        "item.herb_tea"
+      ],
+      "gift_dislikes": []
+    },
+    {
+      "id": "npc.bishop_vasquez",
+      "name_key": "npc.bishop_vasquez.name",
+      "epithet_key": "npc.bishop_vasquez.epithet",
+      "description_key": "npc.bishop_vasquez.desc",
+      "age": 63,
+      "adult": true,
+      "importance": "important",
+      "home": "location.starlight.cathedral",
+      "schedule": "schedule.bishop_vasquez",
+      "tags": [
+        "clergy"
+      ],
+      "personality": {
+        "sociability": 1,
+        "warmth": 0,
+        "curiosity": 0,
+        "discipline": 3,
+        "boldness": 1
+      },
+      "values": [
+        "faith",
+        "power"
+      ],
+      "interests": [
+        "topic.faith",
+        "topic.city"
+      ],
+      "dislikes": [],
+      "gift_likes": [
+        "item.beeswax_candle"
+      ],
+      "gift_dislikes": []
+    },
+    {
+      "id": "npc.fish_granny",
+      "name_key": "npc.fish_granny.name",
+      "epithet_key": "npc.fish_granny.epithet",
+      "description_key": "npc.fish_granny.desc",
+      "age": 81,
+      "adult": true,
+      "importance": "ordinary",
+      "home": "location.port.lofts",
+      "schedule": "schedule.fish_granny",
+      "tags": [
+        "townsfolk"
+      ],
+      "personality": {
+        "sociability": 2,
+        "warmth": 2,
+        "curiosity": 1,
+        "discipline": 1,
+        "boldness": 1
+      },
+      "values": [
+        "family",
+        "craft"
+      ],
+      "interests": [
+        "topic.sea",
+        "topic.food",
+        "topic.music"
+      ],
+      "dislikes": [],
+      "gift_likes": [
+        "item.sea_salt_caramel"
+      ],
+      "gift_dislikes": []
+    },
+    {
+      "id": "npc.keeper_oriel",
+      "name_key": "npc.keeper_oriel.name",
+      "epithet_key": "npc.keeper_oriel.epithet",
+      "description_key": "npc.keeper_oriel.desc",
+      "age": 72,
+      "adult": true,
+      "importance": "ordinary",
+      "home": "location.port.lighthouse",
+      "schedule": "schedule.keeper_oriel",
+      "tags": [
+        "townsfolk"
+      ],
+      "personality": {
+        "sociability": -2,
+        "warmth": 1,
+        "curiosity": 1,
+        "discipline": 2,
+        "boldness": 0
+      },
+      "values": [
+        "duty",
+        "secrecy"
+      ],
+      "interests": [
+        "topic.sea",
+        "topic.legends"
+      ],
+      "dislikes": [],
+      "gift_likes": [
+        "item.black_coffee"
+      ],
+      "gift_dislikes": []
+    },
+    {
+      "id": "npc.recruiter_ash",
+      "name_key": "npc.recruiter_ash.name",
+      "epithet_key": "npc.recruiter_ash.epithet",
+      "description_key": "npc.recruiter_ash.desc",
+      "age": 47,
+      "adult": true,
+      "importance": "important",
+      "home": "location.central.tower_flats",
+      "schedule": "schedule.recruiter_ash",
+      "tags": [
+        "cult"
+      ],
+      "personality": {
+        "sociability": 2,
+        "warmth": 2,
+        "curiosity": 2,
+        "discipline": 2,
+        "boldness": 0
+      },
+      "values": [
+        "knowledge",
+        "faith"
+      ],
+      "interests": [
+        "topic.legends",
+        "topic.faith",
+        "topic.stars"
+      ],
+      "dislikes": [],
+      "gift_likes": [
+        "item.herb_tea",
+        "item.folklore_book"
+      ],
+      "gift_dislikes": []
+    },
+    {
+      "id": "npc.grey_dove",
+      "name_key": "npc.grey_dove.name",
+      "epithet_key": "npc.grey_dove.epithet",
+      "description_key": "npc.grey_dove.desc",
+      "age": 34,
+      "adult": true,
+      "importance": "ordinary",
+      "home": "location.starlight.downhill",
+      "schedule": "schedule.grey_dove",
+      "tags": [
+        "cult",
+        "defector"
+      ],
+      "personality": {
+        "sociability": -2,
+        "warmth": 0,
+        "curiosity": 1,
+        "discipline": 1,
+        "boldness": 0
+      },
+      "values": [
+        "survival",
+        "secrecy"
+      ],
+      "interests": [
+        "topic.legends",
+        "topic.rift"
+      ],
+      "dislikes": [],
+      "gift_likes": [
+        "item.bento",
+        "item.herbal_cigarettes"
+      ],
+      "gift_dislikes": []
+    },
+    {
+      "id": "npc.butler_aldous",
+      "name_key": "npc.butler_aldous.name",
+      "epithet_key": "npc.butler_aldous.epithet",
+      "description_key": "npc.butler_aldous.desc",
+      "age": 76,
+      "adult": true,
+      "importance": "ordinary",
+      "home": "location.starlight.valentine_house",
+      "schedule": "schedule.butler_aldous",
+      "tags": [
+        "noble"
+      ],
+      "personality": {
+        "sociability": -1,
+        "warmth": 1,
+        "curiosity": 0,
+        "discipline": 3,
+        "boldness": 0
+      },
+      "values": [
+        "duty",
+        "family",
+        "secrecy"
+      ],
+      "interests": [
+        "topic.legends",
+        "topic.faith"
+      ],
+      "dislikes": [],
+      "gift_likes": [
+        "item.herb_tea"
+      ],
+      "gift_dislikes": []
+    },
+    {
+      "id": "npc.downhill_kid_pip",
+      "name_key": "npc.downhill_kid_pip.name",
+      "epithet_key": "npc.downhill_kid_pip.epithet",
+      "description_key": "npc.downhill_kid_pip.desc",
+      "age": 12,
+      "adult": false,
+      "importance": "ordinary",
+      "home": "location.starlight.downhill",
+      "schedule": "schedule.downhill_kid_pip",
+      "tags": [
+        "child"
+      ],
+      "personality": {
+        "sociability": 3,
+        "warmth": 1,
+        "curiosity": 3,
+        "discipline": -2,
+        "boldness": 3
+      },
+      "values": [
+        "friendship",
+        "freedom"
+      ],
+      "interests": [
+        "topic.gossip",
+        "topic.food"
+      ],
+      "dislikes": [],
+      "gift_likes": [
+        "item.fried_chicken",
+        "item.croissant"
+      ],
+      "gift_dislikes": []
+    },
+    {
+      "id": "npc.nurse_okafor",
+      "name_key": "npc.nurse_okafor.name",
+      "epithet_key": "npc.nurse_okafor.epithet",
+      "description_key": "npc.nurse_okafor.desc",
+      "age": 35,
+      "adult": true,
+      "importance": "ordinary",
+      "home": "location.uni.flats",
+      "schedule": "schedule.nurse_okafor",
+      "tags": [
+        "staff"
+      ],
+      "personality": {
+        "sociability": 1,
+        "warmth": 2,
+        "curiosity": 0,
+        "discipline": 3,
+        "boldness": 1
+      },
+      "values": [
+        "care",
+        "order"
+      ],
+      "interests": [
+        "topic.magic",
+        "topic.food"
+      ],
+      "dislikes": [],
+      "gift_likes": [
+        "item.herb_tea",
+        "item.croissant"
+      ],
+      "gift_dislikes": []
+    },
+    {
+      "id": "npc.gossip_eye",
+      "name_key": "npc.gossip_eye.name",
+      "epithet_key": "npc.gossip_eye.epithet",
+      "description_key": "npc.gossip_eye.desc",
+      "age": 20,
+      "adult": true,
+      "importance": "ordinary",
+      "home": "location.campus.north_dorm",
+      "schedule": "schedule.gossip_eye",
+      "tags": [
+        "student"
+      ],
+      "personality": {
+        "sociability": 1,
+        "warmth": 0,
+        "curiosity": 3,
+        "discipline": -1,
+        "boldness": 2
+      },
+      "values": [
+        "truth",
+        "fun"
+      ],
+      "interests": [
+        "topic.gossip",
+        "topic.legends",
+        "topic.city"
+      ],
+      "dislikes": [],
+      "gift_likes": [
+        "item.energy_drink"
+      ],
+      "gift_dislikes": []
+    },
+    {
+      "id": "npc.ranger_tobin",
+      "name_key": "npc.ranger_tobin.name",
+      "epithet_key": "npc.ranger_tobin.epithet",
+      "description_key": "npc.ranger_tobin.desc",
+      "age": 60,
+      "adult": true,
+      "importance": "ordinary",
+      "home": "location.mist.ranger_station",
+      "schedule": "schedule.ranger_tobin",
+      "tags": [
+        "ranger"
+      ],
+      "personality": {
+        "sociability": -1,
+        "warmth": 1,
+        "curiosity": 1,
+        "discipline": 2,
+        "boldness": 1
+      },
+      "values": [
+        "nature",
+        "duty"
+      ],
+      "interests": [
+        "topic.beasts",
+        "topic.rift",
+        "topic.nature"
+      ],
+      "dislikes": [],
+      "gift_likes": [
+        "item.smoked_jerky"
+      ],
+      "gift_dislikes": [],
+      "combat": {
+        "level": 4,
+        "hp": 34,
+        "ac": 15,
+        "initiative": 1,
+        "attacks": [
+          {
+            "id": "attack.tobin_rifle",
+            "name_key": "attack.tobin_rifle.name",
+            "to_hit": 6,
+            "damage": "1d10+2",
+            "damage_type": "piercing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "npc.captain_mara",
+      "name_key": "npc.captain_mara.name",
+      "epithet_key": "npc.captain_mara.epithet",
+      "description_key": "npc.captain_mara.desc",
+      "age": 49,
+      "adult": true,
+      "importance": "ordinary",
+      "home": "location.port.lofts",
+      "schedule": "schedule.captain_mara",
+      "tags": [
+        "townsfolk"
+      ],
+      "personality": {
+        "sociability": 1,
+        "warmth": 0,
+        "curiosity": 1,
+        "discipline": 1,
+        "boldness": 3
+      },
+      "values": [
+        "freedom",
+        "money"
+      ],
+      "interests": [
+        "topic.sea",
+        "topic.money"
+      ],
+      "dislikes": [],
+      "gift_likes": [
+        "item.craft_beer"
+      ],
+      "gift_dislikes": []
+    },
+    {
+      "id": "npc.landlord_kuo",
+      "name_key": "npc.landlord_kuo.name",
+      "epithet_key": "npc.landlord_kuo.epithet",
+      "description_key": "npc.landlord_kuo.desc",
+      "age": 66,
+      "adult": true,
+      "importance": "ordinary",
+      "home": "location.uni.flats",
+      "schedule": "schedule.landlord_kuo",
+      "tags": [
+        "townsfolk",
+        "landlord"
+      ],
+      "personality": {
+        "sociability": 2,
+        "warmth": 0,
+        "curiosity": 0,
+        "discipline": 1,
+        "boldness": 1
+      },
+      "values": [
+        "money",
+        "family"
+      ],
+      "interests": [
+        "topic.money",
+        "topic.gossip"
+      ],
+      "dislikes": [],
+      "gift_likes": [
+        "item.craft_beer"
+      ],
+      "gift_dislikes": []
+    },
+    {
+      "id": "npc.realtor_dawn",
+      "name_key": "npc.realtor_dawn.name",
+      "epithet_key": "npc.realtor_dawn.epithet",
+      "description_key": "npc.realtor_dawn.desc",
+      "age": 32,
+      "adult": true,
+      "importance": "ordinary",
+      "home": "location.central.tower_flats",
+      "schedule": "schedule.realtor_dawn",
+      "tags": [
+        "townsfolk"
+      ],
+      "personality": {
+        "sociability": 3,
+        "warmth": 0,
+        "curiosity": 0,
+        "discipline": 1,
+        "boldness": 2
+      },
+      "values": [
+        "money",
+        "ambition"
+      ],
+      "interests": [
+        "topic.money",
+        "topic.city"
+      ],
+      "dislikes": [],
+      "gift_likes": [
+        "item.oat_latte"
+      ],
+      "gift_dislikes": []
+    },
+    {
+      "id": "npc.buffet_boss",
+      "name_key": "npc.buffet_boss.name",
+      "epithet_key": "npc.buffet_boss.epithet",
+      "description_key": "npc.buffet_boss.desc",
+      "age": 52,
+      "adult": true,
+      "importance": "ordinary",
+      "home": "location.uni.flats",
+      "schedule": "schedule.buffet_boss",
+      "tags": [
+        "townsfolk",
+        "shopkeeper"
+      ],
+      "personality": {
+        "sociability": 2,
+        "warmth": 2,
+        "curiosity": 0,
+        "discipline": 2,
+        "boldness": 1
+      },
+      "values": [
+        "family",
+        "care"
+      ],
+      "interests": [
+        "topic.food",
+        "topic.gossip"
+      ],
+      "dislikes": [],
+      "gift_likes": [
+        "item.herb_tea"
+      ],
+      "gift_dislikes": []
+    },
+    {
+      "id": "npc.bookseller_tobias",
+      "name_key": "npc.bookseller_tobias.name",
+      "epithet_key": "npc.bookseller_tobias.epithet",
+      "description_key": "npc.bookseller_tobias.desc",
+      "age": 410,
+      "adult": true,
+      "importance": "ordinary",
+      "home": "location.uni.flats",
+      "schedule": "schedule.bookseller_tobias",
+      "tags": [
+        "townsfolk",
+        "shopkeeper"
+      ],
+      "personality": {
+        "sociability": -1,
+        "warmth": 1,
+        "curiosity": 3,
+        "discipline": 1,
+        "boldness": 0
+      },
+      "values": [
+        "knowledge"
+      ],
+      "interests": [
+        "topic.legends",
+        "topic.art"
+      ],
+      "dislikes": [],
+      "gift_likes": [
+        "item.folklore_book"
+      ],
+      "gift_dislikes": []
+    },
+    {
+      "id": "npc.coop_fish",
+      "name_key": "npc.coop_fish.name",
+      "epithet_key": "npc.coop_fish.epithet",
+      "description_key": "npc.coop_fish.desc",
+      "age": 20,
+      "adult": true,
+      "importance": "ordinary",
+      "home": "location.campus.south_dorm",
+      "schedule": "schedule.coop_fish",
+      "tags": [
+        "student",
+        "shopkeeper"
+      ],
+      "personality": {
+        "sociability": 2,
+        "warmth": 1,
+        "curiosity": 1,
+        "discipline": 0,
+        "boldness": 1
+      },
+      "values": [
+        "fun",
+        "money"
+      ],
+      "interests": [
+        "topic.gossip",
+        "topic.games"
+      ],
+      "dislikes": [],
+      "gift_likes": [
+        "item.energy_drink"
+      ],
+      "gift_dislikes": []
+    },
+    {
+      "id": "npc.barista_kai",
+      "name_key": "npc.barista_kai.name",
+      "epithet_key": "npc.barista_kai.epithet",
+      "description_key": "npc.barista_kai.desc",
+      "age": 26,
+      "adult": true,
+      "importance": "ordinary",
+      "home": "location.central.tower_flats",
+      "schedule": "schedule.barista_kai",
+      "tags": [
+        "townsfolk",
+        "shopkeeper"
+      ],
+      "personality": {
+        "sociability": 1,
+        "warmth": 1,
+        "curiosity": 1,
+        "discipline": 2,
+        "boldness": 0
+      },
+      "values": [
+        "craft"
+      ],
+      "interests": [
+        "topic.food",
+        "topic.music"
+      ],
+      "dislikes": [],
+      "gift_likes": [
+        "item.vinyl_record"
+      ],
+      "gift_dislikes": []
+    },
+    {
+      "id": "npc.mall_clerk_ming",
+      "name_key": "npc.mall_clerk_ming.name",
+      "epithet_key": "npc.mall_clerk_ming.epithet",
+      "description_key": "npc.mall_clerk_ming.desc",
+      "age": 37,
+      "adult": true,
+      "importance": "ordinary",
+      "home": "location.central.tower_flats",
+      "schedule": "schedule.mall_clerk_ming",
+      "tags": [
+        "townsfolk",
+        "shopkeeper"
+      ],
+      "personality": {
+        "sociability": 1,
+        "warmth": 0,
+        "curiosity": 0,
+        "discipline": 3,
+        "boldness": 1
+      },
+      "values": [
+        "order"
+      ],
+      "interests": [
+        "topic.money",
+        "topic.city"
+      ],
+      "dislikes": [],
+      "gift_likes": [
+        "item.oat_latte"
+      ],
+      "gift_dislikes": []
+    },
+    {
+      "id": "npc.dock_gus",
+      "name_key": "npc.dock_gus.name",
+      "epithet_key": "npc.dock_gus.epithet",
+      "description_key": "npc.dock_gus.desc",
+      "age": 68,
+      "adult": true,
+      "importance": "ordinary",
+      "home": "location.lake.road",
+      "schedule": "schedule.dock_gus",
+      "tags": [
+        "townsfolk"
+      ],
+      "personality": {
+        "sociability": -1,
+        "warmth": 1,
+        "curiosity": 1,
+        "discipline": 1,
+        "boldness": 0
+      },
+      "values": [
+        "duty"
+      ],
+      "interests": [
+        "topic.sea",
+        "topic.legends"
+      ],
+      "dislikes": [],
+      "gift_likes": [
+        "item.craft_beer"
+      ],
+      "gift_dislikes": []
+    }
+  ]
+}

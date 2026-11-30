@@ -1,0 +1,71 @@
+{
+  "type": "residence",
+  "definitions": [
+    {
+      "id": "residence.north_dorm",
+      "name_key": "residence.north_dorm.name",
+      "description_key": "residence.north_dorm.desc",
+      "location": "location.campus.north_dorm",
+      "rent_per_week": 0,
+      "comfort": 0.9,
+      "storage_kg": 15,
+      "starting": true,
+      "landlord": "npc.auntie_huang"
+    },
+    {
+      "id": "residence.south_dorm",
+      "name_key": "residence.south_dorm.name",
+      "description_key": "residence.south_dorm.desc",
+      "location": "location.campus.south_dorm",
+      "rent_per_week": 1600,
+      "comfort": 1.0,
+      "storage_kg": 20,
+      "starting": false,
+      "landlord": "npc.auntie_huang"
+    },
+    {
+      "id": "residence.mistlamp_flat",
+      "name_key": "residence.mistlamp_flat.name",
+      "description_key": "residence.mistlamp_flat.desc",
+      "location": "location.uni.flats",
+      "rent_per_week": 2200,
+      "comfort": 1.1,
+      "storage_kg": 40,
+      "starting": false,
+      "landlord": "npc.landlord_kuo"
+    },
+    {
+      "id": "residence.warehouse_loft",
+      "name_key": "residence.warehouse_loft.name",
+      "description_key": "residence.warehouse_loft.desc",
+      "location": "location.port.lofts",
+      "rent_per_week": 2600,
+      "comfort": 1.15,
+      "storage_kg": 60,
+      "starting": false
+    },
+    {
+      "id": "residence.tower_studio",
+      "name_key": "residence.tower_studio.name",
+      "description_key": "residence.tower_studio.desc",
+      "location": "location.central.tower_flats",
+      "rent_per_week": 4200,
+      "comfort": 1.3,
+      "storage_kg": 50,
+      "starting": false,
+      "price": 4200000
+    },
+    {
+      "id": "residence.lake_manor",
+      "name_key": "residence.lake_manor.name",
+      "description_key": "residence.lake_manor.desc",
+      "location": "location.lake.manor",
+      "rent_per_week": 0,
+      "comfort": 1.4,
+      "storage_kg": 300,
+      "starting": false,
+      "landlord": "npc.realtor_dawn",
+      "price": 2800000
+    }
+  ]
+}

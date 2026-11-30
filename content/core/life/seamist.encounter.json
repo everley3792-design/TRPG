@@ -1,0 +1,154 @@
+{
+  "type": "encounter",
+  "definitions": [
+    {
+      "id": "encounter.yard_construct",
+      "name_key": "encounter.yard_construct.name",
+      "intro_key": "encounter.yard_construct.intro",
+      "enemies": [
+        {
+          "enemy": "enemy.training_construct",
+          "count": 1
+        }
+      ],
+      "lethal": false,
+      "victory_key": "encounter.yard_construct.victory"
+    },
+    {
+      "id": "encounter.alley_mugging",
+      "name_key": "encounter.alley_mugging.name",
+      "intro_key": "encounter.alley_mugging.intro",
+      "enemies": [
+        {
+          "enemy": "enemy.alley_thug",
+          "count": 2
+        }
+      ],
+      "lethal": false,
+      "victory_key": "encounter.alley_mugging.victory",
+      "rescue": {
+        "location": "location.campus.infirmary",
+        "text_key": "encounter.alley_mugging.rescue"
+      }
+    },
+    {
+      "id": "encounter.mist_wolves",
+      "name_key": "encounter.mist_wolves.name",
+      "intro_key": "encounter.mist_wolves.intro",
+      "enemies": [
+        {
+          "enemy": "enemy.mist_wolf",
+          "count": 2
+        }
+      ],
+      "lethal": true,
+      "victory_key": "encounter.mist_wolves.victory",
+      "rescue": {
+        "location": "location.mist.ranger_station",
+        "text_key": "encounter.mist_wolves.rescue"
+      }
+    },
+    {
+      "id": "encounter.rift_leeches",
+      "name_key": "encounter.rift_leeches.name",
+      "intro_key": "encounter.rift_leeches.intro",
+      "enemies": [
+        {
+          "enemy": "enemy.rift_leech",
+          "count": 2
+        }
+      ],
+      "lethal": true,
+      "victory_key": "encounter.rift_leeches.victory",
+      "rescue": {
+        "location": "location.port.pier",
+        "text_key": "encounter.rift_leeches.rescue"
+      }
+    },
+    {
+      "id": "encounter.drain_lurker",
+      "name_key": "encounter.drain_lurker.name",
+      "intro_key": "encounter.drain_lurker.intro",
+      "enemies": [
+        {
+          "enemy": "enemy.drain_lurker",
+          "count": 1
+        }
+      ],
+      "lethal": true,
+      "victory_key": "encounter.drain_lurker.victory",
+      "rescue": {
+        "location": "location.port.warehouse_row",
+        "text_key": "encounter.drain_lurker.rescue"
+      }
+    },
+    {
+      "id": "encounter.bell_wraiths",
+      "name_key": "encounter.bell_wraiths.name",
+      "intro_key": "encounter.bell_wraiths.intro",
+      "enemies": [
+        {
+          "enemy": "enemy.bell_wraith",
+          "count": 2
+        }
+      ],
+      "lethal": true,
+      "victory_key": "encounter.bell_wraiths.victory",
+      "rescue": {
+        "location": "location.campus.forbidden_stacks",
+        "text_key": "encounter.bell_wraiths.rescue"
+      }
+    },
+    {
+      "id": "encounter.cultists",
+      "name_key": "encounter.cultists.name",
+      "intro_key": "encounter.cultists.intro",
+      "enemies": [
+        {
+          "enemy": "enemy.cultist",
+          "count": 2
+        }
+      ],
+      "lethal": true,
+      "victory_key": "encounter.cultists.victory",
+      "rescue": {
+        "location": "location.rust.clinic",
+        "text_key": "encounter.cultists.rescue"
+      }
+    },
+    {
+      "id": "encounter.rogue_construct",
+      "name_key": "encounter.rogue_construct.name",
+      "intro_key": "encounter.rogue_construct.intro",
+      "enemies": [
+        {
+          "enemy": "enemy.rogue_construct",
+          "count": 1
+        }
+      ],
+      "lethal": true,
+      "victory_key": "encounter.rogue_construct.victory",
+      "rescue": {
+        "location": "location.rust.clinic",
+        "text_key": "encounter.rogue_construct.rescue"
+      }
+    },
+    {
+      "id": "encounter.deep_sentinel",
+      "name_key": "encounter.deep_sentinel.name",
+      "intro_key": "encounter.deep_sentinel.intro",
+      "enemies": [
+        {
+          "enemy": "enemy.deep_sentinel",
+          "count": 1
+        }
+      ],
+      "lethal": true,
+      "victory_key": "encounter.deep_sentinel.victory",
+      "rescue": {
+        "location": "location.ruins.bell_hall",
+        "text_key": "encounter.deep_sentinel.rescue"
+      }
+    }
+  ]
+}

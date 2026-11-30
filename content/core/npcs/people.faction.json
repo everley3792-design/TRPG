@@ -1,0 +1,237 @@
+{
+  "type": "faction",
+  "definitions": [
+    {
+      "id": "faction.academy",
+      "name_key": "faction.academy.name",
+      "description_key": "faction.academy.desc",
+      "members": [
+        "npc.charlotte_lin",
+        "npc.margaret_chen",
+        "npc.kyra_vance",
+        "npc.agnes_moreau",
+        "npc.sofia_crawford",
+        "npc.serena_vesper",
+        "npc.vivian_hsu",
+        "npc.evelyn_hart",
+        "npc.nora_baker",
+        "npc.elena_valentine",
+        "npc.mira_kovac",
+        "npc.simon_clay",
+        "npc.auntie_huang",
+        "npc.bull_lee",
+        "npc.prof_price",
+        "npc.prof_hall",
+        "npc.prof_martinez",
+        "npc.prof_duncan",
+        "npc.prof_emba",
+        "npc.prof_chen",
+        "npc.clerk_ilvan",
+        "npc.guard_wu",
+        "npc.nurse_okafor"
+      ],
+      "initial": 0,
+      "ranks": [
+        {
+          "min": -50,
+          "name_key": "faction.academy.rank.expelled"
+        },
+        {
+          "min": -15,
+          "name_key": "faction.academy.rank.probation"
+        },
+        {
+          "min": 0,
+          "name_key": "faction.academy.rank.student"
+        },
+        {
+          "min": 20,
+          "name_key": "faction.academy.rank.promising"
+        },
+        {
+          "min": 45,
+          "name_key": "faction.academy.rank.distinguished"
+        },
+        {
+          "min": 75,
+          "name_key": "faction.academy.rank.fellow"
+        }
+      ]
+    },
+    {
+      "id": "faction.seamist",
+      "name_key": "faction.seamist.name",
+      "description_key": "faction.seamist.desc",
+      "members": [
+        "npc.eve_rossi",
+        "npc.phoebe_green",
+        "npc.rider_tash",
+        "npc.latte_manager",
+        "npc.fish_granny",
+        "npc.keeper_oriel",
+        "npc.captain_mara",
+        "npc.landlord_kuo",
+        "npc.realtor_dawn",
+        "npc.mart_unit",
+        "npc.clerk_names"
+      ],
+      "initial": 0,
+      "ranks": [
+        {
+          "min": -50,
+          "name_key": "faction.seamist.rank.notorious"
+        },
+        {
+          "min": -15,
+          "name_key": "faction.seamist.rank.suspect"
+        },
+        {
+          "min": 0,
+          "name_key": "faction.seamist.rank.stranger"
+        },
+        {
+          "min": 20,
+          "name_key": "faction.seamist.rank.regular"
+        },
+        {
+          "min": 45,
+          "name_key": "faction.seamist.rank.local"
+        },
+        {
+          "min": 75,
+          "name_key": "faction.seamist.rank.beloved"
+        }
+      ]
+    },
+    {
+      "id": "faction.guild",
+      "name_key": "faction.guild.name",
+      "description_key": "faction.guild.desc",
+      "members": [
+        "npc.guild_hilde",
+        "npc.eve_rossi"
+      ],
+      "initial": 0,
+      "ranks": [
+        {
+          "min": -50,
+          "name_key": "faction.guild.rank.banned"
+        },
+        {
+          "min": 0,
+          "name_key": "faction.guild.rank.unranked"
+        },
+        {
+          "min": 15,
+          "name_key": "faction.guild.rank.bronze"
+        },
+        {
+          "min": 40,
+          "name_key": "faction.guild.rank.silver"
+        },
+        {
+          "min": 75,
+          "name_key": "faction.guild.rank.gold"
+        }
+      ]
+    },
+    {
+      "id": "faction.rust_tooth",
+      "name_key": "faction.rust_tooth.name",
+      "description_key": "faction.rust_tooth.desc",
+      "members": [
+        "npc.old_wrench",
+        "npc.broker_moth",
+        "npc.pit_bookie",
+        "npc.carmen_reyes",
+        "npc.chloe_sterling"
+      ],
+      "initial": 0,
+      "ranks": [
+        {
+          "min": -50,
+          "name_key": "faction.rust_tooth.rank.marked"
+        },
+        {
+          "min": -15,
+          "name_key": "faction.rust_tooth.rank.unwelcome"
+        },
+        {
+          "min": 0,
+          "name_key": "faction.rust_tooth.rank.outsider"
+        },
+        {
+          "min": 20,
+          "name_key": "faction.rust_tooth.rank.known"
+        },
+        {
+          "min": 50,
+          "name_key": "faction.rust_tooth.rank.trusted"
+        }
+      ]
+    },
+    {
+      "id": "faction.starlight",
+      "name_key": "faction.starlight.name",
+      "description_key": "faction.starlight.desc",
+      "members": [
+        "npc.bishop_vasquez",
+        "npc.lucia_montero"
+      ],
+      "initial": 0,
+      "ranks": [
+        {
+          "min": -50,
+          "name_key": "faction.starlight.rank.heretic"
+        },
+        {
+          "min": -15,
+          "name_key": "faction.starlight.rank.doubted"
+        },
+        {
+          "min": 0,
+          "name_key": "faction.starlight.rank.layperson"
+        },
+        {
+          "min": 25,
+          "name_key": "faction.starlight.rank.faithful"
+        },
+        {
+          "min": 60,
+          "name_key": "faction.starlight.rank.blessed"
+        }
+      ]
+    },
+    {
+      "id": "faction.authority",
+      "name_key": "faction.authority.name",
+      "description_key": "faction.authority.desc",
+      "members": [
+        "npc.agent_cohen"
+      ],
+      "initial": 0,
+      "ranks": [
+        {
+          "min": -50,
+          "name_key": "faction.authority.rank.wanted"
+        },
+        {
+          "min": -15,
+          "name_key": "faction.authority.rank.flagged"
+        },
+        {
+          "min": 0,
+          "name_key": "faction.authority.rank.citizen"
+        },
+        {
+          "min": 25,
+          "name_key": "faction.authority.rank.cooperative"
+        },
+        {
+          "min": 60,
+          "name_key": "faction.authority.rank.trusted"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "type": "calendar",
+  "definitions": [
+    {
+      "id": "calendar.confluence",
+      "name_key": "calendar.confluence.name",
+      "minutes_per_hour": 60,
+      "hours_per_day": 24,
+      "weekdays": [
+        {
+          "id": "weekday.mon",
+          "name_key": "calendar.weekday.mon"
+        },
+        {
+          "id": "weekday.tue",
+          "name_key": "calendar.weekday.tue"
+        },
+        {
+          "id": "weekday.wed",
+          "name_key": "calendar.weekday.wed"
+        },
+        {
+          "id": "weekday.thu",
+          "name_key": "calendar.weekday.thu"
+        },
+        {
+          "id": "weekday.fri",
+          "name_key": "calendar.weekday.fri"
+        },
+        {
+          "id": "weekday.sat",
+          "name_key": "calendar.weekday.sat"
+        },
+        {
+          "id": "weekday.sun",
+          "name_key": "calendar.weekday.sun"
+        }
+      ],
+      "seasons": [
+        {
+          "id": "season.autumn",
+          "name_key": "calendar.season.autumn",
+          "days": 30
+        },
+        {
+          "id": "season.winter",
+          "name_key": "calendar.season.winter",
+          "days": 30
+        },
+        {
+          "id": "season.spring",
+          "name_key": "calendar.season.spring",
+          "days": 30
+        },
+        {
+          "id": "season.summer",
+          "name_key": "calendar.season.summer",
+          "days": 30
+        }
+      ],
+      "epoch_year": 503,
+      "era_key": "calendar.confluence.era"
+    }
+  ]
+}

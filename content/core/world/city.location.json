@@ -1,0 +1,1791 @@
+{
+  "type": "location",
+  "definitions": [
+    {
+      "id": "location.campus.main_gate",
+      "region": "region.campus",
+      "name_key": "location.campus.main_gate.name",
+      "description_key": "location.campus.main_gate.desc",
+      "kind": "landmark",
+      "environment": "outdoor",
+      "map": {
+        "x": 50,
+        "y": 92
+      },
+      "tags": [
+        "campus",
+        "gate"
+      ],
+      "connections": [
+        {
+          "to": "location.uni.station",
+          "minutes": 4
+        },
+        {
+          "to": "location.campus.bell_square",
+          "minutes": 4
+        }
+      ]
+    },
+    {
+      "id": "location.campus.bell_square",
+      "region": "region.campus",
+      "name_key": "location.campus.bell_square.name",
+      "description_key": "location.campus.bell_square.desc",
+      "kind": "outdoor",
+      "environment": "outdoor",
+      "map": {
+        "x": 50,
+        "y": 70
+      },
+      "tags": [
+        "campus",
+        "gathering",
+        "ceremony",
+        "seating"
+      ],
+      "connections": [
+        {
+          "to": "location.campus.admin",
+          "minutes": 2
+        },
+        {
+          "to": "location.campus.library",
+          "minutes": 3
+        },
+        {
+          "to": "location.campus.student_center",
+          "minutes": 3
+        },
+        {
+          "to": "location.campus.lecture_hall",
+          "minutes": 3
+        },
+        {
+          "to": "location.campus.cafeteria",
+          "minutes": 4
+        },
+        {
+          "to": "location.campus.lakeside_walk",
+          "minutes": 5
+        }
+      ]
+    },
+    {
+      "id": "location.campus.admin",
+      "region": "region.campus",
+      "name_key": "location.campus.admin.name",
+      "description_key": "location.campus.admin.desc",
+      "kind": "building",
+      "environment": "indoor",
+      "map": {
+        "x": 38,
+        "y": 66
+      },
+      "tags": [
+        "campus",
+        "office",
+        "water_source"
+      ],
+      "connections": []
+    },
+    {
+      "id": "location.campus.library",
+      "region": "region.campus",
+      "name_key": "location.campus.library.name",
+      "description_key": "location.campus.library.desc",
+      "kind": "building",
+      "environment": "indoor",
+      "map": {
+        "x": 34,
+        "y": 56
+      },
+      "tags": [
+        "campus",
+        "study",
+        "archive",
+        "seating"
+      ],
+      "connections": [
+        {
+          "to": "location.campus.forbidden_stacks",
+          "minutes": 3
+        }
+      ]
+    },
+    {
+      "id": "location.campus.forbidden_stacks",
+      "region": "region.campus",
+      "name_key": "location.campus.forbidden_stacks.name",
+      "description_key": "location.campus.forbidden_stacks.desc",
+      "kind": "room",
+      "environment": "indoor",
+      "map": {
+        "x": 28,
+        "y": 52
+      },
+      "tags": [
+        "campus",
+        "study",
+        "archive",
+        "aether"
+      ],
+      "parent": "location.campus.library",
+      "connections": []
+    },
+    {
+      "id": "location.campus.student_center",
+      "region": "region.campus",
+      "name_key": "location.campus.student_center.name",
+      "description_key": "location.campus.student_center.desc",
+      "kind": "building",
+      "environment": "indoor",
+      "map": {
+        "x": 60,
+        "y": 62
+      },
+      "tags": [
+        "campus",
+        "social",
+        "gathering",
+        "seating"
+      ],
+      "connections": []
+    },
+    {
+      "id": "location.campus.lecture_hall",
+      "region": "region.campus",
+      "name_key": "location.campus.lecture_hall.name",
+      "description_key": "location.campus.lecture_hall.desc",
+      "kind": "building",
+      "environment": "indoor",
+      "map": {
+        "x": 56,
+        "y": 76
+      },
+      "tags": [
+        "campus",
+        "classes",
+        "study"
+      ],
+      "connections": []
+    },
+    {
+      "id": "location.campus.cafeteria",
+      "region": "region.campus",
+      "name_key": "location.campus.cafeteria.name",
+      "description_key": "location.campus.cafeteria.desc",
+      "kind": "building",
+      "environment": "indoor",
+      "map": {
+        "x": 66,
+        "y": 72
+      },
+      "tags": [
+        "campus",
+        "food",
+        "meal_hall",
+        "seating",
+        "water_source",
+        "gathering"
+      ],
+      "connections": []
+    },
+    {
+      "id": "location.campus.forge",
+      "region": "region.campus",
+      "name_key": "location.campus.forge.name",
+      "description_key": "location.campus.forge.desc",
+      "kind": "building",
+      "environment": "indoor",
+      "map": {
+        "x": 72,
+        "y": 56
+      },
+      "tags": [
+        "campus",
+        "workbench",
+        "classes",
+        "training"
+      ],
+      "connections": [
+        {
+          "to": "location.campus.student_center",
+          "minutes": 3
+        },
+        {
+          "to": "location.campus.duel_arena",
+          "minutes": 3
+        }
+      ]
+    },
+    {
+      "id": "location.campus.alchemy_hall",
+      "region": "region.campus",
+      "name_key": "location.campus.alchemy_hall.name",
+      "description_key": "location.campus.alchemy_hall.desc",
+      "kind": "building",
+      "environment": "indoor",
+      "map": {
+        "x": 76,
+        "y": 66
+      },
+      "tags": [
+        "campus",
+        "alchemy",
+        "kitchen",
+        "classes"
+      ],
+      "connections": [
+        {
+          "to": "location.campus.cafeteria",
+          "minutes": 2
+        },
+        {
+          "to": "location.campus.forge",
+          "minutes": 3
+        }
+      ]
+    },
+    {
+      "id": "location.campus.soul_forensics",
+      "region": "region.campus",
+      "name_key": "location.campus.soul_forensics.name",
+      "description_key": "location.campus.soul_forensics.desc",
+      "kind": "building",
+      "environment": "indoor",
+      "map": {
+        "x": 24,
+        "y": 70
+      },
+      "tags": [
+        "campus",
+        "classes",
+        "study"
+      ],
+      "connections": [
+        {
+          "to": "location.campus.admin",
+          "minutes": 3
+        }
+      ]
+    },
+    {
+      "id": "location.campus.observatory",
+      "region": "region.campus",
+      "name_key": "location.campus.observatory.name",
+      "description_key": "location.campus.observatory.desc",
+      "kind": "building",
+      "environment": "covered",
+      "map": {
+        "x": 20,
+        "y": 42
+      },
+      "tags": [
+        "campus",
+        "classes",
+        "study",
+        "stargaze"
+      ],
+      "connections": [
+        {
+          "to": "location.campus.library",
+          "minutes": 4
+        }
+      ]
+    },
+    {
+      "id": "location.campus.beast_park",
+      "region": "region.campus",
+      "name_key": "location.campus.beast_park.name",
+      "description_key": "location.campus.beast_park.desc",
+      "kind": "outdoor",
+      "environment": "outdoor",
+      "map": {
+        "x": 84,
+        "y": 40
+      },
+      "tags": [
+        "campus",
+        "garden",
+        "classes",
+        "forest"
+      ],
+      "connections": [
+        {
+          "to": "location.campus.glasshouses",
+          "minutes": 3
+        },
+        {
+          "to": "location.campus.alchemy_hall",
+          "minutes": 5
+        }
+      ]
+    },
+    {
+      "id": "location.campus.glasshouses",
+      "region": "region.campus",
+      "name_key": "location.campus.glasshouses.name",
+      "description_key": "location.campus.glasshouses.desc",
+      "kind": "building",
+      "environment": "covered",
+      "map": {
+        "x": 82,
+        "y": 26
+      },
+      "tags": [
+        "campus",
+        "garden",
+        "allotment",
+        "herbs",
+        "plants"
+      ],
+      "connections": [
+        {
+          "to": "location.campus.lakeside_walk",
+          "minutes": 6
+        }
+      ]
+    },
+    {
+      "id": "location.campus.duel_arena",
+      "region": "region.campus",
+      "name_key": "location.campus.duel_arena.name",
+      "description_key": "location.campus.duel_arena.desc",
+      "kind": "building",
+      "environment": "covered",
+      "map": {
+        "x": 74,
+        "y": 44
+      },
+      "tags": [
+        "campus",
+        "training",
+        "practice"
+      ],
+      "connections": [
+        {
+          "to": "location.campus.track",
+          "minutes": 3
+        },
+        {
+          "to": "location.campus.beast_park",
+          "minutes": 4
+        }
+      ]
+    },
+    {
+      "id": "location.campus.track",
+      "region": "region.campus",
+      "name_key": "location.campus.track.name",
+      "description_key": "location.campus.track.desc",
+      "kind": "outdoor",
+      "environment": "outdoor",
+      "map": {
+        "x": 66,
+        "y": 40
+      },
+      "tags": [
+        "campus",
+        "training",
+        "gathering"
+      ],
+      "connections": [
+        {
+          "to": "location.campus.student_center",
+          "minutes": 4
+        }
+      ]
+    },
+    {
+      "id": "location.campus.north_dorm",
+      "region": "region.campus",
+      "name_key": "location.campus.north_dorm.name",
+      "description_key": "location.campus.north_dorm.desc",
+      "kind": "building",
+      "environment": "indoor",
+      "map": {
+        "x": 40,
+        "y": 84
+      },
+      "tags": [
+        "campus",
+        "housing",
+        "dormitory",
+        "bed",
+        "washroom",
+        "kitchen",
+        "social"
+      ],
+      "connections": [
+        {
+          "to": "location.campus.bell_square",
+          "minutes": 5
+        },
+        {
+          "to": "location.campus.main_gate",
+          "minutes": 4
+        }
+      ]
+    },
+    {
+      "id": "location.campus.south_dorm",
+      "region": "region.campus",
+      "name_key": "location.campus.south_dorm.name",
+      "description_key": "location.campus.south_dorm.desc",
+      "kind": "building",
+      "environment": "indoor",
+      "map": {
+        "x": 62,
+        "y": 86
+      },
+      "tags": [
+        "campus",
+        "housing",
+        "dormitory",
+        "bed",
+        "washroom"
+      ],
+      "connections": [
+        {
+          "to": "location.campus.main_gate",
+          "minutes": 4
+        },
+        {
+          "to": "location.campus.cafeteria",
+          "minutes": 5
+        }
+      ]
+    },
+    {
+      "id": "location.campus.grad_apartments",
+      "region": "region.campus",
+      "name_key": "location.campus.grad_apartments.name",
+      "description_key": "location.campus.grad_apartments.desc",
+      "kind": "building",
+      "environment": "indoor",
+      "map": {
+        "x": 88,
+        "y": 74
+      },
+      "tags": [
+        "campus",
+        "housing",
+        "bed",
+        "washroom",
+        "kitchen"
+      ],
+      "connections": [
+        {
+          "to": "location.campus.alchemy_hall",
+          "minutes": 4
+        }
+      ]
+    },
+    {
+      "id": "location.campus.lakeside_walk",
+      "region": "region.campus",
+      "name_key": "location.campus.lakeside_walk.name",
+      "description_key": "location.campus.lakeside_walk.desc",
+      "kind": "outdoor",
+      "environment": "outdoor",
+      "map": {
+        "x": 78,
+        "y": 86
+      },
+      "tags": [
+        "campus",
+        "water_source",
+        "fishing",
+        "seating",
+        "reeds"
+      ],
+      "connections": [
+        {
+          "to": "location.campus.south_dorm",
+          "minutes": 4
+        },
+        {
+          "to": "location.campus.grad_apartments",
+          "minutes": 4
+        }
+      ]
+    },
+    {
+      "id": "location.campus.infirmary",
+      "region": "region.campus",
+      "name_key": "location.campus.infirmary.name",
+      "description_key": "location.campus.infirmary.desc",
+      "kind": "building",
+      "environment": "indoor",
+      "map": {
+        "x": 30,
+        "y": 78
+      },
+      "tags": [
+        "campus",
+        "seating",
+        "water_source"
+      ],
+      "connections": [
+        {
+          "to": "location.campus.north_dorm",
+          "minutes": 3
+        },
+        {
+          "to": "location.campus.admin",
+          "minutes": 4
+        }
+      ]
+    },
+    {
+      "id": "location.uni.station",
+      "region": "region.uni_district",
+      "name_key": "location.uni.station.name",
+      "description_key": "location.uni.station.desc",
+      "kind": "landmark",
+      "environment": "covered",
+      "map": {
+        "x": 50,
+        "y": 30
+      },
+      "tags": [
+        "town",
+        "station"
+      ],
+      "connections": [
+        {
+          "to": "location.central.station",
+          "minutes": 9,
+          "mode": "metro",
+          "fare": 30,
+          "service": [
+            5.5,
+            23.5
+          ]
+        },
+        {
+          "to": "location.lake.station",
+          "minutes": 22,
+          "mode": "metro",
+          "fare": 45,
+          "service": [
+            6,
+            23.17
+          ]
+        },
+        {
+          "to": "location.uni.mistlamp_street",
+          "minutes": 3
+        },
+        {
+          "to": "location.port.warehouse_row",
+          "minutes": 70
+        }
+      ]
+    },
+    {
+      "id": "location.uni.mistlamp_street",
+      "region": "region.uni_district",
+      "name_key": "location.uni.mistlamp_street.name",
+      "description_key": "location.uni.mistlamp_street.desc",
+      "kind": "district",
+      "environment": "outdoor",
+      "map": {
+        "x": 60,
+        "y": 50
+      },
+      "tags": [
+        "town",
+        "shops",
+        "gathering",
+        "food"
+      ],
+      "connections": [
+        {
+          "to": "location.uni.moonlight_mart",
+          "minutes": 2
+        },
+        {
+          "to": "location.uni.calorie_buffet",
+          "minutes": 2
+        },
+        {
+          "to": "location.uni.latte",
+          "minutes": 2
+        },
+        {
+          "to": "location.uni.flats",
+          "minutes": 4
+        },
+        {
+          "to": "location.central.plaza",
+          "minutes": 80
+        },
+        {
+          "to": "location.starlight.gate",
+          "minutes": 95
+        }
+      ]
+    },
+    {
+      "id": "location.uni.moonlight_mart",
+      "region": "region.uni_district",
+      "name_key": "location.uni.moonlight_mart.name",
+      "description_key": "location.uni.moonlight_mart.desc",
+      "kind": "building",
+      "environment": "indoor",
+      "map": {
+        "x": 70,
+        "y": 40
+      },
+      "tags": [
+        "town",
+        "shops",
+        "water_source"
+      ],
+      "connections": [
+        {
+          "to": "location.central.station",
+          "minutes": 30,
+          "mode": "bus",
+          "fare": 15,
+          "service": [
+            23,
+            5.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "location.uni.calorie_buffet",
+      "region": "region.uni_district",
+      "name_key": "location.uni.calorie_buffet.name",
+      "description_key": "location.uni.calorie_buffet.desc",
+      "kind": "building",
+      "environment": "indoor",
+      "map": {
+        "x": 70,
+        "y": 60
+      },
+      "tags": [
+        "town",
+        "food",
+        "meal_hall",
+        "seating",
+        "gathering"
+      ],
+      "connections": []
+    },
+    {
+      "id": "location.uni.latte",
+      "region": "region.uni_district",
+      "name_key": "location.uni.latte.name",
+      "description_key": "location.uni.latte.desc",
+      "kind": "building",
+      "environment": "indoor",
+      "map": {
+        "x": 48,
+        "y": 62
+      },
+      "tags": [
+        "town",
+        "food",
+        "seating",
+        "study"
+      ],
+      "connections": []
+    },
+    {
+      "id": "location.uni.flats",
+      "region": "region.uni_district",
+      "name_key": "location.uni.flats.name",
+      "description_key": "location.uni.flats.desc",
+      "kind": "building",
+      "environment": "indoor",
+      "map": {
+        "x": 36,
+        "y": 70
+      },
+      "tags": [
+        "town",
+        "housing",
+        "bed",
+        "washroom",
+        "kitchen"
+      ],
+      "connections": []
+    },
+    {
+      "id": "location.port.station",
+      "region": "region.old_port",
+      "name_key": "location.port.station.name",
+      "description_key": "location.port.station.desc",
+      "kind": "landmark",
+      "environment": "covered",
+      "map": {
+        "x": 30,
+        "y": 30
+      },
+      "tags": [
+        "town",
+        "station"
+      ],
+      "connections": [
+        {
+          "to": "location.central.station",
+          "minutes": 8,
+          "mode": "metro",
+          "fare": 30,
+          "service": [
+            5.5,
+            23.5
+          ]
+        },
+        {
+          "to": "location.port.warehouse_row",
+          "minutes": 3
+        }
+      ]
+    },
+    {
+      "id": "location.port.warehouse_row",
+      "region": "region.old_port",
+      "name_key": "location.port.warehouse_row.name",
+      "description_key": "location.port.warehouse_row.desc",
+      "kind": "district",
+      "environment": "outdoor",
+      "map": {
+        "x": 50,
+        "y": 46
+      },
+      "tags": [
+        "town",
+        "gathering"
+      ],
+      "connections": [
+        {
+          "to": "location.port.livehouse",
+          "minutes": 2
+        },
+        {
+          "to": "location.port.silver_badge",
+          "minutes": 3
+        },
+        {
+          "to": "location.port.fish_market",
+          "minutes": 4
+        },
+        {
+          "to": "location.port.lighthouse",
+          "minutes": 8
+        },
+        {
+          "to": "location.port.pier",
+          "minutes": 5
+        },
+        {
+          "to": "location.central.plaza",
+          "minutes": 55
+        }
+      ]
+    },
+    {
+      "id": "location.port.livehouse",
+      "region": "region.old_port",
+      "name_key": "location.port.livehouse.name",
+      "description_key": "location.port.livehouse.desc",
+      "kind": "building",
+      "environment": "indoor",
+      "map": {
+        "x": 40,
+        "y": 60
+      },
+      "tags": [
+        "town",
+        "tavern",
+        "social",
+        "gathering"
+      ],
+      "connections": []
+    },
+    {
+      "id": "location.port.silver_badge",
+      "region": "region.old_port",
+      "name_key": "location.port.silver_badge.name",
+      "description_key": "location.port.silver_badge.desc",
+      "kind": "building",
+      "environment": "indoor",
+      "map": {
+        "x": 58,
+        "y": 62
+      },
+      "tags": [
+        "town",
+        "tavern",
+        "food",
+        "seating",
+        "gathering"
+      ],
+      "connections": []
+    },
+    {
+      "id": "location.port.fish_market",
+      "region": "region.old_port",
+      "name_key": "location.port.fish_market.name",
+      "description_key": "location.port.fish_market.desc",
+      "kind": "building",
+      "environment": "covered",
+      "map": {
+        "x": 70,
+        "y": 54
+      },
+      "tags": [
+        "town",
+        "market_stalls",
+        "shops",
+        "water_source"
+      ],
+      "connections": []
+    },
+    {
+      "id": "location.port.lighthouse",
+      "region": "region.old_port",
+      "name_key": "location.port.lighthouse.name",
+      "description_key": "location.port.lighthouse.desc",
+      "kind": "landmark",
+      "environment": "outdoor",
+      "map": {
+        "x": 86,
+        "y": 30
+      },
+      "tags": [
+        "town",
+        "stargaze"
+      ],
+      "connections": []
+    },
+    {
+      "id": "location.port.pier",
+      "region": "region.old_port",
+      "name_key": "location.port.pier.name",
+      "description_key": "location.port.pier.desc",
+      "kind": "outdoor",
+      "environment": "outdoor",
+      "map": {
+        "x": 84,
+        "y": 70
+      },
+      "tags": [
+        "town",
+        "fishing",
+        "water_source"
+      ],
+      "connections": [
+        {
+          "to": "location.sea.reef",
+          "minutes": 70,
+          "mode": "boat",
+          "fare": 350,
+          "service": [
+            5,
+            16
+          ]
+        }
+      ]
+    },
+    {
+      "id": "location.port.lofts",
+      "region": "region.old_port",
+      "name_key": "location.port.lofts.name",
+      "description_key": "location.port.lofts.desc",
+      "kind": "building",
+      "environment": "indoor",
+      "map": {
+        "x": 30,
+        "y": 70
+      },
+      "tags": [
+        "town",
+        "housing",
+        "bed",
+        "washroom",
+        "kitchen"
+      ],
+      "connections": [
+        {
+          "to": "location.port.warehouse_row",
+          "minutes": 3
+        }
+      ]
+    },
+    {
+      "id": "location.central.station",
+      "region": "region.central",
+      "name_key": "location.central.station.name",
+      "description_key": "location.central.station.desc",
+      "kind": "landmark",
+      "environment": "covered",
+      "map": {
+        "x": 50,
+        "y": 54
+      },
+      "tags": [
+        "town",
+        "station",
+        "shops"
+      ],
+      "connections": [
+        {
+          "to": "location.starlight.station",
+          "minutes": 7,
+          "mode": "metro",
+          "fare": 25,
+          "service": [
+            5.5,
+            23.5
+          ]
+        },
+        {
+          "to": "location.rust.yard_station",
+          "minutes": 11,
+          "mode": "metro",
+          "fare": 35,
+          "service": [
+            5.5,
+            23.5
+          ]
+        },
+        {
+          "to": "location.central.plaza",
+          "minutes": 3
+        },
+        {
+          "to": "location.rust.alley",
+          "minutes": 50
+        }
+      ]
+    },
+    {
+      "id": "location.central.plaza",
+      "region": "region.central",
+      "name_key": "location.central.plaza.name",
+      "description_key": "location.central.plaza.desc",
+      "kind": "district",
+      "environment": "outdoor",
+      "map": {
+        "x": 50,
+        "y": 36
+      },
+      "tags": [
+        "town",
+        "gathering",
+        "seating"
+      ],
+      "connections": [
+        {
+          "to": "location.central.city_hall",
+          "minutes": 2
+        },
+        {
+          "to": "location.central.rift_authority",
+          "minutes": 3
+        },
+        {
+          "to": "location.central.guild",
+          "minutes": 3
+        },
+        {
+          "to": "location.central.latte",
+          "minutes": 2
+        },
+        {
+          "to": "location.central.mall",
+          "minutes": 3
+        },
+        {
+          "to": "location.starlight.gate",
+          "minutes": 40
+        }
+      ]
+    },
+    {
+      "id": "location.central.city_hall",
+      "region": "region.central",
+      "name_key": "location.central.city_hall.name",
+      "description_key": "location.central.city_hall.desc",
+      "kind": "building",
+      "environment": "indoor",
+      "map": {
+        "x": 30,
+        "y": 24
+      },
+      "tags": [
+        "town",
+        "office"
+      ],
+      "connections": []
+    },
+    {
+      "id": "location.central.rift_authority",
+      "region": "region.central",
+      "name_key": "location.central.rift_authority.name",
+      "description_key": "location.central.rift_authority.desc",
+      "kind": "building",
+      "environment": "indoor",
+      "map": {
+        "x": 70,
+        "y": 20
+      },
+      "tags": [
+        "town",
+        "office"
+      ],
+      "connections": []
+    },
+    {
+      "id": "location.central.guild",
+      "region": "region.central",
+      "name_key": "location.central.guild.name",
+      "description_key": "location.central.guild.desc",
+      "kind": "building",
+      "environment": "indoor",
+      "map": {
+        "x": 76,
+        "y": 40
+      },
+      "tags": [
+        "town",
+        "office",
+        "seating",
+        "gathering"
+      ],
+      "connections": []
+    },
+    {
+      "id": "location.central.latte",
+      "region": "region.central",
+      "name_key": "location.central.latte.name",
+      "description_key": "location.central.latte.desc",
+      "kind": "building",
+      "environment": "indoor",
+      "map": {
+        "x": 34,
+        "y": 46
+      },
+      "tags": [
+        "town",
+        "food",
+        "seating",
+        "study"
+      ],
+      "connections": []
+    },
+    {
+      "id": "location.central.mall",
+      "region": "region.central",
+      "name_key": "location.central.mall.name",
+      "description_key": "location.central.mall.desc",
+      "kind": "building",
+      "environment": "indoor",
+      "map": {
+        "x": 66,
+        "y": 58
+      },
+      "tags": [
+        "town",
+        "shops",
+        "food",
+        "seating"
+      ],
+      "connections": []
+    },
+    {
+      "id": "location.central.tower_flats",
+      "region": "region.central",
+      "name_key": "location.central.tower_flats.name",
+      "description_key": "location.central.tower_flats.desc",
+      "kind": "building",
+      "environment": "indoor",
+      "map": {
+        "x": 86,
+        "y": 70
+      },
+      "tags": [
+        "town",
+        "housing",
+        "bed",
+        "washroom",
+        "kitchen"
+      ],
+      "connections": [
+        {
+          "to": "location.central.mall",
+          "minutes": 4
+        }
+      ]
+    },
+    {
+      "id": "location.rust.yard_station",
+      "region": "region.rust_tooth",
+      "name_key": "location.rust.yard_station.name",
+      "description_key": "location.rust.yard_station.desc",
+      "kind": "landmark",
+      "environment": "covered",
+      "map": {
+        "x": 30,
+        "y": 20
+      },
+      "tags": [
+        "town",
+        "station"
+      ],
+      "connections": [
+        {
+          "to": "location.rust.alley",
+          "minutes": 4
+        }
+      ]
+    },
+    {
+      "id": "location.rust.alley",
+      "region": "region.rust_tooth",
+      "name_key": "location.rust.alley.name",
+      "description_key": "location.rust.alley.desc",
+      "kind": "district",
+      "environment": "covered",
+      "map": {
+        "x": 50,
+        "y": 46
+      },
+      "tags": [
+        "town",
+        "shops",
+        "market_stalls",
+        "gathering",
+        "aether"
+      ],
+      "connections": [
+        {
+          "to": "location.rust.clinic",
+          "minutes": 2
+        },
+        {
+          "to": "location.rust.track_two",
+          "minutes": 3
+        },
+        {
+          "to": "location.rust.fight_pit",
+          "minutes": 4
+        },
+        {
+          "to": "location.rust.auction",
+          "minutes": 5
+        }
+      ]
+    },
+    {
+      "id": "location.rust.clinic",
+      "region": "region.rust_tooth",
+      "name_key": "location.rust.clinic.name",
+      "description_key": "location.rust.clinic.desc",
+      "kind": "building",
+      "environment": "indoor",
+      "map": {
+        "x": 30,
+        "y": 64
+      },
+      "tags": [
+        "town",
+        "seating",
+        "water_source"
+      ],
+      "connections": []
+    },
+    {
+      "id": "location.rust.track_two",
+      "region": "region.rust_tooth",
+      "name_key": "location.rust.track_two.name",
+      "description_key": "location.rust.track_two.desc",
+      "kind": "building",
+      "environment": "covered",
+      "map": {
+        "x": 66,
+        "y": 30
+      },
+      "tags": [
+        "town",
+        "office",
+        "gathering"
+      ],
+      "connections": []
+    },
+    {
+      "id": "location.rust.fight_pit",
+      "region": "region.rust_tooth",
+      "name_key": "location.rust.fight_pit.name",
+      "description_key": "location.rust.fight_pit.desc",
+      "kind": "building",
+      "environment": "indoor",
+      "map": {
+        "x": 70,
+        "y": 64
+      },
+      "tags": [
+        "town",
+        "training",
+        "tavern"
+      ],
+      "connections": []
+    },
+    {
+      "id": "location.rust.auction",
+      "region": "region.rust_tooth",
+      "name_key": "location.rust.auction.name",
+      "description_key": "location.rust.auction.desc",
+      "kind": "room",
+      "environment": "indoor",
+      "map": {
+        "x": 86,
+        "y": 50
+      },
+      "tags": [
+        "town",
+        "shops"
+      ],
+      "known_by_default": false,
+      "connections": []
+    },
+    {
+      "id": "location.starlight.station",
+      "region": "region.starlight",
+      "name_key": "location.starlight.station.name",
+      "description_key": "location.starlight.station.desc",
+      "kind": "landmark",
+      "environment": "covered",
+      "map": {
+        "x": 60,
+        "y": 20
+      },
+      "tags": [
+        "town",
+        "station"
+      ],
+      "connections": [
+        {
+          "to": "location.starlight.gate",
+          "minutes": 3
+        }
+      ]
+    },
+    {
+      "id": "location.starlight.gate",
+      "region": "region.starlight",
+      "name_key": "location.starlight.gate.name",
+      "description_key": "location.starlight.gate.desc",
+      "kind": "district",
+      "environment": "outdoor",
+      "map": {
+        "x": 56,
+        "y": 40
+      },
+      "tags": [
+        "town",
+        "gathering",
+        "seating"
+      ],
+      "connections": [
+        {
+          "to": "location.starlight.cathedral",
+          "minutes": 2
+        },
+        {
+          "to": "location.starlight.relief",
+          "minutes": 5
+        }
+      ]
+    },
+    {
+      "id": "location.starlight.cathedral",
+      "region": "region.starlight",
+      "name_key": "location.starlight.cathedral.name",
+      "description_key": "location.starlight.cathedral.desc",
+      "kind": "building",
+      "environment": "indoor",
+      "map": {
+        "x": 50,
+        "y": 62
+      },
+      "tags": [
+        "town",
+        "shrine",
+        "seating"
+      ],
+      "connections": []
+    },
+    {
+      "id": "location.starlight.relief",
+      "region": "region.starlight",
+      "name_key": "location.starlight.relief.name",
+      "description_key": "location.starlight.relief.desc",
+      "kind": "building",
+      "environment": "covered",
+      "map": {
+        "x": 26,
+        "y": 58
+      },
+      "tags": [
+        "town",
+        "food",
+        "gathering"
+      ],
+      "connections": [
+        {
+          "to": "location.starlight.downhill",
+          "minutes": 3
+        }
+      ]
+    },
+    {
+      "id": "location.starlight.downhill",
+      "region": "region.starlight",
+      "name_key": "location.starlight.downhill.name",
+      "description_key": "location.starlight.downhill.desc",
+      "kind": "district",
+      "environment": "outdoor",
+      "map": {
+        "x": 16,
+        "y": 80
+      },
+      "tags": [
+        "town",
+        "gathering"
+      ],
+      "connections": []
+    },
+    {
+      "id": "location.starlight.valentine_house",
+      "region": "region.starlight",
+      "name_key": "location.starlight.valentine_house.name",
+      "description_key": "location.starlight.valentine_house.desc",
+      "kind": "building",
+      "environment": "indoor",
+      "map": {
+        "x": 84,
+        "y": 70
+      },
+      "tags": [
+        "town",
+        "housing",
+        "bed",
+        "washroom",
+        "kitchen",
+        "archive"
+      ],
+      "connections": [
+        {
+          "to": "location.starlight.gate",
+          "minutes": 6
+        }
+      ]
+    },
+    {
+      "id": "location.lake.station",
+      "region": "region.mirror_lake",
+      "name_key": "location.lake.station.name",
+      "description_key": "location.lake.station.desc",
+      "kind": "landmark",
+      "environment": "outdoor",
+      "map": {
+        "x": 70,
+        "y": 30
+      },
+      "tags": [
+        "town",
+        "station"
+      ],
+      "connections": [
+        {
+          "to": "location.lake.road",
+          "minutes": 4
+        }
+      ]
+    },
+    {
+      "id": "location.lake.road",
+      "region": "region.mirror_lake",
+      "name_key": "location.lake.road.name",
+      "description_key": "location.lake.road.desc",
+      "kind": "district",
+      "environment": "outdoor",
+      "map": {
+        "x": 56,
+        "y": 44
+      },
+      "tags": [
+        "town",
+        "gathering"
+      ],
+      "connections": [
+        {
+          "to": "location.lake.farm",
+          "minutes": 8
+        },
+        {
+          "to": "location.lake.dock",
+          "minutes": 6
+        },
+        {
+          "to": "location.lake.manor",
+          "minutes": 14
+        },
+        {
+          "to": "location.uni.mistlamp_street",
+          "minutes": 150
+        }
+      ]
+    },
+    {
+      "id": "location.lake.farm",
+      "region": "region.mirror_lake",
+      "name_key": "location.lake.farm.name",
+      "description_key": "location.lake.farm.desc",
+      "kind": "outdoor",
+      "environment": "outdoor",
+      "map": {
+        "x": 30,
+        "y": 34
+      },
+      "tags": [
+        "town",
+        "garden",
+        "allotment",
+        "herbs",
+        "plants",
+        "food"
+      ],
+      "connections": []
+    },
+    {
+      "id": "location.lake.dock",
+      "region": "region.mirror_lake",
+      "name_key": "location.lake.dock.name",
+      "description_key": "location.lake.dock.desc",
+      "kind": "outdoor",
+      "environment": "outdoor",
+      "map": {
+        "x": 60,
+        "y": 70
+      },
+      "tags": [
+        "town",
+        "fishing",
+        "water_source",
+        "reeds",
+        "seating"
+      ],
+      "connections": [
+        {
+          "to": "location.lake.island",
+          "minutes": 25,
+          "mode": "boat",
+          "fare": 120,
+          "service": [
+            7,
+            18
+          ]
+        }
+      ]
+    },
+    {
+      "id": "location.lake.manor",
+      "region": "region.mirror_lake",
+      "name_key": "location.lake.manor.name",
+      "description_key": "location.lake.manor.desc",
+      "kind": "building",
+      "environment": "indoor",
+      "map": {
+        "x": 20,
+        "y": 74
+      },
+      "tags": [
+        "town",
+        "housing",
+        "bed",
+        "washroom",
+        "kitchen",
+        "allotment"
+      ],
+      "connections": []
+    },
+    {
+      "id": "location.lake.island",
+      "region": "region.mirror_lake",
+      "name_key": "location.lake.island.name",
+      "description_key": "location.lake.island.desc",
+      "kind": "outdoor",
+      "environment": "outdoor",
+      "map": {
+        "x": 46,
+        "y": 90
+      },
+      "tags": [
+        "fishing",
+        "forest",
+        "aether"
+      ],
+      "known_by_default": false,
+      "connections": []
+    },
+    {
+      "id": "location.mist.ranger_station",
+      "region": "region.mist_belt",
+      "name_key": "location.mist.ranger_station.name",
+      "description_key": "location.mist.ranger_station.desc",
+      "kind": "building",
+      "environment": "indoor",
+      "map": {
+        "x": 70,
+        "y": 80
+      },
+      "tags": [
+        "seating",
+        "water_source",
+        "office"
+      ],
+      "connections": [
+        {
+          "to": "location.campus.glasshouses",
+          "minutes": 45
+        },
+        {
+          "to": "location.mist.conservation",
+          "minutes": 10
+        },
+        {
+          "to": "location.mist.oak_camp",
+          "minutes": 25
+        }
+      ]
+    },
+    {
+      "id": "location.mist.conservation",
+      "region": "region.mist_belt",
+      "name_key": "location.mist.conservation.name",
+      "description_key": "location.mist.conservation.desc",
+      "kind": "building",
+      "environment": "covered",
+      "map": {
+        "x": 86,
+        "y": 60
+      },
+      "tags": [
+        "garden",
+        "forest"
+      ],
+      "connections": []
+    },
+    {
+      "id": "location.mist.oak_camp",
+      "region": "region.mist_belt",
+      "name_key": "location.mist.oak_camp.name",
+      "description_key": "location.mist.oak_camp.desc",
+      "kind": "wilderness",
+      "environment": "outdoor",
+      "map": {
+        "x": 50,
+        "y": 50
+      },
+      "tags": [
+        "forest",
+        "foraging",
+        "herbs",
+        "water_source"
+      ],
+      "connections": [
+        {
+          "to": "location.mist.fence",
+          "minutes": 30
+        }
+      ]
+    },
+    {
+      "id": "location.mist.fence",
+      "region": "region.mist_belt",
+      "name_key": "location.mist.fence.name",
+      "description_key": "location.mist.fence.desc",
+      "kind": "wilderness",
+      "environment": "outdoor",
+      "map": {
+        "x": 30,
+        "y": 30
+      },
+      "tags": [
+        "forest",
+        "foraging",
+        "ore",
+        "aether"
+      ],
+      "connections": [
+        {
+          "to": "location.mist.fog_heart",
+          "minutes": 40
+        }
+      ]
+    },
+    {
+      "id": "location.mist.fog_heart",
+      "region": "region.mist_belt",
+      "name_key": "location.mist.fog_heart.name",
+      "description_key": "location.mist.fog_heart.desc",
+      "kind": "wilderness",
+      "environment": "outdoor",
+      "map": {
+        "x": 16,
+        "y": 12
+      },
+      "tags": [
+        "forest",
+        "aether",
+        "dungeon"
+      ],
+      "known_by_default": false,
+      "connections": []
+    },
+    {
+      "id": "location.ruins.stacks_stair",
+      "region": "region.deep_ruins",
+      "name_key": "location.ruins.stacks_stair.name",
+      "description_key": "location.ruins.stacks_stair.desc",
+      "kind": "room",
+      "environment": "indoor",
+      "map": {
+        "x": 30,
+        "y": 20
+      },
+      "tags": [
+        "dungeon"
+      ],
+      "known_by_default": false,
+      "connections": [
+        {
+          "to": "location.campus.forbidden_stacks",
+          "minutes": 6
+        },
+        {
+          "to": "location.ruins.bell_hall",
+          "minutes": 15
+        }
+      ]
+    },
+    {
+      "id": "location.ruins.drain_gate",
+      "region": "region.deep_ruins",
+      "name_key": "location.ruins.drain_gate.name",
+      "description_key": "location.ruins.drain_gate.desc",
+      "kind": "room",
+      "environment": "indoor",
+      "map": {
+        "x": 80,
+        "y": 24
+      },
+      "tags": [
+        "dungeon"
+      ],
+      "known_by_default": false,
+      "connections": [
+        {
+          "to": "location.port.warehouse_row",
+          "minutes": 10
+        },
+        {
+          "to": "location.ruins.bell_hall",
+          "minutes": 25
+        }
+      ]
+    },
+    {
+      "id": "location.ruins.bell_hall",
+      "region": "region.deep_ruins",
+      "name_key": "location.ruins.bell_hall.name",
+      "description_key": "location.ruins.bell_hall.desc",
+      "kind": "room",
+      "environment": "indoor",
+      "map": {
+        "x": 54,
+        "y": 50
+      },
+      "tags": [
+        "dungeon",
+        "aether"
+      ],
+      "known_by_default": false,
+      "connections": [
+        {
+          "to": "location.ruins.sunken_nave",
+          "minutes": 20
+        }
+      ]
+    },
+    {
+      "id": "location.ruins.sunken_nave",
+      "region": "region.deep_ruins",
+      "name_key": "location.ruins.sunken_nave.name",
+      "description_key": "location.ruins.sunken_nave.desc",
+      "kind": "room",
+      "environment": "indoor",
+      "map": {
+        "x": 50,
+        "y": 86
+      },
+      "tags": [
+        "dungeon",
+        "aether"
+      ],
+      "known_by_default": false,
+      "connections": []
+    },
+    {
+      "id": "location.sea.reef",
+      "region": "region.rift_sea",
+      "name_key": "location.sea.reef.name",
+      "description_key": "location.sea.reef.desc",
+      "kind": "wilderness",
+      "environment": "outdoor",
+      "map": {
+        "x": 40,
+        "y": 40
+      },
+      "tags": [
+        "fishing",
+        "water_source",
+        "aether"
+      ],
+      "connections": [
+        {
+          "to": "location.sea.wreck",
+          "minutes": 30,
+          "mode": "boat"
+        }
+      ]
+    },
+    {
+      "id": "location.sea.wreck",
+      "region": "region.rift_sea",
+      "name_key": "location.sea.wreck.name",
+      "description_key": "location.sea.wreck.desc",
+      "kind": "wilderness",
+      "environment": "outdoor",
+      "map": {
+        "x": 70,
+        "y": 70
+      },
+      "tags": [
+        "fishing",
+        "dungeon"
+      ],
+      "known_by_default": false,
+      "connections": []
+    }
+  ]
+}

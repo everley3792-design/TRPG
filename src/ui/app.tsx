@@ -86,7 +86,7 @@ export function App(props: { kernel: KernelClient; t: Translate; locale: string 
   }, [notify, t]);
   const services: AppServices = { kernel, locale, notify, fail };
 
-  const refreshLatest = useCallback(() => kernel.api.listSaves().then((l) => setLatest(l.find((s) => s.status !== 'corrupt') ?? null), fail), [kernel, fail]);
+  const refreshLatest = useCallback(() => kernel.api.listSaves().then((l) => setLatest(l.find((s) => s.status !== 'corrupt' && !s.compat?.legacy) ?? null), fail), [kernel, fail]);
 
   useEffect(() => {
     void refreshLatest();
@@ -130,7 +130,7 @@ export function App(props: { kernel: KernelClient; t: Translate; locale: string 
   };
 
   const startNew = (rulePreset: string, rules: Record<string, boolean>, character: CharacterChoice) => run(async () => {
-    const snapshot = await kernel.api.newGame({ seed: newSeed(), presetId: 'world_preset.aetherion_first_term', rulePreset, rules, character });
+    const snapshot = await kernel.api.newGame({ seed: newSeed(), presetId: 'world_preset.seamist_first_term', rulePreset, rules, character });
     setScreen({ name: 'world', snapshot });
   });
 

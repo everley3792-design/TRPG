@@ -104,7 +104,8 @@ export const regionSchema = z.strictObject({
 });
 export type RegionDef = z.infer<typeof regionSchema>;
 
-export const TRAVEL_MODES = ['walk'] as const;
+export const TRAVEL_MODES = ['walk', 'metro', 'bus', 'boat'] as const;
+export type TravelMode = (typeof TRAVEL_MODES)[number];
 export const LOCATION_KINDS = ['district', 'building', 'room', 'outdoor', 'landmark', 'wilderness'] as const;
 
 export const locationSchema = z.strictObject({
@@ -130,6 +131,10 @@ export const locationSchema = z.strictObject({
     minutes: z.number().int().min(1).max(60 * 24 * 7),
     mode: z.enum(TRAVEL_MODES).default('walk'),
     bidirectional: z.boolean().default(true),
+    /** Ticket price for this leg (transit), charged to the player when travelling it. */
+    fare: z.number().int().min(0).max(100000).default(0),
+    /** Hours of service [from, to) in decimal hours (e.g. [5.5, 23.17]); outside them the leg is closed. */
+    service: z.tuple([z.number().min(0).max(24), z.number().min(0).max(24)]).optional(),
   })).default([]),
   tags: z.array(z.string().regex(/^[a-z][a-z0-9_]*$/)).default([]),
 });
@@ -413,7 +418,7 @@ export const attributePresetSchema = z.strictObject({
 });
 export type AttributePresetDef = z.infer<typeof attributePresetSchema>;
 
-export const DAMAGE_TYPES = ['slashing', 'piercing', 'bludgeoning', 'fire', 'cold', 'poison', 'arcane', 'necrotic'] as const;
+export const DAMAGE_TYPES = ['slashing', 'piercing', 'bludgeoning', 'fire', 'cold', 'poison', 'arcane', 'necrotic', 'lightning', 'thunder', 'psychic'] as const;
 export const SLOTS = ['main_hand', 'off_hand', 'body', 'cloak'] as const;
 const dice = z.string().regex(/^\d{1,2}d(4|6|8|10|12|20)([+-]\d{1,2})?$/, 'dice like 1d6 or 2d4+1');
 

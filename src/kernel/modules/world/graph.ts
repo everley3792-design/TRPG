@@ -3,13 +3,13 @@
  * Pure and immutable: built once per ContentRegistry and cached.
  */
 import type { ContentRegistry } from '../../content/registry';
-import type { LocationDef } from '../../content/schema';
+import type { LocationDef, TravelMode } from '../../content/schema';
 
-export interface Edge { to: string; minutes: number; mode: 'walk' }
+export interface Edge { to: string; minutes: number; mode: TravelMode; fare: number; service?: [number, number] }
 
 export interface Route {
   /** Locations after the origin, in travel order; the last is the destination. */
-  hops: { to: string; minutes: number; mode: 'walk' }[];
+  hops: { to: string; minutes: number; mode: TravelMode; fare: number }[];
   minutes: number;
 }
 
@@ -22,8 +22,9 @@ export class TravelGraph {
     const add = (from: string, e: Edge) => this.adj.set(from, [...(this.adj.get(from) ?? []), e]);
     for (const d of defs) {
       for (const c of d.connections) {
-        add(d.id, { to: c.to, minutes: c.minutes, mode: c.mode });
-        if (c.bidirectional) add(c.to, { to: d.id, minutes: c.minutes, mode: c.mode });
+        const extra = { fare: c.fare ?? 0, ...(c.service ? { service: c.service } : {}) };
+        add(d.id, { to: c.to, minutes: c.minutes, mode: c.mode, ...extra });
+        if (c.bidirectional) add(c.to, { to: d.id, minutes: c.minutes, mode: c.mode, ...extra });
       }
     }
     for (const list of this.adj.values()) list.sort((a, b) => a.minutes - b.minutes || a.to.localeCompare(b.to));
@@ -36,7 +37,7 @@ export class TravelGraph {
    * `passable` is true (the destination must be passable too). Ties break by
    * location id, so routes are deterministic.
    */
-  route(from: string, to: string, passable: (id: string) => boolean): Route | null {
+  route(from: string, to: string, passable: (id: string) => boolean, usable: (e: Edge) => boolean = () => true): Route | null {
     if (from === to || !this.locations.has(to) || !passable(to)) return null;
     const dist = new Map<string, number>([[from, 0]]);
     const prev = new Map<string, { node: string; edge: Edge }>();
@@ -47,7 +48,7 @@ export class TravelGraph {
       if (cost > (dist.get(id) ?? Infinity)) continue;
       if (id === to) break;
       for (const e of this.edges(id)) {
-        if (!passable(e.to)) continue;
+        if (!passable(e.to) || !usable(e)) continue;
         const nd = cost + e.minutes;
         const old = dist.get(e.to);
         if (old === undefined || nd < old || (nd === old && id < prev.get(e.to)!.node)) {
@@ -61,7 +62,7 @@ export class TravelGraph {
     const hops: Route['hops'] = [];
     for (let cur = to; cur !== from; ) {
       const p = prev.get(cur)!;
-      hops.unshift({ to: cur, minutes: p.edge.minutes, mode: p.edge.mode });
+      hops.unshift({ to: cur, minutes: p.edge.minutes, mode: p.edge.mode, fare: p.edge.fare });
       cur = p.node;
     }
     return { hops, minutes: dist.get(to)! };

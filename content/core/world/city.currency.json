@@ -1,0 +1,11 @@
+{
+  "type": "currency",
+  "definitions": [
+    {
+      "id": "currency.seamist_dollar",
+      "name_key": "currency.seamist_dollar.name",
+      "symbol_key": "currency.seamist_dollar.symbol",
+      "value": 1
+    }
+  ]
+}

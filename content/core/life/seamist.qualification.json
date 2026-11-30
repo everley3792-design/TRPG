@@ -1,0 +1,67 @@
+{
+  "type": "qualification",
+  "definitions": [
+    {
+      "id": "qualification.first_year",
+      "name_key": "qualification.first_year.name",
+      "description_key": "qualification.first_year.desc",
+      "credits": 12,
+      "required": [
+        "course.aether_basics",
+        "course.confluence_history"
+      ],
+      "rewards": [
+        {
+          "reputation": {
+            "faction": "faction.academy",
+            "delta": 5
+          }
+        },
+        {
+          "experience": 80
+        }
+      ]
+    },
+    {
+      "id": "qualification.field_licence",
+      "name_key": "qualification.field_licence.name",
+      "description_key": "qualification.field_licence.desc",
+      "credits": 8,
+      "required": [
+        "course.combat_practicum"
+      ],
+      "rewards": [
+        {
+          "reputation": {
+            "faction": "faction.academy",
+            "delta": 5
+          }
+        },
+        {
+          "experience": 80
+        }
+      ]
+    },
+    {
+      "id": "qualification.apothecary_assistant",
+      "name_key": "qualification.apothecary_assistant.name",
+      "description_key": "qualification.apothecary_assistant.desc",
+      "credits": 6,
+      "required": [
+        "course.alchemy_intro",
+        "course.pharmacology"
+      ],
+      "rewards": [
+        {
+          "reputation": {
+            "faction": "faction.academy",
+            "delta": 5
+          }
+        },
+        {
+          "experience": 80
+        }
+      ]
+    }
+  ]
+}

@@ -685,3 +685,6 @@ h3 { font-size: var(--fs-lg); }
 .hud-top { min-width: 0; }
 .hud-time { flex: 1 1 auto; flex-wrap: wrap; row-gap: 0; column-gap: var(--space-2); }
 .hud-date { min-width: 0; max-width: 100%; }
+.chips.wrap { flex-wrap: wrap; overflow: visible; }
+.name-input { font-family: var(--font-display); font-size: var(--type-section); width: 100%; }
+.name-input.rolling { animation: name-roll 120ms linear infinite; }

@@ -1,0 +1,77 @@
+{
+  "type": "discipline",
+  "definitions": [
+    {
+      "id": "discipline.arcane",
+      "skill": "skill.arcane_theory",
+      "attribute": "int",
+      "sigil": "✦",
+      "corrupting": false,
+      "name_key": "discipline.arcane.name",
+      "description_key": "discipline.arcane.desc"
+    },
+    {
+      "id": "discipline.elemental",
+      "skill": "skill.elemental_magic",
+      "attribute": "int",
+      "sigil": "△",
+      "corrupting": false,
+      "name_key": "discipline.elemental.name",
+      "description_key": "discipline.elemental.desc"
+    },
+    {
+      "id": "discipline.healing",
+      "skill": "skill.healing",
+      "attribute": "wis",
+      "sigil": "✚",
+      "corrupting": false,
+      "name_key": "discipline.healing.name",
+      "description_key": "discipline.healing.desc"
+    },
+    {
+      "id": "discipline.illusion",
+      "skill": "skill.illusion",
+      "attribute": "cha",
+      "sigil": "◐",
+      "corrupting": false,
+      "name_key": "discipline.illusion.name",
+      "description_key": "discipline.illusion.desc"
+    },
+    {
+      "id": "discipline.rune",
+      "skill": "skill.rune_magic",
+      "attribute": "int",
+      "sigil": "ᚱ",
+      "corrupting": false,
+      "name_key": "discipline.rune.name",
+      "description_key": "discipline.rune.desc"
+    },
+    {
+      "id": "discipline.enchantment",
+      "skill": "skill.enchantment",
+      "attribute": "int",
+      "sigil": "✧",
+      "corrupting": false,
+      "name_key": "discipline.enchantment.name",
+      "description_key": "discipline.enchantment.desc"
+    },
+    {
+      "id": "discipline.summoning",
+      "skill": "skill.summoning",
+      "attribute": "cha",
+      "sigil": "❂",
+      "corrupting": false,
+      "name_key": "discipline.summoning.name",
+      "description_key": "discipline.summoning.desc"
+    },
+    {
+      "id": "discipline.necromancy",
+      "skill": "skill.necromancy",
+      "attribute": "int",
+      "sigil": "☾",
+      "corrupting": true,
+      "name_key": "discipline.necromancy.name",
+      "description_key": "discipline.necromancy.desc"
+    }
+  ]
+}

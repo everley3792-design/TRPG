@@ -1,0 +1,101 @@
+{
+  "type": "shop",
+  "definitions": [
+    {
+      "id": "shop.secondhand_books",
+      "name_key": "shop.secondhand_books.name",
+      "location": "location.uni.mistlamp_street",
+      "keeper": "npc.bookseller_tobias",
+      "markup": 1.0,
+      "buys_at": 0.35,
+      "buys_categories": [
+        "misc"
+      ],
+      "funds": 8000,
+      "stock": [
+        {
+          "item": "item.veil_handbook",
+          "quantity": 2,
+          "restock_per_day": 1
+        },
+        {
+          "item": "item.enchanting_notes",
+          "quantity": 2,
+          "restock_per_day": 1
+        },
+        {
+          "item": "item.everyday_charms",
+          "quantity": 3,
+          "restock_per_day": 1
+        },
+        {
+          "item": "item.rest_guide",
+          "quantity": 2,
+          "restock_per_day": 1
+        },
+        {
+          "item": "item.familiar_contracts",
+          "quantity": 1,
+          "restock_per_day": 1
+        },
+        {
+          "item": "item.advanced_aether",
+          "quantity": 1,
+          "restock_per_day": 1
+        },
+        {
+          "item": "item.folklore_book",
+          "quantity": 2,
+          "restock_per_day": 1
+        }
+      ]
+    },
+    {
+      "id": "shop.coop_magic",
+      "name_key": "shop.coop_magic.name",
+      "location": "location.campus.student_center",
+      "keeper": "npc.coop_fish",
+      "markup": 1.1,
+      "buys_at": 0.4,
+      "buys_categories": [
+        "weapon",
+        "armor",
+        "material",
+        "tool"
+      ],
+      "funds": 15000,
+      "stock": [
+        {
+          "item": "item.focus_wand",
+          "quantity": 3,
+          "restock_per_day": 1
+        },
+        {
+          "item": "item.conductor_staff",
+          "quantity": 1,
+          "restock_per_day": 1
+        },
+        {
+          "item": "item.aether_scarf",
+          "quantity": 1,
+          "restock_per_day": 1
+        },
+        {
+          "item": "item.practice_sword",
+          "quantity": 2,
+          "restock_per_day": 1
+        },
+        {
+          "item": "item.riot_shield",
+          "quantity": 1,
+          "restock_per_day": 1
+        },
+        {
+          "item": "item.engine_part",
+          "quantity": 3,
+          "restock_per_day": 1
+        }
+      ]
+    }
+  ]
+}

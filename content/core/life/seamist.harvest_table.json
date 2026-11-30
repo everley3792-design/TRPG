@@ -1,0 +1,211 @@
+{
+  "type": "harvest_table",
+  "definitions": [
+    {
+      "id": "harvest.harbour",
+      "name_key": "harvest.harbour.name",
+      "kind": "fishing",
+      "location_tags": [
+        "fishing"
+      ],
+      "skill": "skill.fishing",
+      "attribute": "wis",
+      "dc": 11,
+      "minutes": 90,
+      "entries": [
+        {
+          "item": "item.mullet",
+          "weight": 5,
+          "population": "population.harbour_fish"
+        },
+        {
+          "item": "item.sea_bass",
+          "weight": 2,
+          "min_level": 1,
+          "population": "population.harbour_fish"
+        },
+        {
+          "item": "item.sea_glass",
+          "weight": 1
+        }
+      ],
+      "tool": "item.fishing_rod",
+      "hours": [
+        4,
+        21
+      ]
+    },
+    {
+      "id": "harvest.night_fishing",
+      "name_key": "harvest.night_fishing.name",
+      "kind": "fishing",
+      "location_tags": [
+        "fishing"
+      ],
+      "skill": "skill.fishing",
+      "attribute": "wis",
+      "dc": 13,
+      "minutes": 120,
+      "entries": [
+        {
+          "item": "item.glass_eel",
+          "weight": 3,
+          "population": "population.lake_fish"
+        },
+        {
+          "item": "item.lake_carp",
+          "weight": 2,
+          "population": "population.lake_fish"
+        },
+        {
+          "item": "item.tide_pearl",
+          "weight": 0.2,
+          "min_level": 2
+        }
+      ],
+      "tool": "item.fishing_rod",
+      "hours": [
+        21,
+        4
+      ]
+    },
+    {
+      "id": "harvest.lake",
+      "name_key": "harvest.lake.name",
+      "kind": "fishing",
+      "location_tags": [
+        "reeds"
+      ],
+      "skill": "skill.fishing",
+      "attribute": "wis",
+      "dc": 10,
+      "minutes": 90,
+      "entries": [
+        {
+          "item": "item.lake_carp",
+          "weight": 5,
+          "population": "population.lake_fish"
+        },
+        {
+          "item": "item.mist_trout",
+          "weight": 2,
+          "min_level": 1,
+          "population": "population.lake_fish"
+        }
+      ],
+      "tool": "item.fishing_rod",
+      "hours": [
+        5,
+        20
+      ]
+    },
+    {
+      "id": "harvest.reef",
+      "name_key": "harvest.reef.name",
+      "kind": "fishing",
+      "location_tags": [
+        "aether"
+      ],
+      "skill": "skill.fishing",
+      "attribute": "wis",
+      "dc": 15,
+      "minutes": 120,
+      "entries": [
+        {
+          "item": "item.reef_crab",
+          "weight": 4,
+          "population": "population.reef_life"
+        },
+        {
+          "item": "item.rift_angler",
+          "weight": 1,
+          "min_level": 2,
+          "population": "population.reef_life"
+        },
+        {
+          "item": "item.tide_pearl",
+          "weight": 0.5,
+          "min_level": 1
+        }
+      ],
+      "tool": "item.fishing_rod"
+    },
+    {
+      "id": "harvest.forage",
+      "name_key": "harvest.forage.name",
+      "kind": "foraging",
+      "location_tags": [
+        "foraging"
+      ],
+      "skill": "skill.survival",
+      "attribute": "wis",
+      "dc": 11,
+      "minutes": 60,
+      "entries": [
+        {
+          "item": "item.herb_bundle",
+          "weight": 5,
+          "population": "population.mist_herbs"
+        },
+        {
+          "item": "item.mist_moss",
+          "weight": 2,
+          "population": "population.mist_herbs"
+        },
+        {
+          "item": "item.glow_cap",
+          "weight": 2,
+          "population": "population.mist_herbs"
+        }
+      ]
+    },
+    {
+      "id": "harvest.scavenge",
+      "name_key": "harvest.scavenge.name",
+      "kind": "mining",
+      "location_tags": [
+        "ore"
+      ],
+      "skill": "skill.investigation",
+      "attribute": "int",
+      "dc": 13,
+      "minutes": 90,
+      "entries": [
+        {
+          "item": "item.aether_shard",
+          "weight": 2
+        },
+        {
+          "item": "item.iron_scrap",
+          "weight": 3
+        },
+        {
+          "item": "item.rust_scrap",
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "id": "harvest.greenhouse",
+      "name_key": "harvest.greenhouse.name",
+      "kind": "foraging",
+      "location_tags": [
+        "herbs"
+      ],
+      "skill": "skill.farming",
+      "attribute": "wis",
+      "dc": 9,
+      "minutes": 45,
+      "entries": [
+        {
+          "item": "item.herb_bundle",
+          "weight": 5
+        },
+        {
+          "item": "item.lavender",
+          "weight": 2
+        }
+      ]
+    }
+  ]
+}

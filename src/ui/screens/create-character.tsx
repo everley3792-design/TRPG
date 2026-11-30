@@ -29,7 +29,9 @@ export function CreateCharacterScreen(props: { busy: boolean; onBack: () => void
   const [given, setGiven] = useState('');
   const [family, setFamily] = useState('');
   const [rolling, setRolling] = useState(false);
-  const name = given ? joinName(given, family, zh) : '';
+  // The one free-text field in the game: a typed name wins over the suggestions.
+  const [typed, setTyped] = useState<string | null>(null);
+  const name = typed ?? (given ? joinName(given, family, zh) : '');
   const [age, setAge] = useState(19);
   const [adult, setAdult] = useState(false);
 
@@ -45,7 +47,7 @@ export function CreateCharacterScreen(props: { busy: boolean; onBack: () => void
 
   const sp = opts?.species.find((s) => s.id === species);
   const bg = opts?.backgrounds.find((b) => b.id === background);
-  useEffect(() => { if (sp && (age < sp.min_player_age || age > sp.max_player_age)) setAge(sp.min_player_age); setGiven(''); setFamily(''); }, [species]);
+  useEffect(() => { if (sp && (age < sp.min_player_age || age > sp.max_player_age)) setAge(sp.min_player_age); setGiven(''); setFamily(''); setTyped(null); }, [species]);
 
   const used = pointBuyCost(scores);
   const pointProblem = checkPointBuy(scores);
@@ -127,12 +129,17 @@ export function CreateCharacterScreen(props: { busy: boolean; onBack: () => void
         <div class="form">
           <div class="field">
             <span class="eyebrow">{t('ui.create.name')}</span>
-            <p class={`name-display ${rolling ? 'rolling' : ''}`} aria-live="polite">{name || t('ui.create.name_pick')}</p>
-            <div class="row wrap">{namePool(sp.id, zh).given.map((g) => <button key={g} class={`btn compact ${given === g ? 'primary' : ''}`} aria-pressed={given === g} onClick={() => setGiven(g)}>{g}</button>)}</div>
-            <div class="row wrap">{namePool(sp.id, zh).family.map((f) => <button key={f} class={`btn compact ${family === f ? 'primary' : ''}`} aria-pressed={family === f} onClick={() => setFamily(family === f ? '' : f)}>{f}</button>)}</div>
+            <input class={`input name-input ${rolling ? 'rolling' : ''}`} type="text" maxLength={32} autoComplete="off" enterKeyHint="done"
+              value={name} placeholder={t('ui.create.name_pick')} aria-label={t('ui.create.name')}
+              onInput={(e) => setTyped((e.target as HTMLInputElement).value)} />
+            {trimmed && !NAME_RE.test(trimmed) && <p class="bad-text small m0">{t('ui.create.name_invalid')}</p>}
+            <p class="meta m0">{t('ui.create.name_hint')}</p>
+            <div class="chips wrap">{namePool(sp.id, zh).given.map((g) => <button key={g} class={`chip ${typed === null && given === g ? 'on' : ''}`} aria-pressed={typed === null && given === g} onClick={() => { setTyped(null); setGiven(g); }}>{g}</button>)}</div>
+            <div class="chips wrap">{namePool(sp.id, zh).family.map((f) => <button key={f} class={`chip ${typed === null && family === f ? 'on' : ''}`} aria-pressed={typed === null && family === f} onClick={() => { setTyped(null); setFamily(family === f ? '' : f); }}>{f}</button>)}</div>
             <button class="btn compact" onClick={() => {
               const pool = namePool(sp.id, zh);
               setRolling(true);
+              setTyped(null);
               let n = 0;
               const spin = () => {
                 setGiven(pool.given[Math.floor(Math.random() * pool.given.length)]!);

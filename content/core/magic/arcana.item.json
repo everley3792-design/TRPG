@@ -1,0 +1,69 @@
+{
+  "type": "item",
+  "definitions": [
+    {
+      "id": "item.veil_handbook",
+      "name_key": "item.veil_handbook.name",
+      "description_key": "item.veil_handbook.desc",
+      "category": "misc",
+      "weight": 0.5,
+      "value": 1200,
+      "teaches_spell": "spell.veil"
+    },
+    {
+      "id": "item.enchanting_notes",
+      "name_key": "item.enchanting_notes.name",
+      "description_key": "item.enchanting_notes.desc",
+      "category": "misc",
+      "weight": 0.5,
+      "value": 1400,
+      "teaches_spell": "spell.keen_edge"
+    },
+    {
+      "id": "item.everyday_charms",
+      "name_key": "item.everyday_charms.name",
+      "description_key": "item.everyday_charms.desc",
+      "category": "misc",
+      "weight": 0.5,
+      "value": 900,
+      "teaches_spell": "spell.steady_hands"
+    },
+    {
+      "id": "item.rest_guide",
+      "name_key": "item.rest_guide.name",
+      "description_key": "item.rest_guide.desc",
+      "category": "misc",
+      "weight": 0.5,
+      "value": 1100,
+      "teaches_spell": "spell.soothing_rest"
+    },
+    {
+      "id": "item.familiar_contracts",
+      "name_key": "item.familiar_contracts.name",
+      "description_key": "item.familiar_contracts.desc",
+      "category": "misc",
+      "weight": 0.5,
+      "value": 2200,
+      "teaches_spell": "spell.call_familiar"
+    },
+    {
+      "id": "item.advanced_aether",
+      "name_key": "item.advanced_aether.name",
+      "description_key": "item.advanced_aether.desc",
+      "category": "misc",
+      "weight": 0.5,
+      "value": 3600,
+      "teaches_spell": "spell.arcane_volley"
+    },
+    {
+      "id": "item.grey_codex",
+      "name_key": "item.grey_codex.name",
+      "description_key": "item.grey_codex.desc",
+      "category": "misc",
+      "weight": 0.9,
+      "value": 0,
+      "bound": true,
+      "teaches_spell": "spell.grave_drain"
+    }
+  ]
+}
