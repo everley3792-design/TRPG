@@ -1,22 +1,149 @@
 # Roadmap
 
-Each phase ends in a functioning, tested build. Status as of 2026-11-30 (v0.16.0).
+狀態：2026-11-30，v0.17.0。本文件取代先前的階段表；舊階段的完成紀錄保留在 CHANGELOG 與 PROGRESS。
+世界觀、角色與文本的唯一標準是 **docs/WORLD_BIBLE.md**（海霧市與聖羅蘭魔大）；舊的以太里昂／洛米爾設定全部退役。
 
-| Phase | Scope | Status |
-|---|---|---|
-| 0 | Audit, architecture, build, tests, DB, saves, logging, Android packaging | **Done** (device install pending) |
-| 1 | World simulation core: clock ✔, calendar ✔, flags ✔, event bus ✔, locations ✔, travel graph ✔, rules ✔, needs ✔, activities ✔, weather ✔, NPC schedules ✔, pipeline ordering ✔, simulation levels ✔ | **Done** |
-| 2 | 2.1 character creation, species, attributes, skills, D20 checks, practice ✔ · 2.2 inventory, equipment, shops, conditions ✔ · 2.3 combat, derived stats, progression ✔ | **Done** |
-| 3 | NPC personalities ✔, utility AI ✔, memory ✔, social graph ✔, relationships ✔, autonomous social events ✔ | **Done** |
-| 4 | Dialogue ✔, event engine ✔, quests ✔, branching ✔, consequence tracking ✔ (first week of content) | **Done** |
-| 5 | Aetherion Academy: departments ✔, courses ✔, exams ✔, clubs ✔, research ✔ qualifications ✔ (0.13.0) | **Done** (no year levels: one catalogue for all terms) |
-| 6 | Employment ✔, housing ✔ (rented), economy ✔ (supply and reputation prices), farming ✔, fishing ✔, gathering ✔, cooking ✔, crafting ✔, business ◐ (market stall), households ✔, owned homes ✔, NPC customers ✔, missed shifts ✔ (0.13.0) | **Done** (no player-run business) |
-| 7 | World map ✔ (region tabs), regions ✔, wilderness ✔ (Thornwood), dungeons ✔ (First Barrow), creatures ✔, ecosystems ✔, factions ✔, reputation ✔, main story ◐ (Acts I–II), companions ✔ (0.13.0) | **Done** (Acts I–II) |
-| 8 | Twelve romance routes ✔, NPC–NPC romance ✔, boundaries ✔, mature-content settings ✔ (fade to black) | **Done** (0.13.0; routes end at partnership) |
-| 9 | Loader ✔, manifest validation ✔, dependencies ✔, registration ✔, mod APIs ✔ (hooks, themes, languages), sandbox ✔ (data-only: no scripts), save compatibility ✔ (dormant content), management UI ✔, tools ✔ (check, pack, schemas, inspector), docs ✔ | **Done** (0.14.0; no form editors, K40) |
-| 10 | Magic ✔ (8 disciplines, 17 spells), equipment ✔, creatures ✔, quests and events ✔ (3 side quests), storylines ◐ (Act III not written), UI refinement ✔, animations ✔ (with reduced motion), performance ✔ (measured; no regression), localization ✔ (en, zh-Hant; languages as content), accessibility ✔ (contrast, targets, focus), Android ◐ (builds; unverified on a device) | **Delivered** (0.15.0); content expansion stays open-ended |
+---
 
-| 11 | The first year at Degrees-of-Lewdity density: writing pipeline ✔, entrance and ceremony ✔, chance happenings ◐ (25), stress and fees ✔, housemates ✔, 15 romances ✔, intimate scenes ✔, cinematics ✔; next: event batches per season and place, clubs as stories, English translation | **In progress** (0.16.0) |
+## 1. 決策紀錄（2026-11-30，製作人拍板）
 
-Vertical slice target (Part 27): *The First Week of a New Student*, built on
-Phases 1–5 foundations.
+| 議題 | 決定 |
+|---|---|
+| 世界觀 | **全面重置。** 舊世界（艾林德拉、以太里昂學院、洛米爾鎮、荊棘林）、所有舊文本與舊 NPC 全數移除，改為現代奇幻的海霧市與國立聖羅蘭魔導與應用科學大學（WORLD_BIBLE）。 |
+| 姓名 | 全遊戲唯一的自由輸入欄：創角，以及之後在市政廳辦理的改名手續；兩處都同時提供名單挑選與隨機骰名。其他任何互動都只用點擊。 |
+| 戀愛陣容 | 重組為 16 位成年女性可攻略角色（19–29 歲）：12 位校園核心（同屆新生、學姐、助教、年輕教授、校內職員）＋ 4 位海霧市生活圈角色。另有 30 位以上配角與路人。 |
+| 模組 | 外部 JSON ＋ **沙盒化小型運算式語言**（條件、數值計算、分支；不能讀寫檔案、不能連網、有步數上限）。 |
+| 法術資源 | **魔力值＋法術位混合制**：戲法與基礎法術用魔力（睡眠、飲食、以太濃度恢復）；高階儀式與大招用每日恢復的法術位。 |
+
+### 成人內容的界線（不變）
+
+所有可攻略角色皆為成年人，所有親密行為皆出於雙方意願，界線由系統強制執行。
+親密系統會完整實作：情慾與敏感度的累積、體力消耗、道具與魔藥、節奏與主導權的選擇、場景隱蔽度、衣著狀態、被撞見的風險檢定、事先協商的支配與順從、契約伴侶、多角關係，以及事後溫存對話。
+核心內容的文字寫到感官、情緒與張力為止，**不以露骨的方式逐一描寫性行為本身**；這一點不會改變。系統資料化且可模組化。
+戰敗被俘只有非性的後果（關押、勒索、逃脫、欠人情）。不做以玩家為受害者的性懲罰機制。
+
+---
+
+## 2. 現況盤點（v0.17.0 對照新藍圖）
+
+**可以沿用的引擎（不受重置影響）：** 核心規則（命令、查詢、事件、交易、決定性亂數）、存檔與遷移、內容包與驗證、模組管理器、`.scene` 寫作管線、需求、天氣、NPC 作息與四級模擬、記憶與社交圖、d20 檢定、背包、商店、戰鬥、魔法、學院、工作、住屋、種植、採集、釣魚、戀愛規則、壓力、學費、隨機事件、v0.17.0 的整套介面與動畫。
+
+**會被清空的部分：** 所有字串與 `.scene` 劇本、地區與地點、NPC 與作息、劇情事件、任務、對話、課程、社團、工作、物品與商店的設定、陣營、敵人與遭遇、法術系別的名稱與敘述、世界預設、日曆與貨幣名稱。
+
+| 領域 | 新藍圖 | 目前 | 差距 |
+|---|---|---|---|
+| 內容量 | 接近 DoL | 約 5.6 萬中文字（且即將清空） | 最大落差；每版都要帶內容批次 |
+| 世界 | 海霧市城區、聖羅蘭校園、迷霧林帶、地下古遺跡、鏽齒黑市、星輝聖堂、湖畔莊園 | 舊世界 | 全部重建 |
+| 現代生活 | 地鐵、手機社群與外送、連鎖咖啡廳、房租學貸 | 無 | 新增手機面板、地鐵移動、帳單 |
+| 種族／背景 | 11 種以上／7 種以上 | 4／6 | 補齊 |
+| 創角深度 | 外貌、魔力親和、特質、親密偏好、自填姓名 | 無 | 全缺 |
+| DM 暗中修正 | 衣著、氣味、理智壓力、純潔墮落、名聲、天氣時段、NPC 心情 | 只有壓力 | 整套缺 |
+| 命運低語 | 關鍵時刻的隱藏分歧 | 無 | 缺 |
+| 小型檢定動作 | 偷聽、作弊、潛行開鎖、討價還價、調情 | 無 | 缺 |
+| 學院 | 七大科系、教授好感、期中期末筆試與實戰、禁書區 | 4 系 9 課 | 重建 |
+| 社團 | 決鬥、煉金烘焙、奇獸保育、樂團、油畫、桌遊跑團、都市怪談研究…… | 4 個 | 重建 |
+| 委託 | 冒險者公會、賞金獵人公會，巫師式調查與灰色抉擇 | 無 | 缺 |
+| 信仰 | 神祇、神恩奇蹟、背教神罰 | 無 | 缺 |
+| 家 | 傢俱擺放、防禦魔法陣、同居 | 有房、無擺設 | 缺擺設 |
+| 寵物 | 奇獸孵化與培養 | 無 | 缺 |
+| 釣魚 | 依天氣、時間；湖泊與秘境海域；水棲魔物 | 只有湖釣、只看時段 | 補 |
+| 收集與節慶 | 圖鑑、四季慶典 | 無 | 缺 |
+| NPC 檔案 | 好感、信任、情慾、嫉妒、記憶、身體狀態、24 小時作息 | 缺情慾與嫉妒 | 補 |
+| 關係玩法 | 慢熱純愛、契約伴侶、多角修羅場、合意支配與順從 | 只有專一開關 | 缺 |
+| 後果帳本 | 跨系統蝴蝶效應 | 陣營聲望，連動很少 | 缺 |
+| 戰鬥 | 魔力＋法術位、地形、元素反應、反應動作、被俘逃脫 | 魔力制；戰敗就被救回 | 缺 |
+| 視覺 | 幾何魔法陣、晝夜天氣濾鏡、開場過場、擲骰開關 | 光暈、字卡、減少動態 | 缺 |
+| 模組 | JSON＋運算式語言 | JSON＋宣告式掛鉤 | 缺語言 |
+| 驗證 | 實機可玩 | 從未上過實機 | 最大技術風險 |
+
+---
+
+## 3. 版本計畫
+
+每一版結束時都必須是可運作、測試全綠、可打包的版本，並把 APK 放進 `deliverables/`。
+
+### 0.18.0 —— 世界重置（海霧市）
+
+這是一次**存檔格式的斷代**：0.17.0 以前的存檔屬於舊世界，新版會辨識出來並清楚說明無法讀取，不會靜默壞掉。舊存檔樣本移到 `tests/fixtures/legacy/`，只測「被正確拒絕」。
+
+1. **R1 清空**：移除所有舊敘事資料與字串；保留通用規則資料（六屬性、技能、需求、狀態），但重新命名並重寫敘述。
+2. **R2 世界骨架**：海霧市的行政區與校園地圖；新增地鐵與公車移動（比步行快、要花錢、有末班車）；現代曆法與貨幣（海霧元）；沿海氣候。
+3. **R3 角色檔案**：16 位女主角與 30 位以上配角的完整 NPC 檔案、作息、社交關係，以及每人的秘密與長線骨架。
+4. **R4 開局**：
+   - 創角：11 種以上種族、7 種以上背景、唯一的姓名輸入欄（附名單挑選與骰名）。
+   - 入學通知以手機訊息的形式抵達。
+   - 開學典禮與異變危機，加上第一週的劇情。
+5. **R5 驗證**：依新內容重寫整合測試，製作新存檔樣本，介面全面巡檢。
+
+### 0.19.0 —— DM 的眼睛
+
+- 衣著（整潔、破損、暴露）、清潔與氣味、理智、純潔與墮落、名聲（校園、城市、各陣營）。
+- 統一的 **DM 修正管線**：上述狀態加上天氣、時段、NPC 心情，換算成隱藏的優劣勢與難度。檢定結果可以展開，看到「DM 為什麼這樣判」。
+- 命運低語與隱藏分歧。
+- 小型檢定動作：偷聽、討價還價、調情、潛行、開鎖。
+- 設定新增「跳過擲骰過程」開關。
+
+### 0.20.0 —— 角色深度與模組語言
+
+- 外貌細節、魔力親和屬性、模擬市民式的正負面特質（會影響行為、心情與檢定）、親密關係偏好（同時是戀愛系統的界線設定）。
+- 市政廳改名手續。
+- **沙盒運算式語言**：語法、型別檢查、步數上限、錯誤回報、模組文件、範例模組；內容本身也改用它寫條件。
+
+### 0.21.0 —— 聖羅蘭魔大
+
+- 七大科系的課程目錄與年級。
+- 教授好感。
+- 期中、期末的筆試與實戰考核分開。
+- 考試作弊檢定、潛入禁書區的支線、學分與獎學金危機。
+- 社團重建：決鬥、煉金烘焙、奇獸保育、獨立樂團、油畫藝術、桌上跑團、都市怪談研究。
+
+### 0.22.0 —— 城市的地下層
+
+- 鏽齒黑市與黑市打工。
+- 冒險者公會與賞金獵人公會：巫師式的調查委託，有線索、推理與灰色抉擇。
+- 星輝聖堂與神祇系統：信仰、神恩奇蹟、背教神罰。
+- **後果帳本**：行為寫進城市的記憶，隔天影響教授態度、物價與 NPC 心情。
+
+### 0.23.0 —— 戀愛 2.0 與親密系統
+
+- 每位 NPC 新增情慾累積值與嫉妒值。
+- 契約伴侶、多角關係與修羅場、事先協商的支配與順從。
+- 親密互動系統（依第 1 節界線）：敏感度、體力、道具與魔藥、場景隱蔽度、衣著狀態、被撞見的風險、事後溫存。
+- 16 條長線劇情的中段。
+
+### 0.24.0 —— 戰鬥 2.0
+
+- 魔力＋法術位混合制。
+- 地形與掩蔽、元素環境反應（潮濕加雷就感電連鎖，乾燥加火就延燒，雨天施放的影響）、反應動作。
+- 非性的戰敗被俘與逃脫劇情。
+- 施法時的幾何魔法陣特效。
+
+### 0.25.0 —— 家、季節與收集
+
+- 傢俱擺放、防禦魔法陣、戀人同居。
+- 奇獸孵化與培養，可以協助戰鬥與探索。
+- 釣魚加入天氣條件、海域與水棲魔物。
+- 莊園開墾與魔藥釀造。
+- 圖鑑、四季慶典。
+
+### 0.26.0 → 1.0 —— 史詩與打磨
+
+- 三幕式主線完整寫完，16 條長線劇情的結局。
+- 晝夜與天氣濾鏡、開場過場動畫。
+- 英文全面翻譯。
+- 效能與低階機型驗收。
+
+**實機驗證不排在最後。** 每次交付 APK 後，請在手機上試一輪，回報：能否開啟、新遊戲、存檔、切到背景再回來、返回鍵是否正常，以及哪裡卡頓。這是目前最大的未知數。
+
+---
+
+## 4. 每版固定附帶的內容批次
+
+重置後每一版都要附帶一批內容，直到內容量接近 DoL：
+
+- 至少 30 個隨機事件；
+- 至少 2 條支線；
+- 每位登場女主角至少 1 段新劇情；
+- 至少 1 個新地點的可互動物件群。
+
+所有文本以 `.scene` 中文優先撰寫，並遵守 WORLD_BIBLE 的〈文風守則〉。
