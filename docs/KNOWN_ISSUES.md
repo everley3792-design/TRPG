@@ -48,4 +48,8 @@
 | K44 | Magic covers 8 of the 19 disciplines in the brief (Arcane, Elemental, Healing, Illusion, Rune, Enchantment, Summoning, Necromancy) with 17 spells; no spell research or creation, no NPC casters, no area spells beyond "every foe" | Breadth, not depth: the rules take any number of spells | Content (mods can add disciplines and spells) |
 | K45 | Main story Act III is not written; the bell's choice (STORY_BELL) has no consequence yet | The story stops after Act II with a teaser | Content |
 | K46 | Accessibility checked by contrast calculation and touch-target audit, not with a screen reader on a device | Real TalkBack behaviour unknown | TODO #1 |
+| K47 | Scene texts are written in Chinese first: the English build shows Chinese for untranslated lines (counted in docs/TRANSLATION_TODO.md) | English players see mixed languages in new content | Translate in batches |
+| K48 | Content volume is far from Degrees of Lewdity: 25 chance happenings, 15 romance routes of 4 scenes plus one intimate scene each, the first day, three side quests, Acts I–II | The world repeats sooner than intended | A content batch every release (season + place packs) |
+| K49 | Name lists for character creation live in the interface (not content): mods cannot add names yet | | Move to content |
+| K50 | Stress has no dedicated relief activities beyond sleep, rest, company, dates, baths and passing exams; no therapy, hobbies or club-based relief yet | | Clubs and hobbies as relief |
 

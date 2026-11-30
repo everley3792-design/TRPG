@@ -327,3 +327,51 @@ h3 { font-size: var(--fs-lg); }
 
 /* Keyboard and switch users: every focusable thing shows where focus is. */
 :where(summary, .node, .choice, .input, .theme-choice, [role="tab"], a):focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+
+/* ── Motion for the moments that matter (all of it off under reduced motion) ── */
+@keyframes struck { 0%, 100% { transform: none; } 20% { transform: translateX(-6px); } 40% { transform: translateX(5px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(2px); } }
+@keyframes mended { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--forest) 60%, transparent); } 100% { box-shadow: 0 0 0 14px transparent; } }
+@keyframes flash-hurt { 0% { background: color-mix(in srgb, var(--crimson) 30%, var(--ink)); } 100% { background: var(--ink); } }
+@keyframes flash-cast { 0% { box-shadow: inset 0 0 60px color-mix(in srgb, var(--arcane) 55%, transparent); } 100% { box-shadow: inset 0 0 0 transparent; } }
+@keyframes guard { 0% { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--brass) 70%, transparent); } 100% { box-shadow: inset 0 0 0 0 transparent; } }
+@keyframes banner { 0% { opacity: 0; transform: scale(1.6); letter-spacing: 0.6em; } 25% { opacity: 1; transform: scale(1); letter-spacing: 0.25em; } 80% { opacity: 1; } 100% { opacity: 0; } }
+.foe.struck, .me.struck { animation: struck 420ms var(--ease); }
+.foe.mended, .me.mended { animation: mended 600ms var(--ease); border-radius: var(--radius); }
+.screen.combat.fx-hurt { animation: flash-hurt 500ms var(--ease); }
+.screen.combat.fx-cast { animation: flash-cast 650ms var(--ease); }
+.screen.combat.fx-guard .me { animation: guard 600ms var(--ease); }
+.combat-banner { position: fixed; inset: 40% 0 auto; text-align: center; font-family: var(--font-display); font-size: var(--fs-hero); color: var(--brass); pointer-events: none; z-index: 30; animation: banner 900ms var(--ease) forwards; text-shadow: 0 2px 18px color-mix(in srgb, var(--brass) 45%, transparent); }
+.combat-banner.fumble { color: var(--danger-text); }
+.dice-card .die.nat20 { box-shadow: 0 0 18px color-mix(in srgb, var(--brass) 60%, transparent); }
+
+/* Title cards (chapters, levels, love, seasons) */
+@keyframes cine { 0% { opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes cine-rule { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.cine-card { position: fixed; inset: 0; display: grid; place-content: center; gap: var(--space-3); text-align: center; padding: var(--space-6); z-index: 40;
+  background: color-mix(in srgb, var(--ink) 88%, transparent); animation: cine 2800ms var(--ease) forwards; cursor: pointer; }
+.cine-eyebrow { font-family: var(--font-ui); font-size: var(--fs-sm); letter-spacing: 0.3em; text-transform: uppercase; color: var(--brass); }
+.cine-title { font-family: var(--font-display); font-size: var(--fs-xl); color: var(--text); }
+.cine-rule { height: 1px; width: 160px; margin: 0 auto; background: var(--brass); transform-origin: center; animation: cine-rule 900ms var(--ease) both; }
+.cine-card.heart .cine-eyebrow { color: var(--danger-text); }
+.cine-card.season .cine-title { font-style: italic; }
+
+/* The letter of acceptance */
+@keyframes envelope-open { 0% { transform: scale(1); opacity: 1; } 60% { transform: scale(1.05) rotate(-2deg); } 100% { transform: scale(0.8); opacity: 0; } }
+@keyframes letter-in { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+.letter-screen { display: grid; place-items: center; min-height: 100dvh; }
+.envelope { width: 220px; height: 140px; border: 1px solid var(--brass); background: var(--surface-strong); display: grid; place-items: center; border-radius: var(--radius); }
+.envelope.open { display: none; }
+.envelope.sealed { animation: envelope-open 1400ms var(--ease) forwards; }
+.seal { width: 48px; height: 48px; border-radius: 50%; background: var(--crimson); color: var(--parchment); display: grid; place-items: center; font-size: var(--fs-lg); }
+.letter { max-width: 34rem; padding: var(--space-5); border: 1px solid var(--rule); background: var(--surface); display: grid; gap: var(--space-3); animation: letter-in 700ms var(--ease) both; }
+.letter .signature { font-family: var(--font-display); font-style: italic; text-align: right; color: var(--text-muted); }
+
+/* Name roll */
+@keyframes name-roll { 0% { filter: blur(0); } 50% { filter: blur(2px); } 100% { filter: blur(0); } }
+.name-display { font-family: var(--font-display); font-size: var(--fs-xl); margin: 0; min-height: 1.4em; }
+.name-display.rolling { animation: name-roll 120ms linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .foe.struck, .me.struck, .foe.mended, .me.mended, .screen.combat, .combat-banner, .cine-card, .cine-rule, .envelope.sealed, .letter, .name-display.rolling { animation: none !important; }
+}
+:root[data-motion='reduced'] :is(.foe.struck, .me.struck, .foe.mended, .me.mended, .screen.combat, .combat-banner, .cine-card, .cine-rule, .envelope.sealed, .letter, .name-display.rolling) { animation: none !important; }

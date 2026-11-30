@@ -118,6 +118,32 @@
       "category": "romance",
       "type": "boolean",
       "default": true
+    },
+    {
+      "id": "rule.story.event_rate",
+      "name_key": "rule.story.event_rate.name",
+      "description_key": "rule.story.event_rate.desc",
+      "category": "story",
+      "type": "enum",
+      "default": "normal",
+      "values": [
+        {
+          "id": "off",
+          "name_key": "rule.story.event_rate.off"
+        },
+        {
+          "id": "low",
+          "name_key": "rule.story.event_rate.low"
+        },
+        {
+          "id": "normal",
+          "name_key": "rule.story.event_rate.normal"
+        },
+        {
+          "id": "high",
+          "name_key": "rule.story.event_rate.high"
+        }
+      ]
     }
   ]
 }

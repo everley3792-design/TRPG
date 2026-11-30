@@ -1,0 +1,483 @@
+// 突發事件（第一批）：學院生活、金錢、壓力、室友、洛米爾、荒野。由 story 模組按權重抽選（每三小時至多一件）。
+
+// ───────── 學院 ─────────
+@event story_event.rand.dropped_notes
+trigger: hour
+pool: random
+weight: 3
+cooldown: 4
+when: {"all": [{"at": "location.aetherion.concourse"}, {"hours": [8, 18]}]}
+dialogue: dialogue.rand.dropped_notes
+@dialogue dialogue.rand.dropped_notes
+== wind
+一陣風掃過中庭廣場，一疊筆記從某個趕路的學生手裡飛了出去，紙頁像一群受驚的鴿子在石板上亂竄。
+* chase 幫忙追回來。 || Help chase them down.
+  check: dex skill.evasion 10 caught missed
+* read 撿起飄到你腳邊的那張，看一眼。 || Pick up the page at your feet and glance at it.
+  -> read
+* ignore 繼續走你的路。 || Keep walking.
+  -> ignore
+== caught
+你在石板上左撲右抓，把最後一張從噴泉邊緣救了回來。筆記的主人——一個戴眼鏡的二年級生——感激得差點要請你吃飯。「這是期末的重點！你救了我的命。」
+do: [{"stress": -2}, {"reputation": {"faction": "faction.academy", "delta": 1}}]
+end
+== missed
+你撲了個空，膝蓋撞在石板上，一張紙飄進了噴泉。筆記的主人臉都白了。至少你努力過。
+do: {"stress": 2}
+end
+== read
+是元素魔法的期中考重點，字跡潦草但很清楚。你默默記下了幾條，把紙還了回去。
+do: {"practice": {"skill": "skill.elemental_magic", "xp": 8}}
+end
+== ignore
+身後傳來一聲絕望的哀號。這不關你的事。
+end
+
+@event story_event.rand.library_cat
+trigger: hour
+pool: random
+weight: 2
+cooldown: 5
+when: {"all": [{"at": "location.aetherion.vellum_library"}, {"hours": [9, 21]}]}
+dialogue: dialogue.rand.library_cat
+@dialogue dialogue.rand.library_cat
+== cat
+一隻灰色的貓從書架頂上跳下來，落在你攤開的書上，把你正在讀的那一頁壓得嚴嚴實實。牠瞇著眼看你，好像在說：這一頁不重要。
+* pet 摸摸牠。 || Stroke it.
+  -> pet
+* move 小心地把牠移開。 || Move it gently.
+  -> move
+== pet
+牠在你手掌下發出低沉的呼嚕聲，然後在書上躺平了。你放棄了那一頁，但整個人輕鬆了不少。管理員佩雷格林從遠處看了一眼，說：「牠叫註腳。牠只坐在牠喜歡的人的書上。」
+do: [{"stress": -5}, {"advance": 20}]
+end
+== move
+牠不滿地「喵」了一聲，跳到隔壁桌一個正在打瞌睡的學生頭上。那個學生驚醒時的尖叫聲，讓整座圖書館都笑了。
+do: {"stress": -2}
+end
+
+@event story_event.rand.exam_rumour
+trigger: hour
+pool: random
+weight: 2
+cooldown: 6
+when: {"all": [{"in_region": "region.aetherion"}, {"hours": [11, 20]}]}
+text: 你經過餐廳時聽到有人壓低聲音說：「聽說今年的奧術基礎期末，教授要考現場點燈……」另一個人說：「假的啦，去年也這樣傳。」 || In the Refectory someone whispers: "They say the Arcana final this year is lighting a lamp live…" "Rubbish, they said that last year too."
+do: {"stress": 1}
+
+@event story_event.rand.practice_yard_duel
+trigger: hour
+pool: random
+weight: 2
+cooldown: 5
+when: {"all": [{"at": "location.aetherion.practice_yard"}, {"hours": [14, 20]}]}
+dialogue: dialogue.rand.yard_duel
+@dialogue dialogue.rand.yard_duel
+== duel
+練習場上，兩個三年級生正在用木劍對打，旁邊圍了一圈人起鬨。其中一個看到你，把木劍往你手裡一塞：「新生！來，幫我撐三回合，我去喝水！」
+* fight 接下木劍。 || Take the sword.
+  check: str skill.swordsmanship 11 held dropped
+* refuse 把劍還給他。 || Hand it back.
+  -> refuse
+== held
+你笨拙地擋下第一劍，第二劍，第三劍時甚至還反擊了一下。圍觀的人吹起口哨。對手收劍，對你點點頭：「不錯嘛，新生。」
+do: [{"practice": {"skill": "skill.swordsmanship", "xp": 12}}, {"stress": -3}, {"need": {"need": "need.energy", "delta": -8}}]
+end
+== dropped
+第二劍就把你的木劍打飛了，你一屁股坐在沙地上。笑聲很大，但不是惡意的。有人拉你起來，拍拍你的背：「大家第一次都這樣。」
+do: [{"practice": {"skill": "skill.swordsmanship", "xp": 6}}, {"stress": 2}]
+end
+== refuse
+「沒種！」他大笑，但還是自己撐完了三回合。
+end
+
+@event story_event.rand.retort_explosion
+trigger: hour
+pool: random
+weight: 1
+cooldown: 7
+when: {"all": [{"at": "location.aetherion.retort_hall"}, {"hours": [9, 18]}]}
+text: 「砰！」蒸餾廳另一頭冒出一團紫色的煙。煙散去後，瑟倫站在原地，臉上全是灰，頭髮炸成一團，表情卻很滿足。「記下來，」她對助手說，「別再這樣做。」 || BANG. Purple smoke at the far end of Retort Hall. When it clears, Seren stands there sooty and frizzled and pleased. "Write that down," she tells her assistant. "Never do that again."
+do: {"npc_regard": {"from": "npc.seren_ashdown", "to": "npc.agnes_rowan", "deltas": {"familiarity": 1}}}
+
+@event story_event.rand.glass_garden_bloom
+trigger: hour
+pool: random
+weight: 2
+cooldown: 6
+when: {"all": [{"at": "location.aetherion.glass_gardens"}, {"hours": [6, 9]}]}
+text: 清晨的玻璃溫室裡，一整排夜光蕈同時亮起又熄滅，像在呼吸。你站在那裡看了好一會兒，覺得心裡有什麼東西也跟著慢了下來。 || At dawn a whole row of glowcaps in the Glass Gardens brightens and dims together, as if breathing. You stand and watch, and something in you slows down too.
+do: [{"stress": -6}, {"practice": {"skill": "skill.magical_biology", "xp": 5}}]
+
+@event story_event.rand.lost_key
+trigger: hour
+pool: random
+weight: 1
+cooldown: 10
+when: {"all": [{"in_region": "region.aetherion"}, {"hours": [17, 22]}]}
+dialogue: dialogue.rand.lost_key
+@dialogue dialogue.rand.lost_key
+== key
+你在石階縫裡看到一把小小的黃銅鑰匙，鑰匙柄上刻著一隻鷦鷯——是宿舍的鑰匙。不知道是誰的。
+* return 交給舍監。 || Take it to the housemistress.
+  -> return
+* keep 先收著，說不定能找到主人。 || Keep it for now.
+  -> keep
+== return
+伊索德接過鑰匙，看了一眼刻痕，說：「三樓，東邊第二間。」她在名冊上記了一筆。「謝謝。這種事我會記得。」
+do: [{"regard": {"npc": "npc.ysolde_varrick", "deltas": {"trust": 4, "respect": 3}}}, {"reputation": {"faction": "faction.academy", "delta": 1}}]
+end
+== keep
+你把鑰匙放進口袋。那天晚上，走廊上有人哭著找鑰匙找到門禁。你覺得有點心虛，第二天一早還是把它交了出去。
+do: {"stress": 3}
+end
+
+@event story_event.rand.late_study_group
+trigger: hour
+pool: random
+weight: 2
+cooldown: 4
+when: {"all": [{"at": "location.aetherion.wren_house.common_room"}, {"hours": [19, 23]}]}
+dialogue: dialogue.rand.study_group
+@dialogue dialogue.rand.study_group
+== group
+交誼廳的長桌上攤滿了課本和零食，幾個一年級生正在臨時抱佛腳。「你也修這門嗎？」有人抬頭問，「一起啊，我們在背符文表。」
+* join 坐下來一起讀。 || Sit down and join in.
+  -> join
+* snack 只拿一塊餅乾就走。 || Take one biscuit and go.
+  -> snack
+== join
+你們讀到深夜，互相考對方，背錯的人要吃一塊最難吃的薄荷糖。你學到的比一個人讀還多，而且笑得肚子都痛了。
+do: [{"practice": {"skill": "skill.rune_magic", "xp": 10}}, {"stress": -4}, {"need": {"need": "need.social", "delta": 20}}, {"advance": 90}]
+end
+== snack
+「小偷！」有人笑著喊。你帶著餅乾逃回房間，覺得今天也不算太糟。
+do: {"stress": -1}
+end
+
+@event story_event.rand.chapel_bell_note
+trigger: hour
+pool: random
+weight: 1
+cooldown: 8
+when: {"all": [{"in_region": "region.aetherion"}, {"hours": [21, 24]}, {"quest": "quest.main.bell", "status": ["completed"]}]}
+text: 夜深時，你隱約聽見湖的方向傳來一記很低的鐘聲——也或許只是風。你想起湖底那口鐘，想起你為它做的決定。 || Late at night you think you hear a low bell from the lake — or only the wind. You think of the bell beneath the water, and what you decided for it.
+do: {"stress": 1}
+
+// ───────── 宿舍與室友 ─────────
+@event story_event.rand.wynne_sparks
+trigger: hour
+pool: random
+weight: 3
+cooldown: 5
+when: {"all": [{"flag": "STORY_ROOMMATE", "eq": "wynne"}, {"at": "location.aetherion.wren_house"}, {"hours": [22, 2]}]}
+wakes: true
+dialogue: dialogue.rand.wynne_sparks
+@dialogue dialogue.rand.wynne_sparks
+== sparks
+半夜，一股焦味把你嗆醒。對面床上，薇恩在說夢話，手指間冒著一串細小的火星，枕頭邊緣已經開始發黑。
+* wake 輕輕搖醒她。 || Wake her gently.
+  -> wake
+* water 把水杯裡的水倒在枕頭上。 || Pour your water glass on the pillow.
+  -> water
+== wake
+她猛地坐起來，看到枕頭，臉一下子紅了。「又來了……對不起。」她抱著膝蓋，小聲說：「我夢到我又在村子裡。」你陪她坐到她重新睡著。
+do: [{"regard": {"npc": "npc.wynne_halder", "deltas": {"trust": 5, "affection": 4}}}, {"need": {"need": "need.sleep", "delta": -10}}]
+end
+== water
+「嘩啦」。薇恩尖叫著跳起來，渾身濕透，枕頭冒出一陣白煙。她瞪著你，你瞪著她，然後兩個人同時笑到停不下來。
+do: [{"regard": {"npc": "npc.wynne_halder", "deltas": {"affection": 3, "familiarity": 5}}}, {"stress": -3}, {"need": {"need": "need.sleep", "delta": -8}}]
+end
+
+@event story_event.rand.thea_late_music
+trigger: hour
+pool: random
+weight: 3
+cooldown: 5
+when: {"all": [{"flag": "STORY_ROOMMATE", "eq": "thea"}, {"at": "location.aetherion.wren_house"}, {"hours": [23, 2]}]}
+wakes: true
+dialogue: dialogue.rand.thea_music
+@dialogue dialogue.rand.thea_music
+== music
+深夜，閣樓裡響起很輕的琴聲。緹雅坐在窗邊，用弱音器拉著一段你沒聽過的旋律，月光照在她的琴弓上。她發現你醒了，停下來。「吵到你了？」
+* listen 「沒有。繼續拉。」 || "No. Keep playing."
+  -> listen
+* sleep 「……有一點。」 || "…A little."
+  -> sleep
+== listen
+她笑了，繼續拉。那段旋律很溫柔，有點寂寞。拉完之後她說：「這是寫給一個還不知道是誰的人的。」你沒問，她也沒說。
+do: [{"regard": {"npc": "npc.thea_marlowe", "deltas": {"affection": 4, "attraction": 3}}}, {"stress": -4}]
+end
+== sleep
+「對不起！」她手忙腳亂地收琴。「我、我明天再練。」第二天早上，你的桌上多了一塊她留的蜂蜜蛋糕。
+do: [{"regard": {"npc": "npc.thea_marlowe", "deltas": {"familiarity": 3}}}, {"give": {"item": "item.honey_cake", "quantity": 1}}]
+end
+
+@event story_event.rand.single_room_quiet
+trigger: hour
+pool: random
+weight: 2
+cooldown: 6
+when: {"all": [{"flag": "STORY_ROOMMATE", "eq": "single"}, {"at": "location.aetherion.wren_house"}, {"hours": [20, 23]}]}
+text: 單人房很安靜。樓下傳來別人的笑聲，隔壁有人在講悄悄話。你躺在床上看著斜斜的天花板，有一瞬間覺得整個世界都離你很遠。 || The single room is quiet. Laughter downstairs, whispers next door. You lie looking at the slanted ceiling, and for a moment the whole world feels far away.
+do: [{"need": {"need": "need.social", "delta": -10}}, {"stress": 2}]
+
+@event story_event.rand.dorm_prank
+trigger: hour
+pool: random
+weight: 1
+cooldown: 10
+when: {"all": [{"at": "location.aetherion.wren_house"}, {"hours": [7, 9]}]}
+dialogue: dialogue.rand.dorm_prank
+@dialogue dialogue.rand.dorm_prank
+== prank
+一早，你打開房門，發現整條走廊的門把都被施了一個小小的幻術——每一個都變成了一隻會嘎嘎叫的鴨子。宿舍長莉絲兒站在走廊中央，臉色鐵青。「誰做的。」
+* laugh 忍不住笑出來。 || You can't help laughing.
+  -> laugh
+* help 幫她找出幻術的源頭。 || Help her find the source.
+  check: int skill.illusion 11 found lost
+== laugh
+莉絲兒轉頭瞪你。你趕緊閉嘴，但已經太遲了，整條走廊的人都跟著笑了起來。最後連莉絲兒的嘴角都抽了一下。
+do: [{"stress": -4}, {"regard": {"npc": "npc.liesl_amaranth", "deltas": {"respect": -2, "familiarity": 2}}}]
+end
+== found
+你在走廊盡頭的掃具櫃裡找到一張畫著鴨子的符紙。莉絲兒把它撕掉，所有的門把恢復原狀。她看著你，難得地說：「謝謝。我欠你一次。」
+do: [{"regard": {"npc": "npc.liesl_amaranth", "deltas": {"trust": 5, "respect": 4}}}, {"practice": {"skill": "skill.illusion", "xp": 10}}]
+end
+== lost
+你找了半天，什麼都沒找到。鴨子們嘎嘎叫了一整個早上，直到幻術自己消失。
+do: {"stress": 2}
+end
+
+// ───────── 金錢與壓力 ─────────
+@event story_event.rand.broke_bread
+trigger: hour
+pool: random
+weight: 3
+cooldown: 5
+when: {"all": [{"money_lte": 20}, {"at": "location.aetherion.refectory"}, {"hours": [11, 20]}]}
+dialogue: dialogue.rand.broke_bread
+@dialogue dialogue.rand.broke_bread
+== broke
+你數了數錢包裡的銅幣，數了兩次，結果還是一樣少。譚欣在櫃台後面看到了，什麼都沒說，只是在你的碗裡多舀了一大勺燉菜，又塞了一塊麵包。
+* thanks 「謝謝……我會還的。」 || "Thank you… I'll pay you back."
+  -> thanks
+* pride 「我不需要施捨。」 || "I don't need charity."
+  -> pride
+== thanks
+「還什麼還，」她揮揮湯勺，「吃飽了好好讀書就是還了。下次缺錢，來廚房洗碗，我付工錢。」
+do: [{"need": {"need": "need.hunger", "delta": 30}}, {"regard": {"npc": "npc.tamsin_orrel", "deltas": {"affection": 4, "trust": 3}}}, {"stress": -3}]
+end
+== pride
+她挑眉。「不是施捨，是剩菜。剩菜倒掉才是罪過。」她把碗推給你，轉身就走，不給你拒絕的機會。
+do: [{"need": {"need": "need.hunger", "delta": 30}}, {"regard": {"npc": "npc.tamsin_orrel", "deltas": {"respect": 2}}}]
+end
+
+@event story_event.rand.found_coin
+trigger: hour
+pool: random
+weight: 2
+cooldown: 6
+when: {"all": [{"in_region": "region.lowmere"}, {"hours": [7, 20]}]}
+text: 你在石板路縫裡看到一點反光——一枚被踩扁了的銅幣。今天的運氣還不錯。 || A glint between the cobbles: a coin, trodden flat. Your luck is in today.
+do: [{"money": 3}, {"stress": -1}]
+
+@event story_event.rand.overwhelmed_night
+trigger: hour
+pool: random
+weight: 4
+cooldown: 4
+when: {"all": [{"stress": {"gte": 70}}, {"hours": [21, 3]}]}
+wakes: true
+dialogue: dialogue.rand.overwhelmed
+@dialogue dialogue.rand.overwhelmed
+== night
+你睡不著。學費、考試、明天的班、還沒寫完的作業——每一件事都在黑暗裡排著隊，一件接一件地壓上來。你的心跳很快，手心全是汗。
+* breathe 坐起來，慢慢呼吸，數到一百。 || Sit up and breathe slowly, counting to a hundred.
+  check: wis 11 calm restless
+* walk 披上外套，出去走走。 || Put on a coat and walk.
+  -> walk
+* cry 讓自己哭一下。 || Let yourself cry.
+  -> cry
+== calm
+數到六十的時候，你發現自己的肩膀放鬆了。數到一百，你躺回去，很快就睡著了。事情還是那些事情，但沒有那麼重了。
+do: {"stress": -12}
+end
+== restless
+你數到了三百，還是睡不著。最後你乾脆起床，把明天要做的事一條一條寫下來。寫完之後，至少你知道它們有幾件了。
+do: [{"stress": -5}, {"need": {"need": "need.sleep", "delta": -15}}]
+end
+== walk
+夜風很冷，星星很多。你繞著中庭走了三圈，什麼都沒想，只是走。回到房間時，腳很冷，心卻安靜了一點。
+do: [{"stress": -8}, {"need": {"need": "need.energy", "delta": -5}}]
+end
+== cry
+你把臉埋進枕頭裡，哭了很久。哭完之後很累，但那種累是乾淨的。你很快就睡著了。
+do: {"stress": -10}
+end
+
+@event story_event.rand.tuition_letter
+trigger: hour
+pool: random
+weight: 3
+cooldown: 5
+when: {"all": [{"at": "location.aetherion.wren_house"}, {"hours": [8, 20]}, {"money_lte": 60}, {"day": {"gte": 25}}]}
+text: 門縫底下塞進來一張蓋著學院印章的信：「下學期學費將於學期第一天到期。逾期十日未繳者，暫停上課與考試資格。」你把信摺好，壓在書底下，好像這樣它就會消失。 || A letter under the door, sealed with the academy crest: "Next term's fees fall due on its first day. Unpaid after ten days: classes and exams suspended." You fold it under a book, as if that will make it go away.
+do: {"stress": 5}
+
+// ───────── 洛米爾 ─────────
+@event story_event.rand.market_haggle
+trigger: hour
+pool: random
+weight: 2
+cooldown: 4
+when: {"all": [{"at": "location.lowmere.market_row"}, {"hours": [8, 13]}]}
+dialogue: dialogue.rand.market_haggle
+@dialogue dialogue.rand.market_haggle
+== stall
+一個賣舊貨的攤販攔住你，手裡揮著一面裂了縫的小鏡子。「魔法鏡！照了會變漂亮！只要二十銅！」鏡子裡的你，看起來和平常一模一樣，只是多了一條裂縫。
+* haggle 跟他殺價。 || Haggle.
+  check: cha skill.negotiation 12 bargain scorned
+* walk 搖頭走開。 || Shake your head and go.
+  -> walk
+== bargain
+你殺到了三銅，他還附送一塊蜂巢糖。鏡子當然不是魔法鏡，但它很好看，你決定留著。
+do: [{"money": -3}, {"give": {"item": "item.honeycomb", "quantity": 1}}, {"practice": {"skill": "skill.negotiation", "xp": 8}}]
+end
+== scorned
+他嗤之以鼻，轉頭去攔下一個人。旁邊的魚販比恩笑著說：「他那面鏡子賣了三年了。」
+do: {"practice": {"skill": "skill.negotiation", "xp": 4}}
+end
+== walk
+「十五！十銅！」他在你背後喊。你沒有回頭。
+end
+
+@event story_event.rand.lake_fog_figure
+trigger: hour
+pool: random
+weight: 1
+cooldown: 8
+when: {"all": [{"at": "location.lowmere.lakeshore"}, {"hours": [5, 8]}]}
+text: 晨霧很濃。湖面上有一個人影，站在水上，靜靜地看著岸邊。你眨了眨眼，人影不見了，只剩一隻鷺鷥飛起來。妮爾後來告訴你：「那是湖。湖有時候會看人。」 || Thick morning fog. A figure stands on the water, watching the shore. You blink: only a heron lifting away. Nell says later: "That's the lake. Sometimes it looks at people."
+do: {"stress": 2}
+
+@event story_event.rand.bathhouse_steam
+trigger: hour
+pool: random
+weight: 3
+cooldown: 3
+when: {"all": [{"at": "location.lowmere.bathhouse"}, {"hours": [10, 22]}]}
+dialogue: dialogue.rand.bathhouse
+@dialogue dialogue.rand.bathhouse
+== steam
+蒸汽與雪松浴場裡，熱氣把每個人的臉都蒸得紅撲撲的。卡菈從池邊經過，遞給你一條溫熱的毛巾，順手在你肩上按了一下。「肩膀硬得像石頭，」她說，「學生都這樣。泡久一點。」
+* soak 聽她的，多泡一會兒。 || Take her advice and stay in.
+  -> soak
+* chat 跟她聊聊。 || Talk with her.
+  -> chat
+== soak
+你在熱水裡泡到手指都皺了。一個月的疲倦好像都融進了水裡。出來時，整個人輕飄飄的。
+do: [{"stress": -10}, {"need": {"need": "need.hygiene", "delta": 50}}, {"need": {"need": "need.energy", "delta": 10}}, {"advance": 60}]
+end
+== chat
+她在池邊坐下，雙腳泡進水裡，跟你聊湖、聊天氣、聊她那些常客的怪癖。她笑起來的聲音從低處慢慢升上來，很好聽。
+do: [{"meet": "npc.kara_devane"}, {"regard": {"npc": "npc.kara_devane", "deltas": {"affection": 4, "familiarity": 6, "attraction": 2}}}, {"stress": -5}, {"need": {"need": "need.hygiene", "delta": 30}}]
+end
+
+@event story_event.rand.tavern_song
+trigger: hour
+pool: random
+weight: 2
+cooldown: 4
+when: {"all": [{"at": "location.lowmere.drowned_lantern"}, {"hours": [19, 24]}]}
+dialogue: dialogue.rand.tavern_song
+@dialogue dialogue.rand.tavern_song
+== song
+沉燈酒館裡，一桌漁夫開始唱一首很老的划船歌，越唱越大聲，最後整間酒館都在跺腳打拍子。伊妮絲在吧檯後面對你挑眉：「會唱嗎？」
+* sing 跟著一起唱。 || Join in.
+  check: cha skill.performance 10 sang croaked
+* listen 只是聽著，跟著打拍子。 || Just listen and keep time.
+  -> listen
+== sang
+你不知道歌詞，但副歌很好學。唱到第三遍時，一個老漁夫拍著你的背，硬塞給你一杯蘋果酒。「好嗓子！」
+do: [{"stress": -6}, {"give": {"item": "item.apple_cider", "quantity": 1}}, {"reputation": {"faction": "faction.lowmere", "delta": 2}}, {"practice": {"skill": "skill.performance", "xp": 8}}]
+end
+== croaked
+你的聲音在高音的地方破掉了，整桌人笑得東倒西歪——然後他們更大聲地唱了下去，把你也拉進去。走音也沒關係。
+do: [{"stress": -4}, {"reputation": {"faction": "faction.lowmere", "delta": 1}}]
+end
+== listen
+歌聲震得杯子都在晃。你跟著拍桌子，覺得自己好像也是這裡的人了。
+do: {"stress": -3}
+end
+
+@event story_event.rand.ferry_ride
+trigger: hour
+pool: random
+weight: 1
+cooldown: 6
+when: {"all": [{"at": "location.lowmere.lakeshore"}, {"hours": [16, 19]}]}
+text: 妮爾的船正好要回岸，她朝你揮槳：「上來，免費帶你繞一圈！」湖上的夕陽把一切都染成橘色，她一邊划一邊唱著跑調的歌。 || Nell's boat is coming in; she waves an oar: "Hop in, a free lap!" The sunset turns the lake orange, and she sings off-key the whole way round.
+do: [{"meet": "npc.nell_corrigan"}, {"regard": {"npc": "npc.nell_corrigan", "deltas": {"affection": 3, "familiarity": 5}}}, {"stress": -5}, {"advance": 40}]
+
+// ───────── 荒野 ─────────
+@event story_event.rand.fox_cubs
+trigger: hour
+pool: random
+weight: 2
+cooldown: 6
+when: {"all": [{"in_region": "region.thornwood"}, {"hours": [6, 18]}]}
+text: 一窩小狐狸在蕨叢裡打滾，完全沒注意到你。母狐狸遠遠地看著你，你也看著牠，然後你慢慢地退開。有些東西不需要被打擾。 || Fox cubs tumble in the ferns, never noticing you. The vixen watches you from a distance; you back away slowly. Some things need not be disturbed.
+do: [{"stress": -4}, {"practice": {"skill": "skill.animal_care", "xp": 5}}]
+
+@event story_event.rand.herb_patch
+trigger: hour
+pool: random
+weight: 2
+cooldown: 5
+when: {"all": [{"in_region": "region.thornwood"}, {"hours": [7, 17]}]}
+dialogue: dialogue.rand.herb_patch
+@dialogue dialogue.rand.herb_patch
+== herbs
+路邊的樹根下長著一叢銀色葉子的草，你在植物學課本上看過它的插圖——或者是很像的另一種，有毒的那種。
+* pick 仔細辨認之後採一些。 || Look closely, then pick some.
+  check: wis skill.magical_biology 11 right wrong
+* leave 不確定就別碰。 || If unsure, leave it.
+  -> leave
+== right
+葉背有細細的絨毛——是聚合草，不是那種有毒的。你採了一把，用手帕包好。
+do: [{"give": {"item": "item.comfrey_salve", "quantity": 1}}, {"practice": {"skill": "skill.magical_biology", "xp": 8}}]
+end
+== wrong
+你採了一把，回去的路上手開始發癢。是有毒的那種。你一路搔著手回到小屋，凱絲卓看了一眼，大笑著拿藥膏給你。
+do: [{"stress": 3}, {"meet": "npc.kestrel_aubade"}, {"regard": {"npc": "npc.kestrel_aubade", "deltas": {"familiarity": 4, "affection": 2}}}]
+end
+== leave
+謹慎是好習慣。你記下了這個位置，下次帶書來再說。
+end
+
+@event story_event.rand.moonwell_whisper
+trigger: hour
+pool: random
+weight: 1
+cooldown: 10
+when: {"all": [{"at": "location.thornwood.moonwell"}, {"hours": [20, 4]}]}
+dialogue: dialogue.rand.moonwell
+@dialogue dialogue.rand.moonwell
+== well
+月井的水面平靜得像一面鏡子，倒映著滿天星星——還有一張不是你的臉。那張臉張開嘴，用你聽不見的聲音說了一句話。
+* listen 俯身去聽。 || Lean in to listen.
+  check: wis skill.arcane_theory 13 heard dizzy
+* back 退後。 || Step back.
+  -> back
+== heard
+你聽見了：一個名字，一個你不認識的名字，還有一句「它在北方等」。水面恢復平靜，你的指尖還殘留著一點冰涼。
+do: [{"learn": "lore:north_waits"}, {"chronicle": {"text_key": "dialogue.rand.moonwell.heard", "importance": 3}}, {"stress": 3}]
+end
+== dizzy
+一陣暈眩，你跌坐在井邊。等你回過神，水面上只剩星星。你的頭痛了一整晚。
+do: [{"stress": 5}, {"need": {"need": "need.energy", "delta": -15}}]
+end
+== back
+你退開三步。水面上的臉看了你一會兒，然後沉了下去。你決定今晚不再靠近這口井。
+end

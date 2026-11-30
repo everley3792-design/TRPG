@@ -25,7 +25,11 @@ export function AcademyScreen(props: { onBack: () => void }) {
   const [projects, setProjects] = useState<Project[]>([]);
   const [names, setNames] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
+  const [fees, setFees] = useState<{ due: number; owed: number; scholarship: string | null; blocked: boolean; graceDays: number } | null>(null);
+  const [year, setYear] = useState(1);
   const load = async () => {
+    kernel.api.query<typeof fees>('academy.tuition').then(setFees).catch(() => undefined);
+    kernel.api.query<number>('academy.year').then(setYear).catch(() => undefined);
     const [a, b, c, d, e, locs, sheet] = await Promise.all([
       kernel.api.query<Term>('academy.term'), kernel.api.query<Course[]>('academy.courses'), kernel.api.query<Transcript>('academy.transcript'),
       kernel.api.query<Club[]>('academy.clubs'), kernel.api.query<Project[]>('academy.projects'),
@@ -45,6 +49,15 @@ export function AcademyScreen(props: { onBack: () => void }) {
     <main class="screen academy">
       <TopBar title={t('ui.academy.title')} onBack={props.onBack} />
       {term && <p class="faint" style={{ margin: 0 }}>{t('ui.academy.term', { day: term.day, days: term.days, from: term.examsFrom })} · {t('ui.academy.credits', { n: term.credits, max: term.maxCredits })}{term.inExams ? ` · ${t('ui.academy.exam_days')}` : ''}</p>}
+      <p class="faint" style={{ margin: 0 }}>{t('ui.sheet.year', { n: year })}</p>
+      {fees && (
+        <section class={`panel ${fees.blocked ? 'notice' : ''}`}>
+          <p class="eyebrow">{t('ui.academy.fees')}</p>
+          <p style={{ margin: 0 }}>{fees.scholarship ? t(`ui.academy.fees_scholarship.${fees.scholarship}`) : t('ui.academy.fees_due', { due: fees.due, owed: fees.owed })}</p>
+          {fees.owed > 0 && <p class={fees.blocked ? 'bad-text' : 'faint'} style={{ margin: 0, fontSize: 'var(--fs-sm)' }}>{fees.blocked ? t('academy.tuition_owed') : t('ui.academy.fees_grace', { n: fees.graceDays })}</p>}
+          {fees.owed > 0 && <div class="row"><button class="btn compact primary" disabled={busy} onClick={() => act('academy.pay_tuition', {}, 'ui.academy.paid')}>{t('ui.academy.pay')} ({fees.owed})</button></div>}
+        </section>
+      )}
       <div class="row wrap" role="tablist">
         {(['courses', 'record', 'clubs', 'research'] as const).map((x) => <button key={x} role="tab" aria-selected={tab === x} class={`btn compact ${tab === x ? 'primary' : ''}`} onClick={() => setTab(x)}>{t(`ui.academy.tab.${x}`)}</button>)}
       </div>

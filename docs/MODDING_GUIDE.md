@@ -96,6 +96,41 @@ those fields. Also: `once`, `cooldown_days`, `chance` (seeded: a world
 replays the same). Effects are story effects, except starting a fight.
 Effects applied by a hook never trigger other hooks.
 
+## Writing stories in `.scene` files
+
+Dialogue, events and quests can be written as text instead of JSON
+(`content-src/scenes/`, compiled by `npm run scenes`); Chinese first, English
+after `||` or on an `en:` line:
+
+```
+@dialogue dialogue.my_pack.hello
+npc: npc.kara_devane
+offer: 打個招呼 || Say hello
+== start
+蒸汽裡，卡菈朝你點點頭。
+* wave 揮手 || Wave
+  do: {"regard": {"npc": "npc.kara_devane", "deltas": {"affection": 2}}}
+  -> bye
+== bye
+「慢慢泡。」
+end
+
+@event story_event.my_pack.rain
+trigger: hour
+pool: random
+weight: 2
+cooldown: 3
+when: {"in_region": "region.lowmere"}
+text: 下起了雨。 || It starts to rain.
+```
+
+`pool: random` makes a chance happening (weighted, at most one every three
+hours, `rule.story.event_rate`). Choices take `if:`, `locked:`, `once:`,
+`do:`, `check: attr [skill] dc success failure`, `branch: {cond} -> node`,
+`chronicle:`. The full grammar is at the top of `src/kernel/content/scene-script.ts`.
+Mods currently ship the compiled JSON; compiling scenes inside the game is
+not yet supported.
+
 ## Spells
 
 ```json

@@ -1,0 +1,768 @@
+{
+ "type": "story_event",
+ "definitions": [
+  {
+   "id": "story_event.rand.dropped_notes",
+   "trigger": "hour",
+   "pool": "random",
+   "weight": 3,
+   "cooldown_days": 4,
+   "conditions": {
+    "all": [
+     {
+      "at": "location.aetherion.concourse"
+     },
+     {
+      "hours": [
+       8,
+       18
+      ]
+     }
+    ]
+   },
+   "dialogue": "dialogue.rand.dropped_notes"
+  },
+  {
+   "id": "story_event.rand.library_cat",
+   "trigger": "hour",
+   "pool": "random",
+   "weight": 2,
+   "cooldown_days": 5,
+   "conditions": {
+    "all": [
+     {
+      "at": "location.aetherion.vellum_library"
+     },
+     {
+      "hours": [
+       9,
+       21
+      ]
+     }
+    ]
+   },
+   "dialogue": "dialogue.rand.library_cat"
+  },
+  {
+   "id": "story_event.rand.exam_rumour",
+   "trigger": "hour",
+   "pool": "random",
+   "weight": 2,
+   "cooldown_days": 6,
+   "conditions": {
+    "all": [
+     {
+      "in_region": "region.aetherion"
+     },
+     {
+      "hours": [
+       11,
+       20
+      ]
+     }
+    ]
+   },
+   "text_key": "story_event.rand.exam_rumour.text",
+   "effects": [
+    {
+     "stress": 1
+    }
+   ]
+  },
+  {
+   "id": "story_event.rand.practice_yard_duel",
+   "trigger": "hour",
+   "pool": "random",
+   "weight": 2,
+   "cooldown_days": 5,
+   "conditions": {
+    "all": [
+     {
+      "at": "location.aetherion.practice_yard"
+     },
+     {
+      "hours": [
+       14,
+       20
+      ]
+     }
+    ]
+   },
+   "dialogue": "dialogue.rand.yard_duel"
+  },
+  {
+   "id": "story_event.rand.retort_explosion",
+   "trigger": "hour",
+   "pool": "random",
+   "weight": 1,
+   "cooldown_days": 7,
+   "conditions": {
+    "all": [
+     {
+      "at": "location.aetherion.retort_hall"
+     },
+     {
+      "hours": [
+       9,
+       18
+      ]
+     }
+    ]
+   },
+   "text_key": "story_event.rand.retort_explosion.text",
+   "effects": [
+    {
+     "npc_regard": {
+      "from": "npc.seren_ashdown",
+      "to": "npc.agnes_rowan",
+      "deltas": {
+       "familiarity": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "story_event.rand.glass_garden_bloom",
+   "trigger": "hour",
+   "pool": "random",
+   "weight": 2,
+   "cooldown_days": 6,
+   "conditions": {
+    "all": [
+     {
+      "at": "location.aetherion.glass_gardens"
+     },
+     {
+      "hours": [
+       6,
+       9
+      ]
+     }
+    ]
+   },
+   "text_key": "story_event.rand.glass_garden_bloom.text",
+   "effects": [
+    {
+     "stress": -6
+    },
+    {
+     "practice": {
+      "skill": "skill.magical_biology",
+      "xp": 5
+     }
+    }
+   ]
+  },
+  {
+   "id": "story_event.rand.lost_key",
+   "trigger": "hour",
+   "pool": "random",
+   "weight": 1,
+   "cooldown_days": 10,
+   "conditions": {
+    "all": [
+     {
+      "in_region": "region.aetherion"
+     },
+     {
+      "hours": [
+       17,
+       22
+      ]
+     }
+    ]
+   },
+   "dialogue": "dialogue.rand.lost_key"
+  },
+  {
+   "id": "story_event.rand.late_study_group",
+   "trigger": "hour",
+   "pool": "random",
+   "weight": 2,
+   "cooldown_days": 4,
+   "conditions": {
+    "all": [
+     {
+      "at": "location.aetherion.wren_house.common_room"
+     },
+     {
+      "hours": [
+       19,
+       23
+      ]
+     }
+    ]
+   },
+   "dialogue": "dialogue.rand.study_group"
+  },
+  {
+   "id": "story_event.rand.chapel_bell_note",
+   "trigger": "hour",
+   "pool": "random",
+   "weight": 1,
+   "cooldown_days": 8,
+   "conditions": {
+    "all": [
+     {
+      "in_region": "region.aetherion"
+     },
+     {
+      "hours": [
+       21,
+       24
+      ]
+     },
+     {
+      "quest": "quest.main.bell",
+      "status": [
+       "completed"
+      ]
+     }
+    ]
+   },
+   "text_key": "story_event.rand.chapel_bell_note.text",
+   "effects": [
+    {
+     "stress": 1
+    }
+   ]
+  },
+  {
+   "id": "story_event.rand.wynne_sparks",
+   "trigger": "hour",
+   "pool": "random",
+   "weight": 3,
+   "cooldown_days": 5,
+   "conditions": {
+    "all": [
+     {
+      "flag": "STORY_ROOMMATE",
+      "eq": "wynne"
+     },
+     {
+      "at": "location.aetherion.wren_house"
+     },
+     {
+      "hours": [
+       22,
+       2
+      ]
+     }
+    ]
+   },
+   "wakes": true,
+   "dialogue": "dialogue.rand.wynne_sparks"
+  },
+  {
+   "id": "story_event.rand.thea_late_music",
+   "trigger": "hour",
+   "pool": "random",
+   "weight": 3,
+   "cooldown_days": 5,
+   "conditions": {
+    "all": [
+     {
+      "flag": "STORY_ROOMMATE",
+      "eq": "thea"
+     },
+     {
+      "at": "location.aetherion.wren_house"
+     },
+     {
+      "hours": [
+       23,
+       2
+      ]
+     }
+    ]
+   },
+   "wakes": true,
+   "dialogue": "dialogue.rand.thea_music"
+  },
+  {
+   "id": "story_event.rand.single_room_quiet",
+   "trigger": "hour",
+   "pool": "random",
+   "weight": 2,
+   "cooldown_days": 6,
+   "conditions": {
+    "all": [
+     {
+      "flag": "STORY_ROOMMATE",
+      "eq": "single"
+     },
+     {
+      "at": "location.aetherion.wren_house"
+     },
+     {
+      "hours": [
+       20,
+       23
+      ]
+     }
+    ]
+   },
+   "text_key": "story_event.rand.single_room_quiet.text",
+   "effects": [
+    {
+     "need": {
+      "need": "need.social",
+      "delta": -10
+     }
+    },
+    {
+     "stress": 2
+    }
+   ]
+  },
+  {
+   "id": "story_event.rand.dorm_prank",
+   "trigger": "hour",
+   "pool": "random",
+   "weight": 1,
+   "cooldown_days": 10,
+   "conditions": {
+    "all": [
+     {
+      "at": "location.aetherion.wren_house"
+     },
+     {
+      "hours": [
+       7,
+       9
+      ]
+     }
+    ]
+   },
+   "dialogue": "dialogue.rand.dorm_prank"
+  },
+  {
+   "id": "story_event.rand.broke_bread",
+   "trigger": "hour",
+   "pool": "random",
+   "weight": 3,
+   "cooldown_days": 5,
+   "conditions": {
+    "all": [
+     {
+      "money_lte": 20
+     },
+     {
+      "at": "location.aetherion.refectory"
+     },
+     {
+      "hours": [
+       11,
+       20
+      ]
+     }
+    ]
+   },
+   "dialogue": "dialogue.rand.broke_bread"
+  },
+  {
+   "id": "story_event.rand.found_coin",
+   "trigger": "hour",
+   "pool": "random",
+   "weight": 2,
+   "cooldown_days": 6,
+   "conditions": {
+    "all": [
+     {
+      "in_region": "region.lowmere"
+     },
+     {
+      "hours": [
+       7,
+       20
+      ]
+     }
+    ]
+   },
+   "text_key": "story_event.rand.found_coin.text",
+   "effects": [
+    {
+     "money": 3
+    },
+    {
+     "stress": -1
+    }
+   ]
+  },
+  {
+   "id": "story_event.rand.overwhelmed_night",
+   "trigger": "hour",
+   "pool": "random",
+   "weight": 4,
+   "cooldown_days": 4,
+   "conditions": {
+    "all": [
+     {
+      "stress": {
+       "gte": 70
+      }
+     },
+     {
+      "hours": [
+       21,
+       3
+      ]
+     }
+    ]
+   },
+   "wakes": true,
+   "dialogue": "dialogue.rand.overwhelmed"
+  },
+  {
+   "id": "story_event.rand.tuition_letter",
+   "trigger": "hour",
+   "pool": "random",
+   "weight": 3,
+   "cooldown_days": 5,
+   "conditions": {
+    "all": [
+     {
+      "at": "location.aetherion.wren_house"
+     },
+     {
+      "hours": [
+       8,
+       20
+      ]
+     },
+     {
+      "money_lte": 60
+     },
+     {
+      "day": {
+       "gte": 25
+      }
+     }
+    ]
+   },
+   "text_key": "story_event.rand.tuition_letter.text",
+   "effects": [
+    {
+     "stress": 5
+    }
+   ]
+  },
+  {
+   "id": "story_event.rand.market_haggle",
+   "trigger": "hour",
+   "pool": "random",
+   "weight": 2,
+   "cooldown_days": 4,
+   "conditions": {
+    "all": [
+     {
+      "at": "location.lowmere.market_row"
+     },
+     {
+      "hours": [
+       8,
+       13
+      ]
+     }
+    ]
+   },
+   "dialogue": "dialogue.rand.market_haggle"
+  },
+  {
+   "id": "story_event.rand.lake_fog_figure",
+   "trigger": "hour",
+   "pool": "random",
+   "weight": 1,
+   "cooldown_days": 8,
+   "conditions": {
+    "all": [
+     {
+      "at": "location.lowmere.lakeshore"
+     },
+     {
+      "hours": [
+       5,
+       8
+      ]
+     }
+    ]
+   },
+   "text_key": "story_event.rand.lake_fog_figure.text",
+   "effects": [
+    {
+     "stress": 2
+    }
+   ]
+  },
+  {
+   "id": "story_event.rand.bathhouse_steam",
+   "trigger": "hour",
+   "pool": "random",
+   "weight": 3,
+   "cooldown_days": 3,
+   "conditions": {
+    "all": [
+     {
+      "at": "location.lowmere.bathhouse"
+     },
+     {
+      "hours": [
+       10,
+       22
+      ]
+     }
+    ]
+   },
+   "dialogue": "dialogue.rand.bathhouse"
+  },
+  {
+   "id": "story_event.rand.tavern_song",
+   "trigger": "hour",
+   "pool": "random",
+   "weight": 2,
+   "cooldown_days": 4,
+   "conditions": {
+    "all": [
+     {
+      "at": "location.lowmere.drowned_lantern"
+     },
+     {
+      "hours": [
+       19,
+       24
+      ]
+     }
+    ]
+   },
+   "dialogue": "dialogue.rand.tavern_song"
+  },
+  {
+   "id": "story_event.rand.ferry_ride",
+   "trigger": "hour",
+   "pool": "random",
+   "weight": 1,
+   "cooldown_days": 6,
+   "conditions": {
+    "all": [
+     {
+      "at": "location.lowmere.lakeshore"
+     },
+     {
+      "hours": [
+       16,
+       19
+      ]
+     }
+    ]
+   },
+   "text_key": "story_event.rand.ferry_ride.text",
+   "effects": [
+    {
+     "meet": "npc.nell_corrigan"
+    },
+    {
+     "regard": {
+      "npc": "npc.nell_corrigan",
+      "deltas": {
+       "affection": 3,
+       "familiarity": 5
+      }
+     }
+    },
+    {
+     "stress": -5
+    },
+    {
+     "advance": 40
+    }
+   ]
+  },
+  {
+   "id": "story_event.rand.fox_cubs",
+   "trigger": "hour",
+   "pool": "random",
+   "weight": 2,
+   "cooldown_days": 6,
+   "conditions": {
+    "all": [
+     {
+      "in_region": "region.thornwood"
+     },
+     {
+      "hours": [
+       6,
+       18
+      ]
+     }
+    ]
+   },
+   "text_key": "story_event.rand.fox_cubs.text",
+   "effects": [
+    {
+     "stress": -4
+    },
+    {
+     "practice": {
+      "skill": "skill.animal_care",
+      "xp": 5
+     }
+    }
+   ]
+  },
+  {
+   "id": "story_event.rand.herb_patch",
+   "trigger": "hour",
+   "pool": "random",
+   "weight": 2,
+   "cooldown_days": 5,
+   "conditions": {
+    "all": [
+     {
+      "in_region": "region.thornwood"
+     },
+     {
+      "hours": [
+       7,
+       17
+      ]
+     }
+    ]
+   },
+   "dialogue": "dialogue.rand.herb_patch"
+  },
+  {
+   "id": "story_event.rand.moonwell_whisper",
+   "trigger": "hour",
+   "pool": "random",
+   "weight": 1,
+   "cooldown_days": 10,
+   "conditions": {
+    "all": [
+     {
+      "at": "location.thornwood.moonwell"
+     },
+     {
+      "hours": [
+       20,
+       4
+      ]
+     }
+    ]
+   },
+   "dialogue": "dialogue.rand.moonwell"
+  },
+  {
+   "id": "story_event.fy.bells",
+   "trigger": "hour",
+   "conditions": {
+    "all": [
+     {
+      "quest": "quest.fy.welcome",
+      "status": [
+       "inactive"
+      ]
+     },
+     {
+      "day": {
+       "lte": 0
+      }
+     },
+     {
+      "hours": [
+       7,
+       11
+      ]
+     }
+    ]
+   },
+   "text_key": "story_event.fy.bells.text",
+   "effects": [
+    {
+     "start_quest": "quest.fy.welcome"
+    }
+   ]
+  },
+  {
+   "id": "story_event.fy.ceremony",
+   "trigger": "arrive",
+   "priority": 5,
+   "location": "location.aetherion.convocation_hall",
+   "conditions": {
+    "all": [
+     {
+      "quest": "quest.fy.welcome",
+      "stage": "ceremony"
+     },
+     {
+      "day": {
+       "lte": 0
+      }
+     },
+     {
+      "hours": [
+       8,
+       15
+      ]
+     }
+    ]
+   },
+   "dialogue": "dialogue.fy.ceremony"
+  },
+  {
+   "id": "story_event.fy.ceremony_late",
+   "trigger": "arrive",
+   "priority": 5,
+   "conditions": {
+    "all": [
+     {
+      "quest": "quest.fy.welcome",
+      "stage": "ceremony"
+     },
+     {
+      "day": {
+       "gte": 1
+      }
+     },
+     {
+      "in_region": "region.aetherion"
+     }
+    ]
+   },
+   "dialogue": "dialogue.fy.ceremony_missed"
+  },
+  {
+   "id": "story_event.fy.room",
+   "trigger": "arrive",
+   "priority": 5,
+   "location": "location.aetherion.wren_house",
+   "conditions": {
+    "quest": "quest.fy.welcome",
+    "stage": "room"
+   },
+   "dialogue": "dialogue.fy.roommate"
+  },
+  {
+   "id": "story_event.fy.course_week",
+   "trigger": "hour",
+   "conditions": {
+    "all": [
+     {
+      "quest": "quest.fy.welcome",
+      "stage": "courses"
+     },
+     {
+      "hours": [
+       8,
+       12
+      ]
+     },
+     {
+      "in_region": "region.aetherion"
+     }
+    ]
+   },
+   "text_key": "story_event.fy.course_week.text"
+  }
+ ]
+}

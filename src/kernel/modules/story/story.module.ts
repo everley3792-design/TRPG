@@ -49,6 +49,8 @@ import { evaluate, type Resolver } from './conditions';
 
 const PLAYER = 'player';
 const SLEEP = 'activity.sleep';
+/** Minutes between two chance happenings, at the least. */
+const RANDOM_GAP = 180;
 const MAX_TRANSCRIPT = 40;
 const MAX_AMBIENT = 300;
 const CORE_STATUSES = ['active', 'completed', 'failed'] as const;
@@ -133,6 +135,7 @@ function resolver(ctx: QueryContext): Resolver {
     romanceState: (npc) => (ctx.hasQuery('romance.state') ? ctx.query<string>('romance.state', { npc }) : 'none'),
     romanceReady: (npc, step) => ctx.hasQuery('romance.ready') && ctx.query<boolean>('romance.ready', { npc, step }),
     contentLevel: () => (ctx.hasQuery('romance.content_level') ? ctx.query<'none' | 'affectionate' | 'romantic' | 'mature'>('romance.content_level') : 'none'),
+    stress: () => (ctx.hasQuery('wellbeing.state') ? ctx.query<{ stress: number }>('wellbeing.state').stress : 25),
     isPrivate: () => {
       const loc = once('loc', () => where(ctx, PLAYER));
       const with_ = conv(ctx)?.npc_id ?? null;
@@ -245,6 +248,7 @@ export const storyModule: GameModule = {
         else if ('population' in e) ctx.dispatch('ecosystem.adjust', { population: e.population.id, share: e.population.delta, reason: 'story' });
         else if ('party' in e) ctx.dispatch(e.party.join ? 'party.join' : 'party.leave', { npc: e.party.npc, reason: 'story' });
         else if ('romance' in e) ctx.dispatch('romance.step', { npc: e.romance.npc, step: e.romance.step });
+        else if ('stress' in e) { if (ctx.hasQuery('wellbeing.state')) ctx.dispatch('wellbeing.adjust', { delta: e.stress, reason: 'story' }); }
       }
     }
 
@@ -329,7 +333,7 @@ export const storyModule: GameModule = {
       const here = where(ctx, PLAYER);
       const day = minutesPerDay(ctx);
       const candidates = api.content.list('story_event')
-        .filter((e) => e.trigger === trigger && (trigger !== 'victory' || e.encounter === encounter))
+        .filter((e) => !e.pool && e.trigger === trigger && (trigger !== 'victory' || e.encounter === encounter))
         .filter((e) => !e.location || e.location === (trigger === 'arrive' ? location : here))
         .filter((e) => !(asleep && !e.wakes))
         .filter((e) => !(e.once && seenCount(ctx, e.id) > 0))
@@ -347,6 +351,32 @@ export const storyModule: GameModule = {
         evaluateQuests(ctx);
         return; // one event per occasion
       }
+      if (trigger === 'hour') randomEvent(ctx, here, asleep, day);
+    }
+
+    /** The world's chance happenings: at most one every RANDOM_GAP minutes, drawn by weight among those that fit here and now. */
+    function randomEvent(ctx: CommandContext, here: string | null, asleep: boolean, day: number): void {
+      const rate = ({ off: 0, low: 0.06, normal: 0.12, high: 0.2 } as Record<string, number>)[ctx.content.get('rule', 'rule.story.event_rate') ? ctx.query<string>('rules.get', { rule: 'rule.story.event_rate' }) : 'normal'] ?? 0.12;
+      if (!rate) return;
+      const last = Number(ctx.db.get<{ value: string }>("SELECT value FROM story_meta WHERE key = 'last_random'")?.value ?? -1e9);
+      if (ctx.worldMinute() - last < RANDOM_GAP) return;
+      const pool = api.content.list('story_event').filter((e) => e.pool === 'random'
+        && (!e.location || e.location === here) && !(asleep && !e.wakes) && !(e.once && seenCount(ctx, e.id) > 0)
+        && (() => { const l = lastSeen(ctx, e.id); return !(e.cooldown_days && l !== null && ctx.worldMinute() - l < e.cooldown_days * day); })()
+        && (!e.dialogue || !!api.content.get('dialogue', e.dialogue)) && holds(ctx, e.conditions));
+      if (!pool.length) return;
+      const rng = ctx.rng('story');
+      if (!rng.chance(rate)) return;
+      const total = pool.reduce((n, e) => n + e.weight, 0);
+      let pick = rng.float() * total;
+      const e = [...pool].sort((a, b) => a.id.localeCompare(b.id)).find((x) => (pick -= x.weight) < 0) ?? pool[0]!;
+      ctx.db.run("INSERT INTO story_meta (key, value) VALUES ('last_random', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value", [String(ctx.worldMinute())]);
+      markSeen(ctx, e.id);
+      ctx.emit({ type: 'story.event_fired', payload: { event: e.id, random: true }, entityIds: [PLAYER, e.id] });
+      if (e.text_key) chronicle(ctx, 'event', e.text_key, {}, 2);
+      applyEffects(ctx, e.effects, null);
+      if (e.dialogue && !conv(ctx) && !inCombat(ctx)) begin(ctx, dialogue(e.dialogue), 'event');
+      evaluateQuests(ctx);
     }
 
     /** The opening of a new world (`start` events); dispatched by `initialize`. */
@@ -381,6 +411,13 @@ export const storyModule: GameModule = {
         return holds(ctx, d.offer.conditions) ? null : 'story.not_now';
       },
       execute(ctx, p) { begin(ctx, dialogue(p.dialogue), 'player'); evaluateQuests(ctx); return { dialogue: p.dialogue }; },
+    });
+
+    /** Modules open a scene that has no offer (a partner's evening, a summons): it begins at once if nothing else is running. */
+    api.command({
+      type: 'story.scene', owner: 'story', schema: z.strictObject({ dialogue: z.string() }),
+      validate: (ctx, p) => (ctx.source === 'player' ? 'Not a player action' : !api.content.get('dialogue', p.dialogue) ? 'story.unknown_dialogue' : conv(ctx) ? 'story.in_conversation' : null),
+      execute(ctx, p) { begin(ctx, dialogue(p.dialogue), 'event'); evaluateQuests(ctx); return { dialogue: p.dialogue }; },
     });
 
     api.command({
@@ -567,7 +604,8 @@ export const storyModule: GameModule = {
       if (p.result === 'won') fireEvents(ctx, 'victory', where(ctx, PLAYER), p.encounter);
     }, { order: 92 });
 
-    for (const type of ['inventory.item_acquired', 'inventory.item_used', 'world.flag_changed', 'relationships.stage_changed', 'knowledge.learned', 'character.skill_improved', 'social.interacted', 'combat.ended', 'world.entity_moved']) {
+    for (const type of ['inventory.item_acquired', 'inventory.item_used', 'world.flag_changed', 'relationships.stage_changed', 'knowledge.learned', 'character.skill_improved', 'social.interacted', 'combat.ended', 'world.entity_moved',
+      'academy.enrolled', 'academy.exam_taken', 'academy.qualified', 'work.hired', 'housing.moved_in', 'housing.bought', 'housing.household_joined', 'romance.changed', 'party.joined', 'magic.learned', 'factions.reputation_changed']) {
       api.on(type, (ctx, ev) => {
         if (type === 'world.entity_moved' && (ev.payload as { entity: string }).entity !== PLAYER) return;
         if (type === 'knowledge.learned' && (ev.payload as { entity: string }).entity !== PLAYER) return;
@@ -596,6 +634,9 @@ export const storyModule: GameModule = {
       ['housing.household_left', (p) => ['chronicle.household_left', { npc: p['npc'] as string }, 3]],
       ['academy.qualified', (p) => ['chronicle.qualified', { qualification: p['qualification'] as string }, 4]],
       ['party.joined', (p) => (p['reason'] === 'invited' ? ['chronicle.party_joined', { npc: p['npc'] as string }, 2] : null)],
+      ['academy.tuition_due', (p) => (p['scholarship'] === 'bursary' ? null : p['scholarship'] ? ['chronicle.tuition_scholarship', {}, 3] : ['chronicle.tuition_due', { copper: Number(p['due']) }, 3])],
+      ['academy.tuition_paid', (p) => ['chronicle.tuition_paid', { copper: Number(p['copper']) }, 2]],
+      ['wellbeing.band_changed', (p) => (['strained', 'overwhelmed'].includes(String(p['to'])) ? ['chronicle.stress_band', { band_key: `wellbeing.band.${String(p['to'])}` }, 3] : null)],
       ['romance.invited', (p) => ['chronicle.romance_invited', { npc: p['npc'] as string }, 3]],
       ['romance.date', (p) => (p['first'] ? ['chronicle.first_date', { npc: p['npc'] as string }, 3] : null)],
       ['romance.changed', (p) => (['courting', 'dating', 'partners', 'ended'].includes(p['to'] as string) ? [`chronicle.romance_${p['to'] as string}`, { npc: p['npc'] as string }, p['to'] === 'courting' ? 3 : 4] : null)],

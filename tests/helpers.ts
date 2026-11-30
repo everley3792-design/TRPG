@@ -8,7 +8,7 @@ import type { GameModule, NewGameSetup } from '../src/kernel/runtime';
 import { MemoryStorage } from '../src/kernel/save/storage';
 import { GameSession } from '../src/kernel/session';
 
-export const GAME_VERSION = '0.15.0';
+export const GAME_VERSION = '0.16.0';
 let sqlPromise: Promise<SqlJsStatic> | null = null;
 export const getSQL = () => (sqlPromise ??= initSqlJs());
 
@@ -80,14 +80,15 @@ export const HERO = {
   attributes: { str: 8, dex: 8, con: 13, int: 15, wis: 14, cha: 8 },
 };
 
-export async function newSession(opts: { extraModules?: GameModule[]; extraPacks?: RawPack[]; seed?: string; calm?: boolean; character?: unknown; story?: boolean } = {}) {
+/** `random`: chance happenings on (off by default, so scripted playthroughs are not interrupted; they have their own tests). */
+export async function newSession(opts: { extraModules?: GameModule[]; extraPacks?: RawPack[]; seed?: string; calm?: boolean; character?: unknown; story?: boolean; random?: boolean } = {}) {
   const SQL = await getSQL();
   const content = loadContent([...(opts.extraPacks ?? [testPack]), ...(opts.calm === false ? [] : [calmPack]), ...(opts.story ? [] : [quietStoryPack()])]);
   const logs = quietLogs();
   const now = () => new Date('2026-01-01T00:00:00Z');
   const modules = [...coreModules({ gameVersion: GAME_VERSION, now }), ...(opts.extraModules ?? [])];
   const deps = { SQL, content, logs, gameVersion: GAME_VERSION, now, modules };
-  const session = GameSession.create(deps, { ...SETUP, seed: opts.seed ?? SETUP.seed, ...(opts.character ? { character: opts.character } : {}) });
+  const session = GameSession.create(deps, { ...SETUP, rules: { ...SETUP.rules, ...(opts.random ? {} : { 'rule.story.event_rate': 'off' }) }, seed: opts.seed ?? SETUP.seed, ...(opts.character ? { character: opts.character } : {}) });
   return { session, deps, content, logs };
 }
 

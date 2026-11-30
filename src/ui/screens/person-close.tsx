@@ -10,7 +10,7 @@ interface RomanceView {
   next: 'courting' | 'dating' | 'partners' | null; ready: boolean; warmth: 'distant' | 'warming' | 'close' | 'ready'; coolingOff: boolean;
   boundaries: string[]; exclusive: boolean; level: 'none' | 'affectionate' | 'romantic' | 'mature'; datedToday: boolean;
 }
-interface Residence { id: string; name_key: string; status: string | null; starting: boolean; here: boolean; household: string[] }
+interface Residence { id: string; name_key: string; status: string | null; starting: boolean; here: boolean; household: string[]; rent_per_week: number; owned: boolean }
 type Outcome = { line: string; check?: CheckOutcome; skill?: string };
 
 const DATE_KINDS = ['walk', 'meal', 'music', 'garden', 'stargaze', 'study'] as const;
@@ -137,6 +137,9 @@ export function PersonClose(props: { npc: string; here: boolean; awake: boolean;
             {inParty && <button class="btn compact" disabled={busy} onClick={() => act('party.dismiss', {}, () => ({ line: t('ui.party.dismissed') }))}>{t('ui.party.dismiss')}</button>}
             {!lives && canAct && shareable.map((h) => (
               <button key={h.id} class="btn compact" disabled={busy} onClick={() => act('housing.invite_home', { residence: h.id }, () => ({ line: t('ui.home.moved_in_with') }))}>{t('ui.home.invite', { home: t(h.name_key) })}</button>
+            ))}
+            {!lives && canAct && shareable.filter((h) => h.rent_per_week > 0 && !h.owned).map((h) => (
+              <button key={`share-${h.id}`} class="btn compact" disabled={busy} onClick={() => act('housing.share', { residence: h.id }, () => ({ line: t('ui.home.shared') }))}>{t('ui.home.share', { home: t(h.name_key) })}</button>
             ))}
             {lives && <button class="btn compact danger" disabled={busy} onClick={() => act('housing.ask_to_leave', {}, () => ({ line: t('ui.home.asked_to_leave') }))}>{t('ui.home.ask_to_leave')}</button>}
           </div>

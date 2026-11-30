@@ -48,6 +48,9 @@ Migrations are append-only; never edit a shipped migration.
 | `households(npc_id PK, residence_id, since)` | housing | *(schema 11)* NPCs who live with the player; their home for schedules and sleep |
 | `party_members(npc_id PK, joined_at)` | party | *(schema 11)* at most two companions |
 | `qualifications(qualification_id PK, awarded_at)` | academy | *(schema 11)* |
+| `wellbeing(entity_id PK, stress, updated_at)` | wellbeing | *(schema 14)* |
+| `tuition(term PK, due, paid, scholarship, created_at)` | academy | *(schema 14)* first term `bursary` |
+| `households.shares_rent` | housing | *(schema 14)* a housemate pays half |
 | `mana(entity_id PK, mp, corruption, updated_at, concentration)` | magic | *(schema 13)* no row = a full wellspring never drawn on |
 | `spell_cooldowns(entity_id, spell_id, ready_at)` | magic | *(schema 13)* |
 | `hook_state(hook_id PK, fired, last_fired)` | hooks | *(schema 12)* `once` and `cooldown_days` of mod hooks |

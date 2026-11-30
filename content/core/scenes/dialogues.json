@@ -1,0 +1,2772 @@
+{
+ "type": "dialogue",
+ "definitions": [
+  {
+   "id": "dialogue.rand.dropped_notes",
+   "start": "wind",
+   "nodes": {
+    "wind": {
+     "text_key": "dialogue.rand.dropped_notes.wind",
+     "choices": [
+      {
+       "id": "chase",
+       "text_key": "dialogue.rand.dropped_notes.wind.chase",
+       "check": {
+        "attribute": "dex",
+        "skill": "skill.evasion",
+        "dc": 10,
+        "label_key": "story.check.examine",
+        "success": "caught",
+        "failure": "missed"
+       }
+      },
+      {
+       "id": "read",
+       "text_key": "dialogue.rand.dropped_notes.wind.read",
+       "next": "read"
+      },
+      {
+       "id": "ignore",
+       "text_key": "dialogue.rand.dropped_notes.wind.ignore",
+       "next": "ignore"
+      }
+     ]
+    },
+    "caught": {
+     "text_key": "dialogue.rand.dropped_notes.caught",
+     "effects": [
+      {
+       "stress": -2
+      },
+      {
+       "reputation": {
+        "faction": "faction.academy",
+        "delta": 1
+       }
+      }
+     ],
+     "end": true
+    },
+    "missed": {
+     "text_key": "dialogue.rand.dropped_notes.missed",
+     "effects": [
+      {
+       "stress": 2
+      }
+     ],
+     "end": true
+    },
+    "read": {
+     "text_key": "dialogue.rand.dropped_notes.read",
+     "effects": [
+      {
+       "practice": {
+        "skill": "skill.elemental_magic",
+        "xp": 8
+       }
+      }
+     ],
+     "end": true
+    },
+    "ignore": {
+     "text_key": "dialogue.rand.dropped_notes.ignore",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.rand.library_cat",
+   "start": "cat",
+   "nodes": {
+    "cat": {
+     "text_key": "dialogue.rand.library_cat.cat",
+     "choices": [
+      {
+       "id": "pet",
+       "text_key": "dialogue.rand.library_cat.cat.pet",
+       "next": "pet"
+      },
+      {
+       "id": "move",
+       "text_key": "dialogue.rand.library_cat.cat.move",
+       "next": "move"
+      }
+     ]
+    },
+    "pet": {
+     "text_key": "dialogue.rand.library_cat.pet",
+     "effects": [
+      {
+       "stress": -5
+      },
+      {
+       "advance": 20
+      }
+     ],
+     "end": true
+    },
+    "move": {
+     "text_key": "dialogue.rand.library_cat.move",
+     "effects": [
+      {
+       "stress": -2
+      }
+     ],
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.rand.yard_duel",
+   "start": "duel",
+   "nodes": {
+    "duel": {
+     "text_key": "dialogue.rand.yard_duel.duel",
+     "choices": [
+      {
+       "id": "fight",
+       "text_key": "dialogue.rand.yard_duel.duel.fight",
+       "check": {
+        "attribute": "str",
+        "skill": "skill.swordsmanship",
+        "dc": 11,
+        "label_key": "story.check.examine",
+        "success": "held",
+        "failure": "dropped"
+       }
+      },
+      {
+       "id": "refuse",
+       "text_key": "dialogue.rand.yard_duel.duel.refuse",
+       "next": "refuse"
+      }
+     ]
+    },
+    "held": {
+     "text_key": "dialogue.rand.yard_duel.held",
+     "effects": [
+      {
+       "practice": {
+        "skill": "skill.swordsmanship",
+        "xp": 12
+       }
+      },
+      {
+       "stress": -3
+      },
+      {
+       "need": {
+        "need": "need.energy",
+        "delta": -8
+       }
+      }
+     ],
+     "end": true
+    },
+    "dropped": {
+     "text_key": "dialogue.rand.yard_duel.dropped",
+     "effects": [
+      {
+       "practice": {
+        "skill": "skill.swordsmanship",
+        "xp": 6
+       }
+      },
+      {
+       "stress": 2
+      }
+     ],
+     "end": true
+    },
+    "refuse": {
+     "text_key": "dialogue.rand.yard_duel.refuse",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.rand.lost_key",
+   "start": "key",
+   "nodes": {
+    "key": {
+     "text_key": "dialogue.rand.lost_key.key",
+     "choices": [
+      {
+       "id": "return",
+       "text_key": "dialogue.rand.lost_key.key.return",
+       "next": "return"
+      },
+      {
+       "id": "keep",
+       "text_key": "dialogue.rand.lost_key.key.keep",
+       "next": "keep"
+      }
+     ]
+    },
+    "return": {
+     "text_key": "dialogue.rand.lost_key.return",
+     "effects": [
+      {
+       "regard": {
+        "npc": "npc.ysolde_varrick",
+        "deltas": {
+         "trust": 4,
+         "respect": 3
+        }
+       }
+      },
+      {
+       "reputation": {
+        "faction": "faction.academy",
+        "delta": 1
+       }
+      }
+     ],
+     "end": true
+    },
+    "keep": {
+     "text_key": "dialogue.rand.lost_key.keep",
+     "effects": [
+      {
+       "stress": 3
+      }
+     ],
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.rand.study_group",
+   "start": "group",
+   "nodes": {
+    "group": {
+     "text_key": "dialogue.rand.study_group.group",
+     "choices": [
+      {
+       "id": "join",
+       "text_key": "dialogue.rand.study_group.group.join",
+       "next": "join"
+      },
+      {
+       "id": "snack",
+       "text_key": "dialogue.rand.study_group.group.snack",
+       "next": "snack"
+      }
+     ]
+    },
+    "join": {
+     "text_key": "dialogue.rand.study_group.join",
+     "effects": [
+      {
+       "practice": {
+        "skill": "skill.rune_magic",
+        "xp": 10
+       }
+      },
+      {
+       "stress": -4
+      },
+      {
+       "need": {
+        "need": "need.social",
+        "delta": 20
+       }
+      },
+      {
+       "advance": 90
+      }
+     ],
+     "end": true
+    },
+    "snack": {
+     "text_key": "dialogue.rand.study_group.snack",
+     "effects": [
+      {
+       "stress": -1
+      }
+     ],
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.rand.wynne_sparks",
+   "start": "sparks",
+   "nodes": {
+    "sparks": {
+     "text_key": "dialogue.rand.wynne_sparks.sparks",
+     "choices": [
+      {
+       "id": "wake",
+       "text_key": "dialogue.rand.wynne_sparks.sparks.wake",
+       "next": "wake"
+      },
+      {
+       "id": "water",
+       "text_key": "dialogue.rand.wynne_sparks.sparks.water",
+       "next": "water"
+      }
+     ]
+    },
+    "wake": {
+     "text_key": "dialogue.rand.wynne_sparks.wake",
+     "effects": [
+      {
+       "regard": {
+        "npc": "npc.wynne_halder",
+        "deltas": {
+         "trust": 5,
+         "affection": 4
+        }
+       }
+      },
+      {
+       "need": {
+        "need": "need.sleep",
+        "delta": -10
+       }
+      }
+     ],
+     "end": true
+    },
+    "water": {
+     "text_key": "dialogue.rand.wynne_sparks.water",
+     "effects": [
+      {
+       "regard": {
+        "npc": "npc.wynne_halder",
+        "deltas": {
+         "affection": 3,
+         "familiarity": 5
+        }
+       }
+      },
+      {
+       "stress": -3
+      },
+      {
+       "need": {
+        "need": "need.sleep",
+        "delta": -8
+       }
+      }
+     ],
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.rand.thea_music",
+   "start": "music",
+   "nodes": {
+    "music": {
+     "text_key": "dialogue.rand.thea_music.music",
+     "choices": [
+      {
+       "id": "listen",
+       "text_key": "dialogue.rand.thea_music.music.listen",
+       "next": "listen"
+      },
+      {
+       "id": "sleep",
+       "text_key": "dialogue.rand.thea_music.music.sleep",
+       "next": "sleep"
+      }
+     ]
+    },
+    "listen": {
+     "text_key": "dialogue.rand.thea_music.listen",
+     "effects": [
+      {
+       "regard": {
+        "npc": "npc.thea_marlowe",
+        "deltas": {
+         "affection": 4,
+         "attraction": 3
+        }
+       }
+      },
+      {
+       "stress": -4
+      }
+     ],
+     "end": true
+    },
+    "sleep": {
+     "text_key": "dialogue.rand.thea_music.sleep",
+     "effects": [
+      {
+       "regard": {
+        "npc": "npc.thea_marlowe",
+        "deltas": {
+         "familiarity": 3
+        }
+       }
+      },
+      {
+       "give": {
+        "item": "item.honey_cake",
+        "quantity": 1
+       }
+      }
+     ],
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.rand.dorm_prank",
+   "start": "prank",
+   "nodes": {
+    "prank": {
+     "text_key": "dialogue.rand.dorm_prank.prank",
+     "choices": [
+      {
+       "id": "laugh",
+       "text_key": "dialogue.rand.dorm_prank.prank.laugh",
+       "next": "laugh"
+      },
+      {
+       "id": "help",
+       "text_key": "dialogue.rand.dorm_prank.prank.help",
+       "check": {
+        "attribute": "int",
+        "skill": "skill.illusion",
+        "dc": 11,
+        "label_key": "story.check.examine",
+        "success": "found",
+        "failure": "lost"
+       }
+      }
+     ]
+    },
+    "laugh": {
+     "text_key": "dialogue.rand.dorm_prank.laugh",
+     "effects": [
+      {
+       "stress": -4
+      },
+      {
+       "regard": {
+        "npc": "npc.liesl_amaranth",
+        "deltas": {
+         "respect": -2,
+         "familiarity": 2
+        }
+       }
+      }
+     ],
+     "end": true
+    },
+    "found": {
+     "text_key": "dialogue.rand.dorm_prank.found",
+     "effects": [
+      {
+       "regard": {
+        "npc": "npc.liesl_amaranth",
+        "deltas": {
+         "trust": 5,
+         "respect": 4
+        }
+       }
+      },
+      {
+       "practice": {
+        "skill": "skill.illusion",
+        "xp": 10
+       }
+      }
+     ],
+     "end": true
+    },
+    "lost": {
+     "text_key": "dialogue.rand.dorm_prank.lost",
+     "effects": [
+      {
+       "stress": 2
+      }
+     ],
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.rand.broke_bread",
+   "start": "broke",
+   "nodes": {
+    "broke": {
+     "text_key": "dialogue.rand.broke_bread.broke",
+     "choices": [
+      {
+       "id": "thanks",
+       "text_key": "dialogue.rand.broke_bread.broke.thanks",
+       "next": "thanks"
+      },
+      {
+       "id": "pride",
+       "text_key": "dialogue.rand.broke_bread.broke.pride",
+       "next": "pride"
+      }
+     ]
+    },
+    "thanks": {
+     "text_key": "dialogue.rand.broke_bread.thanks",
+     "effects": [
+      {
+       "need": {
+        "need": "need.hunger",
+        "delta": 30
+       }
+      },
+      {
+       "regard": {
+        "npc": "npc.tamsin_orrel",
+        "deltas": {
+         "affection": 4,
+         "trust": 3
+        }
+       }
+      },
+      {
+       "stress": -3
+      }
+     ],
+     "end": true
+    },
+    "pride": {
+     "text_key": "dialogue.rand.broke_bread.pride",
+     "effects": [
+      {
+       "need": {
+        "need": "need.hunger",
+        "delta": 30
+       }
+      },
+      {
+       "regard": {
+        "npc": "npc.tamsin_orrel",
+        "deltas": {
+         "respect": 2
+        }
+       }
+      }
+     ],
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.rand.overwhelmed",
+   "start": "night",
+   "nodes": {
+    "night": {
+     "text_key": "dialogue.rand.overwhelmed.night",
+     "choices": [
+      {
+       "id": "breathe",
+       "text_key": "dialogue.rand.overwhelmed.night.breathe",
+       "check": {
+        "attribute": "wis",
+        "dc": 11,
+        "label_key": "story.check.examine",
+        "success": "calm",
+        "failure": "restless"
+       }
+      },
+      {
+       "id": "walk",
+       "text_key": "dialogue.rand.overwhelmed.night.walk",
+       "next": "walk"
+      },
+      {
+       "id": "cry",
+       "text_key": "dialogue.rand.overwhelmed.night.cry",
+       "next": "cry"
+      }
+     ]
+    },
+    "calm": {
+     "text_key": "dialogue.rand.overwhelmed.calm",
+     "effects": [
+      {
+       "stress": -12
+      }
+     ],
+     "end": true
+    },
+    "restless": {
+     "text_key": "dialogue.rand.overwhelmed.restless",
+     "effects": [
+      {
+       "stress": -5
+      },
+      {
+       "need": {
+        "need": "need.sleep",
+        "delta": -15
+       }
+      }
+     ],
+     "end": true
+    },
+    "walk": {
+     "text_key": "dialogue.rand.overwhelmed.walk",
+     "effects": [
+      {
+       "stress": -8
+      },
+      {
+       "need": {
+        "need": "need.energy",
+        "delta": -5
+       }
+      }
+     ],
+     "end": true
+    },
+    "cry": {
+     "text_key": "dialogue.rand.overwhelmed.cry",
+     "effects": [
+      {
+       "stress": -10
+      }
+     ],
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.rand.market_haggle",
+   "start": "stall",
+   "nodes": {
+    "stall": {
+     "text_key": "dialogue.rand.market_haggle.stall",
+     "choices": [
+      {
+       "id": "haggle",
+       "text_key": "dialogue.rand.market_haggle.stall.haggle",
+       "check": {
+        "attribute": "cha",
+        "skill": "skill.negotiation",
+        "dc": 12,
+        "label_key": "story.check.examine",
+        "success": "bargain",
+        "failure": "scorned"
+       }
+      },
+      {
+       "id": "walk",
+       "text_key": "dialogue.rand.market_haggle.stall.walk",
+       "next": "walk"
+      }
+     ]
+    },
+    "bargain": {
+     "text_key": "dialogue.rand.market_haggle.bargain",
+     "effects": [
+      {
+       "money": -3
+      },
+      {
+       "give": {
+        "item": "item.honeycomb",
+        "quantity": 1
+       }
+      },
+      {
+       "practice": {
+        "skill": "skill.negotiation",
+        "xp": 8
+       }
+      }
+     ],
+     "end": true
+    },
+    "scorned": {
+     "text_key": "dialogue.rand.market_haggle.scorned",
+     "effects": [
+      {
+       "practice": {
+        "skill": "skill.negotiation",
+        "xp": 4
+       }
+      }
+     ],
+     "end": true
+    },
+    "walk": {
+     "text_key": "dialogue.rand.market_haggle.walk",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.rand.bathhouse",
+   "start": "steam",
+   "nodes": {
+    "steam": {
+     "text_key": "dialogue.rand.bathhouse.steam",
+     "choices": [
+      {
+       "id": "soak",
+       "text_key": "dialogue.rand.bathhouse.steam.soak",
+       "next": "soak"
+      },
+      {
+       "id": "chat",
+       "text_key": "dialogue.rand.bathhouse.steam.chat",
+       "next": "chat"
+      }
+     ]
+    },
+    "soak": {
+     "text_key": "dialogue.rand.bathhouse.soak",
+     "effects": [
+      {
+       "stress": -10
+      },
+      {
+       "need": {
+        "need": "need.hygiene",
+        "delta": 50
+       }
+      },
+      {
+       "need": {
+        "need": "need.energy",
+        "delta": 10
+       }
+      },
+      {
+       "advance": 60
+      }
+     ],
+     "end": true
+    },
+    "chat": {
+     "text_key": "dialogue.rand.bathhouse.chat",
+     "effects": [
+      {
+       "meet": "npc.kara_devane"
+      },
+      {
+       "regard": {
+        "npc": "npc.kara_devane",
+        "deltas": {
+         "affection": 4,
+         "familiarity": 6,
+         "attraction": 2
+        }
+       }
+      },
+      {
+       "stress": -5
+      },
+      {
+       "need": {
+        "need": "need.hygiene",
+        "delta": 30
+       }
+      }
+     ],
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.rand.tavern_song",
+   "start": "song",
+   "nodes": {
+    "song": {
+     "text_key": "dialogue.rand.tavern_song.song",
+     "choices": [
+      {
+       "id": "sing",
+       "text_key": "dialogue.rand.tavern_song.song.sing",
+       "check": {
+        "attribute": "cha",
+        "skill": "skill.performance",
+        "dc": 10,
+        "label_key": "story.check.examine",
+        "success": "sang",
+        "failure": "croaked"
+       }
+      },
+      {
+       "id": "listen",
+       "text_key": "dialogue.rand.tavern_song.song.listen",
+       "next": "listen"
+      }
+     ]
+    },
+    "sang": {
+     "text_key": "dialogue.rand.tavern_song.sang",
+     "effects": [
+      {
+       "stress": -6
+      },
+      {
+       "give": {
+        "item": "item.apple_cider",
+        "quantity": 1
+       }
+      },
+      {
+       "reputation": {
+        "faction": "faction.lowmere",
+        "delta": 2
+       }
+      },
+      {
+       "practice": {
+        "skill": "skill.performance",
+        "xp": 8
+       }
+      }
+     ],
+     "end": true
+    },
+    "croaked": {
+     "text_key": "dialogue.rand.tavern_song.croaked",
+     "effects": [
+      {
+       "stress": -4
+      },
+      {
+       "reputation": {
+        "faction": "faction.lowmere",
+        "delta": 1
+       }
+      }
+     ],
+     "end": true
+    },
+    "listen": {
+     "text_key": "dialogue.rand.tavern_song.listen",
+     "effects": [
+      {
+       "stress": -3
+      }
+     ],
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.rand.herb_patch",
+   "start": "herbs",
+   "nodes": {
+    "herbs": {
+     "text_key": "dialogue.rand.herb_patch.herbs",
+     "choices": [
+      {
+       "id": "pick",
+       "text_key": "dialogue.rand.herb_patch.herbs.pick",
+       "check": {
+        "attribute": "wis",
+        "skill": "skill.magical_biology",
+        "dc": 11,
+        "label_key": "story.check.examine",
+        "success": "right",
+        "failure": "wrong"
+       }
+      },
+      {
+       "id": "leave",
+       "text_key": "dialogue.rand.herb_patch.herbs.leave",
+       "next": "leave"
+      }
+     ]
+    },
+    "right": {
+     "text_key": "dialogue.rand.herb_patch.right",
+     "effects": [
+      {
+       "give": {
+        "item": "item.comfrey_salve",
+        "quantity": 1
+       }
+      },
+      {
+       "practice": {
+        "skill": "skill.magical_biology",
+        "xp": 8
+       }
+      }
+     ],
+     "end": true
+    },
+    "wrong": {
+     "text_key": "dialogue.rand.herb_patch.wrong",
+     "effects": [
+      {
+       "stress": 3
+      },
+      {
+       "meet": "npc.kestrel_aubade"
+      },
+      {
+       "regard": {
+        "npc": "npc.kestrel_aubade",
+        "deltas": {
+         "familiarity": 4,
+         "affection": 2
+        }
+       }
+      }
+     ],
+     "end": true
+    },
+    "leave": {
+     "text_key": "dialogue.rand.herb_patch.leave",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.rand.moonwell",
+   "start": "well",
+   "nodes": {
+    "well": {
+     "text_key": "dialogue.rand.moonwell.well",
+     "choices": [
+      {
+       "id": "listen",
+       "text_key": "dialogue.rand.moonwell.well.listen",
+       "check": {
+        "attribute": "wis",
+        "skill": "skill.arcane_theory",
+        "dc": 13,
+        "label_key": "story.check.examine",
+        "success": "heard",
+        "failure": "dizzy"
+       }
+      },
+      {
+       "id": "back",
+       "text_key": "dialogue.rand.moonwell.well.back",
+       "next": "back"
+      }
+     ]
+    },
+    "heard": {
+     "text_key": "dialogue.rand.moonwell.heard",
+     "effects": [
+      {
+       "learn": "lore:north_waits"
+      },
+      {
+       "chronicle": {
+        "text_key": "dialogue.rand.moonwell.heard",
+        "importance": 3
+       }
+      },
+      {
+       "stress": 3
+      }
+     ],
+     "end": true
+    },
+    "dizzy": {
+     "text_key": "dialogue.rand.moonwell.dizzy",
+     "effects": [
+      {
+       "stress": 5
+      },
+      {
+       "need": {
+        "need": "need.energy",
+        "delta": -15
+       }
+      }
+     ],
+     "end": true
+    },
+    "back": {
+     "text_key": "dialogue.rand.moonwell.back",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.fy.ceremony",
+   "start": "hall",
+   "nodes": {
+    "hall": {
+     "speaker": "narrator",
+     "text_key": "dialogue.fy.ceremony.hall",
+     "next": "lamps"
+    },
+    "lamps": {
+     "text_key": "dialogue.fy.ceremony.lamps",
+     "choices": [
+      {
+       "id": "calm",
+       "text_key": "dialogue.fy.ceremony.lamps.calm",
+       "check": {
+        "attribute": "int",
+        "skill": "skill.arcane_theory",
+        "dc": 9,
+        "label_key": "story.check.examine",
+        "success": "bright",
+        "failure": "dim"
+       }
+      },
+      {
+       "id": "honest",
+       "text_key": "dialogue.fy.ceremony.lamps.honest",
+       "check": {
+        "attribute": "wis",
+        "dc": 10,
+        "label_key": "story.check.examine",
+        "success": "bright",
+        "failure": "dim"
+       }
+      }
+     ]
+    },
+    "bright": {
+     "text_key": "dialogue.fy.ceremony.bright",
+     "effects": [
+      {
+       "reputation": {
+        "faction": "faction.academy",
+        "delta": 2
+       }
+      },
+      {
+       "practice": {
+        "skill": "skill.arcane_theory",
+        "xp": 10
+       }
+      }
+     ],
+     "next": "major"
+    },
+    "dim": {
+     "text_key": "dialogue.fy.ceremony.dim",
+     "effects": [
+      {
+       "stress": 3
+      },
+      {
+       "regard": {
+        "npc": "npc.wynne_halder",
+        "deltas": {
+         "affection": 3,
+         "familiarity": 5
+        }
+       }
+      }
+     ],
+     "next": "major"
+    },
+    "major": {
+     "text_key": "dialogue.fy.ceremony.major",
+     "choices": [
+      {
+       "id": "arcane",
+       "text_key": "dialogue.fy.ceremony.major.arcane",
+       "effects": [
+        {
+         "set_flag": {
+          "flag": "STORY_MAJOR",
+          "value": "arcane"
+         }
+        },
+        {
+         "practice": {
+          "skill": "skill.arcane_theory",
+          "xp": 20
+         }
+        }
+       ],
+       "chronicle_key": "dialogue.fy.ceremony.major.arcane.chronicle",
+       "next": "after"
+      },
+      {
+       "id": "elemental",
+       "text_key": "dialogue.fy.ceremony.major.elemental",
+       "effects": [
+        {
+         "set_flag": {
+          "flag": "STORY_MAJOR",
+          "value": "elemental"
+         }
+        },
+        {
+         "practice": {
+          "skill": "skill.elemental_magic",
+          "xp": 20
+         }
+        }
+       ],
+       "chronicle_key": "dialogue.fy.ceremony.major.elemental.chronicle",
+       "next": "after"
+      },
+      {
+       "id": "healing",
+       "text_key": "dialogue.fy.ceremony.major.healing",
+       "effects": [
+        {
+         "set_flag": {
+          "flag": "STORY_MAJOR",
+          "value": "healing"
+         }
+        },
+        {
+         "practice": {
+          "skill": "skill.healing",
+          "xp": 20
+         }
+        }
+       ],
+       "chronicle_key": "dialogue.fy.ceremony.major.healing.chronicle",
+       "next": "after"
+      },
+      {
+       "id": "runes",
+       "text_key": "dialogue.fy.ceremony.major.runes",
+       "effects": [
+        {
+         "set_flag": {
+          "flag": "STORY_MAJOR",
+          "value": "runes"
+         }
+        },
+        {
+         "practice": {
+          "skill": "skill.rune_magic",
+          "xp": 20
+         }
+        }
+       ],
+       "chronicle_key": "dialogue.fy.ceremony.major.runes.chronicle",
+       "next": "after"
+      },
+      {
+       "id": "natural",
+       "text_key": "dialogue.fy.ceremony.major.natural",
+       "effects": [
+        {
+         "set_flag": {
+          "flag": "STORY_MAJOR",
+          "value": "natural"
+         }
+        },
+        {
+         "practice": {
+          "skill": "skill.magical_biology",
+          "xp": 20
+         }
+        }
+       ],
+       "chronicle_key": "dialogue.fy.ceremony.major.natural.chronicle",
+       "next": "after"
+      },
+      {
+       "id": "letters",
+       "text_key": "dialogue.fy.ceremony.major.letters",
+       "effects": [
+        {
+         "set_flag": {
+          "flag": "STORY_MAJOR",
+          "value": "letters"
+         }
+        },
+        {
+         "practice": {
+          "skill": "skill.history",
+          "xp": 20
+         }
+        }
+       ],
+       "chronicle_key": "dialogue.fy.ceremony.major.letters.chronicle",
+       "next": "after"
+      }
+     ]
+    },
+    "after": {
+     "text_key": "dialogue.fy.ceremony.after",
+     "effects": [
+      {
+       "meet": "npc.wynne_halder"
+      }
+     ],
+     "choices": [
+      {
+       "id": "laugh",
+       "text_key": "dialogue.fy.ceremony.after.laugh",
+       "effects": [
+        {
+         "regard": {
+          "npc": "npc.wynne_halder",
+          "deltas": {
+           "affection": 4,
+           "familiarity": 4
+          }
+         }
+        }
+       ],
+       "next": "wynne_laugh"
+      },
+      {
+       "id": "kind",
+       "text_key": "dialogue.fy.ceremony.after.kind",
+       "effects": [
+        {
+         "regard": {
+          "npc": "npc.wynne_halder",
+          "deltas": {
+           "affection": 6,
+           "trust": 2
+          }
+         }
+        }
+       ],
+       "next": "wynne_kind"
+      }
+     ]
+    },
+    "wynne_laugh": {
+     "text_key": "dialogue.fy.ceremony.wynne_laugh",
+     "effects": [
+      {
+       "stress": -2
+      }
+     ],
+     "end": true
+    },
+    "wynne_kind": {
+     "text_key": "dialogue.fy.ceremony.wynne_kind",
+     "effects": [
+      {
+       "stress": -2
+      }
+     ],
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.fy.ceremony_missed",
+   "start": "missed",
+   "nodes": {
+    "missed": {
+     "speaker": "npc",
+     "text_key": "dialogue.fy.ceremony_missed.missed",
+     "effects": [
+      {
+       "stress": 4
+      },
+      {
+       "reputation": {
+        "faction": "faction.academy",
+        "delta": -2
+       }
+      },
+      {
+       "set_flag": {
+        "flag": "STORY_MAJOR",
+        "value": "arcane"
+       }
+      }
+     ],
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.fy.roommate",
+   "start": "hall",
+   "nodes": {
+    "hall": {
+     "speaker": "npc",
+     "text_key": "dialogue.fy.roommate.hall",
+     "choices": [
+      {
+       "id": "wynne",
+       "text_key": "dialogue.fy.roommate.hall.wynne",
+       "effects": [
+        {
+         "set_flag": {
+          "flag": "STORY_ROOMMATE",
+          "value": "wynne"
+         }
+        },
+        {
+         "regard": {
+          "npc": "npc.wynne_halder",
+          "deltas": {
+           "affection": 6,
+           "familiarity": 12
+          }
+         }
+        }
+       ],
+       "next": "wynne"
+      },
+      {
+       "id": "thea",
+       "text_key": "dialogue.fy.roommate.hall.thea",
+       "effects": [
+        {
+         "set_flag": {
+          "flag": "STORY_ROOMMATE",
+          "value": "thea"
+         }
+        },
+        {
+         "meet": "npc.thea_marlowe"
+        },
+        {
+         "regard": {
+          "npc": "npc.thea_marlowe",
+          "deltas": {
+           "affection": 6,
+           "familiarity": 12
+          }
+         }
+        }
+       ],
+       "next": "thea"
+      },
+      {
+       "id": "single",
+       "text_key": "dialogue.fy.roommate.hall.single",
+       "effects": [
+        {
+         "set_flag": {
+          "flag": "STORY_ROOMMATE",
+          "value": "single"
+         }
+        },
+        {
+         "stress": -3
+        }
+       ],
+       "next": "single"
+      }
+     ]
+    },
+    "wynne": {
+     "text_key": "dialogue.fy.roommate.wynne",
+     "next": "settle"
+    },
+    "thea": {
+     "text_key": "dialogue.fy.roommate.thea",
+     "next": "settle"
+    },
+    "single": {
+     "text_key": "dialogue.fy.roommate.single",
+     "next": "settle"
+    },
+    "settle": {
+     "text_key": "dialogue.fy.roommate.settle",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.intimacy.liesl",
+   "start": "start",
+   "nodes": {
+    "start": {
+     "text_key": "dialogue.intimacy.liesl.start",
+     "choices": [
+      {
+       "id": "ask",
+       "text_key": "dialogue.intimacy.liesl.start.ask",
+       "next": "yes"
+      },
+      {
+       "id": "slow",
+       "text_key": "dialogue.intimacy.liesl.start.slow",
+       "next": "slow"
+      }
+     ]
+    },
+    "yes": {
+     "text_key": "dialogue.intimacy.liesl.yes",
+     "end": true
+    },
+    "slow": {
+     "text_key": "dialogue.intimacy.liesl.slow",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.intimacy.ines",
+   "start": "start",
+   "nodes": {
+    "start": {
+     "text_key": "dialogue.intimacy.ines.start",
+     "choices": [
+      {
+       "id": "ask",
+       "text_key": "dialogue.intimacy.ines.start.ask",
+       "next": "yes"
+      },
+      {
+       "id": "slow",
+       "text_key": "dialogue.intimacy.ines.start.slow",
+       "next": "slow"
+      }
+     ]
+    },
+    "yes": {
+     "text_key": "dialogue.intimacy.ines.yes",
+     "end": true
+    },
+    "slow": {
+     "text_key": "dialogue.intimacy.ines.slow",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.intimacy.odile",
+   "start": "start",
+   "nodes": {
+    "start": {
+     "text_key": "dialogue.intimacy.odile.start",
+     "choices": [
+      {
+       "id": "ask",
+       "text_key": "dialogue.intimacy.odile.start.ask",
+       "next": "yes"
+      },
+      {
+       "id": "slow",
+       "text_key": "dialogue.intimacy.odile.start.slow",
+       "next": "slow"
+      }
+     ]
+    },
+    "yes": {
+     "text_key": "dialogue.intimacy.odile.yes",
+     "end": true
+    },
+    "slow": {
+     "text_key": "dialogue.intimacy.odile.slow",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.intimacy.tamsin",
+   "start": "start",
+   "nodes": {
+    "start": {
+     "text_key": "dialogue.intimacy.tamsin.start",
+     "choices": [
+      {
+       "id": "ask",
+       "text_key": "dialogue.intimacy.tamsin.start.ask",
+       "next": "yes"
+      },
+      {
+       "id": "slow",
+       "text_key": "dialogue.intimacy.tamsin.start.slow",
+       "next": "slow"
+      }
+     ]
+    },
+    "yes": {
+     "text_key": "dialogue.intimacy.tamsin.yes",
+     "end": true
+    },
+    "slow": {
+     "text_key": "dialogue.intimacy.tamsin.slow",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.intimacy.maren",
+   "start": "start",
+   "nodes": {
+    "start": {
+     "text_key": "dialogue.intimacy.maren.start",
+     "choices": [
+      {
+       "id": "ask",
+       "text_key": "dialogue.intimacy.maren.start.ask",
+       "next": "yes"
+      },
+      {
+       "id": "slow",
+       "text_key": "dialogue.intimacy.maren.start.slow",
+       "next": "slow"
+      }
+     ]
+    },
+    "yes": {
+     "text_key": "dialogue.intimacy.maren.yes",
+     "end": true
+    },
+    "slow": {
+     "text_key": "dialogue.intimacy.maren.slow",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.intimacy.seren",
+   "start": "start",
+   "nodes": {
+    "start": {
+     "text_key": "dialogue.intimacy.seren.start",
+     "choices": [
+      {
+       "id": "ask",
+       "text_key": "dialogue.intimacy.seren.start.ask",
+       "next": "yes"
+      },
+      {
+       "id": "slow",
+       "text_key": "dialogue.intimacy.seren.start.slow",
+       "next": "slow"
+      }
+     ]
+    },
+    "yes": {
+     "text_key": "dialogue.intimacy.seren.yes",
+     "end": true
+    },
+    "slow": {
+     "text_key": "dialogue.intimacy.seren.slow",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.intimacy.nell",
+   "start": "start",
+   "nodes": {
+    "start": {
+     "text_key": "dialogue.intimacy.nell.start",
+     "choices": [
+      {
+       "id": "ask",
+       "text_key": "dialogue.intimacy.nell.start.ask",
+       "next": "yes"
+      },
+      {
+       "id": "slow",
+       "text_key": "dialogue.intimacy.nell.start.slow",
+       "next": "slow"
+      }
+     ]
+    },
+    "yes": {
+     "text_key": "dialogue.intimacy.nell.yes",
+     "end": true
+    },
+    "slow": {
+     "text_key": "dialogue.intimacy.nell.slow",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.intimacy.isaura",
+   "start": "start",
+   "nodes": {
+    "start": {
+     "text_key": "dialogue.intimacy.isaura.start",
+     "choices": [
+      {
+       "id": "ask",
+       "text_key": "dialogue.intimacy.isaura.start.ask",
+       "next": "yes"
+      },
+      {
+       "id": "slow",
+       "text_key": "dialogue.intimacy.isaura.start.slow",
+       "next": "slow"
+      }
+     ]
+    },
+    "yes": {
+     "text_key": "dialogue.intimacy.isaura.yes",
+     "end": true
+    },
+    "slow": {
+     "text_key": "dialogue.intimacy.isaura.slow",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.intimacy.thea",
+   "start": "start",
+   "nodes": {
+    "start": {
+     "text_key": "dialogue.intimacy.thea.start",
+     "choices": [
+      {
+       "id": "ask",
+       "text_key": "dialogue.intimacy.thea.start.ask",
+       "next": "yes"
+      },
+      {
+       "id": "slow",
+       "text_key": "dialogue.intimacy.thea.start.slow",
+       "next": "slow"
+      }
+     ]
+    },
+    "yes": {
+     "text_key": "dialogue.intimacy.thea.yes",
+     "end": true
+    },
+    "slow": {
+     "text_key": "dialogue.intimacy.thea.slow",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.intimacy.brannagh",
+   "start": "start",
+   "nodes": {
+    "start": {
+     "text_key": "dialogue.intimacy.brannagh.start",
+     "choices": [
+      {
+       "id": "ask",
+       "text_key": "dialogue.intimacy.brannagh.start.ask",
+       "next": "yes"
+      },
+      {
+       "id": "slow",
+       "text_key": "dialogue.intimacy.brannagh.start.slow",
+       "next": "slow"
+      }
+     ]
+    },
+    "yes": {
+     "text_key": "dialogue.intimacy.brannagh.yes",
+     "end": true
+    },
+    "slow": {
+     "text_key": "dialogue.intimacy.brannagh.slow",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.intimacy.lysande",
+   "start": "start",
+   "nodes": {
+    "start": {
+     "text_key": "dialogue.intimacy.lysande.start",
+     "choices": [
+      {
+       "id": "ask",
+       "text_key": "dialogue.intimacy.lysande.start.ask",
+       "next": "yes"
+      },
+      {
+       "id": "slow",
+       "text_key": "dialogue.intimacy.lysande.start.slow",
+       "next": "slow"
+      }
+     ]
+    },
+    "yes": {
+     "text_key": "dialogue.intimacy.lysande.yes",
+     "end": true
+    },
+    "slow": {
+     "text_key": "dialogue.intimacy.lysande.slow",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.intimacy.kestrel",
+   "start": "start",
+   "nodes": {
+    "start": {
+     "text_key": "dialogue.intimacy.kestrel.start",
+     "choices": [
+      {
+       "id": "ask",
+       "text_key": "dialogue.intimacy.kestrel.start.ask",
+       "next": "yes"
+      },
+      {
+       "id": "slow",
+       "text_key": "dialogue.intimacy.kestrel.start.slow",
+       "next": "slow"
+      }
+     ]
+    },
+    "yes": {
+     "text_key": "dialogue.intimacy.kestrel.yes",
+     "end": true
+    },
+    "slow": {
+     "text_key": "dialogue.intimacy.kestrel.slow",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.intimacy.wynne",
+   "start": "start",
+   "nodes": {
+    "start": {
+     "text_key": "dialogue.intimacy.wynne.start",
+     "choices": [
+      {
+       "id": "ask",
+       "text_key": "dialogue.intimacy.wynne.start.ask",
+       "next": "yes"
+      },
+      {
+       "id": "slow",
+       "text_key": "dialogue.intimacy.wynne.start.slow",
+       "next": "slow"
+      }
+     ]
+    },
+    "yes": {
+     "text_key": "dialogue.intimacy.wynne.yes",
+     "end": true
+    },
+    "slow": {
+     "text_key": "dialogue.intimacy.wynne.slow",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.intimacy.agnes",
+   "start": "start",
+   "nodes": {
+    "start": {
+     "text_key": "dialogue.intimacy.agnes.start",
+     "choices": [
+      {
+       "id": "ask",
+       "text_key": "dialogue.intimacy.agnes.start.ask",
+       "next": "yes"
+      },
+      {
+       "id": "slow",
+       "text_key": "dialogue.intimacy.agnes.start.slow",
+       "next": "slow"
+      }
+     ]
+    },
+    "yes": {
+     "text_key": "dialogue.intimacy.agnes.yes",
+     "end": true
+    },
+    "slow": {
+     "text_key": "dialogue.intimacy.agnes.slow",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.intimacy.kara",
+   "start": "start",
+   "nodes": {
+    "start": {
+     "text_key": "dialogue.intimacy.kara.start",
+     "choices": [
+      {
+       "id": "ask",
+       "text_key": "dialogue.intimacy.kara.start.ask",
+       "next": "yes"
+      },
+      {
+       "id": "slow",
+       "text_key": "dialogue.intimacy.kara.start.slow",
+       "next": "slow"
+      }
+     ]
+    },
+    "yes": {
+     "text_key": "dialogue.intimacy.kara.yes",
+     "end": true
+    },
+    "slow": {
+     "text_key": "dialogue.intimacy.kara.slow",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.romance.wynne.spark",
+   "npc": "npc.wynne_halder",
+   "start": "moment",
+   "offer": {
+    "label_key": "dialogue.romance.wynne.spark.offer",
+    "conditions": {
+     "all": [
+      {
+       "romance": {
+        "npc": "npc.wynne_halder",
+        "state": [
+         "noticed"
+        ]
+       }
+      },
+      {
+       "content": "affectionate"
+      }
+     ]
+    },
+    "priority": 15,
+    "once": true
+   },
+   "nodes": {
+    "moment": {
+     "text_key": "dialogue.romance.wynne.spark.moment",
+     "choices": [
+      {
+       "id": "warm",
+       "text_key": "dialogue.romance.wynne.spark.moment.warm",
+       "branches": [
+        {
+         "if": {
+          "romance_ready": {
+           "npc": "npc.wynne_halder",
+           "step": "courting"
+          }
+         },
+         "next": "yes"
+        }
+       ],
+       "next": "notyet"
+      },
+      {
+       "id": "friendly",
+       "text_key": "dialogue.romance.wynne.spark.moment.friendly",
+       "next": "friendly"
+      }
+     ]
+    },
+    "yes": {
+     "text_key": "dialogue.romance.wynne.spark.yes",
+     "effects": [
+      {
+       "romance": {
+        "npc": "npc.wynne_halder",
+        "step": "courting"
+       }
+      }
+     ],
+     "end": true
+    },
+    "notyet": {
+     "text_key": "dialogue.romance.wynne.spark.notyet",
+     "end": true
+    },
+    "friendly": {
+     "text_key": "dialogue.romance.wynne.spark.friendly",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.romance.wynne.heart",
+   "npc": "npc.wynne_halder",
+   "start": "story",
+   "offer": {
+    "label_key": "dialogue.romance.wynne.heart.offer",
+    "conditions": {
+     "all": [
+      {
+       "romance": {
+        "npc": "npc.wynne_halder",
+        "state": [
+         "courting",
+         "dating",
+         "partners"
+        ]
+       }
+      },
+      {
+       "regard": {
+        "npc": "npc.wynne_halder",
+        "variable": "trust",
+        "gte": 20
+       }
+      }
+     ]
+    },
+    "priority": 12,
+    "once": true
+   },
+   "nodes": {
+    "story": {
+     "text_key": "dialogue.romance.wynne.heart.story",
+     "choices": [
+      {
+       "id": "support",
+       "text_key": "dialogue.romance.wynne.heart.story.support",
+       "effects": [
+        {
+         "regard": {
+          "npc": "npc.wynne_halder",
+          "deltas": {
+           "trust": 6,
+           "affection": 4
+          }
+         }
+        }
+       ],
+       "next": "after"
+      },
+      {
+       "id": "tease",
+       "text_key": "dialogue.romance.wynne.heart.story.tease",
+       "effects": [
+        {
+         "regard": {
+          "npc": "npc.wynne_halder",
+          "deltas": {
+           "trust": 4,
+           "familiarity": 5
+          }
+         }
+        }
+       ],
+       "next": "after"
+      },
+      {
+       "id": "hold",
+       "text_key": "dialogue.romance.wynne.heart.story.hold",
+       "conditions": {
+        "content": "romantic"
+       },
+       "effects": [
+        {
+         "regard": {
+          "npc": "npc.wynne_halder",
+          "deltas": {
+           "trust": 3,
+           "attraction": 4
+          }
+         }
+        }
+       ],
+       "next": "after"
+      }
+     ]
+    },
+    "after": {
+     "text_key": "dialogue.romance.wynne.heart.after",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.romance.wynne.confess",
+   "npc": "npc.wynne_halder",
+   "start": "ask",
+   "offer": {
+    "label_key": "dialogue.romance.wynne.confess.offer",
+    "conditions": {
+     "all": [
+      {
+       "romance": {
+        "npc": "npc.wynne_halder",
+        "state": [
+         "courting"
+        ]
+       }
+      },
+      {
+       "content": "romantic"
+      },
+      {
+       "not": {
+        "seen": "dialogue.romance.wynne.confess",
+        "within_days": 2
+       }
+      }
+     ]
+    },
+    "priority": 14
+   },
+   "nodes": {
+    "ask": {
+     "text_key": "dialogue.romance.wynne.confess.ask",
+     "choices": [
+      {
+       "id": "confess",
+       "text_key": "dialogue.romance.wynne.confess.ask.confess",
+       "branches": [
+        {
+         "if": {
+          "romance_ready": {
+           "npc": "npc.wynne_halder",
+           "step": "dating"
+          }
+         },
+         "next": "yes"
+        }
+       ],
+       "next": "notyet"
+      },
+      {
+       "id": "later",
+       "text_key": "dialogue.romance.wynne.confess.ask.later",
+       "next": "later"
+      }
+     ]
+    },
+    "yes": {
+     "text_key": "dialogue.romance.wynne.confess.yes",
+     "effects": [
+      {
+       "romance": {
+        "npc": "npc.wynne_halder",
+        "step": "dating"
+       }
+      }
+     ],
+     "end": true
+    },
+    "notyet": {
+     "text_key": "dialogue.romance.wynne.confess.notyet",
+     "end": true
+    },
+    "later": {
+     "text_key": "dialogue.romance.wynne.confess.later",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.romance.wynne.promise",
+   "npc": "npc.wynne_halder",
+   "start": "ask",
+   "offer": {
+    "label_key": "dialogue.romance.wynne.promise.offer",
+    "conditions": {
+     "all": [
+      {
+       "romance": {
+        "npc": "npc.wynne_halder",
+        "state": [
+         "dating"
+        ]
+       }
+      },
+      {
+       "content": "romantic"
+      },
+      {
+       "not": {
+        "seen": "dialogue.romance.wynne.promise",
+        "within_days": 3
+       }
+      }
+     ]
+    },
+    "priority": 14
+   },
+   "nodes": {
+    "ask": {
+     "text_key": "dialogue.romance.wynne.promise.ask",
+     "choices": [
+      {
+       "id": "promise",
+       "text_key": "dialogue.romance.wynne.promise.ask.promise",
+       "branches": [
+        {
+         "if": {
+          "romance_ready": {
+           "npc": "npc.wynne_halder",
+           "step": "partners"
+          }
+         },
+         "next": "yes"
+        }
+       ],
+       "next": "notyet"
+      },
+      {
+       "id": "later",
+       "text_key": "dialogue.romance.wynne.promise.ask.later",
+       "next": "later"
+      }
+     ]
+    },
+    "yes": {
+     "text_key": "dialogue.romance.wynne.promise.yes",
+     "effects": [
+      {
+       "romance": {
+        "npc": "npc.wynne_halder",
+        "step": "partners"
+       }
+      }
+     ],
+     "end": true
+    },
+    "notyet": {
+     "text_key": "dialogue.romance.wynne.promise.notyet",
+     "end": true
+    },
+    "later": {
+     "text_key": "dialogue.romance.wynne.promise.later",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.romance.agnes.spark",
+   "npc": "npc.agnes_rowan",
+   "start": "moment",
+   "offer": {
+    "label_key": "dialogue.romance.agnes.spark.offer",
+    "conditions": {
+     "all": [
+      {
+       "romance": {
+        "npc": "npc.agnes_rowan",
+        "state": [
+         "noticed"
+        ]
+       }
+      },
+      {
+       "content": "affectionate"
+      }
+     ]
+    },
+    "priority": 15,
+    "once": true
+   },
+   "nodes": {
+    "moment": {
+     "text_key": "dialogue.romance.agnes.spark.moment",
+     "choices": [
+      {
+       "id": "warm",
+       "text_key": "dialogue.romance.agnes.spark.moment.warm",
+       "branches": [
+        {
+         "if": {
+          "romance_ready": {
+           "npc": "npc.agnes_rowan",
+           "step": "courting"
+          }
+         },
+         "next": "yes"
+        }
+       ],
+       "next": "notyet"
+      },
+      {
+       "id": "friendly",
+       "text_key": "dialogue.romance.agnes.spark.moment.friendly",
+       "next": "friendly"
+      }
+     ]
+    },
+    "yes": {
+     "text_key": "dialogue.romance.agnes.spark.yes",
+     "effects": [
+      {
+       "romance": {
+        "npc": "npc.agnes_rowan",
+        "step": "courting"
+       }
+      }
+     ],
+     "end": true
+    },
+    "notyet": {
+     "text_key": "dialogue.romance.agnes.spark.notyet",
+     "end": true
+    },
+    "friendly": {
+     "text_key": "dialogue.romance.agnes.spark.friendly",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.romance.agnes.heart",
+   "npc": "npc.agnes_rowan",
+   "start": "story",
+   "offer": {
+    "label_key": "dialogue.romance.agnes.heart.offer",
+    "conditions": {
+     "all": [
+      {
+       "romance": {
+        "npc": "npc.agnes_rowan",
+        "state": [
+         "courting",
+         "dating",
+         "partners"
+        ]
+       }
+      },
+      {
+       "regard": {
+        "npc": "npc.agnes_rowan",
+        "variable": "trust",
+        "gte": 20
+       }
+      }
+     ]
+    },
+    "priority": 12,
+    "once": true
+   },
+   "nodes": {
+    "story": {
+     "text_key": "dialogue.romance.agnes.heart.story",
+     "choices": [
+      {
+       "id": "support",
+       "text_key": "dialogue.romance.agnes.heart.story.support",
+       "effects": [
+        {
+         "regard": {
+          "npc": "npc.agnes_rowan",
+          "deltas": {
+           "trust": 7,
+           "affection": 3
+          }
+         }
+        }
+       ],
+       "next": "after"
+      },
+      {
+       "id": "ask",
+       "text_key": "dialogue.romance.agnes.heart.story.ask",
+       "effects": [
+        {
+         "regard": {
+          "npc": "npc.agnes_rowan",
+          "deltas": {
+           "trust": 3,
+           "familiarity": 5
+          }
+         }
+        }
+       ],
+       "next": "after"
+      },
+      {
+       "id": "hold",
+       "text_key": "dialogue.romance.agnes.heart.story.hold",
+       "conditions": {
+        "content": "romantic"
+       },
+       "effects": [
+        {
+         "regard": {
+          "npc": "npc.agnes_rowan",
+          "deltas": {
+           "trust": 4,
+           "attraction": 3
+          }
+         }
+        }
+       ],
+       "next": "after"
+      }
+     ]
+    },
+    "after": {
+     "text_key": "dialogue.romance.agnes.heart.after",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.romance.agnes.confess",
+   "npc": "npc.agnes_rowan",
+   "start": "ask",
+   "offer": {
+    "label_key": "dialogue.romance.agnes.confess.offer",
+    "conditions": {
+     "all": [
+      {
+       "romance": {
+        "npc": "npc.agnes_rowan",
+        "state": [
+         "courting"
+        ]
+       }
+      },
+      {
+       "content": "romantic"
+      },
+      {
+       "not": {
+        "seen": "dialogue.romance.agnes.confess",
+        "within_days": 2
+       }
+      }
+     ]
+    },
+    "priority": 14
+   },
+   "nodes": {
+    "ask": {
+     "text_key": "dialogue.romance.agnes.confess.ask",
+     "choices": [
+      {
+       "id": "confess",
+       "text_key": "dialogue.romance.agnes.confess.ask.confess",
+       "branches": [
+        {
+         "if": {
+          "romance_ready": {
+           "npc": "npc.agnes_rowan",
+           "step": "dating"
+          }
+         },
+         "next": "yes"
+        }
+       ],
+       "next": "notyet"
+      },
+      {
+       "id": "later",
+       "text_key": "dialogue.romance.agnes.confess.ask.later",
+       "next": "later"
+      }
+     ]
+    },
+    "yes": {
+     "text_key": "dialogue.romance.agnes.confess.yes",
+     "effects": [
+      {
+       "romance": {
+        "npc": "npc.agnes_rowan",
+        "step": "dating"
+       }
+      }
+     ],
+     "end": true
+    },
+    "notyet": {
+     "text_key": "dialogue.romance.agnes.confess.notyet",
+     "end": true
+    },
+    "later": {
+     "text_key": "dialogue.romance.agnes.confess.later",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.romance.agnes.promise",
+   "npc": "npc.agnes_rowan",
+   "start": "ask",
+   "offer": {
+    "label_key": "dialogue.romance.agnes.promise.offer",
+    "conditions": {
+     "all": [
+      {
+       "romance": {
+        "npc": "npc.agnes_rowan",
+        "state": [
+         "dating"
+        ]
+       }
+      },
+      {
+       "content": "romantic"
+      },
+      {
+       "not": {
+        "seen": "dialogue.romance.agnes.promise",
+        "within_days": 3
+       }
+      }
+     ]
+    },
+    "priority": 14
+   },
+   "nodes": {
+    "ask": {
+     "text_key": "dialogue.romance.agnes.promise.ask",
+     "choices": [
+      {
+       "id": "promise",
+       "text_key": "dialogue.romance.agnes.promise.ask.promise",
+       "branches": [
+        {
+         "if": {
+          "romance_ready": {
+           "npc": "npc.agnes_rowan",
+           "step": "partners"
+          }
+         },
+         "next": "yes"
+        }
+       ],
+       "next": "notyet"
+      },
+      {
+       "id": "later",
+       "text_key": "dialogue.romance.agnes.promise.ask.later",
+       "next": "later"
+      }
+     ]
+    },
+    "yes": {
+     "text_key": "dialogue.romance.agnes.promise.yes",
+     "effects": [
+      {
+       "romance": {
+        "npc": "npc.agnes_rowan",
+        "step": "partners"
+       }
+      }
+     ],
+     "end": true
+    },
+    "notyet": {
+     "text_key": "dialogue.romance.agnes.promise.notyet",
+     "end": true
+    },
+    "later": {
+     "text_key": "dialogue.romance.agnes.promise.later",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.romance.kara.spark",
+   "npc": "npc.kara_devane",
+   "start": "moment",
+   "offer": {
+    "label_key": "dialogue.romance.kara.spark.offer",
+    "conditions": {
+     "all": [
+      {
+       "romance": {
+        "npc": "npc.kara_devane",
+        "state": [
+         "noticed"
+        ]
+       }
+      },
+      {
+       "content": "affectionate"
+      }
+     ]
+    },
+    "priority": 15,
+    "once": true
+   },
+   "nodes": {
+    "moment": {
+     "text_key": "dialogue.romance.kara.spark.moment",
+     "choices": [
+      {
+       "id": "warm",
+       "text_key": "dialogue.romance.kara.spark.moment.warm",
+       "branches": [
+        {
+         "if": {
+          "romance_ready": {
+           "npc": "npc.kara_devane",
+           "step": "courting"
+          }
+         },
+         "next": "yes"
+        }
+       ],
+       "next": "notyet"
+      },
+      {
+       "id": "friendly",
+       "text_key": "dialogue.romance.kara.spark.moment.friendly",
+       "next": "friendly"
+      }
+     ]
+    },
+    "yes": {
+     "text_key": "dialogue.romance.kara.spark.yes",
+     "effects": [
+      {
+       "romance": {
+        "npc": "npc.kara_devane",
+        "step": "courting"
+       }
+      }
+     ],
+     "end": true
+    },
+    "notyet": {
+     "text_key": "dialogue.romance.kara.spark.notyet",
+     "end": true
+    },
+    "friendly": {
+     "text_key": "dialogue.romance.kara.spark.friendly",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.romance.kara.heart",
+   "npc": "npc.kara_devane",
+   "start": "story",
+   "offer": {
+    "label_key": "dialogue.romance.kara.heart.offer",
+    "conditions": {
+     "all": [
+      {
+       "romance": {
+        "npc": "npc.kara_devane",
+        "state": [
+         "courting",
+         "dating",
+         "partners"
+        ]
+       }
+      },
+      {
+       "regard": {
+        "npc": "npc.kara_devane",
+        "variable": "trust",
+        "gte": 20
+       }
+      }
+     ]
+    },
+    "priority": 12,
+    "once": true
+   },
+   "nodes": {
+    "story": {
+     "text_key": "dialogue.romance.kara.heart.story",
+     "choices": [
+      {
+       "id": "support",
+       "text_key": "dialogue.romance.kara.heart.story.support",
+       "effects": [
+        {
+         "regard": {
+          "npc": "npc.kara_devane",
+          "deltas": {
+           "trust": 6,
+           "affection": 3
+          }
+         }
+        }
+       ],
+       "next": "after"
+      },
+      {
+       "id": "ask",
+       "text_key": "dialogue.romance.kara.heart.story.ask",
+       "effects": [
+        {
+         "regard": {
+          "npc": "npc.kara_devane",
+          "deltas": {
+           "trust": 4,
+           "attraction": 3
+          }
+         }
+        }
+       ],
+       "next": "after"
+      },
+      {
+       "id": "hold",
+       "text_key": "dialogue.romance.kara.heart.story.hold",
+       "conditions": {
+        "content": "romantic"
+       },
+       "effects": [
+        {
+         "regard": {
+          "npc": "npc.kara_devane",
+          "deltas": {
+           "trust": 3,
+           "attraction": 4
+          }
+         }
+        }
+       ],
+       "next": "after"
+      }
+     ]
+    },
+    "after": {
+     "text_key": "dialogue.romance.kara.heart.after",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.romance.kara.confess",
+   "npc": "npc.kara_devane",
+   "start": "ask",
+   "offer": {
+    "label_key": "dialogue.romance.kara.confess.offer",
+    "conditions": {
+     "all": [
+      {
+       "romance": {
+        "npc": "npc.kara_devane",
+        "state": [
+         "courting"
+        ]
+       }
+      },
+      {
+       "content": "romantic"
+      },
+      {
+       "not": {
+        "seen": "dialogue.romance.kara.confess",
+        "within_days": 2
+       }
+      }
+     ]
+    },
+    "priority": 14
+   },
+   "nodes": {
+    "ask": {
+     "text_key": "dialogue.romance.kara.confess.ask",
+     "choices": [
+      {
+       "id": "confess",
+       "text_key": "dialogue.romance.kara.confess.ask.confess",
+       "branches": [
+        {
+         "if": {
+          "romance_ready": {
+           "npc": "npc.kara_devane",
+           "step": "dating"
+          }
+         },
+         "next": "yes"
+        }
+       ],
+       "next": "notyet"
+      },
+      {
+       "id": "later",
+       "text_key": "dialogue.romance.kara.confess.ask.later",
+       "next": "later"
+      }
+     ]
+    },
+    "yes": {
+     "text_key": "dialogue.romance.kara.confess.yes",
+     "effects": [
+      {
+       "romance": {
+        "npc": "npc.kara_devane",
+        "step": "dating"
+       }
+      }
+     ],
+     "end": true
+    },
+    "notyet": {
+     "text_key": "dialogue.romance.kara.confess.notyet",
+     "end": true
+    },
+    "later": {
+     "text_key": "dialogue.romance.kara.confess.later",
+     "end": true
+    }
+   }
+  },
+  {
+   "id": "dialogue.romance.kara.promise",
+   "npc": "npc.kara_devane",
+   "start": "ask",
+   "offer": {
+    "label_key": "dialogue.romance.kara.promise.offer",
+    "conditions": {
+     "all": [
+      {
+       "romance": {
+        "npc": "npc.kara_devane",
+        "state": [
+         "dating"
+        ]
+       }
+      },
+      {
+       "content": "romantic"
+      },
+      {
+       "not": {
+        "seen": "dialogue.romance.kara.promise",
+        "within_days": 3
+       }
+      }
+     ]
+    },
+    "priority": 14
+   },
+   "nodes": {
+    "ask": {
+     "text_key": "dialogue.romance.kara.promise.ask",
+     "choices": [
+      {
+       "id": "promise",
+       "text_key": "dialogue.romance.kara.promise.ask.promise",
+       "branches": [
+        {
+         "if": {
+          "romance_ready": {
+           "npc": "npc.kara_devane",
+           "step": "partners"
+          }
+         },
+         "next": "yes"
+        }
+       ],
+       "next": "notyet"
+      },
+      {
+       "id": "later",
+       "text_key": "dialogue.romance.kara.promise.ask.later",
+       "next": "later"
+      }
+     ]
+    },
+    "yes": {
+     "text_key": "dialogue.romance.kara.promise.yes",
+     "effects": [
+      {
+       "romance": {
+        "npc": "npc.kara_devane",
+        "step": "partners"
+       }
+      }
+     ],
+     "end": true
+    },
+    "notyet": {
+     "text_key": "dialogue.romance.kara.promise.notyet",
+     "end": true
+    },
+    "later": {
+     "text_key": "dialogue.romance.kara.promise.later",
+     "end": true
+    }
+   }
+  }
+ ]
+}

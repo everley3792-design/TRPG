@@ -1,7 +1,7 @@
 {
   "name": "arcana-living-academy",
   "private": true,
-  "version": "0.15.0",
+  "version": "0.16.0",
   "type": "module",
   "description": "ARCANA: THE LIVING ACADEMY \u2014 offline-first fantasy RPG, life and world simulation for Android.",
   "scripts": {
@@ -14,10 +14,11 @@
     "validate:content": "vite-node scripts/validate-content.ts",
     "android:sync": "npm run build && cap sync android",
     "android:apk": "npm run android:sync && cd android && ./gradlew assembleDebug",
-    "check": "npm run typecheck && npm test && npm run validate:content",
+    "check": "npm run scenes && npm run typecheck && npm test && npm run validate:content",
     "mod:pack": "vite-node scripts/mod-pack.ts --",
     "mod:check": "vite-node scripts/mod-check.ts --",
-    "mod:schema": "vite-node scripts/mod-schema.ts"
+    "mod:schema": "vite-node scripts/mod-schema.ts",
+    "scenes": "vite-node scripts/build-scenes.ts"
   },
   "dependencies": {
     "@capacitor/android": "8.6.3",

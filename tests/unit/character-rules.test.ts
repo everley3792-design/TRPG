@@ -27,7 +27,7 @@ describe('character rules', () => {
   });
 
   it('accepts names in any script, refuses empty or symbol names', () => {
-    for (const n of ['Aster', 'Mei-Lin', "Ro'an", '林語晴', 'Élodie Vance']) expect(NAME_RE.test(n), n).toBe(true);
+    for (const n of ['Aster', 'Mei-Lin', "Ro'an", '林語晴', 'Élodie Vance', '艾絲特・維爾', '莉絲兒‧阿瑪蘭斯']) expect(NAME_RE.test(n), n).toBe(true);
     for (const n of ['', ' lead', '<script>', 'a'.repeat(33), '123']) expect(NAME_RE.test(n), n).toBe(false);
   });
 });

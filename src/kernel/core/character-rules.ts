@@ -40,4 +40,4 @@ export function levelForXp(xp: number, cap = XP_THRESHOLDS.length - 1): number {
 /** How much a check outcome scales the experience from practice. Failure still teaches. */
 export const PRACTICE_MULTIPLIER = { critical_success: 1.5, success: 1, partial: 0.6, failure: 0.3, critical_failure: 0.1 } as const;
 
-export const NAME_RE = /^[\p{L}\p{M}][\p{L}\p{M} '’\-·]{0,31}$/u;
+export const NAME_RE = /^[\p{L}\p{M}][\p{L}\p{M} '’\-·・‧]{0,31}$/u; // middle dots: Latin ·, and the 「・」「‧」 Chinese names are written with

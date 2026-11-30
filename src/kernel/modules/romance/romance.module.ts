@@ -329,7 +329,11 @@ export const romanceModule: GameModule = {
         const soc = ctx.query<{ id: string; enabled: boolean }[]>('needs.values', { entity: PLAYER }).find((x) => x.id === 'need.social');
         if (soc?.enabled) ctx.dispatch('needs.adjust', { entity: PLAYER, need: 'need.social', delta: 40, reason: 'together' });
         ctx.emit({ type: 'romance.together', payload: { npc: n.id, mature }, entityIds: [PLAYER, n.id] });
-        return { willing: true, mature, text_key: mature ? 'romance.together.mature' : 'romance.together.evening' };
+        // Her own scene, where one is written (`dialogue.intimacy.<name>` at mature, `dialogue.evening.<name>` otherwise).
+        const short = n.id.replace(/^npc\./, '').split('_')[0]!;
+        const scene = [mature ? `dialogue.intimacy.${short}` : null, `dialogue.evening.${short}`].find((d) => d && ctx.content.get('dialogue', d)) ?? null;
+        if (scene && ctx.hasQuery('story.active')) ctx.dispatch('story.scene', { dialogue: scene });
+        return { willing: true, mature, scene, text_key: mature ? 'romance.together.mature' : 'romance.together.evening' };
       },
     });
 

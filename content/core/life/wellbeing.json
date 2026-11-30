@@ -1,0 +1,26 @@
+{
+  "type": "condition",
+  "definitions": [
+    {
+      "id": "condition.strained",
+      "name_key": "condition.strained.name",
+      "description_key": "condition.strained.desc",
+      "scope": "persistent",
+      "effects": {
+        "check_modifier": -1
+      }
+    },
+    {
+      "id": "condition.overwhelmed",
+      "name_key": "condition.overwhelmed.name",
+      "description_key": "condition.overwhelmed.desc",
+      "scope": "persistent",
+      "effects": {
+        "check_modifier": -2,
+        "need_rates": {
+          "need.energy": -2
+        }
+      }
+    }
+  ]
+}

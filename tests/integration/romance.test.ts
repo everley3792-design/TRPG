@@ -221,8 +221,11 @@ describe('romance: partners and quiet evenings', () => {
       travel(s, 'lowmere.lakeside_cottage');
       until(s, 20);
       expect(where(s, NELL)).toBe(L('lowmere.lakeside_cottage'));
-      const r = ok(s.dispatch<{ willing: boolean; mature: boolean; text_key: string }>('romance.together', { npc: NELL }));
-      expect(r).toEqual({ willing: true, mature: level === 'mature', text_key: level === 'mature' ? 'romance.together.mature' : 'romance.together.evening' });
+      const r = ok(s.dispatch<{ willing: boolean; mature: boolean; text_key: string; scene: string | null }>('romance.together', { npc: NELL }));
+      expect(r).toMatchObject({ willing: true, mature: level === 'mature', text_key: level === 'mature' ? 'romance.together.mature' : 'romance.together.evening' });
+      // Nell's own scene opens at the mature setting (with its consent beat); answer it.
+      if (level === 'mature') { expect(r.scene).toBe('dialogue.intimacy.nell'); expect(s.query<{ dialogue: string } | null>('story.active')?.dialogue).toBe('dialogue.intimacy.nell'); play(s, ['ask']); }
+      expect(s.query('story.active')).toBeNull();
       // Another night, worn out, she says not tonight — and that is the end of it for tonight.
       advance(s, day - 120);
       until(s, 20);

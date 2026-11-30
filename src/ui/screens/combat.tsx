@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import type { SpellView } from '../../kernel/modules/magic/magic.module';
 import type { CombatView, LogEntry } from '../../kernel/modules/combat/combat.module';
 import type { InventoryView } from '../../kernel/modules/inventory/inventory.module';
@@ -33,9 +33,30 @@ export function CombatScreen(props: { onDone: () => void }) {
   const [pending, setPending] = useState<'attack' | 'power_strike' | { spell: string }>('attack');
   const [magic, setMagic] = useState<{ mp: number; maxMp: number; known: SpellView[] } | null>(null);
   const [busy, setBusy] = useState(false);
+  // Animation: what the newest log lines did, to whom (cleared after the effect plays).
+  const [fx, setFx] = useState<{ hit: Set<string>; heal: Set<string>; screen: string | null; banner: string | null }>({ hit: new Set(), heal: new Set(), screen: null, banner: null });
+  const seen = useRef(0);
+  const animate = (log: LogEntry[]) => {
+    const fresh = log.slice(seen.current);
+    seen.current = log.length;
+    if (!fresh.length || seen.current === fresh.length) return; // nothing new, or the first view of the fight
+    const hit = new Set<string>(), heal = new Set<string>();
+    let screen: string | null = null, banner: string | null = null;
+    for (const e of fresh) {
+      if (e.damage && e.target) { hit.add(e.target); if (e.target === 'player') screen = 'hurt'; }
+      if (e.text_key.startsWith('combat.log.spell_heal') && e.target) heal.add(e.target);
+      if (e.text_key.startsWith('combat.log.cast')) screen = screen ?? 'cast';
+      if (e.text_key.startsWith('combat.log.defend')) screen = screen ?? 'guard';
+      if (e.actor === 'player' && e.check?.natural === 20) banner = 'crit';
+      if (e.actor === 'player' && e.check?.natural === 1) banner = banner ?? 'fumble';
+    }
+    setFx({ hit, heal, screen, banner });
+    setTimeout(() => setFx({ hit: new Set(), heal: new Set(), screen: null, banner: null }), 700);
+  };
   const load = async () => {
     const [c, inv, mg] = await Promise.all([kernel.api.query<CombatView | null>('combat.view'), kernel.api.query<InventoryView>('inventory.of'), kernel.api.query<{ mp: number; maxMp: number; known: SpellView[] } | null>('magic.state')]);
     setV(c); setItems(inv.items.filter((i) => i.item.consumable?.usable_in_combat)); setMagic(mg);
+    if (c) animate(c.state.log);
   };
   useEffect(() => { load().catch(fail); }, []);
   const act = async (payload: Record<string, unknown>) => {
@@ -65,11 +86,12 @@ export function CombatScreen(props: { onDone: () => void }) {
   const choose = (a: 'attack' | 'power_strike') => { if (live.length === 1) void act({ action: a, target: live[0]!.id }); else { setPending(a); setMode('target'); } };
 
   return (
-    <main class="screen combat">
+    <main class={`screen combat ${fx.screen ? `fx-${fx.screen}` : ''}`}>
+      {fx.banner && <div class={`combat-banner ${fx.banner}`} aria-hidden="true">{t(fx.banner === 'crit' ? 'ui.combat.crit' : 'ui.combat.fumble')}</div>}
       <TopBar eyebrow={t('combat.round', { n: st.round })} title={t('combat.title')} />
       <section class="foes">
         {foes.map((f) => (
-          <div key={f.id} class={`foe ${f.out !== 'no' ? 'out' : ''}`}>
+          <div key={f.id} class={`foe ${f.out !== 'no' ? 'out' : ''} ${fx.hit.has(f.id) ? 'struck' : ''}`}>
             <span class="person">{t(f.name_key)}</span>
             {/* Exact enemy health is not something you can know; the bar shows how it looks. */}
             <span class="need-bar"><span style={{ width: `${(100 * f.hp) / f.maxHp}%` }} /></span>
@@ -77,7 +99,7 @@ export function CombatScreen(props: { onDone: () => void }) {
           </div>
         ))}
       </section>
-      <section class="me">
+      <section class={`me ${fx.hit.has('player') ? 'struck' : ''} ${fx.heal.has('player') ? 'mended' : ''}`}>
         <dl class="kv">
           <dt>{t('ui.sheet.hp')}</dt><dd class="mono">{me.hp} / {me.maxHp}</dd>
           <dt>{t('ui.sheet.sp')}</dt><dd class="mono">{me.sp} / {me.maxSp}</dd>
@@ -87,7 +109,7 @@ export function CombatScreen(props: { onDone: () => void }) {
       {allies.length > 0 && (
         <section class="foes allies" aria-label={t('combat.allies')}>
           {allies.map((a) => (
-            <div key={a.id} class={`foe ${a.out !== 'no' ? 'out' : ''}`}>
+            <div key={a.id} class={`foe ${a.out !== 'no' ? 'out' : ''} ${fx.hit.has(a.id) ? 'struck' : ''} ${fx.heal.has(a.id) ? 'mended' : ''}`}>
               <span class="person">{t(a.name_key)} <span class="faint">· {t('combat.ally')}</span></span>
               <span class="mono faint">{a.hp} / {a.maxHp}</span>
               <span class="need-bar"><span style={{ width: `${(100 * a.hp) / a.maxHp}%` }} /></span>

@@ -379,7 +379,8 @@
                                 "mentor",
                                 "rival",
                                 "neighbour",
-                                "partner"
+                                "partner",
+                                "roommate"
                               ]
                             },
                             "remove": {
@@ -860,6 +861,20 @@
                       },
                       "required": [
                         "romance"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "stress": {
+                          "type": "number",
+                          "minimum": -100,
+                          "maximum": 100
+                        }
+                      },
+                      "required": [
+                        "stress"
                       ],
                       "additionalProperties": false
                     }

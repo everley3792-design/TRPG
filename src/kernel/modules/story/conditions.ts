@@ -37,6 +37,7 @@ export interface Resolver {
   romanceReady(npc: string, step: string): boolean;
   contentLevel(): (typeof CONTENT_LEVELS)[number];
   isPrivate(): boolean;
+  stress(): number;
 }
 
 const within = (v: number, c: { gte?: number | undefined; lte?: number | undefined }) => (c.gte === undefined || v >= c.gte) && (c.lte === undefined || v <= c.lte);
@@ -90,6 +91,8 @@ export function evaluate(c: Condition, r: Resolver): boolean {
   if ('romance_ready' in c) return r.romanceReady(c.romance_ready.npc, c.romance_ready.step);
   if ('content' in c) return CONTENT_LEVELS.indexOf(r.contentLevel()) >= CONTENT_LEVELS.indexOf(c.content);
   if ('private' in c) return r.isPrivate();
+  if ('stress' in c) { const s = r.stress(); return (c.stress.gte === undefined || s >= c.stress.gte) && (c.stress.lte === undefined || s <= c.stress.lte); }
+  if ('money_lte' in c) return r.money() <= c.money_lte;
   if ('seen' in c) {
     if (r.seen(c.seen) < (c.count ?? 1)) return false;
     if (c.within_days === undefined) return true;

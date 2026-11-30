@@ -19,6 +19,8 @@ export function CharacterSheetScreen(props: { onBack: () => void }) {
   const [record, setRecord] = useState<{ gpa: number | null; creditsEarned: number } | null>(null);
   const [jobs, setJobs] = useState<{ id: string; name_key: string; status: string | null; shifts_worked: number; earned: number }[]>([]);
   const [mana, setMana] = useState<{ mp: number; maxMp: number; corruption: number } | null>(null);
+  const [mind, setMind] = useState<{ stress: number; band: string } | null>(null);
+  useEffect(() => { kernel.api.query<typeof mind>('wellbeing.state').then(setMind).catch(() => undefined); }, []);
   const load = () => Promise.all([kernel.api.query<CharacterSheet | null>('character.sheet'), kernel.api.query<Vitals | null>('character.vitals'),
     kernel.api.query<typeof standing>('factions.all'), kernel.api.query<{ gpa: number | null; creditsEarned: number }>('academy.transcript'), kernel.api.query<typeof jobs>('work.jobs'), kernel.api.query<typeof mana>('magic.state')])
     .then(([a, b, f, r, j, m]) => { setC(a); setV(b); setStanding(f); setRecord(r); setJobs(j.filter((x) => x.status === 'employed')); setMana(m); }, fail);
@@ -35,6 +37,7 @@ export function CharacterSheetScreen(props: { onBack: () => void }) {
           <dl class="kv">
             <dt>{t('ui.sheet.hp')}</dt><dd class="mono">{v.hp} / {v.maxHp}</dd>
             <dt>{t('ui.sheet.sp')}</dt><dd class="mono">{v.sp} / {v.maxSp}</dd>
+            {mind && <><dt>{t('ui.sheet.stress')}</dt><dd class={mind.stress >= 70 ? 'bad-text' : ''}>{t(`wellbeing.band.${mind.band}`)} <span class="mono faint">{mind.stress}</span></dd></>}
             {mana && <><dt>{t('ui.magic.wellspring')}</dt><dd class="mono">{mana.mp} / {mana.maxMp}{mana.corruption > 0 ? ` · ${t('ui.magic.corruption', { n: mana.corruption })}` : ''}</dd></>}
             <dt>{t('ui.sheet.ac')}</dt><dd class="mono">{v.ac}</dd>
             <dt>{t('ui.sheet.initiative')}</dt><dd class="mono">{sign(v.initiative)}</dd>

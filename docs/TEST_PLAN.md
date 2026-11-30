@@ -39,11 +39,15 @@ Run everything: `npm run check` (typecheck + tests + content validation).
 | `tests/unit/analysis.test.ts` | unit | author analysis: core has zero findings; each kind found in a flawed pack, only for the packs asked |
 | `tests/integration/magic.test.ts` | integration | the wellspring (size by level and attribute, spend, exhaustion, refill awake/asleep); refusals; learning by attending class (core hook, once); books (prerequisites, study sittings, retry); combat casting (shaping shown, place bonus, mana spent, damage); familiar summoned (component spent, ally turns); concentration consistent over six fights; corruption and pallor |
 | `tests/integration/side-quests.test.ts` | integration + simulation | Moths in the Glasshouse, Seren's Volatile Notes (offered only when actionable), Ash on the Charcoal Road, end to end |
+| `tests/unit/scene-script.test.ts` | unit | the scene compiler: dialogues, events, quests accepted by the content schemas; Chinese-first strings; errors with file and line |
+| `tests/integration/first-year.test.ts` | integration | the bells → ceremony (lamp, major) → room and roommate → enrolment completes the quest; a missed ceremony is noticed; random events fire by weight, never closer than three hours, never when the rule is off; stress bands and conditions; tuition (bursary, due, grace, bar, paying); housemates pay half |
 | `tests/integration/fixtures.test.ts` | compatibility | every save in `tests/fixtures/saves/` loads, verifies, plays and re-saves |
 | `tests/simulation/clock-long-run.test.ts` | simulation | one simulated year with irregular steps (each boundary once), step limit, 2,000-action perf budget, pruning keeps dedupe guards |
 | `tests/architecture/boundaries.test.ts` | architecture | table ownership, schema coverage, module import rules, kernel/UI separation, no nondeterminism in modules |
 
 ## Manual / scripted checks
+
+0.16.0: headless Chromium (zh-TW): character creation without any text input (roll a name), the letter of acceptance (seal, unfolding, legible when settled), arrival. Found and fixed: Chinese names with 「・」 were refused. Not clicked in a browser: combat animations, title cards (covered by code review; triggered by kernel events tested elsewhere).
 
 0.15.0: production build in headless Chromium: buy a book at the library counter, study it (learned in one 90-minute sitting), the spell's rules listed, cast it (dice card, mana 10 → 9); no console errors. Contrast of every theme's text tokens computed (WCAG AA ≥ 4.5:1 for muted and faint after the change). Combat casting covered by integration tests, not clicked through in a browser.
 

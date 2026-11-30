@@ -3,6 +3,38 @@
 All notable changes. Versions follow semantic versioning; the save schema
 version is tracked separately (docs/DATA_SCHEMA.md).
 
+## [0.16.0] — 2026-11-30
+
+The first year.
+
+### Added
+- Writing pipeline: `.scene` files (Chinese first, English optional),
+  compiled by `npm run scenes`; untranslated lines tracked.
+- Entrance: a letter of acceptance; the bells; the opening ceremony (light
+  your lamp, declare a major); the housemistress assigns a room — share with
+  Wynne, share with Thea, or take the single room; course week. Missing the
+  ceremony is noticed. Academic year shown.
+- Character creation without typing: names per people, or roll one.
+- Chance happenings: 25 weighted random events across campus, dorm, money and
+  stress, Lowmere and the Thornwood (rule: off / rare / normal / often).
+- Stress (schema 14): raised by failure, fees, loss, heartbreak and hunger;
+  eased by sleep, company, dates, baths; strained at 70, overwhelmed at 90.
+- Tuition: 180 copper a term from the second; merit and honours scholarships;
+  unpaid past day 10 bars classes and exams.
+- Housemates: a friend shares a rented home and pays half the rent.
+- Romance: three new adult women (Wynne Halder, Agnes Rowan, Kara Devane —
+  15 in all) with full routes; at the mature setting each partner has her
+  own intimate evening, with a consent beat, fading out before anything
+  explicit. The Steam & Cedar bathhouse in Lowmere.
+- Presentation: title cards for chapters, levels, love and seasons; combat
+  animation (struck, mended, hurt flash, spell glow, guard, critical and
+  fumble banners); the letter's seal and unfolding. All off under reduced
+  motion.
+### Fixed
+- Names written with the Chinese middle dot 「・」 were refused by the name rule.
+- Kara's schedule had no time to wash (caught by the 30-day simulation).
+- Quests now re-check after enrolment, hiring, homes, romance and more.
+
 ## [0.15.0] — 2026-11-30
 
 Phase 10: magic, content expansion, polish.

@@ -41,6 +41,36 @@ interface Check { outcome: Outcome; total: number; dc: number }
 const now = (ctx: QueryContext) => ctx.query<Now>('clock.now');
 const daysPerTerm = (ctx: QueryContext) => ctx.query<{ seasons: { days: number }[] }>('clock.calendar').seasons[now(ctx).seasonIndex]?.days ?? 30;
 export const termOf = (n: Pick<Now, 'yearIndex' | 'seasonIndex'>) => n.yearIndex * 4 + n.seasonIndex;
+/** Fees per term (copper), and the days of grace before unpaid fees bar classes and exams. */
+export const TUITION = 180;
+export const FEE_GRACE_DAYS = 10;
+const termNow = (ctx: QueryContext) => termOf(ctx.query<Now>('clock.now'));
+/** Owing fees past the grace days of this term. */
+function feesBlock(ctx: QueryContext): boolean {
+  const owed = ctx.db.get<{ n: number }>('SELECT COALESCE(SUM(due - paid), 0) AS n FROM tuition')?.n ?? 0;
+  return owed > 0 && ctx.query<Now>('clock.now').dayOfSeason > FEE_GRACE_DAYS;
+}
+/** First-year, second-year…: years since the first term (four terms a year). */
+function yearOf(ctx: QueryContext): number {
+  const first = ctx.db.get<{ t: number | null }>('SELECT MIN(term) AS t FROM tuition')?.t ?? termNow(ctx);
+  return Math.floor((termNow(ctx) - first) / 4) + 1;
+}
+/** The term's fees fall due on its first day; good grades last term earn a scholarship. */
+function ensureTuition(ctx: CommandContext): void {
+  const t = termNow(ctx);
+  if (ctx.db.get('SELECT 1 AS x FROM tuition WHERE term = ?', [t])) return;
+  const first = !ctx.db.get('SELECT 1 AS x FROM tuition');
+  let due = TUITION, scholarship: string | null = null;
+  if (first) { due = 0; scholarship = 'bursary'; }
+  else {
+    const graded = ctx.db.all<{ grade: string; course_id: string }>("SELECT grade, course_id FROM enrollments WHERE term = ? AND grade IS NOT NULL", [t - 1]);
+    const points: Record<string, number> = { A: 4, B: 3, C: 2, D: 1, F: 0 };
+    const gpa = graded.length ? graded.reduce((n, r) => n + (points[r.grade] ?? 0), 0) / graded.length : 0;
+    if (gpa >= 3.5) { due = 0; scholarship = 'honours'; } else if (gpa >= 3) { due = Math.round(TUITION / 2); scholarship = 'merit'; }
+  }
+  ctx.db.run('INSERT INTO tuition (term, due, paid, scholarship, created_at) VALUES (?, ?, 0, ?, ?)', [t, due, scholarship, ctx.worldMinute()]);
+  ctx.emit({ type: 'academy.tuition_due', payload: { term: t, due, scholarship }, entityIds: [PLAYER], dedupeKey: `tuition:${t}` });
+}
 const here = (ctx: QueryContext) => ctx.query<{ locationId: string } | null>('world.location_of', { entity: PLAYER })?.locationId ?? null;
 const hereTags = (ctx: QueryContext) => { const l = here(ctx); return l ? ctx.content.get('location', l)?.tags ?? [] : []; };
 const enrolment = (ctx: QueryContext, course: string, term: number) =>
@@ -78,7 +108,7 @@ const needsCharacter = (ctx: QueryContext) => (ctx.query('character.sheet') ? nu
 export const academyModule: GameModule = {
   id: 'academy',
   dependsOn: ['clock', 'world', 'character', 'dice', 'activities', 'inventory'],
-  ownsTables: ['enrollments', 'academy_attendance', 'club_members', 'research_projects', 'qualifications'],
+  ownsTables: ['enrollments', 'academy_attendance', 'club_members', 'research_projects', 'qualifications', 'tuition'],
 
   install(api) {
     const course = (id: string) => api.content.get('course', id);
@@ -184,6 +214,7 @@ export const academyModule: GameModule = {
         const c = course(p.course);
         if (!c || enrolment(ctx, c.id, term(ctx))?.status !== 'enrolled') return 'academy.not_enrolled';
         if (here(ctx) !== c.location) return 'academy.wrong_place';
+        if (feesBlock(ctx)) return 'academy.tuition_owed';
         const s = slotNow(ctx, c.sessions);
         if (!s) return 'academy.no_class_now';
         if (s.left < 10) return 'academy.class_ending';
@@ -214,6 +245,7 @@ export const academyModule: GameModule = {
         const e = c ? enrolment(ctx, c.id, term(ctx)) : undefined;
         if (!c || e?.status !== 'enrolled') return 'academy.not_enrolled';
         if (e.score !== null) return 'academy.already_examined';
+        if (feesBlock(ctx)) return 'academy.tuition_owed';
         if (!inExams(ctx)) return 'academy.not_exam_time';
         if (here(ctx) !== c.location) return 'academy.wrong_place';
         const h = now(ctx).hour;
@@ -350,6 +382,38 @@ export const academyModule: GameModule = {
       },
     });
 
+    // ── fees: due at the start of each term; the first is covered by the Founders' Bursary ──
+    api.query('academy.tuition', (ctx) => {
+      const r = ctx.db.get<{ term: number; due: number; paid: number; scholarship: string | null }>('SELECT * FROM tuition WHERE term = ?', [term(ctx)]);
+      const owed = Math.max(0, (ctx.db.get<{ n: number }>('SELECT COALESCE(SUM(due - paid), 0) AS n FROM tuition')?.n ?? 0));
+      return { term: term(ctx), due: r?.due ?? 0, paid: r?.paid ?? 0, owed, scholarship: r?.scholarship ?? null, graceDays: FEE_GRACE_DAYS, blocked: feesBlock(ctx), fee: TUITION };
+    });
+    api.query('academy.year', (ctx) => yearOf(ctx));
+    api.command({
+      type: 'academy.pay_tuition', owner: 'academy', schema: z.strictObject({ amount: z.number().int().min(1).max(100000).optional() }),
+      validate(ctx, p) {
+        const owed = ctx.db.get<{ n: number }>('SELECT COALESCE(SUM(due - paid), 0) AS n FROM tuition')?.n ?? 0;
+        if (owed <= 0) return 'academy.nothing_owed';
+        if (!ctx.content.get('location', here(ctx) ?? '')?.tags.includes('campus')) return 'academy.pay_on_campus';
+        const money = ctx.query<number>('inventory.money', { entity: PLAYER });
+        return money < Math.min(p.amount ?? owed, owed) ? 'shops.cannot_afford' : null;
+      },
+      execute(ctx, p) {
+        let left = Math.min(p.amount ?? Infinity, ctx.db.get<{ n: number }>('SELECT COALESCE(SUM(due - paid), 0) AS n FROM tuition')!.n);
+        const total = left;
+        for (const r of ctx.db.all<{ term: number; due: number; paid: number }>('SELECT term, due, paid FROM tuition WHERE paid < due ORDER BY term')) {
+          const pay = Math.min(left, r.due - r.paid);
+          if (pay <= 0) break;
+          ctx.db.run('UPDATE tuition SET paid = paid + ? WHERE term = ?', [pay, r.term]);
+          left -= pay;
+        }
+        ctx.dispatch('inventory.adjust_money', { entity: PLAYER, delta: -total, reason: 'tuition' });
+        ctx.emit({ type: 'academy.tuition_paid', payload: { copper: total }, entityIds: [PLAYER] });
+        return { paid: total };
+      },
+    });
+    api.on('time.day_started', (ctx) => ensureTuition(ctx), { order: 44 });
+
     // ── term end: courses never examined are failed ──
     api.on('time.day_started', (ctx) => {
       const t = term(ctx);
@@ -361,6 +425,10 @@ export const academyModule: GameModule = {
       }
     }, { order: 45 });
   },
+
+  // A new world starts its first term on the bursary; a world from before fees began treats the current term the same.
+  initialize: (ctx) => ensureTuition(ctx as CommandContext),
+  onLoad: (ctx) => ensureTuition(ctx as CommandContext),
 
   verify(ctx) {
     const problems: string[] = [];

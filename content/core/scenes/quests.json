@@ -1,0 +1,151 @@
+{
+ "type": "quest",
+ "definitions": [
+  {
+   "id": "quest.fy.welcome",
+   "stages": [
+    {
+     "id": "ceremony",
+     "journal_key": "quest.fy.welcome.ceremony",
+     "objectives": [
+      {
+       "id": "hall",
+       "text_key": "quest.fy.welcome.o.hall",
+       "condition": {
+        "any": [
+         {
+          "seen": "dialogue.fy.ceremony"
+         },
+         {
+          "seen": "dialogue.fy.ceremony_missed"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "room",
+     "journal_key": "quest.fy.welcome.room",
+     "objectives": [
+      {
+       "id": "room",
+       "text_key": "quest.fy.welcome.o.room",
+       "condition": {
+        "seen": "dialogue.fy.roommate"
+       }
+      }
+     ]
+    },
+    {
+     "id": "courses",
+     "journal_key": "quest.fy.welcome.courses",
+     "objectives": [
+      {
+       "id": "enrol",
+       "text_key": "quest.fy.welcome.o.enrol",
+       "condition": {
+        "any": [
+         {
+          "course": {
+           "id": "course.arcane_foundations",
+           "status": [
+            "enrolled",
+            "passed"
+           ]
+          }
+         },
+         {
+          "course": {
+           "id": "course.elemental_principles",
+           "status": [
+            "enrolled",
+            "passed"
+           ]
+          }
+         },
+         {
+          "course": {
+           "id": "course.runes_and_wards",
+           "status": [
+            "enrolled",
+            "passed"
+           ]
+          }
+         },
+         {
+          "course": {
+           "id": "course.healing_arts",
+           "status": [
+            "enrolled",
+            "passed"
+           ]
+          }
+         },
+         {
+          "course": {
+           "id": "course.history_mended_sky",
+           "status": [
+            "enrolled",
+            "passed"
+           ]
+          }
+         },
+         {
+          "course": {
+           "id": "course.linguistics",
+           "status": [
+            "enrolled",
+            "passed"
+           ]
+          }
+         },
+         {
+          "course": {
+           "id": "course.magical_biology",
+           "status": [
+            "enrolled",
+            "passed"
+           ]
+          }
+         },
+         {
+          "course": {
+           "id": "course.alchemy_intro",
+           "status": [
+            "enrolled",
+            "passed"
+           ]
+          }
+         },
+         {
+          "course": {
+           "id": "course.wardcraft_drill",
+           "status": [
+            "enrolled",
+            "passed"
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "name_key": "quest.fy.welcome.name",
+   "summary_key": "quest.fy.welcome.summary",
+   "giver": "npc.ysolde_varrick",
+   "category": "main",
+   "completion_key": "quest.fy.welcome.done",
+   "on_complete": [
+    {
+     "experience": 30
+    },
+    {
+     "stress": -6
+    }
+   ]
+  }
+ ]
+}

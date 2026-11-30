@@ -52,6 +52,8 @@ export interface Combatant {
 }
 export interface LogEntry {
   round: number; actor: string; text_key: string; params?: Record<string, string | number>;
+  /** Who it landed on (for the screen's animation). */
+  target?: string;
   check?: Pick<CheckResult, 'rolls' | 'natural' | 'total' | 'dc' | 'outcome' | 'attributeModifier' | 'skillBonus' | 'modifiers'>;
   damage?: number;
 }
@@ -141,7 +143,7 @@ function playerAttack(ctx: CommandContext, st: CombatState, me: Combatant, targe
   const dmg = resist(ctx, target, w.damage_type, damageFor(ctx, check.outcome, w.damage, attrMod + fx.damage_modifier, power ? 1 : 0));
   hurt(st, target, dmg);
   log(st, { round: st.round, actor: me.id, text_key: dmg ? (check.outcome === 'partial' ? 'combat.log.graze' : 'combat.log.hit') : 'combat.log.miss',
-    params: { actor: me.name_key, target: target.name_key, damage: dmg }, check: compact(check), damage: dmg });
+    params: { actor: me.name_key, target: target.name_key, damage: dmg }, check: compact(check), damage: dmg, target: target.id });
   if (target.out === 'down') log(st, { round: st.round, actor: target.id, text_key: 'combat.log.down', params: { target: target.name_key } });
   ctx.dispatch('character.practice', { entity: PLAYER, skill: w.skill, xp: Math.round(3 * PRACTICE_MULTIPLIER[check.outcome] * 100) / 100, source: 'self' });
 }
@@ -164,7 +166,7 @@ function enemyTurn(ctx: CommandContext, st: CombatState, me: Combatant): void {
   hurt(st, target, dmg);
   if (dmg && target.side === 'player' && target.concentration) holdConcentration(ctx, st, target, dmg);
   log(st, { round: st.round, actor: me.id, text_key: dmg ? (check.outcome === 'partial' ? 'combat.log.graze' : 'combat.log.hit') : 'combat.log.miss',
-    params: { actor: me.name_key, target: target.name_key, damage: dmg, attack: attack.name_key }, check: compact(check), damage: dmg });
+    params: { actor: me.name_key, target: target.name_key, damage: dmg, attack: attack.name_key }, check: compact(check), damage: dmg, target: target.id });
   if (dmg && attack.applies && ctx.rng('combat').chance(attack.applies.chance)) addCondition(ctx, target, attack.applies.condition, st);
   if (target.out === 'down') log(st, { round: st.round, actor: target.id, text_key: 'combat.log.down', params: { target: target.name_key } });
 }
@@ -180,7 +182,7 @@ function allyTurn(ctx: CommandContext, st: CombatState, me: Combatant): void {
   const dmg = resist(ctx, target, attack.damage_type, damageFor(ctx, check.outcome, attack.damage, fx.damage_modifier, 0));
   hurt(st, target, dmg);
   log(st, { round: st.round, actor: me.id, text_key: dmg ? (check.outcome === 'partial' ? 'combat.log.graze' : 'combat.log.hit') : 'combat.log.miss',
-    params: { actor: me.name_key, target: target.name_key, damage: dmg, attack: attack.name_key }, check: compact(check), damage: dmg });
+    params: { actor: me.name_key, target: target.name_key, damage: dmg, attack: attack.name_key }, check: compact(check), damage: dmg, target: target.id });
   if (target.out === 'down') log(st, { round: st.round, actor: target.id, text_key: 'combat.log.down', params: { target: target.name_key } });
 }
 
@@ -260,14 +262,14 @@ function playerCast(ctx: CommandContext, st: CombatState, me: Combatant, spellId
       const base = Math.max(1, Math.floor((out.strength < 1 ? rolled / 2 : rolled) / (saved ? 2 : 1)));
       const dmg = resist(ctx, t, s.effects.damage.type, base);
       hurt(st, t, dmg);
-      log(st, { round: st.round, actor: me.id, text_key: 'combat.log.spell_hit', params: { actor: me.name_key, target: t.name_key, damage: dmg, spell: s.name_key }, damage: dmg });
+      log(st, { round: st.round, actor: me.id, text_key: 'combat.log.spell_hit', params: { actor: me.name_key, target: t.name_key, damage: dmg, spell: s.name_key }, damage: dmg, target: t.id });
       if (s.effects.drain && dmg) { const back = Math.max(1, Math.floor(dmg * s.effects.drain)); me.hp = Math.min(me.maxHp, me.hp + back); log(st, { round: st.round, actor: me.id, text_key: 'combat.log.spell_heal', params: { actor: me.name_key, target: me.name_key, amount: back, spell: s.name_key } }); }
       if (t.out === 'down') log(st, { round: st.round, actor: t.id, text_key: 'combat.log.down', params: { target: t.name_key } });
     }
     if (s.effects.heal && t.out === 'no') {
       const amount = Math.max(1, Math.round(rollDice(ctx.rng('combat'), s.effects.heal).total * Math.min(1.5, out.strength)));
       t.hp = Math.min(t.maxHp, t.hp + amount);
-      log(st, { round: st.round, actor: me.id, text_key: 'combat.log.spell_heal', params: { actor: me.name_key, target: t.name_key, amount, spell: s.name_key } });
+      log(st, { round: st.round, actor: me.id, text_key: 'combat.log.spell_heal', params: { actor: me.name_key, target: t.name_key, amount, spell: s.name_key }, target: t.id });
     }
     if (s.effects.cleanse.length) {
       t.conditions = t.conditions.filter((c) => !s.effects.cleanse.includes(c.id));

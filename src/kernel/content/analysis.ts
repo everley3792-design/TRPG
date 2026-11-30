@@ -52,7 +52,9 @@ export function analyse(r: ContentRegistry, opts: { packs?: ReadonlySet<string> 
 
   // Dialogues: an offer, an event or a hook must lead to them.
   const shown = new Set([...r.list('story_event').flatMap((e) => (e.dialogue ? [e.dialogue] : []))]);
-  for (const d of r.list('dialogue')) if (mine('dialogue', d.id) && !d.offer && !shown.has(d.id)) add('dialogue_never_shown', 'dialogue', d.id, `dialogue "${d.id}" has no offer and no event shows it`);
+  // A partner's evening or intimate scene is opened by the romance module (`dialogue.evening|intimacy.<name>` of a romanceable NPC).
+  const partnerScene = (id: string) => { const m = /^dialogue\.(?:evening|intimacy)\.([a-z0-9]+)$/.exec(id); return !!m && r.list('npc').some((n) => n.romance?.open && n.id.replace(/^npc\./, '').split('_')[0] === m[1]); };
+  for (const d of r.list('dialogue')) if (mine('dialogue', d.id) && !d.offer && !shown.has(d.id) && !partnerScene(d.id)) add('dialogue_never_shown', 'dialogue', d.id, `dialogue "${d.id}" has no offer and no event shows it`);
 
   // Events at hidden places that nothing reveals.
   const revealed = new Set(effects.flatMap((e) => ('discover' in e ? [e.discover] : [])));

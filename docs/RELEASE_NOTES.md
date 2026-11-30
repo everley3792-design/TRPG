@@ -1,5 +1,20 @@
 # Release Notes
 
+## 0.16.0 — The first year (2026-11-30, internal)
+
+* Your letter arrives. The bells ring. Three hundred new students light their
+  lamps in the Convocation Hall — and you declare what you came to study.
+* Choose a roommate: Wynne, who sets fire to things in her sleep; Thea, who
+  plays the fiddle at midnight; or a small, quiet room of your own.
+* The world surprises you: a cat on your book, a duel in the yard, a song in
+  the tavern, a face in the Moonwell, a letter about fees.
+* Life has weight now: stress builds and eases; fees fall due; good grades
+  pay for themselves. Share a flat to split the rent.
+* Three new women to fall for: Wynne, Agnes the archivist, and Kara of the
+  bathhouse. And when you and a partner are ready, every one of the fifteen
+  has an evening of her own.
+* No more typing your name: pick one, or roll one.
+
 ## 0.15.0 — Magic (2026-11-30, internal)
 
 * Learn magic: your first Foundations class teaches a mage-light and an

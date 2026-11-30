@@ -1,6 +1,6 @@
 # Roadmap
 
-Each phase ends in a functioning, tested build. Status as of 2026-11-30 (v0.15.0).
+Each phase ends in a functioning, tested build. Status as of 2026-11-30 (v0.16.0).
 
 | Phase | Scope | Status |
 |---|---|---|
@@ -15,6 +15,8 @@ Each phase ends in a functioning, tested build. Status as of 2026-11-30 (v0.15.0
 | 8 | Twelve romance routes ✔, NPC–NPC romance ✔, boundaries ✔, mature-content settings ✔ (fade to black) | **Done** (0.13.0; routes end at partnership) |
 | 9 | Loader ✔, manifest validation ✔, dependencies ✔, registration ✔, mod APIs ✔ (hooks, themes, languages), sandbox ✔ (data-only: no scripts), save compatibility ✔ (dormant content), management UI ✔, tools ✔ (check, pack, schemas, inspector), docs ✔ | **Done** (0.14.0; no form editors, K40) |
 | 10 | Magic ✔ (8 disciplines, 17 spells), equipment ✔, creatures ✔, quests and events ✔ (3 side quests), storylines ◐ (Act III not written), UI refinement ✔, animations ✔ (with reduced motion), performance ✔ (measured; no regression), localization ✔ (en, zh-Hant; languages as content), accessibility ✔ (contrast, targets, focus), Android ◐ (builds; unverified on a device) | **Delivered** (0.15.0); content expansion stays open-ended |
+
+| 11 | The first year at Degrees-of-Lewdity density: writing pipeline ✔, entrance and ceremony ✔, chance happenings ◐ (25), stress and fees ✔, housemates ✔, 15 romances ✔, intimate scenes ✔, cinematics ✔; next: event batches per season and place, clubs as stories, English translation | **In progress** (0.16.0) |
 
 Vertical slice target (Part 27): *The First Week of a New Student*, built on
 Phases 1–5 foundations.

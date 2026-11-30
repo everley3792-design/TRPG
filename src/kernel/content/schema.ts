@@ -560,7 +560,7 @@ export const topicSchema = z.strictObject({
 export type TopicDef = z.infer<typeof topicSchema>;
 
 export const RELATIONSHIP_VARIABLES = ['affection', 'trust', 'respect', 'familiarity', 'attraction'] as const;
-export const TIE_TYPES = ['family', 'friend', 'colleague', 'mentor', 'rival', 'neighbour', 'partner'] as const;
+export const TIE_TYPES = ['family', 'friend', 'colleague', 'mentor', 'rival', 'neighbour', 'partner', 'roommate'] as const;
 const relValues = z.strictObject(Object.fromEntries(RELATIONSHIP_VARIABLES.map((v) => [v, z.number().min(-100).max(100)])) as Record<(typeof RELATIONSHIP_VARIABLES)[number], z.ZodNumber>).partial();
 
 export const socialTieSchema = z.strictObject({

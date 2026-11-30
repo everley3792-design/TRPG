@@ -223,6 +223,38 @@
         "familiarity": 40,
         "respect": 25
       }
+    },
+    {
+      "id": "social_tie.first_years",
+      "a": "npc.wynne_halder",
+      "b": "npc.thea_marlowe",
+      "type": "friend",
+      "values": {
+        "affection": 25,
+        "familiarity": 35
+      }
+    },
+    {
+      "id": "social_tie.archivists",
+      "a": "npc.agnes_rowan",
+      "b": "npc.peregrine_lusk",
+      "type": "colleague",
+      "values": {
+        "affection": 20,
+        "familiarity": 60,
+        "respect": 30
+      }
+    },
+    {
+      "id": "social_tie.steam_and_cider",
+      "a": "npc.kara_devane",
+      "b": "npc.ines_calloway",
+      "type": "friend",
+      "values": {
+        "affection": 40,
+        "familiarity": 70,
+        "trust": 40
+      }
     }
   ]
 }

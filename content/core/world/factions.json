@@ -14,7 +14,9 @@
         "npc.tamsin_orrel",
         "npc.seren_ashdown",
         "npc.thea_marlowe",
-        "npc.lysande_morrow"
+        "npc.lysande_morrow",
+        "npc.wynne_halder",
+        "npc.agnes_rowan"
       ],
       "initial": 0,
       "ranks": [
@@ -53,7 +55,8 @@
         "npc.bram_kettering",
         "npc.odile_fenwick",
         "npc.nell_corrigan",
-        "npc.brannagh_holt"
+        "npc.brannagh_holt",
+        "npc.kara_devane"
       ],
       "initial": 0,
       "ranks": [

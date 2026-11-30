@@ -31,7 +31,7 @@ const day = (ctx: QueryContext) => metrics(ctx.query<CalendarDef>('clock.calenda
 const week = (ctx: QueryContext) => day(ctx) * 7;
 const here = (ctx: QueryContext, e = PLAYER) => ctx.query<{ locationId: string } | null>('world.location_of', { entity: e })?.locationId ?? null;
 const tenancy = (ctx: QueryContext, r: string) => ctx.db.get<{ status: string; paid_until: number | null; since: number; owned: number }>('SELECT status, paid_until, since, owned FROM tenancies WHERE residence_id = ?', [r]);
-const household = (ctx: QueryContext) => ctx.db.all<{ npc_id: string; residence_id: string; since: number }>('SELECT npc_id, residence_id, since FROM households ORDER BY since, npc_id');
+const household = (ctx: QueryContext) => ctx.db.all<{ npc_id: string; residence_id: string; since: number; shares_rent: number }>('SELECT npc_id, residence_id, since, shares_rent FROM households ORDER BY since, npc_id');
 const active = (ctx: QueryContext, r: string) => tenancy(ctx, r)?.status === 'active';
 
 function weightIn(ctx: QueryContext, r: string): number {
@@ -56,6 +56,7 @@ function endTenancy(ctx: CommandContext, r: ResidenceDef, kind: 'moved_out' | 'e
 
 function moveOut(ctx: CommandContext, npc: string, reason: string): void {
   ctx.db.run('DELETE FROM households WHERE npc_id = ?', [npc]);
+  ctx.dispatch('relationships.tie', { a: PLAYER, b: npc, type: 'roommate', remove: true });
   ctx.emit({ type: 'housing.household_left', payload: { npc, reason }, entityIds: [PLAYER, npc] });
 }
 
@@ -159,6 +160,29 @@ export const housingModule: GameModule = {
         return null;
       },
     });
+    /** A housemate: a friend who moves into a home you rent and pays half the rent. */
+    api.command({
+      type: 'housing.share', owner: 'housing', schema: z.strictObject({ npc: z.string(), residence: z.string() }),
+      validate(ctx, p) {
+        const r = res(p.residence);
+        if (!r || !active(ctx, r.id) || r.starting) return 'housing.needs_own_home';
+        if (!r.rent_per_week || tenancy(ctx, r.id)?.owned) return 'housing.nothing_to_share';
+        if (here(ctx) !== r.location) return 'academy.wrong_place';
+        if (here(ctx, p.npc) !== r.location) return 'social.not_here';
+        if (ctx.db.get('SELECT 1 AS x FROM households WHERE npc_id = ?', [p.npc])) return 'housing.already_living';
+        if (household(ctx).some((h) => h.residence_id === r.id)) return 'housing.room_taken';
+        const rel = ctx.query<{ stage: string; values: { affection: number; trust: number } }>('relationships.get', { from: p.npc, to: PLAYER });
+        if (!['friend', 'close_friend'].includes(rel.stage)) return 'housing.not_close_enough';
+        return rel.values.trust >= 30 ? null : 'housing.not_ready';
+      },
+      execute(ctx, p) {
+        ctx.db.run('INSERT INTO households (npc_id, residence_id, since, shares_rent) VALUES (?, ?, ?, 1)', [p.npc, p.residence, ctx.worldMinute()]);
+        ctx.dispatch('relationships.tie', { a: PLAYER, b: p.npc, type: 'roommate' });
+        ctx.dispatch('memory.record', { owner: p.npc, type: 'player.housemate', subject: PLAYER, importance: 5, valence: 3, text_key: 'memory.npc.housemate', params: { home: p.residence }, persistence: 'lasting' });
+        ctx.emit({ type: 'housing.household_joined', payload: { npc: p.npc, residence: p.residence, shares_rent: true }, entityIds: [PLAYER, p.npc] });
+        return null;
+      },
+    });
     api.command({
       type: 'housing.ask_to_leave', owner: 'housing', schema: z.strictObject({ npc: z.string() }),
       validate: (ctx, p) => (ctx.db.get('SELECT 1 AS x FROM households WHERE npc_id = ?', [p.npc]) ? null : 'housing.not_living'),
@@ -212,10 +236,12 @@ export const housingModule: GameModule = {
       for (const t of ctx.db.all<{ residence_id: string; paid_until: number }>("SELECT residence_id, paid_until FROM tenancies WHERE status = 'active' AND paid_until IS NOT NULL AND paid_until <= ?", [ctx.worldMinute()])) {
         const r = res(t.residence_id);
         if (!r) continue;
-        if (ctx.query<number>('inventory.money', { entity: PLAYER }) >= r.rent_per_week) {
-          ctx.dispatch('inventory.adjust_money', { entity: PLAYER, delta: -r.rent_per_week, reason: `rent:${r.id}` });
+        // A housemate pays their half.
+        const share = household(ctx).some((h) => h.residence_id === r.id && h.shares_rent) ? Math.ceil(r.rent_per_week / 2) : r.rent_per_week;
+        if (ctx.query<number>('inventory.money', { entity: PLAYER }) >= share) {
+          ctx.dispatch('inventory.adjust_money', { entity: PLAYER, delta: -share, reason: `rent:${r.id}` });
           ctx.db.run('UPDATE tenancies SET paid_until = ? WHERE residence_id = ?', [t.paid_until + week(ctx), r.id]);
-          ctx.emit({ type: 'housing.rent_paid', payload: { residence: r.id, copper: r.rent_per_week }, entityIds: [PLAYER, r.id] });
+          ctx.emit({ type: 'housing.rent_paid', payload: { residence: r.id, copper: share, shared: share !== r.rent_per_week }, entityIds: [PLAYER, r.id] });
         } else endTenancy(ctx, r, 'evicted');
       }
       // A household lasts as long as the bond: estrangement or the end of a romance and they move out.

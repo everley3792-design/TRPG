@@ -40,8 +40,9 @@ describe('main story, Act I: The Unfailing Lantern', () => {
       until(s, 20);
       for (let walk = 0; walk < 6 && wolves() > 0.6; walk++) {
         travel(s, where(s, 'player') === L('thornwood.charcoal_road') ? 'thornwood.woodland_edge' : 'thornwood.charcoal_road');
-        // Rest up between fights, at the lodge's fire.
+        // Rest up between fights, at the lodge's fire (body and nerves).
         sys(s, 'character.set_vitals', { entity: 'player', hp: 99, sp: 99 });
+        sys(s, 'wellbeing.adjust', { delta: -100, reason: 'test' });
       }
     }
     expect(wolves()).toBeLessThan(start);
@@ -59,6 +60,7 @@ describe('main story, Act I: The Unfailing Lantern', () => {
     // The wisps rise and are fought. Losing does not open the way on (K30): come back and fight again.
     for (let attempt = 0; attempt < 10 && s.query<number>('story.seen', { key: 'story_event.main_wisps_won' }) === 0; attempt++) {
       sys(s, 'character.set_vitals', { entity: 'player', hp: 99, sp: 99 });
+      sys(s, 'wellbeing.adjust', { delta: -100, reason: 'test' }); // losses are stressful; a rested player tries again
       if (where(s, 'player') !== L('thornwood.barrow_mouth')) travel(s, 'thornwood.barrow_mouth');
       travel(s, 'barrow.antechamber');
       if (attempt === 0) expect(s.query<number>('story.seen', { key: 'dialogue.main.wisps:they_come' })).toBeGreaterThanOrEqual(1);

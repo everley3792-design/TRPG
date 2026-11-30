@@ -1,0 +1,28 @@
+{
+  "type": "location",
+  "definitions": [
+    {
+      "id": "location.lowmere.bathhouse",
+      "region": "region.lowmere",
+      "name_key": "location.lowmere.bathhouse.name",
+      "description_key": "location.lowmere.bathhouse.desc",
+      "kind": "building",
+      "environment": "indoor",
+      "map": {
+        "x": 70,
+        "y": 72
+      },
+      "tags": [
+        "town",
+        "washroom",
+        "warm"
+      ],
+      "connections": [
+        {
+          "to": "location.lowmere.square",
+          "minutes": 4
+        }
+      ]
+    }
+  ]
+}

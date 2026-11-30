@@ -23,6 +23,8 @@ import { CreateCharacterScreen, type CharacterChoice } from './screens/create-ch
 import { RulesScreen } from './screens/rules';
 import { SavesScreen } from './screens/saves';
 import { SettingsScreen } from './screens/settings';
+import { LetterScreen } from './screens/letter';
+import { Cinematics } from './cinematics';
 import { ModsScreen } from './screens/mods';
 import { InspectorScreen } from './screens/inspector';
 import { formatWorldMinute } from './format';
@@ -30,7 +32,7 @@ import type { CalendarDef } from '../kernel/content/schema';
 import { TitleScreen } from './screens/title';
 
 type Screen = { name: 'title' } | { name: 'saves' } | { name: 'settings' } | { name: 'mods' } | { name: 'inspector' } | { name: 'newworld' } | { name: 'rules'; from: Screen } | { name: 'sheet'; from: Screen }
-  | { name: 'create'; rulePreset: string; rules: Record<string, boolean> } | { name: 'complete'; snapshot: SessionSnapshot }
+  | { name: 'create'; rulePreset: string; rules: Record<string, boolean> } | { name: 'letter'; rulePreset: string; rules: Record<string, boolean>; character: CharacterChoice } | { name: 'complete'; snapshot: SessionSnapshot }
   | { name: 'inventory'; from: Screen } | { name: 'people'; from: Screen } | { name: 'journal'; from: Screen } | { name: 'academy'; from: Screen } | { name: 'spellbook'; from: Screen } | { name: 'crafting'; from: Screen } | { name: 'home'; residence: string; from: Screen } | { name: 'dialogue'; from: Screen } | { name: 'person'; npc: string; from: Screen } | { name: 'combat'; from: Screen } | { name: 'dead' } | { name: 'diagnostics'; from: Screen } | { name: 'world'; snapshot: SessionSnapshot };
 
 function newSeed(): string {
@@ -85,6 +87,7 @@ export function App(props: { kernel: KernelClient; t: Translate; locale: string 
       else if (s.name === 'combat' || s.name === 'dead') return; // no escaping a fight with the back button
       else if (s.name === 'create') setScreen({ name: 'newworld' });
       else if (s.name === 'inspector') setScreen({ name: 'mods' });
+      else if (s.name === 'letter') setScreen({ name: 'create', rulePreset: s.rulePreset, rules: s.rules });
       else if (s.name === 'world') void exitToTitle();
       else setScreen({ name: 'title' });
     }));
@@ -140,7 +143,10 @@ export function App(props: { kernel: KernelClient; t: Translate; locale: string 
       body = <NewWorldScreen busy={busy} onBack={() => setScreen({ name: 'title' })} onBegin={(rulePreset, rules) => setScreen({ name: 'create', rulePreset, rules })} />;
       break;
     case 'create':
-      body = <CreateCharacterScreen busy={busy} onBack={() => setScreen({ name: 'newworld' })} onDone={(c) => startNew(screen.rulePreset, screen.rules, c)} />;
+      body = <CreateCharacterScreen busy={busy} onBack={() => setScreen({ name: 'newworld' })} onDone={(c) => setScreen({ name: 'letter', rulePreset: screen.rulePreset, rules: screen.rules, character: c })} />;
+      break;
+    case 'letter':
+      body = <LetterScreen name={screen.character.name} busy={busy} onContinue={() => startNew(screen.rulePreset, screen.rules, screen.character)} />;
       break;
     case 'complete':
       body = <CreateCharacterScreen busy={busy} notice={t('ui.create.missing')} onBack={() => void exitToTitle()} onDone={(c) => run(async () => {
@@ -220,6 +226,7 @@ export function App(props: { kernel: KernelClient; t: Translate; locale: string 
     <I18n.Provider value={t}>
       <Services.Provider value={services}>
         {body}
+        <Cinematics />
         <div class="toast-stack" aria-live="assertive">
           {notices.map((n) => <div key={n.id} class={`toast ${n.kind}`}>{n.text}</div>)}
         </div>

@@ -6,6 +6,7 @@ import type { NewGameOptions } from '../../kernel/engine';
 import { TopBar } from '../components';
 import { useT } from '../i18n';
 import { useServices } from '../kernel-context';
+import { joinName, namePool } from '../names';
 
 export interface CharacterChoice {
   name: string; species: string; background: string; age: number; adult: true; attributes: Record<Attribute, number>;
@@ -17,13 +18,17 @@ const sign = (n: number) => (n >= 0 ? `+${n}` : `${n}`);
 /** Character creation in five steps. Every rule shown here is the kernel's own (shared pure functions). */
 export function CreateCharacterScreen(props: { busy: boolean; onBack: () => void; onDone: (c: CharacterChoice) => void; notice?: string }) {
   const t = useT();
-  const { kernel, fail } = useServices();
+  const { kernel, fail, locale } = useServices();
+  const zh = locale.startsWith('zh');
   const [opts, setOpts] = useState<NewGameOptions | null>(null);
   const [step, setStep] = useState(0);
   const [species, setSpecies] = useState<string | null>(null);
   const [background, setBackground] = useState<string | null>(null);
   const [scores, setScores] = useState<Record<Attribute, number>>({ str: 8, dex: 8, con: 8, int: 8, wis: 8, cha: 8 });
-  const [name, setName] = useState('');
+  const [given, setGiven] = useState('');
+  const [family, setFamily] = useState('');
+  const [rolling, setRolling] = useState(false);
+  const name = given ? joinName(given, family, zh) : '';
   const [age, setAge] = useState(19);
   const [adult, setAdult] = useState(false);
 
@@ -39,7 +44,7 @@ export function CreateCharacterScreen(props: { busy: boolean; onBack: () => void
 
   const sp = opts?.species.find((s) => s.id === species);
   const bg = opts?.backgrounds.find((b) => b.id === background);
-  useEffect(() => { if (sp && (age < sp.min_player_age || age > sp.max_player_age)) setAge(sp.min_player_age); }, [species]);
+  useEffect(() => { if (sp && (age < sp.min_player_age || age > sp.max_player_age)) setAge(sp.min_player_age); setGiven(''); setFamily(''); }, [species]);
 
   const used = pointBuyCost(scores);
   const pointProblem = checkPointBuy(scores);
@@ -119,10 +124,23 @@ export function CreateCharacterScreen(props: { busy: boolean; onBack: () => void
 
       {key === 'identity' && (
         <div class="form">
-          <label class="field">
+          <div class="field">
             <span class="eyebrow">{t('ui.create.name')}</span>
-            <input class="input" value={name} maxLength={32} autoComplete="off" onInput={(e) => setName((e.target as HTMLInputElement).value)} />
-          </label>
+            <p class={`name-display ${rolling ? 'rolling' : ''}`} aria-live="polite">{name || t('ui.create.name_pick')}</p>
+            <div class="row wrap">{namePool(sp.id, zh).given.map((g) => <button key={g} class={`btn compact ${given === g ? 'primary' : ''}`} aria-pressed={given === g} onClick={() => setGiven(g)}>{g}</button>)}</div>
+            <div class="row wrap">{namePool(sp.id, zh).family.map((f) => <button key={f} class={`btn compact ${family === f ? 'primary' : ''}`} aria-pressed={family === f} onClick={() => setFamily(family === f ? '' : f)}>{f}</button>)}</div>
+            <button class="btn compact" onClick={() => {
+              const pool = namePool(sp.id, zh);
+              setRolling(true);
+              let n = 0;
+              const spin = () => {
+                setGiven(pool.given[Math.floor(Math.random() * pool.given.length)]!);
+                setFamily(pool.family[Math.floor(Math.random() * pool.family.length)]!);
+                if (++n < 8) setTimeout(spin, 60); else setRolling(false);
+              };
+              spin();
+            }}>🎲 {t('ui.create.name_roll')}</button>
+          </div>
           <label class="field">
             <span class="eyebrow">{t('ui.create.age')}</span>
             <span class="stepper">

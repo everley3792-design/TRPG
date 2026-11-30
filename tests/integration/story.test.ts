@@ -13,6 +13,7 @@ const where = (s: GameSession, id: string) => s.query<{ locationId: string } | n
 /** Let time pass hour by hour, answering any scene that comes up. */
 const advance = (s: GameSession, minutes: number) => { for (let left = minutes; left > 0; left -= 60) { play(s); ok(s.dispatch('clock.advance', { minutes: Math.min(60, left), reason: 't' })); } play(s); };
 const travel = (s: GameSession, to: string) => { if (where(s, 'player') !== L(to)) ok(s.dispatch('world.travel', { to: L(to) })); };
+const sys = (s: GameSession, type: string, payload: unknown) => ok(s.dispatch(type, payload, { actor: 'system', source: 'system' }));
 const story = async (seed = 'story') => (await newSession({ seed, character: HERO, story: true })).session;
 
 /** Say `pick` if offered, else the first available choice; continue; leave at the end. */
@@ -162,6 +163,7 @@ describe('quests', () => {
       const s = await story(`coat-${i}`);
       play(s);
       advance(s, 1440);
+      sys(s, 'wellbeing.adjust', { delta: -100, reason: 'test' }); // a day without food is stressful; this test is about the quest
       meet(s, 'npc.odile_fenwick');
       start(s, 'dialogue.odile.coat');
       play(s, ['tell']);

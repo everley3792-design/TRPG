@@ -12,7 +12,7 @@ const world = (over: Partial<Resolver> = {}): Resolver => ({
   hour: () => 23, weekday: () => 'weekday.lumen', day: () => 2, location: () => 'location.here', region: () => 'region.r',
   present: (n) => n === 'npc.x', visits: (l) => (l === 'location.here' ? 2 : 0), skill: () => 2, attribute: () => 14,
   need: (n) => (n === 'need.hunger' ? 40 : null), seen: (k) => (k === 'dialogue.d:n' ? 1 : 0), sinceSeen: (k) => (k === 'dialogue.d:n' ? 600 : null), minutesPerDay: () => 1440,
-  reputation: (f) => (f === 'faction.town' ? 40 : 0), courseStatus: (c) => (c === 'course.a' ? 'passed' : null), holdsJob: (j) => j === 'job.a', inClub: () => false, researched: () => false, population: () => 0.5, party: () => [], romanceState: () => 'none', romanceReady: () => false, contentLevel: () => 'romantic', isPrivate: () => true,
+  reputation: (f) => (f === 'faction.town' ? 40 : 0), courseStatus: (c) => (c === 'course.a' ? 'passed' : null), holdsJob: (j) => j === 'job.a', inClub: () => false, researched: () => false, population: () => 0.5, party: () => [], romanceState: () => 'none', romanceReady: () => false, contentLevel: () => 'romantic', isPrivate: () => true, stress: () => 25,
   ...over,
 });
 

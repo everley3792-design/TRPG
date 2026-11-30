@@ -1,0 +1,32 @@
+{
+  "type": "flag",
+  "definitions": [
+    {
+      "id": "STORY_MAJOR",
+      "owner": "story",
+      "type": "enum",
+      "default": "none",
+      "values": [
+        "none",
+        "arcane",
+        "elemental",
+        "healing",
+        "runes",
+        "natural",
+        "letters"
+      ]
+    },
+    {
+      "id": "STORY_ROOMMATE",
+      "owner": "story",
+      "type": "enum",
+      "default": "none",
+      "values": [
+        "none",
+        "wynne",
+        "thea",
+        "single"
+      ]
+    }
+  ]
+}

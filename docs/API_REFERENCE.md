@@ -47,6 +47,10 @@
 | `housing.invite_home` / `ask_to_leave` | housing | player: `{ npc, residence }` (a non-dormitory home of yours; partners or close friends with affection ≥ 60, trust ≥ 50) / `{ npc }` | | `housing.household_joined` / `household_left` |
 | `party.invite` / `dismiss` | party | player: `{ npc }` — has `combat`, here, a friend (or dating/partners), not working; max 2 | `{ members }` | `party.joined` / `party.left` |
 | `party.join` / `leave` | party | modules/stories: `{ npc, reason }` | | |
+| `wellbeing.adjust` | wellbeing | modules/stories: `{ delta, reason }` | `{ stress }` | `wellbeing.band_changed` |
+| `academy.pay_tuition` | academy | player: `{ amount? }` on campus | `{ paid }` | `academy.tuition_paid` (`academy.tuition_due` each term) |
+| `housing.share` | housing | player: `{ npc, residence }` a rented home, a friend with trust ≥ 30 | | `housing.household_joined` |
+| `story.scene` | story | modules: `{ dialogue }` (no offer needed) | | |
 | `magic.cast` | magic | player: `{ spell }` outside fights (`use` world/both) | `{ check, strength, backlash }` | `magic.cast`, `magic.backlash` |
 | `magic.study` | magic | player: `{ item }` a book with `teaches_spell` | `{ check, learned, spell, minutes }` | `magic.learned` |
 | `magic.channel` | magic | modules (combat): `{ spell }` — spend, roll, price | `{ check, strength, backlash, saveDc }` | `magic.cast` |
@@ -115,6 +119,7 @@
 | `crafting.recipes { kind? }` / `farming.plots { location? }` / `farming.crops` / `gathering.here` | |
 | `factions.all` / `factions.reputation { faction }` / `factions.standing { npc }` / `ecosystem.share { id }` / `ecosystem.of_region { region }` | |
 | `story.holds { condition }` | evaluate a content condition |
+| `wellbeing.state` / `academy.tuition` / `academy.year` | stress and its band; fees this term, owed, scholarship, blocked; academic year |
 | `magic.state` / `magic.spell { spell }` / `magic.castable { spell, context }` / `magic.save_dc { spell }` / `magic.books` | the wellspring, known spells with every rule and why each cannot be cast now; books and why each cannot be studied |
 | `party.members` / `party.view` / `party.can_fight { npc }` | companions |
 | `housing.household` / `housing.home_of { npc }` | who lives with you / where an NPC sleeps (household home or content home) |

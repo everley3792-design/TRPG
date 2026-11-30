@@ -258,7 +258,8 @@
                                   "mentor",
                                   "rival",
                                   "neighbour",
-                                  "partner"
+                                  "partner",
+                                  "roommate"
                                 ]
                               },
                               "remove": {
@@ -741,6 +742,20 @@
                           "romance"
                         ],
                         "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "stress": {
+                            "type": "number",
+                            "minimum": -100,
+                            "maximum": 100
+                          }
+                        },
+                        "required": [
+                          "stress"
+                        ],
+                        "additionalProperties": false
                       }
                     ]
                   }
@@ -934,7 +949,8 @@
                             "mentor",
                             "rival",
                             "neighbour",
-                            "partner"
+                            "partner",
+                            "roommate"
                           ]
                         },
                         "remove": {
@@ -1415,6 +1431,20 @@
                   },
                   "required": [
                     "romance"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "stress": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    }
+                  },
+                  "required": [
+                    "stress"
                   ],
                   "additionalProperties": false
                 }
@@ -1598,7 +1628,8 @@
                             "mentor",
                             "rival",
                             "neighbour",
-                            "partner"
+                            "partner",
+                            "roommate"
                           ]
                         },
                         "remove": {
@@ -2079,6 +2110,20 @@
                   },
                   "required": [
                     "romance"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "stress": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    }
+                  },
+                  "required": [
+                    "stress"
                   ],
                   "additionalProperties": false
                 }
@@ -2786,6 +2831,41 @@
           },
           "required": [
             "private"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "stress": {
+              "type": "object",
+              "properties": {
+                "gte": {
+                  "type": "number"
+                },
+                "lte": {
+                  "type": "number"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "stress"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "money_lte": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "money_lte"
           ],
           "additionalProperties": false
         }

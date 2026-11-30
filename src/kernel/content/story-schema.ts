@@ -37,7 +37,8 @@ export type Condition =
   | { reputation: { faction: string; gte?: number; lte?: number } } | { course: { id: string; status: ('enrolled' | 'passed' | 'failed')[] } }
   | { job: string } | { club: string } | { research: string } | { population: { id: string; gte?: number; lte?: number } }
   | { party: { npc?: string; gte?: number } } | { romance: { npc: string; state: (typeof ROMANCE_STATES)[number][] } }
-  | { romance_ready: { npc: string; step: (typeof ROMANCE_STEPS)[number] } } | { content: (typeof CONTENT_LEVELS)[number] } | { private: true };
+  | { romance_ready: { npc: string; step: (typeof ROMANCE_STEPS)[number] } } | { content: (typeof CONTENT_LEVELS)[number] } | { private: true }
+  | { stress: { gte?: number; lte?: number } } | { money_lte: number };
 
 export const conditionSchema: z.ZodType<Condition> = z.lazy(() => z.union([
   z.strictObject({ all: z.array(conditionSchema).min(1) }),
@@ -85,6 +86,10 @@ export const conditionSchema: z.ZodType<Condition> = z.lazy(() => z.union([
   z.strictObject({ content: z.enum(CONTENT_LEVELS) }),
   /** No one but the player and the conversation's NPC is present. */
   z.strictObject({ private: z.literal(true) }),
+  /** The player's stress (wellbeing): 0–100. */
+  z.strictObject({ stress: z.strictObject({ gte: z.number().optional(), lte: z.number().optional() }) }),
+  /** The player has at most this much copper (hard up). */
+  z.strictObject({ money_lte: z.number().int().min(0) }),
 ]));
 
 // ── Effects ────────────────────────────────────────────────────────────────
@@ -95,7 +100,7 @@ export const effectSchema = z.union([
   z.strictObject({ regard: z.strictObject({ npc: id(), deltas }) }),
   /** How one NPC regards another (`both`: and back). */
   z.strictObject({ npc_regard: z.strictObject({ from: id(), to: id(), deltas, both: z.boolean().default(false) }) }),
-  z.strictObject({ tie: z.strictObject({ a: id(), b: id(), type: z.enum(['family', 'friend', 'colleague', 'mentor', 'rival', 'neighbour', 'partner']), remove: z.boolean().default(false) }) }),
+  z.strictObject({ tie: z.strictObject({ a: id(), b: id(), type: z.enum(['family', 'friend', 'colleague', 'mentor', 'rival', 'neighbour', 'partner', 'roommate']), remove: z.boolean().default(false) }) }),
   /** The player and the NPC learn each other's names (an introduction inside a scene). */
   z.strictObject({ meet: id() }),
   z.strictObject({ give: z.strictObject({ item: id(), quantity: z.number().int().min(1).default(1) }) }),
@@ -126,6 +131,8 @@ export const effectSchema = z.union([
   z.strictObject({ party: z.strictObject({ npc: id(), join: z.boolean() }) }),
   /** Takes a romantic step with `npc` (she has agreed in the scene; `romance_ready` should guard the choice). */
   z.strictObject({ romance: z.strictObject({ npc: id(), step: z.enum([...ROMANCE_STEPS, 'end']) }) }),
+  /** The player's stress, up or down (wellbeing). */
+  z.strictObject({ stress: z.number().min(-100).max(100) }),
 ]);
 export type Effect = z.infer<typeof effectSchema>;
 const effects = () => z.array(effectSchema).default([]);
@@ -207,12 +214,16 @@ export const storyEventSchema = z.strictObject({
   cooldown_days: z.number().int().min(0).optional(),
   /** May interrupt sleep. */
   wakes: z.boolean().default(false),
+  /** `random`: one of the world's chance happenings — drawn by weight among those that fit, at most one every few hours (rule.story.event_rate). Only for `hour`. */
+  pool: z.enum(['random']).optional(),
+  weight: z.number().min(0.01).max(100).default(1),
   dialogue: id().optional(),
   effects: effects(),
   /** For events without a scene: the line shown (and kept in the chronicle). */
   text_key: key().optional(),
 }).refine((e) => e.dialogue || e.text_key, { message: 'a story event needs a `dialogue` or a `text_key`' })
-  .refine((e) => (e.trigger === 'victory') === !!e.encounter, { message: '`encounter` goes with (and only with) a `victory` trigger' });
+  .refine((e) => (e.trigger === 'victory') === !!e.encounter, { message: '`encounter` goes with (and only with) a `victory` trigger' })
+  .refine((e) => !e.pool || e.trigger === 'hour', { message: 'random events use the `hour` trigger' });
 export type StoryEventDef = z.infer<typeof storyEventSchema>;
 
 // ── Quests ─────────────────────────────────────────────────────────────────
